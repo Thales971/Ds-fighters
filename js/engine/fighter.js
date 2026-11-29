@@ -1323,10 +1323,10 @@ class Fighter {
           const dx0 = (tgt.x - this.x) * this.dir;
           if (dx0 > 0 && dx0 < range) { tgt.x = this.x + this.dir * 84; tgt.vx = 0; }
         }
-        game.addCrack(this.x + this.dir * 62, -112, p.screen ? 2.4 : 1.2, this.dir);
+        game.addCrack(this.x + this.dir * 62, -112, p.screen ? 2.4 : 1.2, this.dir, 0, p.crackTint);
         if (p.screen) {
-          game.addCrack(this.x - this.dir * 230, -150, 1.8, -this.dir);
-          game.addCrack(this.x + this.dir * 280, -80, 1.8, this.dir);
+          game.addCrack(this.x - this.dir * 230, -150, 1.8, -this.dir, 0, p.crackTint);
+          game.addCrack(this.x + this.dir * 280, -80, 1.8, this.dir, 0, p.crackTint);
           game.flashScreen && game.flashScreen('#e8f6ff', 10);
         }
         game.spawnBurst(key, p.row, this.x + this.dir * 70, -110, this.dir, p.screen ? 2.4 : 1.4);
@@ -1692,7 +1692,7 @@ class Fighter {
       if (--q.t <= 0 || this.state === 'ko') {
         this.quakeHold = null;
         if (this.state !== 'ko') {
-          game.addCrack(this.x, this.y - 100, 1.4, q.side);
+          game.addCrack(this.x, this.y - 100, 1.4, q.side, 0, q.p && q.p.crackTint);
           this.takeHit(q.dmg, { attacker: q.by, height: 'unblockable', kx: q.kx, dirSign: q.side, launch: q.launch, stun: 34, ability: true, power: q.p, element: q.el, heavy: true });
           game.shake(12);
         }
