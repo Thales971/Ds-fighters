@@ -12,6 +12,7 @@
      node tools/balance_sim.cjs --out sim.json     -> salva matriz e ranking
      node tools/balance_sim.cjs --seed 7           -> outra semente (Math.random fixo)
      node tools/balance_sim.cjs --mult m.json      -> testa multiplicadores {id: m} em power/hp
+     node tools/balance_sim.cjs --mult m.json --so-forca -> so na forca das habilidades
      node tools/balance_sim.cjs --pet postgres     -> so o lado testado (--ids) leva esse pet
 */
 const fs = require('fs');
@@ -58,7 +59,9 @@ const api = vm.runInContext('({ Game, FIGHTERS, PETS: typeof PETS !== "undefined
 const multFile = arg('mult', null);
 if (multFile && multFile !== true) {
   const mult = JSON.parse(fs.readFileSync(multFile, 'utf8'));
-  for (const f of api.FIGHTERS) if (mult[f.id]) { f.stats.power = (f.stats.power || 1) * mult[f.id]; f.stats.hp = (f.stats.hp || 100) * mult[f.id]; }
+  /* --so-forca: multiplica so a forca das habilidades (power), sem mexer na vida */
+  const soForca = process.argv.includes('--so-forca');
+  for (const f of api.FIGHTERS) if (mult[f.id]) { f.stats.power = (f.stats.power || 1) * mult[f.id]; if (!soForca) f.stats.hp = (f.stats.hp || 100) * mult[f.id]; }
 }
 const SECRETS = ['du', 'iales', 'felipinho', 'maximilian', 'dolynho'];
 const normals = api.FIGHTERS.filter((f) => !f.secret && f.id !== 'boneco-treino' && !SECRETS.includes(f.id)).map((f) => f.id);

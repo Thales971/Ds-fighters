@@ -303,7 +303,11 @@ class Fighter {
   dmgMult(p) {
     /* spam: habilidade com calor perde ate 70%; o golpe basico de quem esta spamando perde metade disso */
     let m = p ? this.spamDmgMult(p) : (1 + this.spamDmgMult()) / 2;
-    m *= (this.def.stats.power || 1) * (this.balanceBuff ? this.balanceBuff.power : 1) * (this.tourneyDmg || 1);
+    /* golpe basico (soco/chute/agarrao, sem poder) usa a FORCA BASICA (basicPower,
+       por tipo de corpo em js/data/balance-final.js); a forca (power) vale pras habilidades */
+    const st = this.def.stats;
+    const pw = !p && st.basicPower != null ? st.basicPower : (st.power || 1);
+    m *= pw * (this.balanceBuff ? this.balanceBuff.power : 1) * (this.tourneyDmg || 1);
     if (this.has('atk')) m *= 1.35;
     if (this.has('rage')) m *= this.status.rageMult || 1.5;
     if (this.has('aura') && this.aura && this.aura.dmgMult) m *= this.aura.dmgMult;

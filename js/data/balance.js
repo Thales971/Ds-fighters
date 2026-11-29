@@ -1,4 +1,4 @@
-/* DS Fighters — Classificacao de forca + buff dos fracos no TORNEIO (arcade).
+/* DS Fighters — Classificacao de forca + buff dos fracos (DESLIGADO desde dez/2026, ver ATIVO).
    - Balance.score(d): forca do lutador (stats + estilo de luta).
    - Balance.buffFor(def): no torneio, os lutadores MAIS FRACOS ganham buff
      automatico: quarto mais fraco +25% HP / +15% forca; metade inferior
@@ -23,7 +23,14 @@
       }
       return this._rank;
     },
+    /* DESLIGADO (dez/2026): o balanceamento agora e medido no simulador
+       (tools/balance_sim.cjs) e a vida/golpes seguem o tipo de corpo
+       (js/data/balance-final.js). Este buff usava uma conta aproximada que
+       marcava como "fraco" quem nao era e furava a regra de vida. Pra religar:
+       ATIVO = true. */
+    ATIVO: false,
     buffFor(def) {
+      if (!this.ATIVO) return null;
       if (!def || def.id === 'boneco-treino') return null;
       const r = this.ranking(); /* ordenado do MAIS FORTE (idx 0) pro mais fraco */
       const idx = r.findIndex((e) => e.id === def.id);
