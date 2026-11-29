@@ -25,10 +25,11 @@
    normais em 648 lutas): Tracy x1.13, Larper x1.11, Miko x1.10, Ciberpsicopata x1.10,
    Kuno x1.09, Dev Virado x1.08, Java x1.08, Grika x1.07, Lobao x1.07, Dev Veterano x1.06,
    Root x1.06, Nina x1.05, Xeon x1.05, Gemini x1.05, Dandara x1.04, Hana x1.03,
-   Ponteiro x1.03 + soco/chute 8/12 (BALANCE_GOLPES). Eram 38-47%, ficaram 48-54%. */
+   Ponteiro x1.03 + soco/chute 8/12 (BALANCE_GOLPES). Eram 38-47%, ficaram 48-54%.
+   Depois, com o elenco ja reforcado: Kage x1.06, Kira x1.04, Nimbo x1.03 (42-45% -> 48-51%). */
 const BALANCE_FINAL = {
   'stack': { power: 2.282, hp: 210, speed: 1.24, weight: 1, meterRate: 1.4 }, /* ET 1155 */
-  'gitmaster': { power: 1.451, hp: 140, speed: 1.24, weight: 0.92, meterRate: 1.3 }, /* KAGE COMMIT */
+  'gitmaster': { power: 1.538, hp: 148, speed: 1.24, weight: 0.92, meterRate: 1.3 }, /* KAGE COMMIT */
   'bughunter': { power: 2.307, hp: 226, speed: 1.18, weight: 0.98, meterRate: 1.28 }, /* TRACY (era LYRA TRACE, nome repetido com a LYRA) */
   'frontend': { power: 2.857, hp: 278, speed: 1.2, weight: 0.96, meterRate: 1.3 }, /* MIRA PIXEL */
   'backend': { power: 3.484, hp: 412, speed: 0.94, weight: 1.24, meterRate: 1.08 }, /* TITAN 500 */
@@ -61,7 +62,7 @@ const BALANCE_FINAL = {
   'engenheira-prompt': { power: 0.805, hp: 82, speed: 1.24, weight: 1.04, meterRate: 1.42 }, /* ENGENHEIRA DE PROMPT */
   'odette': { power: 1.02, hp: 103, speed: 1.22, weight: 1.06, meterRate: 1.42 }, /* ODETTE */
   'john-vibe': { power: 1.768, hp: 182, speed: 1.1, weight: 1.05, meterRate: 1.2 }, /* JOHN THE VIBE CODER */
-  'nimbo': { power: 1.164, hp: 113, speed: 1.16, weight: 0.96, meterRate: 1.28 }, /* NIMBO */
+  'nimbo': { power: 1.199, hp: 116, speed: 1.16, weight: 0.96, meterRate: 1.28 }, /* NIMBO */
   'emilio': { power: 0.926, hp: 82, speed: 1.16, weight: 1, meterRate: 1.34 }, /* EMILIO */
   'nunes': { power: 1.348, hp: 89, speed: 1.16, weight: 1.04, meterRate: 1.38 }, /* NUNES */
   'ponteiro': { power: 1.778, hp: 310, speed: 0.98, weight: 1, meterRate: 1.6 }, /* PONTEIRO */
@@ -71,7 +72,7 @@ const BALANCE_FINAL = {
   'jess': { power: 2.536, hp: 342, speed: 1.3, weight: 0.85, meterRate: 1.36 }, /* JESS */
   'dev-virado': { power: 1.943, hp: 316, speed: 1.55, weight: 0.82, meterRate: 1.15 }, /* DEV VIRADO */
   'milena': { power: 2.929, hp: 445, speed: 1.08, weight: 1, meterRate: 1.15 }, /* MILENA */
-  'kira': { power: 1.657, hp: 265, speed: 0.95, weight: 1.25, meterRate: 1 }, /* KIRA */
+  'kira': { power: 1.723, hp: 276, speed: 0.95, weight: 1.25, meterRate: 1 }, /* KIRA */
   'cracker': { power: 1.661, hp: 264, speed: 1.12, weight: 0.95, meterRate: 1.1 }, /* CRACKER */
   'rafael': { power: 1.894, hp: 306, speed: 0.85, weight: 1.3, meterRate: 0.95 }, /* RAFAEL */
   'lyra': { power: 2.59, hp: 347, speed: 1.08, weight: 0.9, meterRate: 1.25 }, /* LYRA */

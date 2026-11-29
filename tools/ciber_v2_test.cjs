@@ -96,11 +96,13 @@ const R = vm.runInContext(`(() => {
     url: SpriteGen.url('cyber-psicopata'), urlDu: SpriteGen.url('du'), face: SpriteGen.faceUrl('cyber-psicopata'),
     art: Art.url(ART_SHEETS['abil:cyber-psicopata'].src, ART_SHEETS['abil:cyber-psicopata'].v), hitSheet: !!ART_SHEETS['fx2:cyber-psicopata-hit'],
     roster: ROSTER_PORTRAITS.version,
+    tab: BALANCE_FINAL['cyber-psicopata'],
   };
 })()`, ctx);
 check('kit novo: canhao/misseis/chute/pisao/ciberneurose', JSON.stringify(R.kinds) === JSON.stringify(['shot', 'barrage', 'dash', 'pillar', 'aura']) && R.names[0] === 'Canhão de Plasma' && R.names[3] === 'Pisão Sísmico', R.names.join(' | '));
 check('todos os poderes usam a arte nova + explosao de impacto', R.impact && R.hitSheet);
-check('buff aplicado (FORCA 0.88 sobre power 1.5 / hp 160)', Math.abs(R.stats.power - 1.32) < 0.01 && R.stats.hp === 141, JSON.stringify(R.stats));
+/* os numeros vivem em js/data/balance-final.js (buffs de dez/2026 incluidos) */
+check('atributos = tabela final (balance-final.js) e acima do v2 original (power 1.32 / hp 141)', R.stats.power === R.tab.power && R.stats.hp === R.tab.hp && R.stats.power >= 1.32 && R.stats.hp >= 141, JSON.stringify(R.stats));
 check('cache: so o ciber troca de versao', /v=v63-ciber$/.test(R.url) && !/v63-ciber/.test(R.urlDu) && /v63-ciber/.test(R.face) && /v63-ciber/.test(R.art) && /^v[6-9][0-9]/.test(R.roster), [R.url, R.urlDu, R.face, R.art, R.roster].join(' '));
 
 const res = vm.runInContext(`(() => {
