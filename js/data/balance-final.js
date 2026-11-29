@@ -83,6 +83,7 @@ const BALANCE_FINAL = {
   'kuno': { power: 2.296, hp: 317, speed: 1.3, weight: 0.85, meterRate: 1.3 }, /* KUNO */
   'stella': { power: 2.333, hp: 324, speed: 1.15, weight: 0.88, meterRate: 1.3 }, /* STELLA */
   'captcha-guard': { power: 2.45, hp: 340, speed: 1.12, weight: 1.06, meterRate: 1.32 }, /* CAPTCHA GUARD (so com login: acima da media de proposito) */
+  'lzinn': { power: 3.325, hp: 452, speed: 1.18, weight: 0.95, meterRate: 1.3 }, /* LZINN (dez/2026): ~59% de vitoria contra todos os normais (1.650 lutas, 5 sementes), alvo do dono 56-60% */
 };
 /* secretos (fora do equilibrio dos normais de proposito): valores finais que
    antes ficavam espalhados nos remendos powers-balance-v6..v13 */

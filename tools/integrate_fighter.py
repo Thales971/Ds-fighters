@@ -319,6 +319,31 @@ DEVVET_POSES = {
     'win':     ([(0, c, 4, False) for c in range(4)], 200, BASE),
 }
 
+LZINN_POSES = {
+    # LZINN (dez/2026, arte-fonte/personagens/lzinn): 4 folhas 1184x896, olhando pra DIREITA.
+    # si0/si1 = "lzinn 1.jpg" (linha de cima: 6 bonecos | de baixo: vitoria de punho erguido)
+    # si2 = "lzin 2.jpg": soco | chute | soco baixo | chute baixo | especial (maos de energia)
+    # si3 = "lzin 3.jpg": parado/andando | pulo encolhido + agachado | agachado | vitoria bracos pra cima
+    # si4 = "lzin 4.jpg": correndo | caido/ajoelhado | deitado | bracos abertos | dano + deitado
+    # Nao vieram bloqueio, soco no ar e chute no ar: bloqueio = guarda do fim do soco/chute;
+    # no ar = o soco/chute em pe (o motor ja desenha no alto do pulo).
+    'idle':    ([(3, 0, 0, False), (3, 3, 0, False), (3, 0, 0, False), (3, 3, 0, False)], 196, BASE),
+    'walk':    ([(3, 1, 0, False), (3, 0, 0, False), (3, 2, 0, False), (3, 3, 0, False)], 194, BASE),
+    'jump':    ([(3, 0, 1, False), (3, 1, 1, False), (3, 2, 1, False), (3, 1, 1, False)], 160, AIR),
+    'crouch':  ([(3, c, 2, False) for c in range(4)], 150, BASE),
+    'punch':   ([(2, c, 0, False) for c in range(4)], 186, BASE),
+    'kick':    ([(2, c, 1, False) for c in range(4)], 186, BASE),
+    'cpunch':  ([(2, c, 2, False) for c in range(4)], 168, BASE),
+    'ckick':   ([(2, c, 3, False) for c in range(4)], 168, BASE),
+    'jpunch':  ([(2, c, 0, False) for c in range(4)], 170, AIR),
+    'jkick':   ([(2, c, 1, False) for c in range(4)], 170, AIR),
+    'special': ([(2, c, 4, False) for c in range(4)], 192, BASE),
+    'hit':     ([(4, 0, 4, False), (4, 1, 4, False), (4, 2, 4, False), (4, 1, 4, False)], 186, BASE),
+    'block':   ([(2, 3, 0, False), (2, 3, 1, False), (2, 3, 0, False), (2, 3, 1, False)], 186, BASE),
+    'ko':      ([(4, 3, 4, False) for _ in range(4)], 44, BASE),  # deitado no chao
+    'win':     ([(3, c, 3, False) for c in range(4)], 200, BASE),
+}
+
 # Grika reformulada: folha1 (si=0: idle/andar/pulo/agachar | garra-L/chute-L/tiro-L/hit-L)
 # folha2 (si=1: chute/idle/tiro/garra | agachar/KO/pulo-ar/vitoria). 4-tuplas (si,ci,ri,flip).
 GRIKA_POSES = {
@@ -1228,6 +1253,25 @@ FIGHTERS = {
         'denoise': True,  # JPEG pequeno (1184x896): sem isso fica pixelado ao ampliar
         'poses': DEVVET_POSES,
         'ui_cell': (0, 0, 0, False),
+    },
+    'lzinn': {
+        'src_dir': 'arte-fonte/personagens/lzinn',
+        # a 1a folha entra duas vezes (si0 = linha de cima com 6 bonecos, si1 = de baixo com 4)
+        'sheets': ['lzinn 1.jpg', 'lzinn 1.jpg', 'lzin 2.jpg', 'lzin 3.jpg', 'lzin 4.jpg'],
+        'row_bands_per': {0: [(0, 417)], 1: [(417, 896)],
+                          2: [(0, 186), (186, 370), (370, 533), (533, 701), (701, 896)],
+                          3: [(0, 240), (240, 464), (464, 647), (647, 896)],
+                          4: [(0, 179), (179, 352), (352, 497), (497, 696), (696, 896)]},
+        'col_bands_per': {0: [(0, 196), (196, 390), (390, 595), (595, 788), (788, 990), (990, 1184)],
+                          1: [(0, 277), (277, 587), (587, 898), (898, 1184)]},
+        'col_bands': [(i * 296, (i + 1) * 296) for i in range(4)],
+        'abilities': 'lzin habilidade 1.jpg',
+        'abilities_keep': True,  # atlas: tools/build_lzinn_fx.py
+        'holes': True,
+        'strict_magenta': True,
+        'denoise': True,  # JPEG 1184x896
+        'poses': LZINN_POSES,
+        'ui_cell': (3, 0, 0, False),
     },
     'winx-exe': {
         'holes': True,  # o fundo entre as pernas ficava preso (triangulo escuro)

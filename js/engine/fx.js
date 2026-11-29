@@ -74,6 +74,9 @@ const ART_SHEETS = {
   'fx2:dev-senior-electric': { src: 'assets/abilities/dev-senior-electric.png', size: 128, cols: 4, rows: 1 },
   /* CAPTCHA GUARD (tools/build_captcha_fx.py) — so com login */
   'abil:captcha-guard': { src: 'assets/abilities/captcha-guard.png', size: 128, cols: 4, rows: 5, v: 'v82-captcha' },
+  /* LZINN (tools/build_lzinn_fx.py): 17 linhas — fichas, moedas, portas, trem, roleta 777, raios */
+  'abil:lzinn': { src: 'assets/abilities/lzinn.png', size: 128, cols: 4, rows: 17 },
+  'fx2:lzinn': { src: 'assets/abilities/lzinn.png', size: 128, cols: 4, rows: 17 },
   'fx2:captcha-guard': { src: 'assets/abilities/captcha-guard.png', size: 128, cols: 4, rows: 5, v: 'v82-captcha' },
   'fx2:captcha-guard-extra': { src: 'assets/abilities/captcha-guard-extra.png', size: 128, cols: 4, rows: 4, v: 'v82-captcha' },
   pets: { src: 'assets/pets/pets.png', size: 96, cols: 4 },
