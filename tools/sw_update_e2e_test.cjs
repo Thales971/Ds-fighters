@@ -54,15 +54,25 @@ const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
     await p.evaluate(() => DSGame.start({ mode: 'versus', teams: [['henrico'], ['kira']], stage: 'treino-dojo', cpu: [true, true], roundsToWin: 1, timer: 99 }));
     await p.evaluate(() => { UI.screen = 'fight'; });
     build = 'bbbbbbbb';
+    await p.evaluate(() => { window.__swTrocou = false; navigator.serviceWorker.addEventListener('controllerchange', () => { window.__swTrocou = true; }); });
     await p.evaluate(async () => { const reg = await navigator.serviceWorker.getRegistration(); await reg.update(); });
-    await sleep(3500);
+    /* espera a versao nova ASSUMIR a pagina (antes: 3,5 s fixos; com instalacao
+       lenta a checagem de baixo passava sem testar nada e o resto falhava) */
+    const trocou = await p.waitForFunction(() => window.__swTrocou === true, null, { timeout: 30000 }).then(() => true).catch(() => false);
+    check('versao nova instalada e assumiu a pagina durante a luta', trocou);
+    await sleep(2500); /* tempo de sobra pro jogo (errado) recarregar no meio da luta */
     const duranteLuta = await p.evaluate(() => window.__marca);
     check('versao nova saiu durante a luta: a pagina NAO recarrega no meio', duranteLuta === 'pagina-velha', String(duranteLuta));
 
     /* volta pro menu: recarrega sozinha com a pagina nova */
     await p.evaluate(() => { if (DSGame.stop) DSGame.stop(); UI.toMenu(); });
-    await p.waitForFunction(() => window.__marca === undefined, null, { timeout: 10000 }).catch(() => {});
+    await p.waitForFunction(() => window.__marca === undefined, null, { timeout: 20000 }).catch(() => {});
     const depois = await p.evaluate(() => window.__marca);
+    if (depois !== undefined) {
+      /* diagnostico: estado do service worker quando a pagina nao recarregou */
+      const diag = await p.evaluate(async () => { const reg = await navigator.serviceWorker.getRegistration(); const s = (w) => (w ? w.state + ':' + (w.scriptURL || '').split('/').pop() : '-'); return { screen: UI.screen, ctrl: s(navigator.serviceWorker.controller), active: s(reg && reg.active), waiting: s(reg && reg.waiting), installing: s(reg && reg.installing), caches: await caches.keys(), reloading: !!window.__dsReloading }; }).catch((e) => ({ erro: e.message }));
+      console.log('   DIAG sw: ' + JSON.stringify(diag));
+    }
     check('ao voltar pro menu a pagina recarrega sozinha (versao nova, sem limpar cache)', depois === undefined, String(depois));
     await p.waitForFunction(() => typeof UI !== 'undefined' && UI.screen === 'title', null, { timeout: 30000 });
     const caches1 = await p.evaluate(async () => (await caches.keys()).sort());

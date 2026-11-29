@@ -267,13 +267,27 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         await new Promise((res) => setTimeout(res, 200));
         res0.pauseArena = getComputedStyle(document.getElementById('game-view')).visibility !== 'hidden' && !document.body.classList.contains('demo-hidden');
         res0.perfToast = [...document.querySelectorAll('.toast, #toast')].some((t) => /performance/i.test(t.textContent));
+        res0.perf = window.__perf ? { level: window.__perf.level, quiet: window.__perf.quiet } : null;
+        /* caminho deterministico (nao depende do fps da maquina): no celular o
+           nivel 1 do inicio e silencioso; so a queda real pro nivel 2 avisa */
+        const gm = UI.game, toastEl = document.getElementById('toast');
+        const salvo = { lvl: gm.perfLevel, pt: gm._perfToast, perf: window.__perf };
+        window.__perf = Object.assign({}, window.__perf, { quiet: true });
+        gm._perfToast = -1; if (toastEl) toastEl.textContent = '';
+        gm.applyPerf(1);
+        res0.toastNivel1 = !!toastEl && /performance/i.test(toastEl.textContent);
+        gm.applyPerf(2);
+        res0.toastNivel2 = !!toastEl && /performance/i.test(toastEl.textContent);
+        window.__perf = salvo.perf; gm._perfToast = salvo.pt; gm.applyPerf(salvo.lvl);
         return res0;
       });
       if (name === 'horizontal') {
         check('celular horizontal: direcional visivel (padrao), joystick escondido', r.mobile && r.dpad && !r.stick, JSON.stringify(r));
         check('celular horizontal: texto dos botoes cabe', r.over === 0, 'vazando ' + r.over);
         check('celular: arena continua visivel na PAUSA', r.pauseArena, JSON.stringify(r));
-        check('celular: comeca no modo leve sem aviso de "fps baixo"', !r.perfToast, JSON.stringify(r));
+        /* o aviso de fps baixo e o comportamento CERTO se a maquina do teste caiu
+           mesmo abaixo de 38 fps (nivel 2); o erro e avisar so por comecar leve */
+        check('celular: comeca no modo leve (silencioso) e so avisa se o fps cair de verdade', r.perf && r.perf.quiet && !r.toastNivel1 && r.toastNivel2 && (!r.perfToast || r.perf.level >= 2), JSON.stringify(r));
       } else {
         check('celular em retrato: pede pra girar', r.mobile && r.turn, JSON.stringify(r));
       }
