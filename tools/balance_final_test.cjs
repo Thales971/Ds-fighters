@@ -40,11 +40,14 @@ const R = vm.runInContext(`(() => {
   const secretos = FIGHTERS.filter((f) => f.secret).map((f) => f.id);
   const ruins = tab.filter((id) => { const s = BALANCE_FINAL[id]; return !(s.power > 0.5 && s.power < 6 && s.hp >= 50 && s.hp <= 1000 && s.speed > 0.5 && s.speed < 2); });
   const diverge = tab.filter((id) => { const f = FIGHTERS.find((x) => x.id === id); return !f || Math.abs(f.stats.power - BALANCE_FINAL[id].power) > 1e-9 || f.stats.hp !== BALANCE_FINAL[id].hp; });
-  return { faltam: normais.filter((id) => !tab.includes(id)), secretos: tab.filter((id) => secretos.includes(id)), ruins, diverge, n: tab.length };
+  /* golpes normais com dano proprio (BALANCE_GOLPES) chegam ao jogo */
+  const golpes = Object.keys(BALANCE_GOLPES).filter((id) => { const f = FIGHTERS.find((x) => x.id === id); return !f || Object.keys(BALANCE_GOLPES[id]).some((k) => !f.moves[k] || f.moves[k].dmg !== BALANCE_GOLPES[id][k]); });
+  return { faltam: normais.filter((id) => !tab.includes(id)), secretos: tab.filter((id) => secretos.includes(id)), ruins, diverge, golpes, nGolpes: Object.keys(BALANCE_GOLPES).length, n: tab.length };
 })()`, ctx);
 check('tabela cobre todos os normais', R.faltam.length === 0, R.faltam.join(','));
 check('nenhum personagem de codigo na tabela', R.secretos.length === 0, R.secretos.join(','));
 check('valores dentro do razoavel (forca, vida, velocidade; o jogo ainda limita a vida em 500)', R.ruins.length === 0, R.ruins.join(','));
 check('o jogo usa exatamente os numeros da tabela', R.diverge.length === 0, R.diverge.join(','));
+check('dano de soco/chute da tabela BALANCE_GOLPES chega ao jogo (Ponteiro 8/12)', R.nGolpes > 0 && R.golpes.length === 0, R.golpes.join(','));
 console.log(`\nTABELA DE BALANCEAMENTO: ${fails ? fails + ' FALHAS' : 'TUDO OK'} (${n} checks, ${R.n} lutadores)`);
 process.exit(fails ? 1 : 0);
