@@ -326,20 +326,21 @@ LZINN_POSES = {
     # si3 = "lzin 3.jpg": parado/andando | pulo encolhido + agachado | agachado | vitoria bracos pra cima
     # si4 = "lzin 4.jpg": correndo | caido/ajoelhado | deitado | bracos abertos | dano + deitado
     # Nao vieram bloqueio, soco no ar e chute no ar: bloqueio = guarda do fim do soco/chute;
-    # no ar = o soco/chute em pe (o motor ja desenha no alto do pulo).
+    # no ar: soco = pulo de punho a frente, chute = avanco em corrida (perna esticada).
+    # As folhas 2 e 4 tem cabeca/tronco maiores: alturas menores pra casar com o parado.
     'idle':    ([(3, 0, 0, False), (3, 3, 0, False), (3, 0, 0, False), (3, 3, 0, False)], 196, BASE),
     'walk':    ([(3, 1, 0, False), (3, 0, 0, False), (3, 2, 0, False), (3, 3, 0, False)], 194, BASE),
     'jump':    ([(3, 0, 1, False), (3, 1, 1, False), (3, 2, 1, False), (3, 1, 1, False)], 160, AIR),
     'crouch':  ([(3, c, 2, False) for c in range(4)], 150, BASE),
-    'punch':   ([(2, c, 0, False) for c in range(4)], 186, BASE),
-    'kick':    ([(2, c, 1, False) for c in range(4)], 186, BASE),
-    'cpunch':  ([(2, c, 2, False) for c in range(4)], 168, BASE),
-    'ckick':   ([(2, c, 3, False) for c in range(4)], 168, BASE),
-    'jpunch':  ([(2, c, 0, False) for c in range(4)], 170, AIR),
-    'jkick':   ([(2, c, 1, False) for c in range(4)], 170, AIR),
-    'special': ([(2, c, 4, False) for c in range(4)], 192, BASE),
-    'hit':     ([(4, 0, 4, False), (4, 1, 4, False), (4, 2, 4, False), (4, 1, 4, False)], 186, BASE),
-    'block':   ([(2, 3, 0, False), (2, 3, 1, False), (2, 3, 0, False), (2, 3, 1, False)], 186, BASE),
+    'punch':   ([(2, c, 0, False) for c in range(4)], 172, BASE),
+    'kick':    ([(2, c, 1, False) for c in range(4)], 172, BASE),
+    'cpunch':  ([(2, c, 2, False) for c in range(4)], 160, BASE),
+    'ckick':   ([(2, c, 3, False) for c in range(4)], 160, BASE),
+    'jpunch':  ([(3, 0, 1, False), (3, 1, 1, False), (3, 2, 1, False), (3, 1, 1, False)], 160, AIR),  # pulo de punho a frente
+    'jkick':   ([(4, c, 0, False) for c in range(4)], 160, AIR),  # avanco em corrida, perna esticada
+    'special': ([(2, c, 4, False) for c in range(4)], 176, BASE),
+    'hit':     ([(4, 0, 4, False), (4, 1, 4, False), (4, 2, 4, False), (4, 1, 4, False)], 158, BASE),
+    'block':   ([(2, 3, 0, False), (2, 3, 1, False), (2, 3, 0, False), (2, 3, 1, False)], 172, BASE),
     'ko':      ([(4, 3, 4, False) for _ in range(4)], 44, BASE),  # deitado no chao
     'win':     ([(3, c, 3, False) for c in range(4)], 200, BASE),
 }

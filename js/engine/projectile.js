@@ -135,6 +135,9 @@ class Projectile {
   draw(ctx, game) {
     const frame = Math.floor(this.age / 4);
     const rot = this.p.boomerang ? this.age * 0.35 : 0;
+    /* drawScale (opcional, por poder): so o desenho cresce, a area de acerto (r) nao
+       muda — arte larga e baixa na celula (o trem do Lzinn) ficava miuda */
+    const vs = this.scale * (this.p.drawScale || 1);
     const dir = Math.sign(this.vx) || this.dir;
     const key = this.key || ('abil:' + this.fid);
     /* RASTRO DE GLOW: fantasmas com fade + halo aditivo */
@@ -143,7 +146,7 @@ class Projectile {
       ctx.globalCompositeOperation = 'lighter';
       for (let k = 1; k <= 2; k++) {
         ctx.globalAlpha = 0.22 / k;
-        Art.cell(ctx, key, this.row, frame, this.x - this.vx * 1.6 * k, this.y - this.vy * 1.6 * k, { scale: this.scale * (1 - k * 0.12), dir, rot, add: true });
+        Art.cell(ctx, key, this.row, frame, this.x - this.vx * 1.6 * k, this.y - this.vy * 1.6 * k, { scale: vs * (1 - k * 0.12), dir, rot, add: true });
       }
       ctx.globalAlpha = 0.15;
       const hg = ctx.createRadialGradient(this.x, this.y, 2, this.x, this.y, 30 * this.scale);
@@ -156,10 +159,10 @@ class Projectile {
     if (!game.reduced && !this.p.visualSheet) {
       ctx.save();
       ctx.globalAlpha = 0.28;
-      Art.cell(ctx, key, this.row, frame, this.x - this.vx * 2.4, this.y - this.vy * 2.4, { scale: this.scale * 0.9, dir, rot, add: true });
+      Art.cell(ctx, key, this.row, frame, this.x - this.vx * 2.4, this.y - this.vy * 2.4, { scale: vs * 0.9, dir, rot, add: true });
       ctx.restore();
     }
-    Art.cell(ctx, key, this.row, frame, this.x, this.y, { scale: this.scale, dir, rot });
+    Art.cell(ctx, key, this.row, frame, this.x, this.y, { scale: vs, dir, rot });
   }
 }
 
