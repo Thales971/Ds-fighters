@@ -57,6 +57,7 @@ body.mobile .cell { width: 100%; height: auto; min-height: 64px; padding: 3px; }
 body.mobile .cell .face { width: 100%; height: auto; aspect-ratio: 1; }
 body.mobile .cell .nm { font-size: 6px; padding: 5px 0; }
 body.mobile .sel-help { font: 13px/1.6 system-ui, sans-serif; max-width: none; margin: 14px 0 6px; }
+body.mobile .cell .sx.easy { font: 700 9px/1 system-ui, sans-serif; padding: 2px 4px; }
 body.mobile .sel-card { min-height: 300px; padding: 12px; }
 body.mobile .sel-card .big-sprite { position: relative; left: 50%; margin: -34px 0 -44px -160px; transform: scale(.65); }
 body.mobile .sel-card.p2 .big-sprite { transform: scale(.65) scaleX(-1); }
@@ -274,3 +275,9 @@ body.mobile.arena-full .hud-bottom { display: none; }
    faixa de cima agora e o HUD de vida) */
 body.mobile.arena-full .touch-toolbar { left: max(6px, env(safe-area-inset-left)); right: auto; top: max(64px, 18%); transform: none; flex-direction: column; gap: 5px; }
 body.mobile.arena-full #touch-controls .touch-toolbar button { width: 58px; min-width: 0; height: 28px; min-height: 0; padding: 2px 4px; font-size: 7px; line-height: 1.1; opacity: .85; }
+
+/* treino guiado no celular: texto legivel e abaixo do HUD */
+body.mobile #tut-box { top: 64px; min-width: 0; width: min(560px, 80%); padding: 6px 12px 8px; }
+body.mobile #tut-box .tb-step { font: 700 11px/1.2 system-ui, sans-serif; }
+body.mobile #tut-box .tb-title { font-size: 16px; margin: 3px 0; }
+body.mobile #tut-box .tb-sub { font: 600 14px/1.35 system-ui, sans-serif; }

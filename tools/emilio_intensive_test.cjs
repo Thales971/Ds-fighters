@@ -15,7 +15,7 @@ const ctx = {
 };
 ctx.globalThis = ctx;
 vm.createContext(ctx);
-const files = ['assets/sprites/layout.js', 'js/engine/sprites.js', 'js/data/fighters.js', 'js/data/fighters-v10.js', 'js/data/fighters-v11.js', 'js/data/powers.js', 'js/data/powers-turbo.js', 'js/data/powers-v4.js', 'js/data/powers-v5.js', 'js/data/powers-v6.js', 'js/data/powers-balance-v6.js', 'js/data/powers-v7.js', 'js/data/powers-v8.js', 'js/data/powers-v9.js', 'js/data/powers-v10.js', 'js/data/powers-v11.js', 'js/data/fighters-v12.js', 'js/data/fighters-v13.js', 'js/data/fighters-v14.js', 'js/data/fighters-v15.js', 'js/data/fighters-v16.js', 'js/data/fighters-v17.js', 'js/data/fighters-v18.js', 'js/data/pets.js', 'js/data/stages.js', 'js/engine/stage.js', 'js/engine/mechanics.js', 'js/engine/fx.js', 'js/engine/projectile.js', 'js/engine/fighter.js', 'js/engine/weather.js', 'js/engine/game.js'];
+const files = ['assets/sprites/layout.js', 'js/engine/sprites.js', 'js/data/fighters.js', 'js/data/fighters-v10.js', 'js/data/fighters-v11.js', 'js/data/powers.js', 'js/data/powers-turbo.js', 'js/data/powers-v4.js', 'js/data/powers-v5.js', 'js/data/powers-v6.js', 'js/data/powers-v7.js', 'js/data/powers-v8.js', 'js/data/powers-v9.js', 'js/data/powers-v10.js', 'js/data/powers-v11.js', 'js/data/fighters-v12.js', 'js/data/fighters-v13.js', 'js/data/fighters-v14.js', 'js/data/fighters-v15.js', 'js/data/fighters-v16.js', 'js/data/fighters-v17.js', 'js/data/fighters-v18.js', 'js/data/pets.js', 'js/data/kits-final.js', 'js/data/stages.js', 'js/engine/stage.js', 'js/engine/mechanics.js', 'js/engine/fx.js', 'js/engine/projectile.js', 'js/engine/fighter.js', 'js/engine/weather.js', 'js/engine/game.js'];
 for (const f of files) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: f }); } catch (e) { console.log('ERRO ao carregar', f, e.message.slice(0, 60)); } }
 
 vm.runInContext(`
@@ -71,7 +71,9 @@ f.cd = [0,0,0,0,0,0,0,0,0,0]; f.spamShared = 0; f.castLock = 0; f.state = 'idle'
 f.tryCast(0);
 check('H1 transformada usa emilio-trans', f.cast && f.cast.p.visualSheet === 'emilio-trans', 'visualSheet=' + (f.cast && f.cast.p.visualSheet));
 const cdH1 = f.cd[0];
-check('CD da Flecha Solar (piso anti-spam 130)', Math.abs(cdH1 - 130) < 0.01, 'cd=' + cdH1);
+/* 120 = valor do jogo real (index.html completo, conferido no navegador antes e
+   depois da tabela unica kits-final.js); o 130 antigo vinha de carregar so parte dos remendos */
+check('CD da Flecha Solar (piso anti-spam 120, igual ao jogo)', Math.abs(cdH1 - 120) < 0.01, 'cd=' + cdH1);
 for (let t = 0; t < 60; t++) { g.tick(); keepAlive(); }
 f.cd = [0,0,0,0,0,0,0,0,0,0]; f.spamShared = 0; f.castLock = 0; f.state = 'idle'; f.cast = null;
 f.tryCast(1);

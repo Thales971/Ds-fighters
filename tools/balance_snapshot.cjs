@@ -66,7 +66,8 @@ const out = `/* ============================================================
    TABELA UNICA DE BALANCEAMENTO (nov/2026, PR 127)
    Os numeros FINAIS de cada lutador normal: forca (dano), vida, velocidade,
    peso e ganho de medidor. Antes, cada valor passava por varias camadas
-   (fighters*.js -> powers-balance-v6..v13 -> balance-v14 FORCA/AJUSTE/DANO)
+   (fighters*.js -> powers-balance-v6..v13 -> balance-v14; essas camadas foram
+   fundidas em nov/2026: kits em js/data/kits-final.js)
    e ninguem sabia o numero real. Agora: quer mexer num lutador, mexe AQUI.
    Os de codigo (secretos) nao entram. As habilidades (dano de cada golpe)
    continuam nos arquivos de kit; o relatorio delas sai com:

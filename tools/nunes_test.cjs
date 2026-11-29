@@ -15,7 +15,7 @@ const ctx = {
 };
 ctx.globalThis = ctx;
 vm.createContext(ctx);
-const files = ['assets/sprites/layout.js', 'js/engine/sprites.js', 'js/data/fighters.js', 'js/data/fighters-v10.js', 'js/data/fighters-v11.js', 'js/data/powers.js', 'js/data/powers-turbo.js', 'js/data/powers-v4.js', 'js/data/powers-v5.js', 'js/data/powers-v6.js', 'js/data/powers-balance-v6.js', 'js/data/powers-v7.js', 'js/data/powers-v8.js', 'js/data/powers-v9.js', 'js/data/powers-v10.js', 'js/data/powers-v11.js', 'js/data/fighters-v12.js', 'js/data/fighters-v13.js', 'js/data/fighters-v14.js', 'js/data/fighters-v15.js', 'js/data/fighters-v16.js', 'js/data/fighters-v17.js', 'js/data/fighters-v18.js', 'js/data/fighters-v19.js','js/data/fighters-v20.js', 'js/data/powers-balance-v7.js','js/data/powers-balance-v8.js','js/data/powers-balance-v9.js','js/data/powers-balance-v10.js','js/data/powers-balance-v11.js','js/data/powers-balance-v12.js','js/data/powers-balance-v13.js', 'js/data/pets.js', 'js/data/stages.js', 'js/engine/stage.js', 'js/engine/mechanics.js', 'js/engine/fx.js', 'js/engine/projectile.js', 'js/engine/fighter.js', 'js/engine/weather.js', 'js/engine/game.js'];
+const files = ['assets/sprites/layout.js', 'js/engine/sprites.js', 'js/data/fighters.js', 'js/data/fighters-v10.js', 'js/data/fighters-v11.js', 'js/data/powers.js', 'js/data/powers-turbo.js', 'js/data/powers-v4.js', 'js/data/powers-v5.js', 'js/data/powers-v6.js', 'js/data/powers-v7.js', 'js/data/powers-v8.js', 'js/data/powers-v9.js', 'js/data/powers-v10.js', 'js/data/powers-v11.js', 'js/data/fighters-v12.js', 'js/data/fighters-v13.js', 'js/data/fighters-v14.js', 'js/data/fighters-v15.js', 'js/data/fighters-v16.js', 'js/data/fighters-v17.js', 'js/data/fighters-v18.js', 'js/data/fighters-v19.js','js/data/fighters-v20.js', 'js/data/pets.js', 'js/data/kits-final.js', 'js/data/stages.js', 'js/engine/stage.js', 'js/engine/mechanics.js', 'js/engine/fx.js', 'js/engine/projectile.js', 'js/engine/fighter.js', 'js/engine/weather.js', 'js/engine/game.js'];
 for (const f of files) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: f }); } catch (e) { console.log('ERRO', f, e.message.slice(0, 80)); } }
 
 vm.runInContext(`
@@ -118,6 +118,8 @@ check('Fagulha Viva DESATIVA em morte súbita', f2.hp <= hpB + 2, 'hp ' + Math.r
   const g8 = mk();
   let f8 = g8.activeOf(0), o8 = g8.activeOf(1);
   f8.x = 400; o8.x = 620; f8.charge = [100, 100]; f8.ultimate = 100;
+  /* base medida antes da ult (antes era 1.66 fixo, a forca de uma camada de remendo ja apagada) */
+  const base8 = f8.dmgMult(null);
   check('ULT cast', f8.tryCast(4) === true);
   for (let t = 0; t < 90; t++) { g8.tick(); o8.hp = o8.maxHp; } // super-freeze ~50 ticks
   check('status FENIX', f8.has('phoenix'));
@@ -125,7 +127,7 @@ check('Fagulha Viva DESATIVA em morte súbita', f2.hp <= hpB + 2, 'hp ' + Math.r
   check('clone de fogo guardado', f8.phoenixClone && Math.abs(clone8 - 400) < 60, 'x=' + clone8.toFixed(1));
   // +10% de forca (mede imediatamente, estado limpo)
   const dmg8 = f8.dmgMult(null);
-  check('+10% de forca', Math.abs(dmg8 / 1.66 - 1.1) < 0.01, (dmg8 / 1.66).toFixed(3) + 'x');
+  check('+10% de forca', Math.abs(dmg8 / base8 - 1.1) < 0.01, (dmg8 / base8).toFixed(3) + 'x');
   // vampirismo 25%: soco direto no rival, vida pela metade
   f8.hp = f8.maxHp * 0.5;
   o8.hp = o8.maxHp; o8.status = {}; o8.state = 'idle';

@@ -14,7 +14,7 @@ const ctx = {
 };
 ctx.globalThis = ctx;
 vm.createContext(ctx);
-const files = ['assets/sprites/layout.js', 'js/engine/sprites.js', 'js/data/fighters.js', 'js/data/fighters-v10.js', 'js/data/fighters-v11.js', 'js/data/powers.js', 'js/data/powers-turbo.js', 'js/data/powers-v4.js', 'js/data/powers-v5.js', 'js/data/powers-v6.js', 'js/data/powers-balance-v6.js', 'js/data/powers-v7.js', 'js/data/powers-v8.js', 'js/data/powers-v9.js', 'js/data/powers-v10.js', 'js/data/powers-v11.js', 'js/data/fighters-v12.js', 'js/data/fighters-v13.js', 'js/data/fighters-v14.js', 'js/data/fighters-v15.js', 'js/data/fighters-v16.js', 'js/data/fighters-v17.js', 'js/data/fighters-v18.js', 'js/data/powers-balance-v7.js','js/data/powers-balance-v8.js','js/data/powers-balance-v9.js','js/data/powers-balance-v10.js','js/data/powers-balance-v11.js','js/data/powers-balance-v12.js','js/data/powers-balance-v13.js', 'js/data/pets.js', 'js/data/stages.js', 'js/engine/stage.js', 'js/engine/mechanics.js', 'js/engine/fx.js', 'js/engine/projectile.js', 'js/engine/fighter.js', 'js/engine/weather.js', 'js/engine/game.js'];
+const files = ['assets/sprites/layout.js', 'js/engine/sprites.js', 'js/data/fighters.js', 'js/data/fighters-v10.js', 'js/data/fighters-v11.js', 'js/data/powers.js', 'js/data/powers-turbo.js', 'js/data/powers-v4.js', 'js/data/powers-v5.js', 'js/data/powers-v6.js', 'js/data/powers-v7.js', 'js/data/powers-v8.js', 'js/data/powers-v9.js', 'js/data/powers-v10.js', 'js/data/powers-v11.js', 'js/data/fighters-v12.js', 'js/data/fighters-v13.js', 'js/data/fighters-v14.js', 'js/data/fighters-v15.js', 'js/data/fighters-v16.js', 'js/data/fighters-v17.js', 'js/data/fighters-v18.js', 'js/data/pets.js', 'js/data/balance-final.js', 'js/data/kits-final.js', 'js/data/stages.js', 'js/engine/stage.js', 'js/engine/mechanics.js', 'js/engine/fx.js', 'js/engine/projectile.js', 'js/engine/fighter.js', 'js/engine/weather.js', 'js/engine/game.js'];
 for (const f of files) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: f }); } catch (e) { console.log('ERRO', f, e.message.slice(0, 80)); } }
 
 vm.runInContext(`
@@ -28,8 +28,9 @@ const check = (name, cond, extra) => { console.log((cond ? 'OK   ' : 'FALHA') + 
 
 // stats v7
 const def = FIGHTERS.find((x) => x.id === 'bhm');
-check('BHM power 1.50 (buff v11)', f.def.stats.power === 1.50);
-check('BHM hp 450 (buff v11)', f.maxHp === 450, 'maxHp=' + f.maxHp);
+/* atributos vem da tabela final (js/data/balance-final.js) — os remendos v6-v13 sairam */
+check('BHM power = tabela final', f.def.stats.power === BALANCE_FINAL.bhm.power, 'power=' + f.def.stats.power);
+check('BHM hp = tabela final', f.def.stats.hp === BALANCE_FINAL.bhm.hp, 'hp=' + f.def.stats.hp);
 
 // kit v7: dano +20% (plasma 14 -> 16.8 ~ arredondado)
 const plasma = POWERS.bhm.powers.find((p) => p.id === 'plasma');
@@ -58,8 +59,8 @@ check('dano no rival', o.hp < o.maxHp, Math.round(o.maxHp - o.hp) + ' de dano');
 // Qwen/Winx: power na faixa 1.50-1.70 e kit menos apelao
 const qwen = FIGHTERS.find((x) => x.id === 'qwen');
 const winx = FIGHTERS.find((x) => x.id === 'winx-exe');
-check('Qwen power 1.46 (nerf de equilibrio)', qwen.stats.power === 1.46, 'power=' + qwen.stats.power);
-check('Winx power 1.52 (entre 1.50 e 1.70)', winx.stats.power >= 1.50 && winx.stats.power <= 1.70, 'power=' + winx.stats.power);
+check('Qwen power = tabela final', qwen.stats.power === BALANCE_FINAL.qwen.power, 'power=' + qwen.stats.power);
+check('Winx power = tabela final', winx.stats.power === BALANCE_FINAL['winx-exe'].power, 'power=' + winx.stats.power);
 const qwenUlt = POWERS.qwen.powers.find((p) => p.slot === 'ultimate');
 check('Qwen ult menos apelao (transform mais curto)', (qwenUlt.time || 0) <= 780, 'time=' + qwenUlt.time);
 const sig = SIGNATURES.qwen;
@@ -68,15 +69,15 @@ check('assinatura Qwen reduzida', sig.ability.drain <= 0.05 && sig.ability.lock 
 // Du e Felipinho
 const du = FIGHTERS.find((x) => x.id === 'du');
 const feli = FIGHTERS.find((x) => x.id === 'felipinho');
-check('Du power 1.58 (v8)', du.stats.power === 1.58, 'power=' + du.stats.power);
-check('Felipinho power 1.62 (v8)', feli.stats.power === 1.62, 'power=' + feli.stats.power);
+check('Du power = tabela dos secretos', du.stats.power === BALANCE_FINAL_SECRETOS.du.power, 'power=' + du.stats.power);
+check('Felipinho power = tabela dos secretos', feli.stats.power === BALANCE_FINAL_SECRETOS.felipinho.power, 'power=' + feli.stats.power);
 const apoc = POWERS.du.powers.find((p) => p.id === 'apoc');
 check('Du apoc 66 de dano / 8 hits (v8)', apoc.dmg === 66 && apoc.hits === 8, 'dmg=' + apoc.dmg + ' hits=' + apoc.hits);
 
 // fracos buffados
 ['stack', 'gemini', 'meta', 'mis', 'grika', 'engenheira-prompt', 'odette', 'thl', 'dev-senior'].forEach((id) => {
   const d = FIGHTERS.find((x) => x.id === id);
-  check(id + ' buffado', d.stats.power >= 1.42, 'power=' + d.stats.power + ' hp=' + d.stats.hp);
+  check(id + ' = tabela final', d.stats.power === BALANCE_FINAL[id].power && d.stats.hp === BALANCE_FINAL[id].hp, 'power=' + d.stats.power + ' hp=' + d.stats.hp);
 });
 
 console.log('---');
