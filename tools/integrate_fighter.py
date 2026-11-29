@@ -325,8 +325,8 @@ LZINN_POSES = {
     # si2 = "lzin 2.jpg": soco | chute | soco baixo | chute baixo | especial (maos de energia)
     # si3 = "lzin 3.jpg": parado/andando | pulo encolhido + agachado | agachado | vitoria bracos pra cima
     # si4 = "lzin 4.jpg": correndo | caido/ajoelhado | deitado | bracos abertos | dano + deitado
-    # Nao vieram bloqueio, soco no ar e chute no ar: bloqueio = guarda do fim do soco/chute;
-    # no ar: soco = pulo de punho a frente, chute = avanco em corrida (perna esticada).
+    # Bloqueio, soco agachado e chute no ar vem da folha extra (si5, dez/2026);
+    # soco no ar = pulo de punho a frente.
     # As folhas 2 e 4 tem cabeca/tronco maiores: alturas menores pra casar com o parado.
     'idle':    ([(3, 0, 0, False), (3, 3, 0, False), (3, 0, 0, False), (3, 3, 0, False)], 196, BASE),
     'walk':    ([(3, 1, 0, False), (3, 0, 0, False), (3, 2, 0, False), (3, 3, 0, False)], 194, BASE),
@@ -334,13 +334,13 @@ LZINN_POSES = {
     'crouch':  ([(3, c, 2, False) for c in range(4)], 150, BASE),
     'punch':   ([(2, c, 0, False) for c in range(4)], 172, BASE),
     'kick':    ([(2, c, 1, False) for c in range(4)], 172, BASE),
-    'cpunch':  ([(2, c, 2, False) for c in range(4)], 160, BASE),
+    'cpunch':  ([(5, c, 1, False) for c in range(4)], 150, BASE),  # folha extra: agachado de verdade
     'ckick':   ([(2, c, 3, False) for c in range(4)], 160, BASE),
     'jpunch':  ([(3, 0, 1, False), (3, 1, 1, False), (3, 2, 1, False), (3, 1, 1, False)], 160, AIR),  # pulo de punho a frente
-    'jkick':   ([(4, c, 0, False) for c in range(4)], 160, AIR),  # avanco em corrida, perna esticada
+    'jkick':   ([(5, c, 2, False) for c in range(4)], 176, AIR),  # folha extra: chute de perna esticada
     'special': ([(2, c, 4, False) for c in range(4)], 176, BASE),
     'hit':     ([(4, 0, 4, False), (4, 1, 4, False), (4, 2, 4, False), (4, 1, 4, False)], 158, BASE),
-    'block':   ([(2, 3, 0, False), (2, 3, 1, False), (2, 3, 0, False), (2, 3, 1, False)], 172, BASE),
+    'block':   ([(5, c, 0, False) for c in range(4)], 184, BASE),  # folha extra: guarda com as maos no rosto
     'ko':      ([(4, 3, 4, False) for _ in range(4)], 44, BASE),  # deitado no chao
     'win':     ([(3, c, 3, False) for c in range(4)], 200, BASE),
 }
@@ -1258,11 +1258,14 @@ FIGHTERS = {
     'lzinn': {
         'src_dir': 'arte-fonte/personagens/lzinn',
         # a 1a folha entra duas vezes (si0 = linha de cima com 6 bonecos, si1 = de baixo com 4)
-        'sheets': ['lzinn 1.jpg', 'lzinn 1.jpg', 'lzin 2.jpg', 'lzin 3.jpg', 'lzin 4.jpg'],
+        # si5 = folha extra (bloqueio | soco agachado | chute) com a cabeca original
+        # colada por tools/lzinn_headswap.py (a gerada veio com barba)
+        'sheets': ['lzinn 1.jpg', 'lzinn 1.jpg', 'lzin 2.jpg', 'lzin 3.jpg', 'lzin 4.jpg', 'lzin 5 rosto-original.png'],
         'row_bands_per': {0: [(0, 417)], 1: [(417, 896)],
                           2: [(0, 186), (186, 370), (370, 533), (533, 701), (701, 896)],
                           3: [(0, 240), (240, 464), (464, 647), (647, 896)],
-                          4: [(0, 179), (179, 352), (352, 497), (497, 696), (696, 896)]},
+                          4: [(0, 179), (179, 352), (352, 497), (497, 696), (696, 896)],
+                          5: [(0, 325), (325, 575), (575, 896)]},
         'col_bands_per': {0: [(0, 196), (196, 390), (390, 595), (595, 788), (788, 990), (990, 1184)],
                           1: [(0, 277), (277, 587), (587, 898), (898, 1184)]},
         'col_bands': [(i * 296, (i + 1) * 296) for i in range(4)],
