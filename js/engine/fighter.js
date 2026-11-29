@@ -28,7 +28,7 @@ function boxesOverlap(a, b) {
 const STATUS_LABEL = {
   atk: { t: 'ATQ+', c: '#ff4b4b' }, def: { t: 'DEF+', c: '#4ba3ff' }, spd: { t: 'VEL+', c: '#ffd84b' },
   rage: { t: 'FÚRIA', c: '#ff6a1c' }, armor: { t: 'ARMADURA', c: '#ffd27d' }, reflect: { t: 'REFLEXO', c: '#7de0ff' },
-  invuln: { t: 'INVULN.', c: '#ffffff' }, astra: { t: 'ASTRA', c: '#a78bff' }, trans: { t: 'TRANSFORMADO', c: '#7dff5e' }, phoenix: { t: 'FÊNIX', c: '#FF7A1A' }, aura: { t: 'AURA', c: '#c77dff' }, spot: { t: 'HOLOFOTE', c: '#fff36b' },
+  invuln: { t: 'INVULN.', c: '#ffffff' }, astra: { t: 'ASTRA', c: '#a78bff' }, trans: { t: 'TRANSFORMADO', c: '#7dff5e' }, phoenix: { t: 'FÊNIX', c: '#FF7A1A' }, jackpot: { t: 'JACKPOT', c: '#FFD23A' }, aura: { t: 'AURA', c: '#c77dff' }, spot: { t: 'HOLOFOTE', c: '#fff36b' },
   burn: { t: 'QUEIMANDO', c: '#ff7b1c' }, poison: { t: 'VENENO', c: '#9dff4a' }, slow: { t: 'LENTO', c: '#7db8ff' },
   locked: { t: 'SEM PODERES', c: '#ff3b5c' }, blind: { t: 'CEGO', c: '#b9b9b9' }, shock: { t: 'ELETRIZADO', c: '#7df9ff' }, glitch: { t: 'TRAVAMENTO', c: '#48dfff' },
   meterSlow: { t: 'MEDIDOR LENTO', c: '#39ff6a' }, cloak: { t: 'FANTASMA', c: '#9dffb0' },
@@ -684,7 +684,52 @@ class Fighter {
       game.audio.play('explosion', { vol: 0.5 });
     }
   }
+  jackpotTick() {
+    const j = this._jp;
+    const g = this.game;
+    if (!this.alive) { this._jp = null; return; }
+    if (j.t % 16 === 0) g.spawnBurst(j.key, 8, this.x, this.y - 300, this.dir, 1.6);
+    j.t--;
+    if (j.t > 0) return;
+    this._jp = null;
+    const p = j.p;
+    const chance = Math.min(0.95, (p.chance || 0.34) + (this._jpPity || 0));
+    const roll = g.rnd ? g.rnd() : Math.random();
+    const rival = g.enemyOf(this);
+    const raio = (k, dmg, last) => new Strike(this, {
+      x: rival.x, delay: 10 + k * 14, w: 120, h: 420, dmg, stun: 24, launch: last ? -9 : 0,
+      follow: rival, fromSky: true, sheet: { key: j.key, row: 10, frames: 4 }, scale: 1.8, power: p,
+      sound: 'thunder_cast', shake: 8, warnColor: '#FFD23A',
+      onHit: (f) => g.spawnBurst(j.key, 15, f.x, f.y - 120, this.dir, 1.6),
+    });
+    if (roll < chance) {
+      this._jpPity = 0;
+      const t = p.time || 300;
+      this._jpKey = j.key;
+      this._jpRegen = p.regen || 0.004;
+      this.addStatus('jackpot', t);
+      this.addStatus('armor', t);
+      this.charge = [100, 100];
+      for (let i = 0; i < 4; i++) this.cd[i] = 0;
+      g.spawnBurst(j.key, 9, this.x, this.y - 300, this.dir, 2.2);
+      g.floatText(this.x, this.y - 340, 'JACKPOT!! 7 7 7', '#FFD23A');
+      g.shake(14);
+      if (g.audio && g.audio.play) g.audio.play('ultimate');
+      if (rival && rival.alive) for (let k = 0; k < (p.hits || 3); k++) g.strikes.push(raio(k, p.dmg || 12, k === (p.hits || 3) - 1));
+    } else {
+      this._jpPity = (this._jpPity || 0) + (p.pity || 0.2);
+      this.ultimate = Math.max(this.ultimate, p.refund || 40);
+      g.floatText(this.x, this.y - 330, 'QUASE... 7 7 6', '#C77DFF');
+      if (rival && rival.alive) g.strikes.push(raio(0, p.missDmg || 14, true));
+    }
+  }
   defeat(sign) {
+    /* LZINN — JACKPOT ativo: nao cai, segura com 1 de vida (regenera depois) */
+    if (this.has('jackpot')) {
+      this.hp = 1;
+      if (!this._jpSaveT || this.now - this._jpSaveT > 40) { this._jpSaveT = this.now; this.game.floatText(this.x, this.y - 240, 'IMORTAL!', '#FFD23A'); }
+      return;
+    }
     /* NUNES — Renascer das Cinzas: se morrer com a FÊNIX ativa, revive no
        clone de fogo com 40% de vida em vez de cair. */
     if (this.def.id === 'nunes' && this.has('phoenix') && this.phoenixClone) {
@@ -1032,7 +1077,7 @@ class Fighter {
            reflexo, overclock, regen...) e limpa os debuffs da propria Miko. */
         const rival = game.enemyOf(this);
         if (!rival) break;
-        const BUFFS = ['atk', 'def', 'spd', 'rage', 'armor', 'reflect', 'aura', 'regen', 'overclock', 'cloak', 'astra', 'trans', 'phoenix', 'lifesteal', 'nanomachines', 'veil', 'resonance'];
+        const BUFFS = ['atk', 'def', 'spd', 'rage', 'armor', 'reflect', 'aura', 'regen', 'overclock', 'cloak', 'astra', 'trans', 'phoenix', 'jackpot', 'lifesteal', 'nanomachines', 'veil', 'resonance'];
         game.strikes.push(new Strike(this, {
           x: rival.x, delay: 16, w: 220, h: 380, dmg: p.dmg || 28, stun: 34, launch: -10, follow: rival,
           sheet: { key, row: p.row, frames: 4 }, scale: 2.6, power: p, sound: 'magic', shake: 10, warnColor: '#fff2c4',
@@ -1107,6 +1152,18 @@ class Fighter {
             },
           }));
         }
+        break;
+      }
+      case 'jackpot': {
+        /* JACKPOT (ult exclusiva do LZINN, estilo Hakari): a roleta 777 gira
+           ~1s em cima dele e sorteia (game.rnd: igual nos dois lados do online).
+           ACERTOU: raios dourados no rival + JACKPOT por ~5s (nao cai: fica com
+           1 de vida, regenera, armadura, barras cheias e recargas zeradas).
+           ERROU: um raio menor e devolve parte da barra da ult; cada erro
+           aumenta a chance do proximo giro. */
+        this._jp = { t: p.spin || 60, p, key };
+        game.floatText(this.x, this.y - 260, 'APOSTA!', '#FFD23A');
+        game.shake(4);
         break;
       }
       case 'rewind': {
@@ -1696,6 +1753,12 @@ class Fighter {
         }
       }
       if (this.has('regen') && this.aura && this.aura.regen) this.hp = Math.min(this.maxHp, this.hp + this.aura.regen);
+      if (this._jp) this.jackpotTick();
+      if (this.has('jackpot')) {
+        this.hp = Math.min(this.maxHp, this.hp + this.maxHp * (this._jpRegen || 0.004));
+        if (this.frame % 18 === 0) this.game.spawnBurst(this._jpKey || 'abil:lzinn', 12, this.x + (this.frame % 36 ? 34 : -34), this.y - 140, this.dir, 1.1);
+        if (this.frame % 45 === 0) this.game.spawnBurst(this._jpKey || 'abil:lzinn', 11, this.x, this.y - 230, this.dir, 1.3);
+      }
       if (this.pfx.regen && this.frame % 2 === 0) this.hp = Math.min(this.maxHp, this.hp + this.pfx.regen * 2);
     }
     if (this.benched) {

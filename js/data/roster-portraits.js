@@ -4,7 +4,7 @@ const ROSTER_PORTRAITS = {
   "cell": 96,
   "cols": 7,
   "file": "assets/ui/roster-portraits.png",
-  "version": "v82-captcha",
+  "version": "v83-lzinn",
   "order": [
     "du",
     "iales",
@@ -66,7 +66,8 @@ const ROSTER_PORTRAITS = {
     "kuno",
     "stella",
     "kernor",
-    "captcha-guard"
+    "captcha-guard",
+    "lzinn"
   ],
   "crops": {
     "du": {
@@ -280,14 +281,14 @@ const ROSTER_PORTRAITS = {
       "frame": "idle-0"
     },
     "dev-veterano": {
-      "x": 92,
-      "y": 42,
+      "x": 84,
+      "y": 41,
       "side": 136,
       "source": "assets/sprites/dev-veterano.png",
       "frame": "idle-0"
     },
     "hana": {
-      "x": 95,
+      "x": 96,
       "y": 42,
       "side": 136,
       "source": "assets/sprites/hana.png",
@@ -385,8 +386,8 @@ const ROSTER_PORTRAITS = {
       "frame": "idle-0"
     },
     "henrico": {
-      "x": 97,
-      "y": 37,
+      "x": 104,
+      "y": 39,
       "side": 136,
       "source": "assets/sprites/henrico.png",
       "frame": "idle-0"
@@ -427,7 +428,7 @@ const ROSTER_PORTRAITS = {
       "frame": "idle-0"
     },
     "rafael": {
-      "x": 87,
+      "x": 85,
       "y": 42,
       "side": 136,
       "source": "assets/sprites/rafael.png",
@@ -494,6 +495,13 @@ const ROSTER_PORTRAITS = {
       "y": 37,
       "side": 136,
       "source": "assets/sprites/captcha-guard.png",
+      "frame": "idle-0"
+    },
+    "lzinn": {
+      "x": 93,
+      "y": 42,
+      "side": 136,
+      "source": "assets/sprites/lzinn.png",
       "frame": "idle-0"
     }
   }
