@@ -422,8 +422,33 @@ class Game {
       ctx.globalAlpha = a * 0.4;
       ctx.fillStyle = '#e8f6ff';
       ctx.beginPath(); ctx.arc(0, 0, 10 * c.scale + 6, 0, Math.PI * 2); ctx.fill();
-      /* 3 passadas: brilho azul largo, sombra escura, traco branco */
-      for (const [w, col, ga] of [[7, 'rgba(120,200,255,0.2)', 1], [3, 'rgba(0,10,25,0.7)', 1], [1.2, '#ffffff', 1]]) {
+      /* ARTE da rachadura (atlas do Urbano, linha 0: ar estilhacando em 4 quadros):
+         abre quadro a quadro, fica estilhacada tremendo e some. Na ult (escala
+         grande) entram mais 2 camadas giradas cobrindo a tela. Os riscos
+         desenhados a mao (abaixo) ficam so de reserva se a arte nao carregou. */
+      const fr = Math.min(3, Math.floor(age / 3));
+      const shk = age < 12 ? (12 - age) * 0.35 : 0;
+      const jx = shk ? Math.sin(age * 2.7) * shk : 0;
+      const jy = shk ? Math.cos(age * 3.1) * shk : 0;
+      const sc = 1.35 * Math.max(0.8, c.scale);
+      let drew = false;
+      if (typeof Art !== 'undefined' && Art.cell) {
+        ctx.globalAlpha = a;
+        drew = Art.cell(ctx, 'abil:urbano', 0, fr, jx, jy, { scale: sc, dir: c.dir });
+        if (drew) {
+          /* brilho aditivo por cima (estilhaco "aceso" na abertura) */
+          /* na ult (rachadura grande) o brilho e mais leve pra nao esconder os lutadores */
+          ctx.globalAlpha = a * (c.scale >= 1.8 ? (age < 16 ? 0.3 : 0.12) : (age < 16 ? 0.55 : 0.25));
+          Art.cell(ctx, 'abil:urbano', 0, fr, jx, jy, { scale: sc * 1.08, dir: c.dir, add: true });
+          if (c.scale >= 1.8) {
+            ctx.globalAlpha = a * 0.7;
+            Art.cell(ctx, 'abil:urbano', 0, Math.max(0, fr - 1), jx + 70 * c.dir * c.scale, jy + 26, { scale: sc * 0.72, dir: c.dir, rot: 0.6 });
+            Art.cell(ctx, 'abil:urbano', 0, Math.max(0, fr - 1), jx - 64 * c.dir * c.scale, jy - 34, { scale: sc * 0.62, dir: -c.dir, rot: -0.7 });
+          }
+        }
+      }
+      /* 3 passadas: brilho azul largo, sombra escura, traco branco (reserva) */
+      if (!drew) for (const [w, col, ga] of [[7, 'rgba(120,200,255,0.2)', 1], [3, 'rgba(0,10,25,0.7)', 1], [1.2, '#ffffff', 1]]) {
         ctx.globalAlpha = a * ga;
         ctx.lineWidth = w * Math.max(0.85, Math.min(1.3, c.scale));
         ctx.strokeStyle = col;

@@ -27,6 +27,8 @@
    Root x1.06, Nina x1.05, Xeon x1.05, Gemini x1.05, Dandara x1.04, Hana x1.03,
    Ponteiro x1.03 + soco/chute 8/12 (BALANCE_GOLPES). Eram 38-47%, ficaram 48-54%.
    Depois, com o elenco ja reforcado: Kage x1.06, Kira x1.04, Nimbo x1.03 (42-45% -> 48-51%). */
+/* dez/2026 (3a rodada, pedido do dono: "Urbano bem ruinzinho, BHM fraco"): Urbano x1.05
+   (50% -> ~60%) e BHM x1.06 (52% -> ~58%), medidos em 3 sementes contra todos os normais. */
 const BALANCE_FINAL = {
   'stack': { power: 2.282, hp: 210, speed: 1.24, weight: 1, meterRate: 1.4 }, /* ET 1155 */
   'gitmaster': { power: 1.538, hp: 148, speed: 1.24, weight: 0.92, meterRate: 1.3 }, /* KAGE COMMIT */
@@ -41,12 +43,12 @@ const BALANCE_FINAL = {
   'hacker': { power: 1.948, hp: 190, speed: 1.26, weight: 0.94, meterRate: 1.3 }, /* ROOT PHANTOM */
   'java': { power: 1.728, hp: 229, speed: 0.95, weight: 1.16, meterRate: 1.18 }, /* KAEL JVM */
   'merc': { power: 1.594, hp: 155, speed: 1.32, weight: 0.94, meterRate: 1.42 }, /* CROMO VX */
-  'bhm': { power: 1.669, hp: 167, speed: 1.26, weight: 1.02, meterRate: 1.42 }, /* BHM NOIR */
+  'bhm': { power: 1.769, hp: 177, speed: 1.26, weight: 1.02, meterRate: 1.42 }, /* BHM NOIR */
   'gemini': { power: 0.949, hp: 93, speed: 1.26, weight: 1.04, meterRate: 1.42 }, /* GEMINI TWINBYTE */
   'meta': { power: 0.988, hp: 97, speed: 1.26, weight: 1.04, meterRate: 1.42 }, /* META */
   'mis': { power: 1.473, hp: 145, speed: 1.22, weight: 1, meterRate: 1.4 }, /* MIS, A BRASA MISTRAL */
   'dev-senior': { power: 1.181, hp: 112, speed: 1.08, weight: 1.12, meterRate: 1.38 }, /* DEV SENIOR, ENGENHEIRO DE NANOS */
-  'urbano': { power: 1.528, hp: 141, speed: 1.1, weight: 1.2, meterRate: 1.36 }, /* URBANO TREMOR */
+  'urbano': { power: 1.604, hp: 148, speed: 1.1, weight: 1.2, meterRate: 1.36 }, /* URBANO TREMOR */
   'xeon': { power: 1.215, hp: 116, speed: 1.12, weight: 1.04, meterRate: 1.28 }, /* XEON */
   'qwen': { power: 0.841, hp: 80, speed: 1.14, weight: 0.98, meterRate: 1.28 }, /* QWEN ASTRA */
   'thl': { power: 1.616, hp: 151, speed: 1.1, weight: 1.1, meterRate: 1.44 }, /* VIGILANTE */
