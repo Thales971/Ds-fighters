@@ -18,7 +18,7 @@ const context = vm.createContext({
 });
 for (const f of [
   'js/data/fighters.js', 'js/data/powers.js', 'js/data/powers-v4.js',
-  'js/data/powers-v5.js', 'js/data/powers-v6.js', 'js/data/powers-balance-v6.js',
+  'js/data/powers-v5.js', 'js/data/powers-v6.js',
   'js/data/powers-v7.js', 'js/data/powers-v8.js', 'js/data/powers-v9.js',
 ]) vm.runInContext(read(f), context, { filename:f });
 const fighters = vm.runInContext('FIGHTERS', context);
@@ -98,7 +98,7 @@ const online = require(path.join(root, 'online-server/room-core.js'));
 for (const id of [...ids, 'nina-vector']) assert(online.FIGHTER_IDS.includes(id), `ID não permitido online: ${id}`);
 const stageCtx = vm.createContext({ STAGE_SHEETS:[] });
 vm.runInContext(read('assets/maps/anim.js'), stageCtx, { filename:'assets/maps/anim.js' });
-vm.runInContext(read('js/data/stages.js'), stageCtx, { filename:'js/data/stages.js' });
+vm.runInContext(read('js/data/balance-final.js', 'js/data/kits-final.js', 'js/data/stages.js'), stageCtx, { filename:'js/data/stages.js' });
 const stages = vm.runInContext('STAGE_LIST', stageCtx);
 const animationManifest = vm.runInContext('MAP_ANIM', stageCtx);
 for (const id of mapIds) {

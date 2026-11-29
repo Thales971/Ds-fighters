@@ -30,10 +30,10 @@ const scripts = [
   'assets/sprites/layout.js',
   'js/data/fighters.js', 'js/data/fighters-v10.js', 'js/data/fighters-v11.js',
   'js/data/powers.js', 'js/data/powers-turbo.js', 'js/data/powers-v4.js',
-  'js/data/powers-v5.js', 'js/data/powers-v6.js', 'js/data/powers-balance-v6.js',
+  'js/data/powers-v5.js', 'js/data/powers-v6.js',
   'js/data/powers-v7.js', 'js/data/powers-v8.js', 'js/data/powers-v9.js',
   'js/data/powers-v10.js', 'js/data/powers-v11.js',
-  'js/data/pets.js', 'js/data/stages.js', 'js/engine/fx.js',
+  'js/data/pets.js', 'js/data/balance-final.js', 'js/data/kits-final.js', 'js/data/stages.js', 'js/engine/fx.js',
   'js/engine/projectile.js', 'js/engine/fighter.js', 'js/engine/weather.js',
 ];
 for (const rel of scripts) {

@@ -1,5 +1,5 @@
 // TABELA UNICA de balanceamento (js/data/balance-final.js):
-// - carregada logo depois do balance-v14 no index.html
+// - carregada no index.html (os remendos balance-v14 e cia foram fundidos no kits-final.js)
 // - cobre TODOS os lutadores normais, nenhum de codigo
 // - numeros sao os que valem no jogo (stats do FIGHTERS = tabela)
 const fs = require('fs');
@@ -10,7 +10,7 @@ let fails = 0, n = 0;
 const check = (name, c, x) => { n++; console.log((c ? 'OK   ' : 'FALHA') + ' ' + name + (x ? ' — ' + x : '')); if (!c) fails++; };
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const files = [...html.matchAll(/<script src="([^"?]+)/g)].map((m) => m[1]);
-check('balance-final.js logo depois do balance-v14', files.indexOf('js/data/balance-final.js') === files.indexOf('js/data/balance-v14.js') + 1);
+check('balance-final.js e kits-final.js carregados, kits-final depois de todos os fighters-*.js', files.includes('js/data/balance-final.js') && files.indexOf('js/data/kits-final.js') > Math.max(...files.filter((f) => /js\/data\/(fighters|powers)[-\w]*\.js$/.test(f)).map((f) => files.indexOf(f))));
 let seed = 7;
 const M = Object.create(Math);
 M.random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };

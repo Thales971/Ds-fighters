@@ -73,9 +73,18 @@ const BALANCE_FINAL = {
   'stella': { power: 2.333, hp: 324, speed: 1.15, weight: 0.88, meterRate: 1.3 }, /* STELLA */
   'captcha-guard': { power: 2.45, hp: 340, speed: 1.12, weight: 1.06, meterRate: 1.32 }, /* CAPTCHA GUARD (so com login: acima da media de proposito) */
 };
+/* secretos (fora do equilibrio dos normais de proposito): valores finais que
+   antes ficavam espalhados nos remendos powers-balance-v6..v13 */
+const BALANCE_FINAL_SECRETOS = {
+  'du': { hp: 144, meterRate: 1.48, power: 1.58, speed: 1.1, weight: 1.22 },
+  'iales': { hp: 166, meterRate: 2.7, power: 2.6, speed: 1.36, weight: 1.05 },
+  'felipinho': { hp: 144, meterRate: 1.58, power: 1.62, speed: 1.26, weight: 1 },
+};
 (() => {
   for (const f of FIGHTERS) {
     const s = BALANCE_FINAL[f.id];
     if (s && f.stats && !f.secret) Object.assign(f.stats, s);
+    const sx = BALANCE_FINAL_SECRETOS[f.id];
+    if (sx && f.stats) Object.assign(f.stats, sx);
   }
 })();

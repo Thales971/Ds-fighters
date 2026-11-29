@@ -114,6 +114,7 @@
     mis: { frameMap: { hit: [0, 1, 2], ko: [1, 3] } },
     ponteiro: { rows: { ko: R.hit }, koFall: true, frameMap: { crouch: [0, 2], win: [1, 3] }, poseScale: { crouch: 1.35, cpunch: 1.35, ckick: 1.3 } }, /* comemorava deitado */
     'guarda-digital': { rows: { punch: 10, jpunch: 10, ko: R.hit }, koFall: true }, /* soco com 2 bonecos por celula */
+    'boneco-treino': { koFall: true }, /* folha refeita por tools/build_boneco.py; KO tomba o boneco de madeira */
     /* KIRA: folha regerada com o agachado de verdade (estocada baixa); a
        escala antiga do agachado (0.78) era pra pose em pe encolhida */
     kira: {

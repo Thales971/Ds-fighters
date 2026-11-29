@@ -23,12 +23,18 @@ function selFilterSlots(list, query, filter, favs, isUnlocked) {
     if (!d || d.id === 'boneco-treino') return;
     if (fl === 'unlocked' && !isUnlocked(d.id)) return;
     if (fl === 'secret' && !d.secret) return;
+    if (fl === 'easy' && !isEasyFighter(d.id)) return;
     if (fl === 'fav' && !fav.has(d.id)) return;
     if (q && normSelText(d.name + ' ' + d.id + ' ' + (d.title || '')).indexOf(q) < 0) return;
     slots.push(i);
   });
   slots.push(list.length);
   return slots;
+}
+
+/* lutadores sugeridos para quem esta comecando (js/data/iniciantes.js) */
+function isEasyFighter(id) {
+  return typeof LUTADORES_FACEIS !== 'undefined' && LUTADORES_FACEIS.indexOf(id) >= 0;
 }
 
 /* Busto do atlas gerado (tools/build_roster_portraits.py). A célula da
@@ -194,6 +200,10 @@ const UI = {
     if (name === 'conquistas' && typeof ACHIEVEMENTS !== 'undefined') this.renderConquistas();
     if (name === 'menu' && this.screen !== 'menu') { try { this.buildParade(); } catch (e) { /* enfeite */ } }
     if (this.screen !== name) Input.releaseAll();
+    /* saiu da luta no meio do treino guiado: painel some e o treino para */
+    if (name !== 'fight' && name !== 'pause' && this.tutorial) { this.tutorial = null; this.tutorialBox(null); }
+    /* pausa esconde o painel; voltar pra luta mostra de novo */
+    if (this.tutorial) { const tb = document.getElementById && document.getElementById('tut-box'); if (tb) tb.hidden = name !== 'fight'; }
     if (push && this.screen) this.stack.push(this.screen);
     else if (!push) this.stack = [];
     document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.dataset.screen === name));
@@ -577,24 +587,32 @@ const UI = {
     /* celular: fala do controle que esta na tela (direcional e o padrao) */
     const stk = typeof Profile !== 'undefined' && Profile.setting('touchMove') === 'stick';
     const D = (dpadTxt, stickTxt) => (stk ? stickTxt : dpadTxt);
+    /* CAMINHO CURTO (~1 minuto): andar, atacar, bloquear, habilidade, ultimate.
+       As tecnicas avancadas (pulo, agachar, combo, jump-cancel, pulo duplo, dash)
+       ficam num segundo treino opcional, oferecido no fim. */
+    const basicos = [
+      { title: 'ANDE', sub: K('A / D (ou setas) para mover', D('Use as setas ◀ ▶ do direcional', 'Arraste o joystick para os lados')), done: () => T.tutorial.moved > 200 },
+      { title: 'ATAQUE', sub: K('Soco: mouse esquerdo (ou J) · Chute: mouse direito (ou K) — 2 socos e 1 chute', 'Toque em SOCO 2 vezes e em CHUTE 1 vez'), done: () => T.tutorial.punches >= 2 && T.tutorial.kicks >= 1 },
+      { title: 'BLOQUEIO', sub: K('Segure para TRÁS (longe do boneco) para defender', D('Segure a seta para TRÁS para defender', 'Segure o joystick para TRÁS para defender')), done: () => T.tutorial.blocks > 30 },
+      { title: 'ESPECIAL', sub: K('Tecla 1 — solte uma habilidade (2, 3 e 4 tambem sao habilidades)', 'Toque no botão 1 (habilidade)'), done: () => T.tutorial.casts >= 1 },
+      { title: 'ULTIMATE', sub: K('Tecla 5 — a barra cheia libera o golpe mais forte', 'Toque no botão 5 (ultimate) — barra cheia'), done: () => T.tutorial.ults >= 1 },
+    ];
+    const avancados = [
+      { title: 'PULE', sub: K('W para pular', D('Seta ▲ para pular', 'Joystick para CIMA para pular')), done: () => T.tutorial.jumps > 0 },
+      { title: 'AGACHE', sub: K('S para agachar', D('Seta ▼ para agachar', 'Joystick para BAIXO para agachar')), done: () => T.tutorial.crouches > 20 },
+      { title: 'COMBO', sub: K('No acerto, encadeie soco-soco-chute (combo-alvo)', 'Acertou? Emende SOCO, SOCO, CHUTE'), done: () => T.tutorial.chains >= 2 },
+      { title: 'JUMP-CANCEL', sub: K('Acerte um soco e aperte W na hora do hit', D('Acerte um SOCO e toque ▲ na hora', 'Acerte um SOCO e jogue o joystick pra cima na hora')), done: () => T.tutorial.jumpCancels >= 1 },
+      { title: 'DOUBLE JUMP', sub: K('No ar, aperte W de novo — pulo extra pra todos', D('No ar, toque ▲ de novo', 'No ar, joystick pra cima de novo')), done: () => T.tutorial.doubleJumps >= 1 },
+      { title: 'DASH', sub: K('Toque duas vezes A ou D para o dash', D('Toque a seta 2 vezes rápido pro lado', 'Toque o joystick 2 vezes rápido pro lado')), done: () => T.tutorial.dashes >= 1 },
+    ];
+    const advanced = !!(this.flow && this.flow.tutorialAdvanced);
     this.tutorial = {
       step: 0,
+      advanced,
+      t0: Date.now(),
       moved: 0, lastX: null, jumps: 0, crouches: 0, punches: 0, kicks: 0,
       chains: 0, casts: 0, ults: 0, blocks: 0, jumpCancels: 0, doubleJumps: 0, dashes: 0,
-      steps: [
-        { title: 'ANDE', sub: K('A / D (ou setas) para mover', D('Use as setas ◀ ▶ do direcional', 'Arraste o joystick para os lados')), done: () => T.tutorial.moved > 260 },
-        { title: 'PULE', sub: K('W para pular', D('Seta ▲ para pular', 'Joystick para CIMA para pular')), done: () => T.tutorial.jumps > 0 },
-        { title: 'AGACHE', sub: K('S para agachar', D('Seta ▼ para agachar', 'Joystick para BAIXO para agachar')), done: () => T.tutorial.crouches > 20 },
-        { title: 'SOCOS', sub: K('Botao esquerdo do mouse (ou J) — de 3 socos', 'Toque em SOCO 3 vezes'), done: () => T.tutorial.punches >= 3 },
-        { title: 'CHUTES', sub: K('Botao direito do mouse (ou K) — de 3 chutes', 'Toque em CHUTE 3 vezes'), done: () => T.tutorial.kicks >= 3 },
-        { title: 'COMBO', sub: K('No acerto, encadeie soco-soco-chute (combo-alvo)', 'Acertou? Emende SOCO, SOCO, CHUTE'), done: () => T.tutorial.chains >= 2 },
-        { title: 'HABILIDADE', sub: K('Teclas 1 e 2 — solte duas habilidades', 'Toque nos botões 1 e 2 (habilidades)'), done: () => T.tutorial.casts >= 2 },
-        { title: 'ULTIMATE', sub: K('Tecla 5 — solte a ultimate', 'Toque no botão 5 (ultimate)'), done: () => T.tutorial.ults >= 1 },
-        { title: 'BLOQUEIO', sub: K('Segure para tras perto do boneco para bloquear', D('Segure a seta para TRÁS perto do boneco', 'Segure o joystick para TRÁS perto do boneco')), done: () => T.tutorial.blocks > 30 },
-        { title: 'JUMP-CANCEL', sub: K('Acerte um soco e aperte W na hora do hit', D('Acerte um SOCO e toque ▲ na hora', 'Acerte um SOCO e jogue o joystick pra cima na hora')), done: () => T.tutorial.jumpCancels >= 1 },
-        { title: 'DOUBLE JUMP', sub: K('No ar, aperte W de novo — pulo extra pra todos', D('No ar, toque ▲ de novo', 'No ar, joystick pra cima de novo')), done: () => T.tutorial.doubleJumps >= 1 },
-        { title: 'DASH', sub: K('Toque duas vezes A ou D para o dash', D('Toque a seta 2 vezes rápido pro lado', 'Toque o joystick 2 vezes rápido pro lado')), done: () => T.tutorial.dashes >= 1 },
-      ],
+      steps: advanced ? avancados : basicos,
     };
     this.tutorialBanner();
   },
@@ -603,15 +621,35 @@ const UI = {
     if (!t) return;
     const st = t.steps[t.step];
     if (!st) { this.tutorialFinish(); return; }
-    UI.banner('TREINO ' + (t.step + 1) + '/' + t.steps.length + ': ' + st.title, '#7dff9a', st.sub);
+    /* painel fixo: o aviso grande some em 1,5 s (e o LUTA! do inicio cobria o
+       primeiro passo) — a instrucao precisa ficar na tela ate o jogador fazer */
+    this.tutorialBox((t.advanced ? 'AVANÇADO ' : 'TREINO ') + (t.step + 1) + '/' + t.steps.length, st.title, st.sub, t.step, t.steps.length);
+    if (t.step > 0) UI.banner('BOA!', '#7dff9a', '');
+  },
+  tutorialBox(step, title, sub, done, total) {
+    const box = typeof document !== 'undefined' && document.getElementById ? document.getElementById('tut-box') : null;
+    if (!box || !box.querySelector) return;
+    if (step == null) { box.hidden = true; return; }
+    box.querySelector('.tb-step').textContent = step;
+    box.querySelector('.tb-title').textContent = title;
+    box.querySelector('.tb-sub').textContent = sub;
+    box.querySelector('.tb-dots').innerHTML = Array.from({ length: total }, (_, i) => (i < done ? '<b>●</b>' : i === done ? '<b>◉</b>' : '○')).join('');
+    box.hidden = false;
+    box.classList.remove('ok');
+    void box.offsetWidth;
+    box.classList.add('ok');
   },
   tutorialFinish() {
+    const t = this.tutorial || {};
+    this.tutorialBox(null);
+    const secs = t.t0 ? Math.max(1, Math.round((Date.now() - t.t0) / 1000)) : 0;
     Profile.grantAchievement('dojo');
     this.tutorial = null;
+    if (this.flow) this.flow.tutorialAdvanced = false;
     Profile.setting('tutorialDone', true);
     const bt = this.$('btn-tutorial');
     if (bt) bt.hidden = true;
-    UI.banner('TREINO CONCLUÍDO!', '#ffd27d', 'Voce ja sabe jogar — boa sorte nas lutas!');
+    UI.banner(t.advanced ? 'TÉCNICAS AVANÇADAS CONCLUÍDAS!' : 'TREINO CONCLUÍDO!', '#ffd27d', (secs ? 'Em ' + secs + 's. ' : '') + 'Voce ja sabe jogar — boa sorte nas lutas!');
     AudioSys.voice('win');
     /* do treino direto pra PRIMEIRA LUTA (CPU facil, mesmo lutador) — o novato
        nao se perde no monte de modos do menu */
@@ -626,10 +664,14 @@ const UI = {
     box.className = 'panel first-fight';
     box.innerHTML = '<h2>PRONTO PRA LUTAR?</h2><p class="sub">Uma luta de verdade contra a CPU no fácil, com o seu lutador.</p>'
       + '<div class="row"><button class="nav btn primary" id="ff-go" type="button">PRIMEIRA LUTA</button>'
+      + (this._advDone ? '' : '<button class="nav btn" id="ff-adv" type="button">TÉCNICAS AVANÇADAS</button>')
       + '<button class="nav btn" id="ff-stay" type="button">CONTINUAR TREINANDO</button></div>';
     (document.getElementById('app') || document.body).appendChild(box);
     const close = () => box.remove();
     box.querySelector('#ff-stay').onclick = () => { AudioSys.back(); close(); };
+    const adv = box.querySelector('#ff-adv');
+    /* segundo treino opcional, no mesmo boneco: pulo, agachar, combo, jump-cancel, pulo duplo, dash */
+    if (adv) adv.onclick = () => { AudioSys.select(); close(); this._advDone = true; if (this.flow) this.flow.tutorialAdvanced = true; this.tutorialBegin(); };
     box.querySelector('#ff-go').onclick = () => {
       AudioSys.select(); close();
       const rival = (FIGHTERS.find((d) => !d.secret && d.id !== me && d.id !== 'boneco-treino') || { id: 'larper' }).id;
@@ -704,6 +746,11 @@ const UI = {
     const f = this.flow;
     this._selFilter = this._selFilter || 'all';
     this._selQuery = '';
+    if (f && f.tutorial && typeof LUTADORES_FACEIS !== 'undefined') {
+      /* treino guiado: o cursor ja comeca num lutador FACIL */
+      const i0 = FIGHTERS.findIndex((d) => d.id === LUTADORES_FACEIS[0]);
+      if (i0 >= 0) f.cursor[0] = i0;
+    }
     this.buildSelGrid();
     this.bindSelTools();
     this.renderSelect();
@@ -735,7 +782,7 @@ const UI = {
       return `<button class="cell ${lock ? 'locked' : ''}${loginLock ? ' login-lock' : ''} ${d.secret ? 'secret' : ''}" data-i="${i}" aria-label="${lock ? lockLabel : d.name}">
         <span class="face${lock && !loginLock ? ' q' : ''}${showFace ? ' roster-portrait' : ''}" ${showFace ? `style="${thumb}"` : ''} aria-hidden="true">${lock && !loginLock ? '?' : ''}</span>
         <span class="nm">${lock && !loginLock ? (tourneyCode && Profile.isUnlocked(d.id) ? d.name.split(' ')[0] : '???') : d.name.split(' ')[0]}</span>
-        ${lock ? `<span class="lk">&#128274;<small>${loginLock ? 'LOGIN' : tourneyCode ? 'FORA' : 'CÓDIGO'}</small></span>` : d.secret ? '<span class="sx">SECRETO</span>' : d.loginReward ? '<span class="sx">CONTA</span>' : ''}${!lock && typeof Balance !== 'undefined' && Balance.buffFor(d) ? '<span class="sx buff">BUFF</span>' : ''}
+        ${lock ? `<span class="lk">&#128274;<small>${loginLock ? 'LOGIN' : tourneyCode ? 'FORA' : 'CÓDIGO'}</small></span>` : d.secret ? '<span class="sx">SECRETO</span>' : d.loginReward ? '<span class="sx">CONTA</span>' : isEasyFighter(d.id) ? '<span class="sx easy">FÁCIL</span>' : ''}${!lock && typeof Balance !== 'undefined' && Balance.buffFor(d) ? '<span class="sx buff">BUFF</span>' : ''}
         <span class="favbtn${favs.has(d.id) ? ' on' : ''}" role="button" tabindex="-1" data-fav="${d.id}" title="Favoritar (tecla F)" aria-label="Favoritar ${d.id}">★</span>
         <span class="cur c1"></span><span class="cur c2"></span>
       </button>`;
@@ -903,6 +950,13 @@ const UI = {
     const keys = f.p2Human ? 'P1: WASD + Enter confirma, Backspace volta · P2: setas + J confirma, K volta' : 'WASD ou controle movem · Enter confirma · Backspace volta · <b>/</b> busca · <b>F</b> favorito';
     this.$('sel-help').innerHTML = keys + (f.mode === 'versus' || f.mode === 'tag' ? (f.p2Human ? '' : ' · <b>Jogador 2: aperte J para entrar</b>') : '') + ' · <b>Esc</b> menu';
     if (document.body.classList.contains('mobile')) this.$('sel-help').textContent = 'Toque no lutador para escolher. A próxima escolha será o adversário ou parceiro, conforme o modo.';
+    /* primeira vez: sugere os lutadores faceis (selo FÁCIL / filtro FÁCEIS) */
+    if ((f.tutorial || !Profile.setting('tutorialDone')) && typeof LUTADORES_FACEIS !== 'undefined') {
+      const nomes = LUTADORES_FACEIS.map((id) => FIGHTERS.find((d) => d.id === id)).filter(Boolean).map((d) => d.name.split(',')[0]);
+      /* celular: so a dica (a frase longa de ajuda empurrava a tela) */
+      const resto = document.body.classList.contains('mobile') ? '' : ' ' + this.$('sel-help').innerHTML;
+      this.$('sel-help').innerHTML = '<b class="easy-tip">Começando? Escolha um FÁCIL: ' + nomes.join(', ') + '.</b>' + resto;
+    }
   },
   renderCard(ti) {
     const f = this.flow;
