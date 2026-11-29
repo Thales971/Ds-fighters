@@ -86,7 +86,7 @@ for (let i = 0; i < d.length; i += 4) {
   if (d[i+3] > 60 && d[i+1] < 90 && d[i] > 150 && d[i+2] > 90 && Math.abs(d[i] - d[i+2]) < 140 && d[i+1] < d[i] - 100) mag++;
 }
 globalThis.__mag = mag;
-`, ctx, { timeout: 280 });
+`, ctx, { timeout: 5000 }); /* so contra travamento: o bloco leva ~260-310 ms (o limite antigo de 280 ms falhava conforme a maquina) */
 check('Jess VISIVEL na luta (cabelo loiro renderizado; sem ela daria 0)', ctx.__loiro > 200, ctx.__loiro + ' px loiro');
 check('jaqueta roxa renderizada', ctx.__violeta > 60, ctx.__violeta + ' px roxo');
 check('ZERO magenta na tela do jogo', ctx.__mag < 50, ctx.__mag + ' px magenta (pode ser FX de habilidade)');
