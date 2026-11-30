@@ -27,63 +27,65 @@
    Root x1.06, Nina x1.05, Xeon x1.05, Gemini x1.05, Dandara x1.04, Hana x1.03,
    Ponteiro x1.03 + soco/chute 8/12 (BALANCE_GOLPES). Eram 38-47%, ficaram 48-54%.
    Depois, com o elenco ja reforcado: Kage x1.06, Kira x1.04, Nimbo x1.03 (42-45% -> 48-51%). */
+/* dez/2026 (3a rodada, pedido do dono: "Urbano bem ruinzinho, BHM fraco"): Urbano x1.05
+   (50% -> ~60%) e BHM x1.06 (52% -> ~58%), medidos em 3 sementes contra todos os normais. */
 const BALANCE_FINAL = {
-  'stack': { power: 2.282, hp: 210, speed: 1.24, weight: 1, meterRate: 1.4 }, /* ET 1155 */
-  'gitmaster': { power: 1.538, hp: 148, speed: 1.24, weight: 0.92, meterRate: 1.3 }, /* KAGE COMMIT */
-  'bughunter': { power: 2.307, hp: 226, speed: 1.18, weight: 0.98, meterRate: 1.28 }, /* TRACY (era LYRA TRACE, nome repetido com a LYRA) */
-  'frontend': { power: 2.857, hp: 278, speed: 1.2, weight: 0.96, meterRate: 1.3 }, /* MIRA PIXEL */
-  'backend': { power: 3.484, hp: 412, speed: 0.94, weight: 1.24, meterRate: 1.08 }, /* TITAN 500 */
-  'devops': { power: 2.176, hp: 213, speed: 1.1, weight: 1.12, meterRate: 1.26 }, /* CID PIPE */
-  'qa': { power: 2.855, hp: 308, speed: 1.1, weight: 1.04, meterRate: 1.18 }, /* ADA ASSERT */
-  'scrum': { power: 1.337, hp: 133, speed: 1.24, weight: 0.96, meterRate: 1.38 }, /* KAIRO SPRINT */
-  'fullstack': { power: 3.18, hp: 371, speed: 1.05, weight: 1, meterRate: 1.1 }, /* OMNI STACK */
-  'kotlin': { power: 1.240, hp: 119, speed: 1.32, weight: 0.96, meterRate: 1.34 }, /* YUMI LAMBDA */
-  'hacker': { power: 1.948, hp: 190, speed: 1.26, weight: 0.94, meterRate: 1.3 }, /* ROOT PHANTOM */
-  'java': { power: 1.728, hp: 229, speed: 0.95, weight: 1.16, meterRate: 1.18 }, /* KAEL JVM */
-  'merc': { power: 1.594, hp: 155, speed: 1.32, weight: 0.94, meterRate: 1.42 }, /* CROMO VX */
-  'bhm': { power: 1.669, hp: 167, speed: 1.26, weight: 1.02, meterRate: 1.42 }, /* BHM NOIR */
-  'gemini': { power: 0.949, hp: 93, speed: 1.26, weight: 1.04, meterRate: 1.42 }, /* GEMINI TWINBYTE */
-  'meta': { power: 0.988, hp: 97, speed: 1.26, weight: 1.04, meterRate: 1.42 }, /* META */
-  'mis': { power: 1.473, hp: 145, speed: 1.22, weight: 1, meterRate: 1.4 }, /* MIS, A BRASA MISTRAL */
-  'dev-senior': { power: 1.181, hp: 112, speed: 1.08, weight: 1.12, meterRate: 1.38 }, /* DEV SENIOR, ENGENHEIRO DE NANOS */
-  'urbano': { power: 1.528, hp: 141, speed: 1.1, weight: 1.2, meterRate: 1.36 }, /* URBANO TREMOR */
-  'xeon': { power: 1.215, hp: 116, speed: 1.12, weight: 1.04, meterRate: 1.28 }, /* XEON */
-  'qwen': { power: 0.841, hp: 80, speed: 1.14, weight: 0.98, meterRate: 1.28 }, /* QWEN ASTRA */
-  'thl': { power: 1.616, hp: 151, speed: 1.1, weight: 1.1, meterRate: 1.44 }, /* VIGILANTE */
-  'lobao': { power: 1.249, hp: 134, speed: 1, weight: 1.3, meterRate: 1.2 }, /* LOBÃO */
-  'winx-exe': { power: 2.577, hp: 239, speed: 1.14, weight: 0.98, meterRate: 1.32 }, /* WINX.EXE */
-  'dandara-query': { power: 2.216, hp: 222, speed: 1.2, weight: 1, meterRate: 1.38 }, /* DANDARA QUERY */
-  'nina-vector': { power: 1.537, hp: 151, speed: 1.3, weight: 0.98, meterRate: 1.38 }, /* NINA VECTOR */
-  'dev-veterano': { power: 1.681, hp: 171, speed: 1.14, weight: 1.14, meterRate: 1.4 }, /* DEV VETERANO */
-  'hana': { power: 1.69, hp: 187, speed: 1.18, weight: 0.92, meterRate: 1.15 }, /* HANA */
-  'cyber-psicopata': { power: 1.452, hp: 155, speed: 1.26, weight: 1.12, meterRate: 1.4 }, /* CYBER-PSICOPATA */
-  'grika': { power: 2.048, hp: 192, speed: 1.16, weight: 1.02, meterRate: 1.36 }, /* GRIKA, A SONHADORA SOMBRIA */
-  'guarda-digital': { power: 2.2, hp: 184, speed: 1.22, weight: 1.08, meterRate: 1.4 }, /* GUARDA DIGITAL */
-  'engenheira-prompt': { power: 0.805, hp: 82, speed: 1.24, weight: 1.04, meterRate: 1.42 }, /* ENGENHEIRA DE PROMPT */
-  'odette': { power: 1.02, hp: 103, speed: 1.22, weight: 1.06, meterRate: 1.42 }, /* ODETTE */
-  'john-vibe': { power: 1.768, hp: 182, speed: 1.1, weight: 1.05, meterRate: 1.2 }, /* JOHN THE VIBE CODER */
-  'nimbo': { power: 1.199, hp: 116, speed: 1.16, weight: 0.96, meterRate: 1.28 }, /* NIMBO */
-  'emilio': { power: 0.926, hp: 82, speed: 1.16, weight: 1, meterRate: 1.34 }, /* EMILIO */
-  'nunes': { power: 1.348, hp: 89, speed: 1.16, weight: 1.04, meterRate: 1.38 }, /* NUNES */
-  'ponteiro': { power: 1.778, hp: 310, speed: 0.98, weight: 1, meterRate: 1.6 }, /* PONTEIRO */
-  'lia': { power: 2.796, hp: 608, speed: 1.22, weight: 0.92, meterRate: 1.28 }, /* LIA */
-  'nexo': { power: 3.154, hp: 752, speed: 1.06, weight: 1.04, meterRate: 1.12 }, /* NEXO */
-  'henrico': { power: 1.103, hp: 104, speed: 1.28, weight: 1.08, meterRate: 1.5 }, /* HENRICO */
-  'jess': { power: 2.536, hp: 342, speed: 1.3, weight: 0.85, meterRate: 1.36 }, /* JESS */
-  'dev-virado': { power: 1.943, hp: 316, speed: 1.55, weight: 0.82, meterRate: 1.15 }, /* DEV VIRADO */
-  'milena': { power: 2.929, hp: 445, speed: 1.08, weight: 1, meterRate: 1.15 }, /* MILENA */
-  'kira': { power: 1.723, hp: 276, speed: 0.95, weight: 1.25, meterRate: 1 }, /* KIRA */
-  'cracker': { power: 1.661, hp: 264, speed: 1.12, weight: 0.95, meterRate: 1.1 }, /* CRACKER */
-  'rafael': { power: 1.894, hp: 306, speed: 0.85, weight: 1.3, meterRate: 0.95 }, /* RAFAEL */
-  'lyra': { power: 2.59, hp: 347, speed: 1.08, weight: 0.9, meterRate: 1.25 }, /* LYRA */
-  'larper': { power: 2.582, hp: 375, speed: 1.16, weight: 0.98, meterRate: 1.2 }, /* LARPER */
-  'jester': { power: 2.835, hp: 394, speed: 1.15, weight: 0.95, meterRate: 1.3 }, /* JESTER */
-  'domador': { power: 2.362, hp: 334, speed: 1.02, weight: 1.12, meterRate: 1.15 }, /* DOMADOR */
-  'miko': { power: 2.721, hp: 384, speed: 1.12, weight: 0.9, meterRate: 1.25 }, /* MIKO */
-  'kuno': { power: 2.296, hp: 317, speed: 1.3, weight: 0.85, meterRate: 1.3 }, /* KUNO */
-  'stella': { power: 2.333, hp: 324, speed: 1.15, weight: 0.88, meterRate: 1.3 }, /* STELLA */
-  'captcha-guard': { power: 2.45, hp: 340, speed: 1.12, weight: 1.06, meterRate: 1.32 }, /* CAPTCHA GUARD (so com login: acima da media de proposito) */
-  'lzinn': { power: 3.325, hp: 452, speed: 1.18, weight: 0.95, meterRate: 1.3 }, /* LZINN (dez/2026): ~59% de vitoria contra todos os normais (1.650 lutas, 5 sementes), alvo do dono 56-60% */
+  'stack': { power: 2.282, hp: 154, speed: 1.24, weight: 1, meterRate: 1.4 }, /* ET 1155 */
+  'gitmaster': { power: 1.538, hp: 140, speed: 1.24, weight: 0.92, meterRate: 1.3 }, /* KAGE COMMIT */
+  'bughunter': { power: 2.307, hp: 154, speed: 1.18, weight: 0.98, meterRate: 1.28 }, /* TRACY (era LYRA TRACE, nome repetido com a LYRA) */
+  'frontend': { power: 2.857, hp: 154, speed: 1.2, weight: 0.96, meterRate: 1.3 }, /* MIRA PIXEL */
+  'backend': { power: 3.484, hp: 167, speed: 0.94, weight: 1.24, meterRate: 1.08 }, /* TITAN 500 */
+  'devops': { power: 2.176, hp: 167, speed: 1.1, weight: 1.12, meterRate: 1.26 }, /* CID PIPE */
+  'qa': { power: 2.855, hp: 154, speed: 1.1, weight: 1.04, meterRate: 1.18 }, /* ADA ASSERT */
+  'scrum': { power: 1.337, hp: 154, speed: 1.24, weight: 0.96, meterRate: 1.38 }, /* KAIRO SPRINT */
+  'fullstack': { power: 3.18, hp: 154, speed: 1.05, weight: 1, meterRate: 1.1 }, /* OMNI STACK */
+  'kotlin': { power: 1.240, hp: 154, speed: 1.32, weight: 0.96, meterRate: 1.34 }, /* YUMI LAMBDA */
+  'hacker': { power: 1.948, hp: 140, speed: 1.26, weight: 0.94, meterRate: 1.3 }, /* ROOT PHANTOM */
+  'java': { power: 1.728, hp: 167, speed: 0.95, weight: 1.16, meterRate: 1.18 }, /* KAEL JVM */
+  'merc': { power: 1.594, hp: 140, speed: 1.32, weight: 0.94, meterRate: 1.42 }, /* CROMO VX */
+  'bhm': { power: 1.769, hp: 154, speed: 1.26, weight: 1.02, meterRate: 1.42 }, /* BHM NOIR */
+  'gemini': { power: 0.949, hp: 154, speed: 1.26, weight: 1.04, meterRate: 1.42 }, /* GEMINI TWINBYTE */
+  'meta': { power: 0.988, hp: 154, speed: 1.26, weight: 1.04, meterRate: 1.42 }, /* META */
+  'mis': { power: 1.473, hp: 154, speed: 1.22, weight: 1, meterRate: 1.4 }, /* MIS, A BRASA MISTRAL */
+  'dev-senior': { power: 1.181, hp: 167, speed: 1.08, weight: 1.12, meterRate: 1.38 }, /* DEV SENIOR, ENGENHEIRO DE NANOS */
+  'urbano': { power: 1.604, hp: 167, speed: 1.1, weight: 1.2, meterRate: 1.36 }, /* URBANO TREMOR */
+  'xeon': { power: 1.215, hp: 154, speed: 1.12, weight: 1.04, meterRate: 1.28 }, /* XEON */
+  'qwen': { power: 0.841, hp: 154, speed: 1.14, weight: 0.98, meterRate: 1.28 }, /* QWEN ASTRA */
+  'thl': { power: 1.616, hp: 167, speed: 1.1, weight: 1.1, meterRate: 1.44 }, /* VIGILANTE */
+  'lobao': { power: 1.249, hp: 167, speed: 1, weight: 1.3, meterRate: 1.2 }, /* LOBÃO */
+  'winx-exe': { power: 2.577, hp: 154, speed: 1.14, weight: 0.98, meterRate: 1.32 }, /* WINX.EXE */
+  'dandara-query': { power: 2.216, hp: 154, speed: 1.2, weight: 1, meterRate: 1.38 }, /* DANDARA QUERY */
+  'nina-vector': { power: 1.537, hp: 154, speed: 1.3, weight: 0.98, meterRate: 1.38 }, /* NINA VECTOR */
+  'dev-veterano': { power: 1.681, hp: 167, speed: 1.14, weight: 1.14, meterRate: 1.4 }, /* DEV VETERANO */
+  'hana': { power: 1.69, hp: 140, speed: 1.18, weight: 0.92, meterRate: 1.15 }, /* HANA */
+  'cyber-psicopata': { power: 1.452, hp: 167, speed: 1.26, weight: 1.12, meterRate: 1.4 }, /* CYBER-PSICOPATA */
+  'grika': { power: 2.048, hp: 154, speed: 1.16, weight: 1.02, meterRate: 1.36 }, /* GRIKA, A SONHADORA SOMBRIA */
+  'guarda-digital': { power: 2.2, hp: 154, speed: 1.22, weight: 1.08, meterRate: 1.4 }, /* GUARDA DIGITAL */
+  'engenheira-prompt': { power: 0.805, hp: 154, speed: 1.24, weight: 1.04, meterRate: 1.42 }, /* ENGENHEIRA DE PROMPT */
+  'odette': { power: 1.02, hp: 154, speed: 1.22, weight: 1.06, meterRate: 1.42 }, /* ODETTE */
+  'john-vibe': { power: 1.768, hp: 154, speed: 1.1, weight: 1.05, meterRate: 1.2 }, /* JOHN THE VIBE CODER */
+  'nimbo': { power: 1.199, hp: 154, speed: 1.16, weight: 0.96, meterRate: 1.28 }, /* NIMBO */
+  'emilio': { power: 0.926, hp: 154, speed: 1.16, weight: 1, meterRate: 1.34 }, /* EMILIO */
+  'nunes': { power: 1.348, hp: 154, speed: 1.16, weight: 1.04, meterRate: 1.38 }, /* NUNES */
+  'ponteiro': { power: 1.778, hp: 154, speed: 0.98, weight: 1, meterRate: 1.6 }, /* PONTEIRO */
+  'lia': { power: 2.796, hp: 140, speed: 1.22, weight: 0.92, meterRate: 1.28 }, /* LIA */
+  'nexo': { power: 3.154, hp: 154, speed: 1.06, weight: 1.04, meterRate: 1.12 }, /* NEXO */
+  'henrico': { power: 1.103, hp: 154, speed: 1.28, weight: 1.08, meterRate: 1.5 }, /* HENRICO */
+  'jess': { power: 2.536, hp: 140, speed: 1.3, weight: 0.85, meterRate: 1.36 }, /* JESS */
+  'dev-virado': { power: 1.943, hp: 140, speed: 1.55, weight: 0.82, meterRate: 1.15 }, /* DEV VIRADO */
+  'milena': { power: 2.929, hp: 154, speed: 1.08, weight: 1, meterRate: 1.15 }, /* MILENA */
+  'kira': { power: 1.723, hp: 167, speed: 0.95, weight: 1.25, meterRate: 1 }, /* KIRA */
+  'cracker': { power: 1.661, hp: 140, speed: 1.12, weight: 0.95, meterRate: 1.1 }, /* CRACKER */
+  'rafael': { power: 1.894, hp: 167, speed: 0.85, weight: 1.3, meterRate: 0.95 }, /* RAFAEL */
+  'lyra': { power: 2.59, hp: 140, speed: 1.08, weight: 0.9, meterRate: 1.25 }, /* LYRA */
+  'larper': { power: 2.582, hp: 154, speed: 1.16, weight: 0.98, meterRate: 1.2 }, /* LARPER */
+  'jester': { power: 2.835, hp: 140, speed: 1.15, weight: 0.95, meterRate: 1.3 }, /* JESTER */
+  'domador': { power: 2.362, hp: 167, speed: 1.02, weight: 1.12, meterRate: 1.15 }, /* DOMADOR */
+  'miko': { power: 2.721, hp: 140, speed: 1.12, weight: 0.9, meterRate: 1.25 }, /* MIKO */
+  'kuno': { power: 2.296, hp: 140, speed: 1.3, weight: 0.85, meterRate: 1.3 }, /* KUNO */
+  'stella': { power: 2.333, hp: 140, speed: 1.15, weight: 0.88, meterRate: 1.3 }, /* STELLA */
+  'captcha-guard': { power: 2.45, hp: 154, speed: 1.12, weight: 1.06, meterRate: 1.32 }, /* CAPTCHA GUARD (so com login: acima da media de proposito) */
+  'lzinn': { power: 3.325, hp: 140, speed: 1.18, weight: 0.95, meterRate: 1.3 }, /* LZINN (dez/2026): ~59% de vitoria contra todos os normais (1.650 lutas, 5 sementes), alvo do dono 56-60% */
 };
 /* secretos (fora do equilibrio dos normais de proposito): valores finais que
    antes ficavam espalhados nos remendos powers-balance-v6..v13 */
@@ -92,17 +94,32 @@ const BALANCE_FINAL_SECRETOS = {
   'iales': { hp: 166, meterRate: 2.7, power: 2.6, speed: 1.36, weight: 1.05 },
   'felipinho': { hp: 161, meterRate: 1.58, power: 1.814, speed: 1.26, weight: 1 },
 };
-/* DANO DOS GOLPES NORMAIS (soco/chute base, antes da forca): so quem foge do
-   padrao do arquivo do lutador. O dano final ainda e multiplicado pela forca. */
-const BALANCE_GOLPES = {
-  'ponteiro': { punch: 8, kick: 12 }, /* dez/2026: era 6/9, o soco/chute mais fraco do elenco */
+/* TIPO DE CORPO (dez/2026, pedido do dono: "balanceia a vida e o dano de soco e
+   chute de todos"). Pelo peso: leve <= 0.95, pesado >= 1.10, o resto medio.
+   - VIDA no jogo (hp da tabela x3): leve 420, medio 462, pesado 500 (o hp de
+     cada lutador na tabela acima ja segue isso: 140 / 154 / 167)
+   - SOCO/CHUTE: dano fixo por corpo, SEPARADO da forca (basicPower = 1);
+     a forca (power) agora vale so pras habilidades */
+const CORPO_DE = (w) => (w <= 0.95 ? 'leve' : w >= 1.10 ? 'pesado' : 'medio');
+const BALANCE_CORPO = {
+  leve: { hp: 140, punch: 11, kick: 17 },
+  medio: { hp: 154, punch: 12, kick: 18 },
+  pesado: { hp: 167, punch: 13, kick: 20 },
 };
+/* excecao por lutador (soco/chute), se um dia precisar: { id: { punch, kick } } */
+const BALANCE_GOLPES = {};
 (() => {
   for (const f of FIGHTERS) {
-    const gp = BALANCE_GOLPES[f.id];
-    if (gp && f.moves) for (const k of Object.keys(gp)) if (f.moves[k]) f.moves[k] = Object.assign({}, f.moves[k], { dmg: gp[k] });
     const s = BALANCE_FINAL[f.id];
-    if (s && f.stats && !f.secret) Object.assign(f.stats, s);
+    if (s && f.stats && !f.secret) {
+      Object.assign(f.stats, s);
+      /* golpes normais pelo tipo de corpo, com forca basica 1 (nao seguem a forca das habilidades) */
+      const c = BALANCE_CORPO[CORPO_DE(s.weight)];
+      const gp = Object.assign({ punch: c.punch, kick: c.kick }, BALANCE_GOLPES[f.id] || {});
+      f.stats.basicPower = 1;
+      /* copia propria: alguns lutadores dividiam o MESMO objeto moves (ex.: Mis) */
+      if (f.moves) { f.moves = Object.assign({}, f.moves); for (const k of ['punch', 'kick']) if (f.moves[k]) f.moves[k] = Object.assign({}, f.moves[k], { dmg: gp[k] }); }
+    }
     const sx = BALANCE_FINAL_SECRETOS[f.id];
     if (sx && f.stats) Object.assign(f.stats, sx);
   }

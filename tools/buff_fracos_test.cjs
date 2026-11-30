@@ -44,7 +44,7 @@ for (const f of files) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, 
   })()`, ctx);
   const R = JSON.parse(r);
   check('ranking cobre o roster todo (' + R.n + ' lutadores) e esta ordenado', R.n >= 50 && R.monotone, R.sampleTop + ' ... ' + R.sampleBottom);
-  check('metade inferior ganha buff (quarto mais fraco = buff forte), metade forte nao ganha', R.buffed >= Math.floor(R.n / 2) && R.buffed <= Math.ceil(R.n / 2) + 1 && R.bottomBuff && R.bottomBuff.hp === 1.25 && R.bottomBuff.power === 1.15 && R.topBuff === null, 'buffed=' + R.buffed + ' bottom=' + JSON.stringify(R.bottomBuff) + ' top=' + R.topBuff);
+  check('buff dos fracos DESLIGADO (dez/2026): ninguem ganha buff, o balanceamento vem do simulador e do tipo de corpo', R.buffed === 0 && R.bottomBuff === null && R.topBuff === null, 'buffed=' + R.buffed);
   check('IALES (forte/secreto) esta no topo do ranking', R.ialesRank >= 0 && R.ialesRank <= 5, 'rank=' + R.ialesRank);
 }
 
@@ -88,7 +88,7 @@ for (const f of files) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, 
     const gS = mk('survival', weakId, 'du');
     const fwS = gS.activeOf(0);
     // fraco com HP base abaixo do cap: buff de HP tem que aparecer de verdade
-    const underDef = rank.map((e) => FIGHTERS.find((d) => d.id === e.id)).find((d) => d && d.id !== 'boneco-treino' && Balance.buffFor(d) && Math.min(HP_LIMIT, Math.round((d.stats.hp || 100) * HEALTH_MULTIPLIER)) < 500);
+    const underDef = rank.map((e) => FIGHTERS.find((d) => d.id === e.id)).find((d) => d && d.id !== 'boneco-treino' && !d.secret && Math.min(HP_LIMIT, Math.round((d.stats.hp || 100) * HEALTH_MULTIPLIER)) < HP_LIMIT);
     const gU = mk('versus', underDef.id, 'du');
     const fu = gU.activeOf(0);
     const underBase = Math.min(HP_LIMIT, Math.round((underDef.stats.hp || 100) * HEALTH_MULTIPLIER));
@@ -135,10 +135,9 @@ for (const f of files) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, 
     return JSON.stringify(out);
   })()`, ctx);
   const R = JSON.parse(r);
-  const expWeakHp = Math.min(500, Math.max(1, Math.round(R.weakHpBase * (R.weakBuff ? R.weakBuff.hp : 1))));
-  check(`fraco (${R.weakId}) ganha buff em TODOS os modos (arcade/versus/survival) e HP segue o cap`, R.weakBuff && R.weakBuffV && R.weakBuffS && R.weakBuff.hp === R.weakBuffV.hp && R.weakHpVersus === expWeakHp && R.weakHpArcade === R.weakHpVersus && R.weakHpSurvival === R.weakHpVersus && R.weakHpVersus <= 500, `hp base=${R.weakHpBase} -> versus=${R.weakHpVersus} arcade=${R.weakHpArcade} surv=${R.weakHpSurvival} buff=` + JSON.stringify(R.weakBuff));
-  check(`buff de HP aparece de verdade abaixo do cap (${R.underId}: ${R.underBase} -> ${R.underHp})`, R.underHp > R.underBase && R.underHp <= 500 && R.underBuff && R.underHp === Math.min(500, Math.round(R.underBase * R.underBuff.hp)), `buff=` + JSON.stringify(R.underBuff));
-  check(`dmgMult reflete o buff de forca em todos os modos (${R.weakDmgVersus} = power ${R.weakBasePower} x ${R.weakBuff ? R.weakBuff.power : 1})`, Math.abs(R.weakDmgVersus - R.weakBasePower * R.weakBuff.power) < 0.011 && R.weakDmgArcade === R.weakDmgVersus && R.weakDmgVersus > R.weakBasePower * 1.1, '');
+    check(`sem buff: o mais fraco do ranking (${R.weakId}) tem a mesma vida e forca em TODOS os modos (arcade/versus/survival)`, !R.weakBuff && !R.weakBuffV && !R.weakBuffS && R.weakHpArcade === R.weakHpBase && R.weakHpVersus === R.weakHpBase && R.weakHpSurvival === R.weakHpBase, JSON.stringify({ a: R.weakHpArcade, v: R.weakHpVersus, s: R.weakHpSurvival, base: R.weakHpBase }));
+  check(`vida abaixo do teto fica como a tabela (${R.underId}: ${R.underBase} -> ${R.underHp})`, R.underHp === R.underBase && !R.underBuff && R.underHp < 500, R.underBase + ' -> ' + R.underHp);
+  check(`sem buff de forca: golpe basico do fraco (${R.weakId}) usa a forca basica (${R.weakDmgVersus})`, R.weakDmgVersus === R.weakDmgArcade && !R.weakBuff, R.weakDmgVersus + ' / ' + R.weakDmgArcade);
   check(`forte (${R.strongId}) nao ganha buff e tambem respeita o cap`, R.strongBuff === null && R.strongHpArcade === R.strongHpBase && R.strongHpBase <= 500, `hp=${R.strongHpArcade} base=${R.strongHpBase}`);
   check(`LIMITE DE HP 500: nenhum dos ${'lutadores'} passa de 500 HP em NENHUM modo (maior stat ${R.biggestId}=${R.biggestHpStat} -> ${R.bigRaw} bruto -> ${R.bigHpInGame} in-game)`, R.allOverCap.length === 0 && R.modeMismatch.length === 0 && R.bigHpInGame <= 500 && R.bigHpInGame === 500, 'over=' + JSON.stringify(R.allOverCap) + ' mismatch=' + JSON.stringify(R.modeMismatch));
   check('partida em modo arcade (IA x IA) completa sem crash', R.match.over && !R.match.err, JSON.stringify(R.match));

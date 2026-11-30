@@ -303,7 +303,11 @@ class Fighter {
   dmgMult(p) {
     /* spam: habilidade com calor perde ate 70%; o golpe basico de quem esta spamando perde metade disso */
     let m = p ? this.spamDmgMult(p) : (1 + this.spamDmgMult()) / 2;
-    m *= (this.def.stats.power || 1) * (this.balanceBuff ? this.balanceBuff.power : 1) * (this.tourneyDmg || 1);
+    /* golpe basico (soco/chute/agarrao, sem poder) usa a FORCA BASICA (basicPower,
+       por tipo de corpo em js/data/balance-final.js); a forca (power) vale pras habilidades */
+    const st = this.def.stats;
+    const pw = !p && st.basicPower != null ? st.basicPower : (st.power || 1);
+    m *= pw * (this.balanceBuff ? this.balanceBuff.power : 1) * (this.tourneyDmg || 1);
     if (this.has('atk')) m *= 1.35;
     if (this.has('rage')) m *= this.status.rageMult || 1.5;
     if (this.has('aura') && this.aura && this.aura.dmgMult) m *= this.aura.dmgMult;
@@ -1323,10 +1327,10 @@ class Fighter {
           const dx0 = (tgt.x - this.x) * this.dir;
           if (dx0 > 0 && dx0 < range) { tgt.x = this.x + this.dir * 84; tgt.vx = 0; }
         }
-        game.addCrack(this.x + this.dir * 62, -112, p.screen ? 2.4 : 1.2, this.dir);
+        game.addCrack(this.x + this.dir * 62, -112, p.screen ? 2.4 : 1.2, this.dir, 0, p.crackTint);
         if (p.screen) {
-          game.addCrack(this.x - this.dir * 230, -150, 1.8, -this.dir);
-          game.addCrack(this.x + this.dir * 280, -80, 1.8, this.dir);
+          game.addCrack(this.x - this.dir * 230, -150, 1.8, -this.dir, 0, p.crackTint);
+          game.addCrack(this.x + this.dir * 280, -80, 1.8, this.dir, 0, p.crackTint);
           game.flashScreen && game.flashScreen('#e8f6ff', 10);
         }
         game.spawnBurst(key, p.row, this.x + this.dir * 70, -110, this.dir, p.screen ? 2.4 : 1.4);
@@ -1692,7 +1696,7 @@ class Fighter {
       if (--q.t <= 0 || this.state === 'ko') {
         this.quakeHold = null;
         if (this.state !== 'ko') {
-          game.addCrack(this.x, this.y - 100, 1.4, q.side);
+          game.addCrack(this.x, this.y - 100, 1.4, q.side, 0, q.p && q.p.crackTint);
           this.takeHit(q.dmg, { attacker: q.by, height: 'unblockable', kx: q.kx, dirSign: q.side, launch: q.launch, stun: 34, ability: true, power: q.p, element: q.el, heavy: true });
           game.shake(12);
         }

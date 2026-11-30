@@ -340,7 +340,7 @@ class Game {
      Vidro partindo: raios serrilhados com GALHOS, aneis de teia ligando os
      raios, esticada pro lado do golpe (dir). Abre do centro pra fora com
      clarao + onda de choque + cacos, e fecha de fora pra dentro no fim. */
-  addCrack(x, y, scale = 1, dir = 1, crackSeed) {
+  addCrack(x, y, scale = 1, dir = 1, crackSeed, tint) {
     if (!this.cracks) this.cracks = [];
     const seed = crackSeed ? crackSeed : Math.floor((this.rnd ? this.rnd() : Math.random()) * 1e6);
     let r = seed;
@@ -376,13 +376,50 @@ class Game {
     const ringPts = rays.map((pts) => pts[Math.max(1, Math.round((pts.length - 1) * (0.34 + rnd() * 0.12)))]);
     const rings = [];
     for (let i = 0; i < ringPts.length; i++) if (rnd() < 0.62) rings.push([ringPts[i], ringPts[(i + 1) % ringPts.length]]);
-    this.cracks.push({ x, y, rays, branches, rings, life: 60, max: 60, scale, dir: sgn });
+    /* tint (opcional): [cor principal, cor do brilho] — ex.: Quebra-ICE do Rafael em vermelho e verde-claro */
+    this.cracks.push({ x, y, rays, branches, rings, life: 60, max: 60, scale, dir: sgn, tint: Array.isArray(tint) && tint.length ? tint : null });
     if (this.cracks.length > 8) this.cracks.shift();
     /* cacos de vidro voando no impacto */
     if (!this.reduced && this.spark) {
       for (let k = 0; k < 3; k++) this.spark(x, y, k % 2 ? '#dff3ff' : '#9fd8ff', { count: 4, speed: 7 * Math.min(1.6, scale), glow: true });
     }
-    if (this.netRole === 'host') this.netFx.push(['k', Math.round(x), Math.round(y), scale, dir, seed]);
+    if (this.netRole === 'host') this.netFx.push(['k', Math.round(x), Math.round(y), scale, dir, seed, Array.isArray(tint) ? tint : 0]);
+  }
+  /* folha da rachadura (atlas do Urbano, linha 0) recolorida numa cor, em cache */
+  crackTintSheet(color) {
+    this._crackTint = this._crackTint || {};
+    if (this._crackTint[color]) return this._crackTint[color];
+    const img = typeof Art !== 'undefined' && Art.images ? Art.images['abil:urbano'] : null;
+    if (!img || typeof document === 'undefined' || !document.createElement) return null;
+    const S = 128;
+    const cv = document.createElement('canvas');
+    cv.width = S * 4; cv.height = S;
+    const x = cv.getContext && cv.getContext('2d');
+    if (!x || !x.drawImage) return null;
+    x.drawImage(img, 0, 0, S * 4, S, 0, 0, S * 4, S);
+    /* multiplica pela cor (o branco vira a cor pura, o sombreado fica) e
+       recorta de volta pela silhueta original */
+    x.globalCompositeOperation = 'multiply';
+    x.fillStyle = color;
+    x.fillRect(0, 0, S * 4, S);
+    x.globalCompositeOperation = 'destination-in';
+    x.drawImage(img, 0, 0, S * 4, S, 0, 0, S * 4, S);
+    this._crackTint[color] = cv;
+    return cv;
+  }
+  drawCrackTinted(ctx, color, fr, x, y, o) {
+    const cv = this.crackTintSheet(color);
+    if (!cv) return false;
+    const dw = 128 * (o.scale || 1);
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    if (o.add) ctx.globalCompositeOperation = 'lighter';
+    ctx.translate(Math.round(x), Math.round(y));
+    if (o.rot) ctx.rotate(o.rot);
+    if (o.dir < 0) ctx.scale(-1, 1);
+    ctx.drawImage(cv, fr * 128, 0, 128, 128, Math.round(-dw / 2), Math.round(-dw / 2), dw, dw);
+    ctx.restore();
+    return true;
   }
   drawCracks(ctx) {
     if (!this.cracks || !this.cracks.length) return;
@@ -422,8 +459,35 @@ class Game {
       ctx.globalAlpha = a * 0.4;
       ctx.fillStyle = '#e8f6ff';
       ctx.beginPath(); ctx.arc(0, 0, 10 * c.scale + 6, 0, Math.PI * 2); ctx.fill();
-      /* 3 passadas: brilho azul largo, sombra escura, traco branco */
-      for (const [w, col, ga] of [[7, 'rgba(120,200,255,0.2)', 1], [3, 'rgba(0,10,25,0.7)', 1], [1.2, '#ffffff', 1]]) {
+      /* ARTE da rachadura (atlas do Urbano, linha 0: ar estilhacando em 4 quadros):
+         abre quadro a quadro, fica estilhacada tremendo e some. Na ult (escala
+         grande) entram mais 2 camadas giradas cobrindo a tela. Os riscos
+         desenhados a mao (abaixo) ficam so de reserva se a arte nao carregou. */
+      const fr = Math.min(3, Math.floor(age / 3));
+      const shk = age < 12 ? (12 - age) * 0.35 : 0;
+      const jx = shk ? Math.sin(age * 2.7) * shk : 0;
+      const jy = shk ? Math.cos(age * 3.1) * shk : 0;
+      const sc = 1.35 * Math.max(0.8, c.scale);
+      let drew = false;
+      /* desenha a camada: na cor do golpe (tint) ou na arte original */
+      const lay = (col, f, x, y, o) => (c.tint ? this.drawCrackTinted(ctx, c.tint[col % c.tint.length], f, x, y, o) : Art.cell(ctx, 'abil:urbano', 0, f, x, y, o));
+      if (typeof Art !== 'undefined' && Art.cell) {
+        ctx.globalAlpha = a;
+        drew = lay(0, fr, jx, jy, { scale: sc, dir: c.dir });
+        if (drew) {
+          /* brilho aditivo por cima (estilhaco "aceso" na abertura) */
+          /* na ult (rachadura grande) o brilho e mais leve pra nao esconder os lutadores */
+          ctx.globalAlpha = a * (c.tint ? (age < 16 ? 0.6 : 0.35) : c.scale >= 1.8 ? (age < 16 ? 0.3 : 0.12) : (age < 16 ? 0.55 : 0.25));
+          lay(1, fr, jx, jy, { scale: sc * 1.08, dir: c.dir, add: true });
+          if (c.scale >= 1.8) {
+            ctx.globalAlpha = a * 0.7;
+            lay(1, Math.max(0, fr - 1), jx + 70 * c.dir * c.scale, jy + 26, { scale: sc * 0.72, dir: c.dir, rot: 0.6 });
+            lay(1, Math.max(0, fr - 1), jx - 64 * c.dir * c.scale, jy - 34, { scale: sc * 0.62, dir: -c.dir, rot: -0.7 });
+          }
+        }
+      }
+      /* 3 passadas: brilho azul largo, sombra escura, traco branco (reserva) */
+      if (!drew) for (const [w, col, ga] of [[7, 'rgba(120,200,255,0.2)', 1], [3, 'rgba(0,10,25,0.7)', 1], [1.2, '#ffffff', 1]]) {
         ctx.globalAlpha = a * ga;
         ctx.lineWidth = w * Math.max(0.85, Math.min(1.3, c.scale));
         ctx.strokeStyle = col;
@@ -1119,7 +1183,7 @@ class Game {
       case 'n': UI.banner(f[1], f[2], f[3]); break;
       case 'c': { const fi = this.activeOf(f[1]); if (fi) UI.cutIn(fi, { name: f[3] }); break; }
       case 'h': UI.hud.combo(f[1], f[2], f[3]); break;
-      case 'k': this.addCrack(f[1], f[2], f[3], f[4], f[5]); break;
+      case 'k': this.addCrack(f[1], f[2], f[3], f[4], f[5], f[6] || null); break;
       default: break;
     }
   }
