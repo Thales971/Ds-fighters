@@ -1086,7 +1086,7 @@ const UI = {
     f.picks[who].push(i);
     AudioSys.select();
     AudioSys.play('whoosh', { vol: 0.5 });
-    AudioSys.sayCharacter(d.name);
+    AudioSys.sayCharacter(d.name, d.id);
     if (f.picks[who].length >= f.need) f.done[who] = true;
     if (f.mode === 'arcade' || f.mode === 'online' || f.mode === 'shadow') {
       if (f.done[0]) return this.afterSelect();

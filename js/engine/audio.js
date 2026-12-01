@@ -7,7 +7,11 @@
      assets/music/rock/ e liste em "tracks". Sem faixas próprias, usa "fallback".
    - Nada toca antes do primeiro gesto do jogador (política dos navegadores).
    ============================================================ */
-const SFX_FILES = ['axe', 'bees_loop', 'block', 'crowd', 'dash', 'dragon', 'explosion', 'fire', 'hazard', 'heavy', 'jump', 'kick', 'ko', 'magic', 'menu_back', 'menu_move', 'menu_ok', 'pickup', 'punch', 'rain_loop', 'shield', 'steal', 'thunder', 'thunder_cast', 'ultimate', 'unlock', 'water', 'whoosh', 'wind_loop', 'metal', 'neon', 'ice', 'poison', 'zap', 'amb_gym', 'amb_workshop', 'amb_metro', 'amb_rain', 'amb_park', 'amb_cafe', 'amb_server', 'amb_market', 'amb_night', 'amb_sesi', 'amb_estacao-valinhos', 'amb_feira-valinhos', 'amb_represa', 'amb_rua-centro-noite', 'amb_quadra-areia', 'amb_arquibancada', 'amb_oficina-senai', 'amb_terminal-onibus', 'amb_cafe-madrugada', 'amb_corredor-datacenter', 'amb_sala-deploy', 'amb_hackerspace', 'amb_telhado-escola', 'amb_ponte-rio', 'amb_parque-lago', 'amb_mercado-municipal', 'amb_estudio-pixel', 'amb_antena-morro', 'amb_biblioteca-noturna', 'amb_pista-skate', 'amb_torneio-praca', 'amb_torneio-floresta', 'amb_torneio-ponte', 'amb_torneio-fabrica', 'amb_torneio-git', 'amb_torneio-fortaleza'];
+const SFX_FILES = ['axe', 'bees_loop', 'block', 'crowd', 'dash', 'dragon', 'explosion', 'fire', 'hazard', 'heavy', 'jump', 'kick', 'ko', 'magic', 'menu_back', 'menu_move', 'menu_ok', 'pickup', 'punch', 'rain_loop', 'shield', 'steal', 'thunder', 'thunder_cast', 'ultimate', 'unlock', 'water', 'whoosh', 'wind_loop', 'metal', 'neon', 'ice', 'poison', 'zap', 'amb_gym', 'amb_workshop', 'amb_metro', 'amb_rain', 'amb_park', 'amb_cafe', 'amb_server', 'amb_market', 'amb_night', 'amb_sesi', 'amb_estacao-valinhos', 'amb_feira-valinhos', 'amb_represa', 'amb_rua-centro-noite', 'amb_quadra-areia', 'amb_arquibancada', 'amb_oficina-senai', 'amb_terminal-onibus', 'amb_cafe-madrugada', 'amb_corredor-datacenter', 'amb_sala-deploy', 'amb_hackerspace', 'amb_telhado-escola', 'amb_ponte-rio', 'amb_parque-lago', 'amb_mercado-municipal', 'amb_estudio-pixel', 'amb_antena-morro', 'amb_biblioteca-noturna', 'amb_pista-skate', 'amb_torneio-praca', 'amb_torneio-floresta', 'amb_torneio-ponte', 'amb_torneio-fabrica', 'amb_torneio-git', 'amb_torneio-fortaleza',
+  /* v2 (tools/build_sfx_v2.py, fontes CC0): golpes com variacao, assobio do golpe no ar, bichos, veneno, lava, sombra e gemidos */
+  'punch_2', 'punch_3', 'kick_2', 'kick_3', 'heavy_2', 'swing', 'swing_2', 'swing_3', 'land', 'toxic', 'lava', 'amb_lava', 'dog_bark', 'dog_bark_2', 'cat_meow', 'cat_meow_2', 'bird_chirp', 'bird_chirp_2', 'bird_chirp_3', 'wings', 'amb_birds', 'evil_laugh', 'shadow_whisper', 'shadow_drone', 'hurt_m1', 'hurt_m2', 'hurt_m3', 'hurt_m4', 'hurt_f1', 'hurt_f2', 'hurt_f3', 'hurt_f4', 'ko_m', 'ko_f'];
+/* nome -> quantas versoes (punch, punch_2, punch_3): cada toque sorteia uma */
+const SFX_VARIANTS = { punch: 3, kick: 3, heavy: 2, swing: 3, dog_bark: 2, cat_meow: 2, bird_chirp: 3 };
 const VOICE_FILES = ['choose', 'combo', 'draw', 'fight', 'final', 'ko', 'perfect', 'powerup', 'round1', 'round2', 'round3', 'stolen', 'storm', 'timeup', 'title', 'ultimate', 'unlocked', 'youlose', 'youwin'];
 
 const AudioSys = {
@@ -143,8 +147,22 @@ const AudioSys = {
     setRate(this.music);
     setRate(this.musicHot);
   },
+  /* sorteia uma das versoes do som (sem repetir a ultima) */
+  variant(name) {
+    const n = SFX_VARIANTS[name];
+    if (!n) return name;
+    const ok = [name];
+    for (let i = 2; i <= n; i++) if (this.buffers[name + '_' + i]) ok.push(name + '_' + i);
+    if (ok.length < 2) return name;
+    const last = this._lastVar && this._lastVar[name];
+    const pool = ok.filter((k) => k !== last);
+    const pick = pool[(Math.random() * pool.length) | 0];
+    (this._lastVar = this._lastVar || {})[name] = pick;
+    return pick;
+  },
   play(name, opts = {}) {
     if (!this.enabled || !this.ctx || !this.unlocked) return false;
+    if (!opts.exact && SFX_VARIANTS[name]) name = this.variant(name);
     const buf = this.buffers[name];
     if (!buf) return false;
     const isVoice = opts.bus === 'voice';
@@ -180,7 +198,12 @@ const AudioSys = {
     }
     return true;
   },
-  sayCharacter(name) {
+  /* Nome do lutador na selecao: gravado pelo narrador (assets/audio/voice/names).
+     Sem o arquivo, cai na voz do navegador. */
+  sayCharacter(name, id) {
+    const book = typeof VOICE_BOOK !== 'undefined' ? VOICE_BOOK : null;
+    const row = id && book && book.names && book.names[id];
+    if (row && row.file && this.ctx) return this.playVoiceFile(row.file);
     const phrase = String(name || '').trim();
     const synth = window.speechSynthesis;
     const Utterance = window.SpeechSynthesisUtterance;
@@ -205,17 +228,73 @@ const AudioSys = {
   },
   voice(name) {
     const key = 'v_' + name;
-    return this.play(key, { bus: 'voice', exact: true, force: true, voiceKey: key });
+    /* luta sombria: o narrador fica mais grave e lento */
+    return this.play(key, { bus: 'voice', exact: true, force: true, voiceKey: key, rate: this.voiceDark ? 0.86 : undefined });
   },
-  /* Fala solta (lutador ou rivalidade). O arquivo pode ser trocado sem mexer no código. */
-  playVoiceFile(url) {
-    if (!url || this.vol('voice') <= 0) return false;
-    this.ensure();
+  voiceDark: false,
+  _voiceBufs: null,
+  _lineTok: 0,
+  _lineSrc: null,
+  /* baixa e decodifica uma fala uma vez so (cache por url) */
+  loadVoice(url) {
+    if (!this.ctx || typeof fetch !== 'function') return Promise.resolve(null);
+    if (!this._voiceBufs) this._voiceBufs = Object.create(null);
+    if (!this._voiceBufs[url]) {
+      this._voiceBufs[url] = fetch(url)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error('http ' + r.status))))
+        .then((b) => new Promise((res, rej) => this.ctx.decodeAudioData(b, res, rej)))
+        .catch(() => { delete this._voiceBufs[url]; return null; });
+    }
+    return this._voiceBufs[url];
+  },
+  /* adianta o download das falas da luta (intro, especial, ultimate, vitoria) */
+  preloadVoices(urls) {
+    if (!this.ctx || !urls) return;
+    urls.filter(Boolean).slice(0, 24).forEach((u) => this.loadVoice(u));
+  },
+  /* corta a fala que estiver tocando (uma fala por vez) */
+  stopLine() {
+    this._lineTok += 1;
+    const l = this._lineSrc;
+    if (l) {
+      this._lineSrc = null;
+      try { l.src.onended = null; l.src.stop(); } catch (e) { /* ja parou */ }
+      if (!l.done) { l.done = true; this._endVoice('line'); }
+    }
     if (this._line) {
       try { this._line.pause(); } catch (e) { /* já parou */ }
       this._line = null;
       this._endVoice('line');
     }
+  },
+  /* Fala solta (lutador, rivalidade, nome). Toca pelo WebAudio (mesmo volume
+     e mixagem do narrador); sem WebAudio, usa um <audio>. */
+  playVoiceFile(url) {
+    if (!url || this.vol('voice') <= 0) return false;
+    this.ensure();
+    this.stopLine();
+    if (!this.ctx || !this.buses.voice || typeof fetch !== 'function') return this._playVoiceElement(url);
+    const tok = this._lineTok;
+    this.loadVoice(url).then((buf) => {
+      if (tok !== this._lineTok) return; /* outra fala entrou antes de baixar */
+      if (!buf) { this._playVoiceElement(url); return; }
+      const src = this.ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(this.buses.voice);
+      const line = { src, done: false };
+      src.onended = () => {
+        if (line.done) return;
+        line.done = true;
+        if (this._lineSrc === line) this._lineSrc = null;
+        this._endVoice('line');
+      };
+      this._lineSrc = line;
+      this._beginVoice('line');
+      try { src.start(); } catch (e) { src.onended(); }
+    });
+    return true;
+  },
+  _playVoiceElement(url) {
     const a = new Audio(url);
     a.volume = this.safeVol(this.vol('voice'));
     this._line = a;
@@ -227,50 +306,11 @@ const AudioSys = {
     };
     a.onended = finish;
     a.onerror = finish;
-    /* ACABAMENTO DE CABINE: roteia a voz pelo WebAudio com boost de graves
-       + reverb curto — vira locutor de arena, nao TTS cru. */
-    try { this._routeVoiceThroughCabinet(a); } catch (e) { /* sem ctx: toca direto */ }
     try {
       const playback = a.play();
       if (playback && typeof playback.catch === 'function') playback.catch(finish);
     } catch (e) { finish(); return false; }
     return true;
-  },
-  /* cadeia: MediaElementSource -> lowshelf (graves) -> convolver (reverb) -> saida */
-  _routeVoiceThroughCabinet(a) {
-    if (!this.ctx || this._voiceCab) { return; } /* uma cadeia so, reaproveitada */
-    const ctx2 = this.ctx;
-    const src = ctx2.createMediaElementSource(a);
-    const shelf = ctx2.createBiquadFilter();
-    shelf.type = 'lowshelf';
-    shelf.frequency.value = 180;
-    shelf.gain.value = 4.5; /* graves de locutor */
-    const comp = ctx2.createDynamicsCompressor();
-    comp.threshold.value = -22;
-    comp.ratio.value = 3.2;
-    comp.attack.value = 0.004;
-    comp.release.value = 0.18;
-    /* reverb curto gerado (impulso de 0.5s, decaimento exponencial) */
-    const len = Math.floor(ctx2.sampleRate * 0.5);
-    const imp = ctx2.createBuffer(2, len, ctx2.sampleRate);
-    for (let ch = 0; ch < 2; ch++) {
-      const d = imp.getChannelData(ch);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
-    }
-    const rev = ctx2.createConvolver();
-    rev.buffer = imp;
-    const wet = ctx2.createGain();
-    wet.gain.value = 0.16; /* sutil: presenca de arena */
-    const dry = ctx2.createGain();
-    dry.gain.value = 1;
-    src.connect(shelf);
-    shelf.connect(comp);
-    comp.connect(dry);
-    comp.connect(rev);
-    rev.connect(wet);
-    dry.connect(ctx2.destination);
-    wet.connect(ctx2.destination);
-    this._voiceCab = true;
   },
   loop(name, on, vol = 0.5) {
     if (!this.ctx) return;
@@ -333,7 +373,7 @@ const AudioSys = {
   punch(vol = 0.85) { this.play('punch', { vol: vol }) || (this.noise(0.08, 0.25 * vol, 0, 800), this.tone(180, 0.08, 'square', 0.12 * vol, 60)); },
   kick(vol = 0.9) { this.play('kick', { vol: vol }) || (this.noise(0.12, 0.3 * vol, 0, 400), this.tone(120, 0.12, 'sawtooth', 0.15 * vol, 40)); },
   /* Assobio do golpe no ar. O impacto de verdade usa impact(). */
-  whiff(kind) { if (kind === 'kick') this.kick(0.34); else this.punch(0.3); },
+  whiff(kind) { this.play('swing', { vol: kind === 'kick' ? 0.5 : 0.42, rate: kind === 'kick' ? 0.85 + Math.random() * 0.1 : undefined }) || (kind === 'kick' ? this.kick(0.34) : this.punch(0.3)); },
   impact(kind, heavy, ult) {
     if (ult) { this.super_(); return; }
     if (heavy) { this.play('heavy', { vol: 0.95 }) || this.hit(true); return; }

@@ -115,6 +115,8 @@ class Game {
     this.applyBossFight();
     this.shadow = null;
     if (this.applyShadowFight) this.applyShadowFight(); /* luta contra si mesmo (shadow-mode.js) */
+    if (typeof AudioSys !== 'undefined') AudioSys.voiceDark = !!this.shadow; /* narrador sombrio */
+    this.preloadLines();
     /* Autoteste de folha: se o navegador carregar uma folha antiga (ex.: 4x8 de
        2080px em cache), avisa na tela em vez de parecer bug do jogo.
        A geometria vem de SpriteGen.expectedHeight() — já corrigida a partir da
@@ -277,6 +279,17 @@ class Game {
     if (this._ambient && this._ambient !== name) AudioSys.loop(this._ambient, false);
     this._ambient = name;
     if (name) AudioSys.loop(name, true, 0.22);
+    /* camadas por cima do fundo: passaros (palco com passaros, de dia e sem chuva),
+       magma borbulhando (palco de lava) e o zumbido/sussurros da luta contra a sombra */
+    const extra = [];
+    const bichos = (this.stage && this.stage.liveFauna && this.stage.liveFauna.animals) || [];
+    const chuva = this.weather && /rain|storm|chuva|tempest|night|noite|fog/.test(String(this.weather.kind || ''));
+    if (!this.shadow && !chuva && name !== 'amb_night' && name !== 'amb_rain' && bichos.some((a) => a.k === 'bird' || a.k === 'pigeon')) extra.push(['amb_birds', 0.3]);
+    if (this.stageDef && this.stageDef.mech === 'lava') extra.push(['amb_lava', 0.34]);
+    if (this.shadow) extra.push(['shadow_drone', 0.32], ['shadow_whisper', 0.16]);
+    (this._ambExtra || []).forEach((k) => { if (!extra.some((e) => e[0] === k)) AudioSys.loop(k, false); });
+    extra.forEach((e) => AudioSys.loop(e[0], true, e[1]));
+    this._ambExtra = extra.map((e) => e[0]);
     AudioSys.setTension(false);
     AudioSys._hitMarks = [];
     AudioSys._ultUntil = 0;
@@ -600,6 +613,27 @@ class Game {
     const list = book && book.rivalries;
     if (!a || !b || !list) return null;
     return list.find((row) => (row.a === a && row.b === b) || (row.a === b && row.b === a)) || null;
+  }
+  /* baixa antes as falas dos lutadores da luta (sem atraso na primeira fala) */
+  preloadLines() {
+    if (!this.audio || !this.audio.preloadVoices || typeof VOICE_BOOK === 'undefined' || !VOICE_BOOK.fighters) return;
+    const urls = [];
+    this.teams.forEach((t) => t.members.forEach((f) => {
+      const row = VOICE_BOOK.fighters[f.def.id];
+      if (row) ['intro', 'special', 'ultimate', 'win'].forEach((k) => { if (row[k]) urls.push(row[k].file); });
+    }));
+    this.audio.preloadVoices(urls);
+  }
+  /* grito do golpe especial: com voz, no maximo um a cada ~6 s por lutador */
+  voicedSpecial(f, text) {
+    const line = this.voiceEntry(f.def.id, 'special');
+    const now = this.time || 0;
+    if (line && line.file && !(f._calloutAt > 0 && now - f._calloutAt < 360)) {
+      f._calloutAt = now;
+      this.say(f, line.text, line.file);
+      return;
+    }
+    if (text) this.say(f, text);
   }
   voicedLine(f, kind) {
     if (!f) return;
@@ -1109,6 +1143,7 @@ class Game {
   }
   stop() {
     this.running = false;
+    if (typeof AudioSys !== 'undefined') AudioSys.voiceDark = false;
     this.canvas.classList.remove('blinded', 'vertigo', 'daltonic');
     document.body.classList.remove('shocked');
     this._blurOn = false; this._vertigoOn = false; this._shockOn = false; this._daltonicOn = false;
