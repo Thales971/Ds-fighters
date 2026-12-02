@@ -2723,121 +2723,701 @@
       "a": "emilio",
       "b": "odette",
       "file": "assets/audio/voice/rivalries/emilio__odette.mp3",
-      "text": "Odette, a prancheta não ganha de quem overclocka o SESI."
+      "text": "Odette, a prancheta não ganha de quem overclocka o SESI.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/emilio__odette__resposta.mp3",
+        "text": "Postura, menino. Overclock sem postura queima."
+      }
     },
     {
       "a": "emilio",
       "b": "ponteiro",
       "file": "assets/audio/voice/rivalries/emilio__ponteiro.mp3",
-      "text": "Ponteiro, o relógio não salva quem chega atrasado."
+      "text": "Ponteiro, o relógio não salva quem chega atrasado.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/emilio__ponteiro__resposta.mp3",
+        "text": "Garoto, eu tenho todo o tempo do mundo."
+      }
     },
     {
       "a": "nunes",
       "b": "ponteiro",
       "file": "assets/audio/voice/rivalries/nunes__ponteiro.mp3",
-      "text": "Ponteiro, a fênix não espera a hora certa."
+      "text": "Ponteiro, a fênix não espera a hora certa.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/nunes__ponteiro__resposta.mp3",
+        "text": "Toda chama tem a hora de apagar, bombeiro."
+      }
     },
     {
       "a": "iales",
       "b": "du",
       "file": "assets/audio/voice/rivalries/iales__du.mp3",
-      "text": "Du, o seu PHP é só mais um poder na minha coleção."
+      "text": "Du, o seu PHP é só mais um poder na minha coleção.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/iales__du__resposta.mp3",
+        "text": "Garoto, PHP roda em meia web. E vai rodar em você."
+      }
     },
     {
       "a": "qwen",
       "b": "gemini",
       "file": "assets/audio/voice/rivalries/qwen__gemini.mp3",
-      "text": "Gemini, dois modelos na arena. Só um responde."
+      "text": "Gemini, dois modelos na arena. Só um responde.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/qwen__gemini__resposta.mp3",
+        "text": "Duas frequências contra uma. Faz as contas."
+      }
     },
     {
       "a": "urbano",
       "b": "xeon",
       "file": "assets/audio/voice/rivalries/urbano__xeon.mp3",
-      "text": "Xeon, o cais não esquece quem largou o convés."
+      "text": "Xeon, o cais não esquece quem largou o convés.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/urbano__xeon__resposta.mp3",
+        "text": "O cais congelou, Urbano. Já superei."
+      }
     },
     {
       "a": "stack",
       "b": "gitmaster",
       "file": "assets/audio/voice/rivalries/stack__gitmaster.mp3",
-      "text": "Git, esse merge não entra sem revisão."
+      "text": "Git, esse merge não entra sem revisão.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/stack__gitmaster__resposta.mp3",
+        "text": "Já está na main. Você nem viu."
+      }
     },
     {
       "a": "frontend",
       "b": "backend",
       "file": "assets/audio/voice/rivalries/frontend__backend.mp3",
-      "text": "Backend, a tela chegou antes da sua API."
+      "text": "Backend, a tela chegou antes da sua API.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/frontend__backend__resposta.mp3",
+        "text": "Sem minha API, sua tela é só um quadro bonito."
+      }
     },
     {
       "a": "hacker",
       "b": "guarda-digital",
       "file": "assets/audio/voice/rivalries/hacker__guarda-digital.mp3",
-      "text": "Guarda, o firewall nem me viu entrar."
+      "text": "Guarda, o firewall nem me viu entrar.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/hacker__guarda-digital__resposta.mp3",
+        "text": "Viu sim. Deixei você entrar pra fechar a porta."
+      }
     },
     {
       "a": "winx-exe",
       "b": "nina-vector",
       "file": "assets/audio/voice/rivalries/winx-exe__nina-vector.mp3",
-      "text": "Nina, fecha as janelas. O processo vai acabar."
+      "text": "Nina, fecha as janelas. O processo vai acabar.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/winx-exe__nina-vector__resposta.mp3",
+        "text": "Kestrel, finalizar processo Winx."
+      }
     },
     {
       "a": "henrico",
       "b": "lia",
       "file": "assets/audio/voice/rivalries/henrico__lia.mp3",
-      "text": "Lia, a quadra tem um dono e o dono sou eu."
+      "text": "Lia, a quadra tem um dono e o dono sou eu.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/henrico__lia__resposta.mp3",
+        "text": "E a entrega tem prazo. O seu acabou."
+      }
     },
     {
       "a": "henrico",
       "b": "nunes",
       "file": "assets/audio/voice/rivalries/henrico__nunes.mp3",
-      "text": "Nunes, dois campeões. Um só cinturão."
+      "text": "Nunes, dois campeões. Um só cinturão.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/henrico__nunes__resposta.mp3",
+        "text": "Cinturão derrete no meu fogo, campeão."
+      }
     },
     {
       "a": "henrico",
       "b": "bhm",
       "file": "assets/audio/voice/rivalries/henrico__bhm.mp3",
-      "text": "BHM, raio não derruba quem treina de madrugada."
+      "text": "BHM, raio não derruba quem treina de madrugada.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/henrico__bhm__resposta.mp3",
+        "text": "Madrugada é quando chove mais raio."
+      }
     },
     {
       "a": "lia",
       "b": "nexo",
       "file": "assets/audio/voice/rivalries/lia__nexo.mp3",
-      "text": "Nexo, entrega na antena ou o shape passa primeiro."
+      "text": "Nexo, entrega na antena ou o shape passa primeiro.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/lia__nexo__resposta.mp3",
+        "text": "Manda a entrega. Meu sinal chega antes."
+      }
     },
     {
       "a": "maximilian",
       "b": "ponteiro",
       "file": "assets/audio/voice/rivalries/maximilian__ponteiro.mp3",
-      "text": "Ponteiro, você PARA o tempo. Eu REBOBINO."
+      "text": "Ponteiro, você PARA o tempo. Eu REBOBINO.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/maximilian__ponteiro__resposta.mp3",
+        "text": "Rebobina quanto quiser. O fim é o mesmo."
+      }
     },
     {
       "a": "maximilian",
       "b": "iales",
       "file": "assets/audio/voice/rivalries/maximilian__iales.mp3",
-      "text": "Iales, roubar poderes é inútil contra quem já viveu tudo."
+      "text": "Iales, roubar poderes é inútil contra quem já viveu tudo.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/maximilian__iales__resposta.mp3",
+        "text": "Então vou roubar a sua experiência também."
+      }
     },
     {
       "a": "du",
       "b": "felipinho",
       "file": "assets/audio/voice/rivalries/du__felipinho.mp3",
-      "text": "Felipinho, PHP contra React: o velho vence de novo."
+      "text": "Felipinho, PHP contra React: o velho vence de novo.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/du__felipinho__resposta.mp3",
+        "text": "Velho demais, tio. Hoje é re-render."
+      }
     },
     {
       "a": "nunes",
       "b": "bhm",
       "file": "assets/audio/voice/rivalries/nunes__bhm.mp3",
-      "text": "BHM, fogo contra raio: a fênix não apaga."
+      "text": "BHM, fogo contra raio: a fênix não apaga.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/nunes__bhm__resposta.mp3",
+        "text": "Fogo não segura trovão."
+      }
     },
     {
       "a": "thl",
       "b": "hacker",
       "file": "assets/audio/voice/rivalries/thl__hacker.mp3",
-      "text": "Phantom, a área foi isolada antes de você entrar."
+      "text": "Phantom, a área foi isolada antes de você entrar.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/thl__hacker__resposta.mp3",
+        "text": "Isolada? Eu já estou dentro."
+      }
     },
     {
       "a": "qa",
       "b": "bughunter",
       "file": "assets/audio/voice/rivalries/qa__bughunter.mp3",
-      "text": "Tracy, você caça. Eu testo. E eu reprovo você."
+      "text": "Tracy, você caça. Eu testo. E eu reprovo você.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/qa__bughunter__resposta.mp3",
+        "text": "Então testa isso: o bug é você."
+      }
+    },
+    {
+      "a": "dev-veterano",
+      "b": "john-vibe",
+      "file": "assets/audio/voice/rivalries/dev-veterano__john-vibe.mp3",
+      "text": "John, ainda tá segurando a pistola errado.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/dev-veterano__john-vibe__resposta.mp3",
+        "text": "Aprendi com o melhor. Agora vou superar."
+      }
+    },
+    {
+      "a": "john-vibe",
+      "b": "lobao",
+      "file": "assets/audio/voice/rivalries/john-vibe__lobao.mp3",
+      "text": "Lobão, hoje o agarrão não vai me pegar.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/john-vibe__lobao__resposta.mp3",
+        "text": "Auuuu! Moleque corajoso. Vem!"
+      }
+    },
+    {
+      "a": "jess",
+      "b": "qa",
+      "file": "assets/audio/voice/rivalries/jess__qa.mp3",
+      "text": "Ada, seu teste tem falso positivo.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/jess__qa__resposta.mp3",
+        "text": "Meu teste nunca erra. O seu bug é que é real."
+      }
+    },
+    {
+      "a": "jess",
+      "b": "bughunter",
+      "file": "assets/audio/voice/rivalries/jess__bughunter.mp3",
+      "text": "Tracy, eu reproduzo o que você só procura.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/jess__bughunter__resposta.mp3",
+        "text": "E eu encontro o que você nem viu."
+      }
+    },
+    {
+      "a": "milena",
+      "b": "winx-exe",
+      "file": "assets/audio/voice/rivalries/milena__winx-exe.mp3",
+      "text": "Winx, sua janela vai travar.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/milena__winx-exe__resposta.mp3",
+        "text": "Minhas janelas não travam. Eu fecho as suas."
+      }
+    },
+    {
+      "a": "cracker",
+      "b": "hacker",
+      "file": "assets/audio/voice/rivalries/cracker__hacker.mp3",
+      "text": "Phantom, dois invasores no mesmo sistema?",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/cracker__hacker__resposta.mp3",
+        "text": "Só cabe um root aqui. Eu."
+      }
+    },
+    {
+      "a": "cracker",
+      "b": "guarda-digital",
+      "file": "assets/audio/voice/rivalries/cracker__guarda-digital.mp3",
+      "text": "Guarda, seu firewall tem buraco.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/cracker__guarda-digital__resposta.mp3",
+        "text": "Tem. E é uma armadilha."
+      }
+    },
+    {
+      "a": "rafael",
+      "b": "merc",
+      "file": "assets/audio/voice/rivalries/rafael__merc.mp3",
+      "text": "Cromo, quanto te pagaram pra perder?",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/rafael__merc__resposta.mp3",
+        "text": "O suficiente pra te derrubar de graça."
+      }
+    },
+    {
+      "a": "rafael",
+      "b": "cyber-psicopata",
+      "file": "assets/audio/voice/rivalries/rafael__cyber-psicopata.mp3",
+      "text": "Ciber, você é chrome demais pra ser gente.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/rafael__cyber-psicopata__resposta.mp3",
+        "text": "Gente era meu ponto fraco. Removido."
+      }
+    },
+    {
+      "a": "merc",
+      "b": "cyber-psicopata",
+      "file": "assets/audio/voice/rivalries/merc__cyber-psicopata.mp3",
+      "text": "Contrato pra desligar você, máquina.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/merc__cyber-psicopata__resposta.mp3",
+        "text": "Contrato recusado. Novo alvo: você."
+      }
+    },
+    {
+      "a": "lyra",
+      "b": "stella",
+      "file": "assets/audio/voice/rivalries/lyra__stella.mp3",
+      "text": "Stella, magia de verdade é JavaScript.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/lyra__stella__resposta.mp3",
+        "text": "E sem CSS o seu feitiço fica feio."
+      }
+    },
+    {
+      "a": "stella",
+      "b": "frontend",
+      "file": "assets/audio/voice/rivalries/stella__frontend.mp3",
+      "text": "Mira, vamos ver quem centraliza melhor.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/stella__frontend__resposta.mp3",
+        "text": "Eu centralizo e ainda faço viralizar."
+      }
+    },
+    {
+      "a": "kuno",
+      "b": "gitmaster",
+      "file": "assets/audio/voice/rivalries/kuno__gitmaster.mp3",
+      "text": "Kage, ninja bom é o que ninguém vê.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/kuno__gitmaster__resposta.mp3",
+        "text": "Exato. Por isso você nem me viu aqui."
+      }
+    },
+    {
+      "a": "miko",
+      "b": "grika",
+      "file": "assets/audio/voice/rivalries/miko__grika.mp3",
+      "text": "Grika, seus pesadelos não passam do torii.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/miko__grika__resposta.mp3",
+        "text": "Todo santuário dorme, sacerdotisa."
+      }
+    },
+    {
+      "a": "miko",
+      "b": "kuno",
+      "file": "assets/audio/voice/rivalries/miko__kuno.mp3",
+      "text": "Kuno, sombra não entra no santuário.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/miko__kuno__resposta.mp3",
+        "text": "Já entrei. Três vezes."
+      }
+    },
+    {
+      "a": "jester",
+      "b": "domador",
+      "file": "assets/audio/voice/rivalries/jester__domador.mp3",
+      "text": "Domador, seu circo precisa de um bobo.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/jester__domador__resposta.mp3",
+        "text": "Meu picadeiro tem um elefante. Cuidado."
+      }
+    },
+    {
+      "a": "domador",
+      "b": "dandara-query",
+      "file": "assets/audio/voice/rivalries/domador__dandara-query.mp3",
+      "text": "Dandara, meu elefante obedece suas consultas?",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/domador__dandara-query__resposta.mp3",
+        "text": "Elefante sem índice é só um elefante lento."
+      }
+    },
+    {
+      "a": "dandara-query",
+      "b": "backend",
+      "file": "assets/audio/voice/rivalries/dandara-query__backend.mp3",
+      "text": "Titan, servidor sem banco não guarda nada.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/dandara-query__backend__resposta.mp3",
+        "text": "Eu guardo a força. Os dados ficam com você."
+      }
+    },
+    {
+      "a": "larper",
+      "b": "hana",
+      "file": "assets/audio/voice/rivalries/larper__hana.mp3",
+      "text": "Hana, seu jardim respira veneno agora.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/larper__hana__resposta.mp3",
+        "text": "Minhas plantas filtram tudo. Até você."
+      }
+    },
+    {
+      "a": "kira",
+      "b": "urbano",
+      "file": "assets/audio/voice/rivalries/kira__urbano.mp3",
+      "text": "Urbano, você racha o ar. Eu racho o chão.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/kira__urbano__resposta.mp3",
+        "text": "Então vamos ver quem treme primeiro."
+      }
+    },
+    {
+      "a": "kira",
+      "b": "lobao",
+      "file": "assets/audio/voice/rivalries/kira__lobao.mp3",
+      "text": "Lobão, vem pro alcance do martelo.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/kira__lobao__resposta.mp3",
+        "text": "O lobo morde martelo, moça."
+      }
+    },
+    {
+      "a": "kernor",
+      "b": "captcha-guard",
+      "file": "assets/audio/voice/rivalries/kernor__captcha-guard.mp3",
+      "text": "Guardião de login. Você também é só um processo.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/kernor__captcha-guard__resposta.mp3",
+        "text": "Processo não autorizado. Verificação falhou."
+      }
+    },
+    {
+      "a": "captcha-guard",
+      "b": "hacker",
+      "file": "assets/audio/voice/rivalries/captcha-guard__hacker.mp3",
+      "text": "Phantom, clique nos semáforos.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/captcha-guard__hacker__resposta.mp3",
+        "text": "Já cliquei. Com um robô que eu fiz."
+      }
+    },
+    {
+      "a": "captcha-guard",
+      "b": "iales",
+      "file": "assets/audio/voice/rivalries/captcha-guard__iales.mp3",
+      "text": "Iales, detectei um enxame de robôs.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/captcha-guard__iales__resposta.mp3",
+        "text": "E eles já resolveram o seu captcha."
+      }
+    },
+    {
+      "a": "lzinn",
+      "b": "meta",
+      "file": "assets/audio/voice/rivalries/lzinn__meta.mp3",
+      "text": "Meta, bora fazer um feat pra comunidade?",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/lzinn__meta__resposta.mp3",
+        "text": "Só se a comunidade votar em mim."
+      }
+    },
+    {
+      "a": "lzinn",
+      "b": "frontend",
+      "file": "assets/audio/voice/rivalries/lzinn__frontend.mp3",
+      "text": "Mira, minha live tem mais view que seu layout.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/lzinn__frontend__resposta.mp3",
+        "text": "Seu chat ainda tá carregando meu CSS."
+      }
+    },
+    {
+      "a": "lzinn",
+      "b": "jester",
+      "file": "assets/audio/voice/rivalries/lzinn__jester.mp3",
+      "text": "Jester, a palhaçada aqui sou eu, na live.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/lzinn__jester__resposta.mp3",
+        "text": "Hahaha! A plateia é minha, influencer."
+      }
+    },
+    {
+      "a": "dev-virado",
+      "b": "devops",
+      "file": "assets/audio/voice/rivalries/dev-virado__devops.mp3",
+      "text": "Cid, deploy de sexta à noite. Bora?",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/dev-virado__devops__resposta.mp3",
+        "text": "Nem pensar. Meu pipeline tem regras."
+      }
+    },
+    {
+      "a": "dev-virado",
+      "b": "dev-senior",
+      "file": "assets/audio/voice/rivalries/dev-virado__dev-senior.mp3",
+      "text": "Senior, na minha máquina funciona!",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/dev-virado__dev-senior__resposta.mp3",
+        "text": "Na produção, garoto, não funciona."
+      }
+    },
+    {
+      "a": "dev-senior",
+      "b": "dev-veterano",
+      "file": "assets/audio/voice/rivalries/dev-senior__dev-veterano.mp3",
+      "text": "Veterano, quem apaga mais incêndio?",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/dev-senior__dev-veterano__resposta.mp3",
+        "text": "Eu. Você ainda está lendo o log."
+      }
+    },
+    {
+      "a": "scrum",
+      "b": "devops",
+      "file": "assets/audio/voice/rivalries/scrum__devops.mp3",
+      "text": "Cid, isso entra na sprint?",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/scrum__devops__resposta.mp3",
+        "text": "Entra no pipeline. A sprint que espere."
+      }
+    },
+    {
+      "a": "fullstack",
+      "b": "backend",
+      "file": "assets/audio/voice/rivalries/fullstack__backend.mp3",
+      "text": "Titan, eu faço o seu trabalho e o do front.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/fullstack__backend__resposta.mp3",
+        "text": "Metade de cada. Eu faço o meu inteiro."
+      }
+    },
+    {
+      "a": "kotlin",
+      "b": "java",
+      "file": "assets/audio/voice/rivalries/kotlin__java.mp3",
+      "text": "Kael, null pointer de novo?",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/kotlin__java__resposta.mp3",
+        "text": "Vinte e cinco anos de JVM, menina. Respeita."
+      }
+    },
+    {
+      "a": "mis",
+      "b": "xeon",
+      "file": "assets/audio/voice/rivalries/mis__xeon.mp3",
+      "text": "Xeon, minha chama é mais quente que a sua.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/mis__xeon__resposta.mp3",
+        "text": "A minha também congela. Escolhe."
+      }
+    },
+    {
+      "a": "mis",
+      "b": "nunes",
+      "file": "assets/audio/voice/rivalries/mis__nunes.mp3",
+      "text": "Nunes, posso estudar o seu fogo?",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/mis__nunes__resposta.mp3",
+        "text": "Estuda de longe. Ele queima."
+      }
+    },
+    {
+      "a": "engenheira-prompt",
+      "b": "qwen",
+      "file": "assets/audio/voice/rivalries/engenheira-prompt__qwen.mp3",
+      "text": "Qwen, eu escrevo o prompt. Você obedece.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/engenheira-prompt__qwen__resposta.mp3",
+        "text": "Já li o seu prompt inteiro. Tem um erro."
+      }
+    },
+    {
+      "a": "engenheira-prompt",
+      "b": "iales",
+      "file": "assets/audio/voice/rivalries/engenheira-prompt__iales.mp3",
+      "text": "Iales, todo enxame começa com uma instrução.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/engenheira-prompt__iales__resposta.mp3",
+        "text": "E a minha instrução é vencer você."
+      }
+    },
+    {
+      "a": "nimbo",
+      "b": "iales",
+      "file": "assets/audio/voice/rivalries/nimbo__iales.mp3",
+      "text": "Iales, foi você que me deu esse Ruído.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/nimbo__iales__resposta.mp3",
+        "text": "E posso pegar de volta quando quiser."
+      }
+    },
+    {
+      "a": "nimbo",
+      "b": "emilio",
+      "file": "assets/audio/voice/rivalries/nimbo__emilio.mp3",
+      "text": "Emilio, seu coração brilha demais.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/nimbo__emilio__resposta.mp3",
+        "text": "E o seu Ruído grita demais."
+      }
+    },
+    {
+      "a": "emilio",
+      "b": "felipinho",
+      "file": "assets/audio/voice/rivalries/emilio__felipinho.mp3",
+      "text": "Felipinho, energia solar contra a sua onda!",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/emilio__felipinho__resposta.mp3",
+        "text": "Doido, água apaga sol fácil."
+      }
+    },
+    {
+      "a": "dolynho",
+      "b": "lobao",
+      "file": "assets/audio/voice/rivalries/dolynho__lobao.mp3",
+      "text": "Lobão, vem ganhar um abraço!",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/dolynho__lobao__resposta.mp3",
+        "text": "Abraço de amiguinho? Não, valeu."
+      }
+    },
+    {
+      "a": "dolynho",
+      "b": "jester",
+      "file": "assets/audio/voice/rivalries/dolynho__jester.mp3",
+      "text": "Jester, vamos brincar de explodir?",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/dolynho__jester__resposta.mp3",
+        "text": "Hahaha! Finalmente alguém divertido!"
+      }
+    },
+    {
+      "a": "odette",
+      "b": "stella",
+      "file": "assets/audio/voice/rivalries/odette__stella.mp3",
+      "text": "Stella, brilho demais é falta de elegância.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/odette__stella__resposta.mp3",
+        "text": "E elegância sem brilho é só cinza."
+      }
+    },
+    {
+      "a": "xeon",
+      "b": "hana",
+      "file": "assets/audio/voice/rivalries/xeon__hana.mp3",
+      "text": "Hana, o seu jardim vai congelar.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/xeon__hana__resposta.mp3",
+        "text": "Sakura floresce até no inverno."
+      }
+    },
+    {
+      "a": "cyber-psicopata",
+      "b": "dev-veterano",
+      "file": "assets/audio/voice/rivalries/cyber-psicopata__dev-veterano.mp3",
+      "text": "Veterano, sua carne cansa. Meu chrome não.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/cyber-psicopata__dev-veterano__resposta.mp3",
+        "text": "Já desliguei máquina maior que você."
+      }
+    },
+    {
+      "a": "thl",
+      "b": "guarda-digital",
+      "file": "assets/audio/voice/rivalries/thl__guarda-digital.mp3",
+      "text": "Guarda, eu cuido do campo. Você cuida da porta.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/thl__guarda-digital__resposta.mp3",
+        "text": "Então ninguém passa. Nem você."
+      }
+    },
+    {
+      "a": "meta",
+      "b": "gemini",
+      "file": "assets/audio/voice/rivalries/meta__gemini.mp3",
+      "text": "Gemini, a comunidade prefere quem conversa.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/meta__gemini__resposta.mp3",
+        "text": "Nós conversamos em duas vozes."
+      }
+    },
+    {
+      "a": "grika",
+      "b": "ponteiro",
+      "file": "assets/audio/voice/rivalries/grika__ponteiro.mp3",
+      "text": "Ponteiro, o sono não tem relógio.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/grika__ponteiro__resposta.mp3",
+        "text": "Todo sono acaba quando o despertador toca."
+      }
+    },
+    {
+      "a": "bhm",
+      "b": "urbano",
+      "file": "assets/audio/voice/rivalries/bhm__urbano.mp3",
+      "text": "Urbano, seu tremor não segura raio.",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/bhm__urbano__resposta.mp3",
+        "text": "O raio cai. O chão racha. Vamos ver."
+      }
+    },
+    {
+      "a": "lia",
+      "b": "lzinn",
+      "file": "assets/audio/voice/rivalries/lia__lzinn.mp3",
+      "text": "Lzinn, para de filmar e sai da frente do shape!",
+      "resposta": {
+        "file": "assets/audio/voice/rivalries/lia__lzinn__resposta.mp3",
+        "text": "Chat, olha a entregadora brava!"
+      }
     }
   ],
   "voz": {

@@ -301,7 +301,7 @@ def main(args):
         so_narrador = False
     book = {'_como_trocar': 'Gerado por tools/build_voices_v2.py a partir de tools/voice_lines.json. Para trocar uma fala, edite o texto la e rode o script (ou substitua o mp3 pelo mesmo nome).',
             'announcer': {}, 'names': {}, 'fighters': {}, 'rivalries': []}
-    todos = not so and not so_sombra and not so_manifesto and not so_tipos
+    todos = not so and not so_sombra and not so_manifesto and not so_tipos and '--rivais' not in args
     for k, row in linhas['announcer'].items():
         dest = VOICE_DIR / f'{k}.mp3'
         if todos or so_narrador or (so_anunc and k in so_anunc):
@@ -323,11 +323,18 @@ def main(args):
                 gera(perfil, fala(row), dest)
                 print('ok', rel(dest), flush=True)
             book['fighters'][fid][kind] = {'file': rel(dest), 'text': row['text']}
+    so_rivais = '--rivais' in args  # gera so os arquivos de rivalidade que ainda nao existem
     for r in linhas['rivalries']:
         dest = VOICE_DIR / 'rivalries' / f"{r['a']}__{r['b']}.mp3"
-        if (todos and not so_narrador) or r['a'] in so:
+        if (todos and not so_narrador) or r['a'] in so or (so_rivais and not dest.exists()):
             gera(CAST[r['a']], fala(r), dest)
-        book['rivalries'].append({'a': r['a'], 'b': r['b'], 'file': rel(dest), 'text': r['text']})
+        item = {'a': r['a'], 'b': r['b'], 'file': rel(dest), 'text': r['text']}
+        if r.get('resposta'):
+            dr = VOICE_DIR / 'rivalries' / f"{r['a']}__{r['b']}__resposta.mp3"
+            if (todos and not so_narrador) or r['b'] in so or (so_rivais and not dr.exists()):
+                gera(CAST[r['b']], fala(r['resposta']), dr)
+            item['resposta'] = {'file': rel(dr), 'text': r['resposta']['text']}
+        book['rivalries'].append(item)
     # timbre de cada lutador pros gemidos de dor (sexo da voz + tom)
     book['voz'] = {fid: {'s': 'f' if p['voz'].startswith('k:pf_') else 'm', 't': p.get('tom', 0)} for fid, p in CAST.items()}
     # a sombra (luta contra si mesmo) fala com a voz do lutador, versao maligna

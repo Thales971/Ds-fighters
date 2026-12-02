@@ -622,6 +622,9 @@ class Game {
       const row = VOICE_BOOK.fighters[f.def.id];
       if (row) ['intro', 'intro2', 'intro3', 'special', 'ultimate', 'win', 'taunt', 'lowhp', 'lose'].forEach((k) => { if (row[k]) urls.push(row[k].file); });
     }));
+    const [a, b] = this.fighters();
+    const rv = a && b && this.rivalry ? this.rivalry(a.def.id, b.def.id) : null;
+    if (rv) { urls.unshift(rv.file); if (rv.resposta) urls.unshift(rv.resposta.file); } /* dialogo de rivais primeiro */
     this.audio.preloadVoices(urls);
   }
   /* grito do golpe especial: com voz, no maximo um a cada ~6 s por lutador */
