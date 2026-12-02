@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DS Fighters" />
   <link rel="icon" type="image/png" href="assets/share/favicon.png?v=1ec932d5" />
-  <link rel="stylesheet" href="css/style.css?v=3e944bc4" />
+  <link rel="stylesheet" href="css/style.css?v=e2c6ce70" />
   <link rel="stylesheet" href="css/account.css?v=51d3dc8d" />
   <link rel="stylesheet" href="css/mobile.css?v=2f9c3920" />
 </head>
@@ -95,6 +95,7 @@
         <button class="nav mm" data-go="online"><span>ONLINE</span><small>Salas com código de convite</small></button>
         <button class="nav mm" data-go="custom"><span>MASCOTES</span><small>Equipe companheiros com bônus</small></button>
         <button class="nav mm" data-go="skins"><span>SKINS</span><small>EM BREVE</small></button>
+        <button class="nav mm" data-go="desafios"><span>DESAFIOS</span><small>3 por dia + combos no treino</small></button>
         <button class="nav mm" data-go="acc"><span>ACESSÓRIOS</span><small>🎅 para todos os lutadores</small></button>
         <button class="nav mm" data-go="ranking"><span>RANKING</span><small>Mais vitórias e torneio mais rápido</small></button>
         <button class="nav mm" data-go="conquistas"><span>CONQUISTAS</span><small>Medalhas e recordes</small></button>
@@ -348,6 +349,18 @@
       </div>
     </section>
 
+    <section class="screen" id="scr-desafios" data-screen="desafios">
+      <div class="select-bg"></div>
+      <div class="panel wide">
+        <h2>DESAFIOS</h2>
+        <p class="sub">Todo dia 3 desafios novos (iguais pra todo mundo). Complete os 3 e ganhe um acessório exclusivo.</p>
+        <div id="desafios-dia" class="des-lista"></div>
+        <div id="desafios-premios" class="des-premios"></div>
+        <p class="sub small" id="desafios-combo"></p>
+        <button class="nav btn" data-back>VOLTAR</button>
+      </div>
+    </section>
+
     <section class="screen" id="scr-controles" data-screen="controles">
       <div class="panel wide tall">
         <h2>CONTROLES</h2>
@@ -511,7 +524,7 @@
     <div class="turn-phone"><b>GIRE O CELULAR</b><p>A luta é na horizontal. A arena fica no meio e os botões nos cantos.</p></div>
   </div>
 
-  <script src="js/asset-hashes.js?v=d8e813d5"></script>
+  <script src="js/asset-hashes.js?v=dedcd879"></script>
   <script src="assets/sprites/layout.js?v=e39c5c77"></script>
   <script>
     /* Blindagem contra layout.js velho em cache: os arquivos de dados
@@ -562,7 +575,8 @@
   <script src="js/data/balance-final.js?v=8c3c0758"></script>
   <script src="js/data/balance.js?v=cd509721"></script>
   <script src="js/data/pets.js?v=e59776b6"></script>
-  <script src="js/data/accessories.js?v=c66a9cca"></script>
+  <script src="js/data/accessories.js?v=079031fa"></script>
+  <script src="js/data/desafios-combo.js?v=39c9a78d"></script>
   <script src="js/data/stages.js?v=807fa8ef"></script>
   <script src="js/data/stages-v21.js?v=5fb95cc7"></script>
   <script src="js/data/events.js?v=e21e7371"></script>
@@ -606,6 +620,7 @@
   <script src="js/data/iniciantes.js?v=a109612c"></script>
   <script src="js/ui/ui.js?v=190ba002"></script>
   <script src="js/ui/controles.js?v=48465584"></script>
+  <script src="js/ui/desafios.js?v=5a99cd2e"></script>
   <script src="js/ui/account.js?v=2ca35397"></script>
   <script src="js/main.js?v=eba25c4e"></script>
   <script src="js/net/tournament.js?v=488b5f3e"></script>
