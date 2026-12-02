@@ -23,7 +23,7 @@ const css = fs.readFileSync('css/style.css', 'utf8');
 const readme = fs.readFileSync('README.md', 'utf8');
 
 // ================= 1. WIRING =================
-check('index.html: script fighters-dolynho.js carregado ANTES do kits-final.js', html.indexOf('js/data/fighters-dolynho.js') > 0 && html.indexOf('js/data/fighters-dolynho.js') < html.indexOf('js/data/kits-final.js'));
+check('index.html: Dolynho (fighters.js) carregado ANTES do kits-final.js', html.indexOf('js/data/fighters.js') > 0 && html.indexOf('js/data/fighters.js') < html.indexOf('js/data/kits-final.js'));
 check('profile.js: SECRET_IDS tem 5 secretos incl. dolynho + branch de resgate proprio', /SECRET_IDS: \[[^\]]*'dolynho'/.test(profSrc) && profSrc.indexOf("c === 'dolly'") >= 0 && profSrc.indexOf("['dolynho']") >= 0);
 check('achievements.js: 28 conquistas, ids unicos, todas com name+desc', /const ACHIEVEMENTS = \[/.test(achSrc));
 {
@@ -46,7 +46,7 @@ check('README atualizado: 53 na grade + 5 secretos', readme.indexOf('53 lutadore
   const mds = fs.readdirSync('.').filter((f) => f.endsWith('.md')).concat(fs.existsSync('docs') ? fs.readdirSync('docs').filter((f) => f.endsWith('.md')).map((f) => 'docs/' + f) : []);
   for (const f of mds) { if (hasWord(fs.readFileSync(f, 'utf8'), 'dolly')) leakers.push(f); }
   if (hasWord(html, 'dolly')) leakers.push('index.html');
-  for (const f of ['js/ui/ui.js', 'js/core/profile.js', 'js/data/pets.js', 'js/data/fighters-pack.js', 'js/data/fighters-dolynho.js']) {
+  for (const f of ['js/ui/ui.js', 'js/core/profile.js', 'js/data/pets.js', 'js/data/roster.js', 'js/data/fighters.js']) {
     const s = fs.readFileSync(f, 'utf8');
     const cl = s.split('\n').filter((l) => l.trim().startsWith('//') || l.trim().startsWith('/*') || l.indexOf('/*') >= 0);
     if (cl.some((l) => hasWord(l, 'dolly'))) leakers.push(f + ' (comentario)');
@@ -64,7 +64,7 @@ check('README atualizado: 53 na grade + 5 secretos', readme.indexOf('53 lutadore
     window: {}, AudioSys: new Proxy({}, { get: () => () => {} }), UI: new Proxy({}, { get: () => () => {} }),
   };
   ctxP.globalThis = ctxP; vm.createContext(ctxP);
-  for (const f of ['js/data/achievements.js', 'js/core/profile.js', 'js/data/pets.js', 'assets/sprites/layout.js', 'js/data/fighters.js', 'js/data/fighters-dolynho.js']) {
+  for (const f of ['js/data/achievements.js', 'js/core/profile.js', 'js/data/pets.js', 'assets/sprites/layout.js', 'js/data/fighters.js']) {
     try { vm.runInContext(fs.readFileSync(f, 'utf8'), ctxP, { filename: f }); } catch (e) { console.log('ERRO', f, e.message.slice(0, 80)); }
   }
   const r = vm.runInContext(`
@@ -108,7 +108,7 @@ const ctx = { console, Math, Date, Image: CanvasImage, createCanvas, loadImage, 
   document: { getElementById: () => null, createElement: () => createCanvas(960, 540), querySelectorAll: () => [], querySelector: () => null, addEventListener() {}, body: { classList: { toggle() {}, add() {}, remove() {} }, dataset: {} } },
   window: { addEventListener() {} }, setTimeout, clearTimeout, requestAnimationFrame: (cb) => setTimeout(cb, 16) };
 ctx.globalThis = ctx; vm.createContext(ctx);
-const files = ['assets/sprites/layout.js', 'js/engine/sprites.js', 'js/data/pets.js', 'js/data/balance.js', 'js/data/fighters.js', 'js/data/fighters-v10.js', 'js/data/fighters-v11.js', 'js/data/fighters-dolynho.js', 'js/data/powers.js', 'js/data/powers-turbo.js', 'js/data/powers-v4.js', 'js/data/powers-v5.js', 'js/data/powers-v6.js', 'js/data/fighters-v12.js', 'js/data/fighters-v13.js', 'js/data/fighters-v14.js', 'js/data/fighters-v15.js', 'js/data/fighters-v16.js', 'js/data/fighters-v17.js', 'js/data/fighters-v18.js', 'js/data/fighters-v19.js', 'js/data/fighters-v20.js', 'js/data/fighters-pack.js', 'js/data/fighters-henrico.js', 'js/data/fighters-jess.js', 'js/data/fighters-dev-virado.js', 'js/data/fighters-milena.js', 'js/data/fighters-kira.js', 'js/data/fighters-cracker.js', 'js/data/fighters-rafael.js', 'js/data/fighters-cyber-v2.js', 'js/data/kits-final.js', 'js/data/roster-portraits.js', 'js/data/stages.js', 'js/data/stages-v21.js', 'js/data/stages-brasil.js', 'js/data/stages-events.js', 'js/data/voice-book.js', 'js/data/achievements.js', 'js/data/accessories.js', 'js/engine/stage.js', 'js/engine/mechanics.js', 'js/engine/fx.js', 'js/engine/projectile.js', 'js/engine/vfx.js', 'js/engine/fighter.js', 'js/engine/weather.js', 'js/engine/game.js', 'js/engine/ai.js'];
+const files = ['assets/sprites/layout.js', 'js/engine/sprites.js', 'js/data/pets.js', 'js/data/balance.js', 'js/data/fighters.js', 'js/data/powers.js', 'js/data/powers-turbo.js', 'js/data/powers-v4.js', 'js/data/powers-v5.js', 'js/data/powers-v6.js', 'js/data/roster.js', 'js/data/kits-final.js', 'js/data/roster-portraits.js', 'js/data/stages.js', 'js/data/stages-v21.js', 'js/data/stages-brasil.js', 'js/data/stages-events.js', 'js/data/voice-book.js', 'js/data/achievements.js', 'js/data/accessories.js', 'js/engine/stage.js', 'js/engine/mechanics.js', 'js/engine/fx.js', 'js/engine/projectile.js', 'js/engine/vfx.js', 'js/engine/fighter.js', 'js/engine/weather.js', 'js/engine/game.js', 'js/engine/ai.js'];
 for (const f of files) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: f }); } catch (e) { console.log('ERRO CARGA', f, e.message.slice(0, 80)); } }
 
 (async () => {
@@ -219,7 +219,7 @@ for (const f of files) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, 
   ctx2.globalThis = ctx2; vm.createContext(ctx2);
   const files2 = ['assets/sprites/layout.js', 'js/engine/sprites.js', 'js/data/achievements.js', 'js/core/profile.js', 'js/data/pets.js', 'js/data/balance.js', 'js/data/fighters.js', 'js/data/powers.js'];
   for (const f of files2) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), ctx2, { filename: f }); } catch (e) { console.log('ERRO2', f, e.message.slice(0, 60)); } }
-  for (const f of fs.readdirSync('js/data').filter((f) => /^fighters.*\.js$/.test(f) || /^powers.*\.js$/.test(f)).sort()) {
+  for (const f of fs.readdirSync('js/data').filter((f) => /^fighters.*\.js$/.test(f) || /^powers.*\.js$/.test(f) || f === 'roster.js').sort()) {
     try { vm.runInContext(fs.readFileSync('js/data/' + f, 'utf8'), ctx2, { filename: 'js/data/' + f }); } catch (e) {}
   }
   try { vm.runInContext(uiSrc, ctx2, { filename: 'js/ui/ui.js' }); } catch (e) { console.log('ERRO2 ui.js', e.message.slice(0, 100)); }

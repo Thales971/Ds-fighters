@@ -73,7 +73,7 @@ console.log(fails === 0 ? 'UNLOCK: TUDO OK' : 'UNLOCK: ' + fails + ' FALHAS');
   }
   if (hasCode(fs.readFileSync('index.html', 'utf8'))) leakers.push('index.html');
   // comentarios de codigo nao podem citar os codigos (linhas // ou /* ... */)
-  for (const f of ['js/ui/ui.js', 'js/data/fighters-pack.js', 'js/core/profile.js', 'js/data/pets.js', 'js/data/fighters-dolynho.js']) {
+  for (const f of ['js/ui/ui.js', 'js/data/roster.js', 'js/core/profile.js', 'js/data/pets.js', 'js/data/fighters.js']) {
     const s = fs.readFileSync(f, 'utf8');
     const commentLines = s.split('\n').filter((l) => l.trim().startsWith('//') || l.trim().startsWith('/*') || l.indexOf('/*') >= 0);
     if (commentLines.some(hasCode)) leakers.push(f + ' (comentario)');

@@ -1,6 +1,6 @@
 # Como entra conteúdo no DS Fighters
 
-Este texto descreve o caminho real do código em `main`, não um fluxo ideal. O jogo é estático: não há build. O `index.html` carrega os scripts em ordem, e cada arquivo novo **emenda** o anterior. A edição que o jogador vê (hoje **V20**) é o maior `fighters-vN.js` dessa lista. As contagens da tela de título saem de `FIGHTERS` e `STAGE_LIST`.
+Este texto descreve o caminho real do código em `main`, não um fluxo ideal. O jogo é estático: não há build. O `index.html` carrega os scripts em ordem, e cada arquivo novo **emenda** o anterior. As contagens da tela de título saem de `FIGHTERS` e `STAGE_LIST`.
 
 ## Ordem de carga
 
@@ -10,12 +10,9 @@ O `<head>` e o fim do `index.html` fazem, nesta ordem:
 2. `assets/stages/sheets.js` e `assets/maps/anim.js` — arenas clássicas animadas.
 3. `js/core/profile.js` — save local e códigos.
 4. Nuvem: Firebase (opcional), Supabase, SDK vendorizado.
-5. Elenco, do mais antigo para o mais novo:
-   - `js/data/fighters.js` (elenco base, inclusive os três secretos)
-   - `fighters-v10.js` … `fighters-v20.js`
-6. Kits, do mais antigo para o mais novo:
-   - `js/data/powers.js`, `powers-turbo.js`, `powers-v4.js` … `powers-v11.js`
-   - alguns lutadores novos (QWEN, Dolynho, THL, Lobão, Winx, Dandara) nasceram dentro de um `powers-v*.js`, não num `fighters-v*.js`
+5. `js/data/fighters.js` — elenco base (com os três secretos) + Gemini, Meta, Mis, Dev Senior e Dolynho. Fica **antes** dos kits porque os `powers-v8/v9` ajustam lutadores já cadastrados.
+6. Kits antigos: `js/data/powers.js`, `powers-turbo.js`, `powers-v4.js` … `powers-v11.js` (alguns lutadores — QWEN, THL, Lobão, Winx, Dandara — nasceram dentro deles).
+7. `js/data/roster.js` — **todos os outros lutadores, um bloco por personagem** (Dev Veterano até o Lzinn). Fica **depois** dos kits antigos porque cada bloco escreve em `POWERS`, `SIGNATURES` e `ELEMENT_FX`. Cada bloco roda isolado num `try/catch`: um erro num lutador não derruba os outros. Até dez/2026 eram 31 arquivos `fighters-*.js` soltos; `tools/roster_equivalencia_test.cjs` provou que a junção carrega os mesmos dados.
 7. Balanceamento, que **sobrescreve** números já definidos: `powers-balance-v6.js` … `powers-balance-v13.js`.
 8. `js/data/pets.js`, `js/data/stages.js`.
 9. Motor (`js/engine/*`), HUD, `js/ui/ui.js`, online, `js/net/tournament.js`.
@@ -125,15 +122,15 @@ Não há um dono por arquivo além dos comentários de versão. A leitura do pr�
 | `powers-v4.js` | Urbano, Xeon, QWEN (hoje normal) e a 2ª ultimate do IALES |
 | `powers-v5.js` / `v6.js` | Dolynho, THL, Lobão |
 | `powers-v7.js` … `v11.js` | Winx, Dandara, e os kits que esses arquivos emendam |
-| `fighters-v10.js` / `v11.js` | Gemini, Meta, Mis, Dev Senior (e a forma nano) |
-| `fighters-v12.js` … `v20.js` | Dev Veterano até o Ponteiro, um pacote por arquivo |
+| `fighters.js` (fim do arquivo) | Gemini, Meta, Mis, Dev Senior (e a forma nano), Dolynho |
+| `roster.js` | Dev Veterano até o Lzinn, um bloco por personagem |
 | `powers-balance-v6.js` … `v13.js` | Números reescritos por cima. O v13 é o último passe |
 | `stages.js` grupos V4–V8 | SESI/SENAI, Japão, dojo, circo, pizzaria, área de trabalho, abismo, vale, pós-codigocalipse |
 | Clima v2 / névoa / ambiência v2 | Flocos, aurora, folhas, brasa, névoa, néon e glitch nos mapas que estavam mudos |
 
 Dívida que isso deixa:
 
-- **Dois jeitos de nascer lutador.** Uns estão em `fighters-vN.js` (ficha + poderes no mesmo arquivo). Outros nasceram em `powers-vN.js` e só existem porque esse arquivo dá `FIGHTERS.push`. A ordem no `index.html` é a documentação.
+- **Dois jeitos de nascer lutador.** A maioria está em `fighters.js` / `roster.js` (ficha + poderes no mesmo bloco). Alguns nasceram em `powers-vN.js` e só existem porque esse arquivo dá `FIGHTERS.push`.
 - **Balanceamento em cascata.** O power “de catálogo” mente. Vários lutadores pensados como normais estão hoje na faixa 1.50 depois do v13, perto dos secretos. O IALES foi a 2.60. Quem for equilibrar de verdade precisa de um único arquivo, não de um oitavo `Object.assign`.
 - **Escala de arte misturada.** O elenco clássico cabe na célula. Várias folhas refinadas ocupam ~198 px e dependem de `poseScale` para não virar gigante ao agachar ou vencer. Gemini, Meta e Dolynho pareciam outro tamanho na grade antiga porque a grade misturava `face-*.png` (rosto) com a folha inteira (corpo). O atlas de bustos acaba com isso na seleção; a luta ainda usa a folha crua + `poseScale`.
 - **Três cache-busters** (`v36-balance13`, `v33-weather`, `stable-loop-mistral-v1`) e um selo público que durante muito tempo dizia “Edição V12”.
@@ -146,8 +143,8 @@ Dívida que isso deixa:
 
 1. Arte do dono recortada para a folha **1280×3900**, RGBA, pé em y=246, 15 poses × 4 quadros. `python3 tools/integrate_fighter.py <id>` faz isso quando a fonte está no formato que o script espera (`arte-fonte/personagens/` no texto do próprio script). Não invente pixel no canvas do jogo.
 2. Confira com `python3 tools/sprite_audit.py <id>`: tamanho, pé, centro, quadros diferentes entre si, `face-<id>.png` 168×168, `portrait-<id>.png`, `abilities/<id>.png`.
-3. Crie `js/data/fighters-v21.js` (o próximo número) no estilo do `fighters-v20.js`: registra a folha em `SPRITE_LAYOUT`, dá `FIGHTERS.push` com nome em português, 5 poderes (2 `simple`, 2 `charge`, 1 `ultimate`) e `secret: false`. Poder normal não passa de um soco “que ganha sozinho”; deixe o topo para Du, Iales e Felipinho.
-4. Inclua o `<script>` **depois** de `fighters-v20.js` e **antes** dos `powers-balance-*` (sem `?v=`: o `node tools/stamp.cjs` carimba).
+3. Acrescente um bloco no **fim** do `js/data/roster.js`, no mesmo formato dos outros (cabeçalho `(antigo js/data/...)` ou `(novo: <id>)`, corpo dentro de `try { ... } catch`): registra a folha em `SPRITE_LAYOUT`, dá `FIGHTERS.push` com nome em português, 5 poderes (2 `simple`, 2 `charge`, 1 `ultimate`) e `secret: false`. Os números finais vão no `kits-final.js` e no `balance-final.js`.
+4. Não precisa mexer no `index.html`: o `roster.js` já é carregado no lugar certo.
 5. Se o passe de balance precisar mexer nele, faça no **último** `powers-balance-v*.js` ou num arquivo novo carregado por último — e apague o número velho em vez de empilhar o sexto override.
 6. O online aceita o id sozinho (validação por formato em `validFighterId`); só mantenha `js/net/room-core.js` e `online-server/room-core.js` idênticos (copie o arquivo) — `FIGHTER_IDS` virou lista legada de compatibilidade.
 7. Rode `python3 tools/build_roster_portraits.py` para o busto entrar na grade. Se a cabeça ficar fora, ajuste `OVERRIDES` e rode de novo.

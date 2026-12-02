@@ -385,13 +385,18 @@ class StageRenderer {
     const qMul = q === 'low' ? 0.55 : q === 'high' ? 1.7 : 1;
     const count = kinds.length ? Math.round((d.floraCount || 22) * qMul) : 0;
     const span = this.W || 960;
-    /* moitas: centros espalhados, 2-5 plantas por moita */
+    /* moitas: centros espalhados, 2-5 plantas por moita.
+       As primeiras plantas garantem UMA de cada especie do bioma (antes, ~5% dos
+       palcos de primavera saiam sem nenhuma flor vermelha). O sorteio continua
+       sendo feito (mesma quantidade de Math.random) pra nao mudar o resto. */
+    const garantidas = [...new Set(kinds)];
     let i = 0;
     while (i < count) {
       const cx = 20 + Math.random() * (span - 40);
       const n = 2 + ((Math.random() * 4) | 0);
       for (let j = 0; j < n && i < count; j++, i++) {
-        const k = kinds[(Math.random() * kinds.length) | 0] || 'grass';
+        const sorteio = (Math.random() * kinds.length) | 0;
+        const k = (i < garantidas.length ? garantidas[i] : kinds[sorteio]) || 'grass';
         const z = Math.random(); /* 0 = la atras, 1 = na frente */
         const x = Math.max(4, Math.min(span - 4, cx + (Math.random() - 0.5) * 70));
         this.flora.push({

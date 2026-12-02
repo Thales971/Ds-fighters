@@ -71,7 +71,7 @@ vm.createContext(ctx);
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const files = [...html.matchAll(/<script src="([^"?]+)/g)].map((m) => m[1])
   .filter((f) => /^(assets\/sprites|js\/data|js\/engine)\//.test(f)).filter((f) => !/engine\/(audio|input)\.js$/.test(f));
-check('index.html carrega fighters-kuno.js antes do balance-final/kits-final', files.includes('js/data/fighters-kuno.js') && files.indexOf('js/data/fighters-kuno.js') < files.indexOf('js/data/balance-final.js') && files.indexOf('js/data/fighters-kuno.js') < files.indexOf('js/data/kits-final.js'));
+check('index.html carrega fighters-kuno.js antes do balance-final/kits-final', files.includes('js/data/roster.js') && files.indexOf('js/data/roster.js') < files.indexOf('js/data/balance-final.js') && files.indexOf('js/data/roster.js') < files.indexOf('js/data/kits-final.js'));
 for (const f of files) {
   try { vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f }); } catch (e) { check('carga ' + f, false, e.message.slice(0, 80)); }
 }
