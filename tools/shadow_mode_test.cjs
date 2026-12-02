@@ -120,8 +120,9 @@ const tickN = (g, k) => { for (let t = 0; t < k && g.running; t++) g.tick(); };
   check('fragmento nasce no alto e cai devagar', fr && fr.y < -300 && fr.vy > 0.5 && fr.vy < 1.3, fr && fr.y.toFixed(0) + ' vy ' + fr.vy.toFixed(2));
   /* pegar: o jogador encosta */
   const me = g.activeOf(0), sh = g.activeOf(1);
-  me.x = fr.x; me.y = 0; fr.y = -120;
-  g.tick();
+  /* encosta o fragmento no jogador e avanca ate pegar: se a sombra estiver acertando
+     o jogador nesse quadro, o congelamento do golpe (hitstop) pula a atualizacao do mundo */
+  for (let k = 0; k < 30 && !fr.done; k++) { fr.x = me.x; me.y = 0; fr.y = -120; g.tick(); }
   check('pegar fragmento tira 55 de memoria', sh.hp === 1000 - SH.FRAG_DMG && S.mem === sh.hp && S.collected === 1, sh.hp);
   check('fragmento pego some', !S.frags.includes(fr));
 }

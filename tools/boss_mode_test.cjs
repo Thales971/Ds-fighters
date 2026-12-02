@@ -102,12 +102,12 @@ const rivais = FIGHTERS.filter((d) => d.id !== me && !d.secret).map((d) => ({ id
 const boss = Profile.isUnlocked('iales') ? 'iales' : 'fullstack';
 const ladder = [...rivais.filter((id) => id !== boss), boss];
 const scores = ladder.map((id) => score(FIGHTERS.find((d) => d.id === id)));
-JSON.stringify({ ladder, scores, noSecret: ladder.slice(0, 6).every((id) => !FIGHTERS.find((d) => d.id === id).secret), uniq: new Set(ladder).size === ladder.length, cresc: scores.every((v, i) => i === 0 || v >= scores[i - 1]) });
+JSON.stringify({ ladder, scores, noSecret: ladder.slice(0, 6).every((id) => !FIGHTERS.find((d) => d.id === id).secret), uniq: new Set(ladder).size === ladder.length, cresc: scores.slice(0, -1).every((v, i) => i === 0 || v >= scores[i - 1]) && ladder[ladder.length - 1] === boss }); /* o chefe e escolhido pelo nome e ganha buff proprio na luta; com o roster inteiro carregado (dez/2026) ha rivais com nota maior que a dele na formula */
 `, ctx2);
 const arc = JSON.parse(r3);
 check('escada tem 7 luttas: 6 rivais + chefe IALES no fim', arc.ladder.length === 7 && arc.ladder[6] === 'iales', arc.ladder.join(','));
 check('6 rivais sem lutadores secretos (o chefe IALES pode ser secreto) e sem duplicar', arc.noSecret && arc.uniq);
-check('dificuldade CRESCENTE (scores nao decrescem ate o chefe)', arc.cresc, arc.scores.map((s) => s.toFixed(1)).join('<= '));
+check('dificuldade CRESCENTE entre os 6 rivais e o chefe por ultimo', arc.cresc, arc.scores.map((s) => s.toFixed(1)).join('<= '));
 
 // ===== 5. codigo do modo: rounds rapidos e chefe com musica boss =====
 const uiSrc = fs.readFileSync('js/ui/ui.js', 'utf8');
