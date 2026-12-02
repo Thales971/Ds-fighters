@@ -29,6 +29,12 @@ const server = http.createServer((q, r) => {
   fs.createReadStream(f).pipe(r);
 });
 const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+/* causa da falha intermitente (dez/2026): o Chromium adiava a ativacao quando o worker
+   antigo estava ocupado na hora da instalacao e nao tentava de novo; a pagina agora
+   insiste (postMessage SKIP_WAITING a cada 2,5 s enquanto houver versao esperando) */
+check('sw.js aceita SKIP_WAITING por mensagem e main.js insiste enquanto ha versao esperando',
+  /addEventListener\('message'[\s\S]{0,120}SKIP_WAITING[\s\S]{0,40}skipWaiting\(\)/.test(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'))
+  && /reg\.waiting\) reg\.waiting\.postMessage\(\{ type: 'SKIP_WAITING' \}\)/.test(fs.readFileSync(path.join(ROOT, 'js/main.js'), 'utf8')));
 
 (async () => {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -55,11 +61,30 @@ const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
     await p.evaluate(() => { UI.screen = 'fight'; });
     build = 'bbbbbbbb';
     await p.evaluate(() => { window.__swTrocou = false; navigator.serviceWorker.addEventListener('controllerchange', () => { window.__swTrocou = true; }); });
-    await p.evaluate(async () => { const reg = await navigator.serviceWorker.getRegistration(); await reg.update(); });
+    /* DIAGNOSTICO (o teste ja falhou sem reproduzir depois): linha do tempo dos estados
+       de cada worker e pedidos ainda abertos no contexto -- se falhar de novo, mostra o porque */
+    const abertos = new Map();
+    ctx.on('request', (rq) => abertos.set(rq, Date.now()));
+    ctx.on('requestfinished', (rq) => abertos.delete(rq));
+    ctx.on('requestfailed', (rq) => abertos.delete(rq));
+    await p.evaluate(async () => {
+      window.__swLog = []; const t0 = performance.now();
+      const reg = await navigator.serviceWorker.getRegistration();
+      const vigia = (w, nome) => { if (!w || w.__vigiado) return; w.__vigiado = true; window.__swLog.push(Math.round(performance.now() - t0) + 'ms ' + nome + ':' + w.state); w.addEventListener('statechange', () => window.__swLog.push(Math.round(performance.now() - t0) + 'ms ' + nome + '->' + w.state)); };
+      vigia(reg.active, 'ativo');
+      reg.addEventListener('updatefound', () => vigia(reg.installing, 'novo'));
+      await reg.update();
+      vigia(reg.installing || reg.waiting, 'novo');
+    });
     /* espera a versao nova ASSUMIR a pagina (antes: 3,5 s fixos; com instalacao
        lenta a checagem de baixo passava sem testar nada e o resto falhava) */
     const trocou = await p.waitForFunction(() => window.__swTrocou === true, null, { timeout: 30000 }).then(() => true).catch(() => false);
     check('versao nova instalada e assumiu a pagina durante a luta', trocou);
+    if (!trocou) {
+      console.log('   DIAG estados: ' + JSON.stringify(await p.evaluate(() => window.__swLog)));
+      console.log('   DIAG pedidos abertos: ' + JSON.stringify([...abertos].map(([rq, t]) => rq.url().replace(url, '/') + ' ha ' + Math.round((Date.now() - t) / 1000) + 's').slice(0, 10)));
+      console.log('   DIAG luta: ' + JSON.stringify(await p.evaluate(() => ({ tela: UI.screen, estado: DSGame.roundState, rodando: DSGame.running }))));
+    }
     await sleep(2500); /* tempo de sobra pro jogo (errado) recarregar no meio da luta */
     const duranteLuta = await p.evaluate(() => window.__marca);
     check('versao nova saiu durante a luta: a pagina NAO recarrega no meio', duranteLuta === 'pagina-velha', String(duranteLuta));
