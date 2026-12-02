@@ -12,7 +12,9 @@ const SFX_FILES = ['axe', 'bees_loop', 'block', 'crowd', 'dash', 'dragon', 'expl
   'punch_2', 'punch_3', 'kick_2', 'kick_3', 'heavy_2', 'swing', 'swing_2', 'swing_3', 'land', 'toxic', 'lava', 'amb_lava', 'dog_bark', 'dog_bark_2', 'cat_meow', 'cat_meow_2', 'bird_chirp', 'bird_chirp_2', 'bird_chirp_3', 'wings', 'amb_birds', 'evil_laugh', 'shadow_whisper', 'shadow_drone', 'hurt_m1', 'hurt_m2', 'hurt_m3', 'hurt_m4', 'hurt_f1', 'hurt_f2', 'hurt_f3', 'hurt_f4', 'ko_m', 'ko_f'];
 /* nome -> quantas versoes (punch, punch_2, punch_3): cada toque sorteia uma */
 const SFX_VARIANTS = { punch: 3, kick: 3, heavy: 2, swing: 3, dog_bark: 2, cat_meow: 2, bird_chirp: 3 };
-const VOICE_FILES = ['choose', 'combo', 'draw', 'fight', 'final', 'ko', 'perfect', 'powerup', 'round1', 'round2', 'round3', 'stolen', 'storm', 'timeup', 'title', 'ultimate', 'unlocked', 'youlose', 'youwin'];
+const VOICE_FILES = ['choose', 'combo', 'draw', 'fight', 'final', 'ko', 'perfect', 'powerup', 'round1', 'round2', 'round3', 'stolen', 'storm', 'timeup', 'title', 'ultimate', 'unlocked', 'youlose', 'youwin',
+  /* narrador que reage (js/engine/narrador.js) */
+  'primeiro_sangue', 'virada', 'por_um_fio', 'combo5', 'combo8', 'combo10', 'combo15', 'tonto'];
 
 const AudioSys = {
   ctx: null,

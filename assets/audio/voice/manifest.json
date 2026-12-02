@@ -76,6 +76,38 @@
     "unlocked": {
       "file": "assets/audio/voice/unlocked.mp3",
       "text": "Desbloqueado."
+    },
+    "primeiro_sangue": {
+      "file": "assets/audio/voice/primeiro_sangue.mp3",
+      "text": "Primeiro sangue!"
+    },
+    "virada": {
+      "file": "assets/audio/voice/virada.mp3",
+      "text": "Que virada!"
+    },
+    "por_um_fio": {
+      "file": "assets/audio/voice/por_um_fio.mp3",
+      "text": "Está por um fio!"
+    },
+    "combo5": {
+      "file": "assets/audio/voice/combo5.mp3",
+      "text": "5 golpes!"
+    },
+    "combo8": {
+      "file": "assets/audio/voice/combo8.mp3",
+      "text": "8 golpes seguidos!"
+    },
+    "combo10": {
+      "file": "assets/audio/voice/combo10.mp3",
+      "text": "10 golpes! Que combo!"
+    },
+    "combo15": {
+      "file": "assets/audio/voice/combo15.mp3",
+      "text": "15 golpes! Imparável!"
+    },
+    "tonto": {
+      "file": "assets/audio/voice/tonto.mp3",
+      "text": "Ficou tonto!"
     }
   },
   "names": {

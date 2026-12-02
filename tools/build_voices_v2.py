@@ -293,6 +293,9 @@ def main(args):
     so_narrador = '--so-narrador' in args
     so_sombra = '--so-sombra' in args
     so_manifesto = '--so-manifesto' in args
+    so_anunc = next((a.split('=', 1)[1].split(',') for a in args if a.startswith('--anunc=')), None)
+    if so_anunc:
+        so_manifesto = True  # gera so essas chaves do narrador e regrava o manifesto
     if so_manifesto:
         so_narrador = False
     book = {'_como_trocar': 'Gerado por tools/build_voices_v2.py a partir de tools/voice_lines.json. Para trocar uma fala, edite o texto la e rode o script (ou substitua o mp3 pelo mesmo nome).',
@@ -300,7 +303,7 @@ def main(args):
     todos = not so and not so_sombra and not so_manifesto
     for k, row in linhas['announcer'].items():
         dest = VOICE_DIR / f'{k}.mp3'
-        if todos or so_narrador:
+        if todos or so_narrador or (so_anunc and k in so_anunc):
             gera(NARRADOR, fala(row), dest, -15.0)
         book['announcer'][k] = {'file': rel(dest), 'text': row['text']}
     for fid, row in linhas['names'].items():
