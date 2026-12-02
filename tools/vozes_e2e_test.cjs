@@ -67,7 +67,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.waitForFunction(() => DSGame.running && DSGame.roundState === 'fight', null, { timeout: 15000 });
     await sleep(600);
     const pre = await p.evaluate(() => Object.keys(AudioSys._voiceBufs || {}).filter((u) => /fighters\/(larper|kira)-/.test(u)).length);
-    check('falas dos dois lutadores pre-carregadas (8 arquivos)', pre === 8, pre + ' arquivos');
+    check('falas dos dois lutadores pre-carregadas (9 tipos x 2 = 18 arquivos)', pre === 18, pre + ' arquivos');
     const intro = await p.evaluate(() => window.__falas.filter((u) => /fighters\/(larper|kira)-intro|rivalries\//.test(u)));
     check('entrada falada com o arquivo do lutador', intro.length >= 1, intro.join(', '));
     const golpes = await p.evaluate(() => {
@@ -88,7 +88,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     check('socos seguidos variam entre versoes', socos.size >= 2, [...socos].join(','));
     check('golpe forte: impacto pesado + gemido feminino (Kira)', golpes.toca.some((x) => /^heavy/.test(x)) && golpes.toca.some((x) => /^hurt_f\d$/.test(x)), golpes.toca.join(','));
     check('veneno novo borbulha (toxic)', golpes.toca.includes('toxic'), golpes.toca.join(','));
-    const esp = await p.evaluate(() => { const g = DSGame, a = g.activeOf(0); window.__falas = []; a._calloutAt = 0; g.voicedSpecial(a, 'BOLA TÓXICA!'); g.voicedSpecial(a, 'BOLA TÓXICA!'); return window.__falas.slice(); });
+    const esp = await p.evaluate(() => { const g = DSGame, a = g.activeOf(0); AudioSys.stopLine(); window.__falas = []; a._calloutAt = 0; g.voicedSpecial(a, 'BOLA TÓXICA!'); g.voicedSpecial(a, 'BOLA TÓXICA!'); return window.__falas.slice(); });
     check('grito do especial com voz, e nao repete em seguida', esp.length === 1 && /larper-special\.mp3$/.test(esp[0]), esp.join(', '));
     await p.evaluate(() => { DSGame.stop(); UI.toMenu(); });
 

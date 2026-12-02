@@ -620,7 +620,7 @@ class Game {
     const urls = [];
     this.teams.forEach((t) => t.members.forEach((f) => {
       const row = VOICE_BOOK.fighters[f.def.id];
-      if (row) ['intro', 'special', 'ultimate', 'win'].forEach((k) => { if (row[k]) urls.push(row[k].file); });
+      if (row) ['intro', 'intro2', 'intro3', 'special', 'ultimate', 'win', 'taunt', 'lowhp', 'lose'].forEach((k) => { if (row[k]) urls.push(row[k].file); });
     }));
     this.audio.preloadVoices(urls);
   }

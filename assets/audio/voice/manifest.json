@@ -377,6 +377,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/du-special.mp3",
         "text": "MACHADO $_POST!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/du-intro2.mp3",
+        "text": "Sente o calor do magma, garoto?"
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/du-intro3.mp3",
+        "text": "Meu machado não aceita pull request."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/du-taunt.mp3",
+        "text": "Levanta. Ainda não compilou tudo."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/du-lowhp.mp3",
+        "text": "Isso não é um erro. É um aviso."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/du-lose.mp3",
+        "text": "Impossível... meu código era impecável..."
       }
     },
     "iales": {
@@ -395,6 +415,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/iales-special.mp3",
         "text": "PROMPT ENVIADO!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/iales-intro2.mp3",
+        "text": "Mais um poder pra minha coleção."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/iales-intro3.mp3",
+        "text": "Seus golpes já estão no meu dataset."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/iales-taunt.mp3",
+        "text": "Previsível. Como eu calculei."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/iales-lowhp.mp3",
+        "text": "Recalculando... rota de vitória."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/iales-lose.mp3",
+        "text": "Erro... no modelo..."
       }
     },
     "felipinho": {
@@ -413,6 +453,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/felipinho-special.mp3",
         "text": "ONDA RE-RENDER!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/felipinho-intro2.mp3",
+        "text": "Bora, doido, que a onda tá chegando!"
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/felipinho-intro3.mp3",
+        "text": "Vou te desmontar igual componente."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/felipinho-taunt.mp3",
+        "text": "Re-render feito, mano!"
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/felipinho-lowhp.mp3",
+        "text": "Tô me afogando aqui, doido!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/felipinho-lose.mp3",
+        "text": "Caí no loop infinito..."
       }
     },
     "stack": {
@@ -431,6 +491,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/stack-special.mp3",
         "text": "CHIP 1155!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/stack-intro2.mp3",
+        "text": "Mais uma lata pra consertar."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/stack-intro3.mp3",
+        "text": "Cheguei acelerando, liga o motor."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/stack-taunt.mp3",
+        "text": "Tá precisando de manutenção, hein?"
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/stack-lowhp.mp3",
+        "text": "Essa lata tá esquentando demais."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/stack-lose.mp3",
+        "text": "Queimou a placa..."
       }
     },
     "gitmaster": {
@@ -449,6 +529,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/gitmaster-special.mp3",
         "text": "GIT DASH!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/gitmaster-intro2.mp3",
+        "text": "Meu commit é silencioso."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/gitmaster-intro3.mp3",
+        "text": "Já fiz o checkout da sua derrota."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/gitmaster-taunt.mp3",
+        "text": "Rastro nenhum. Como sempre."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/gitmaster-lowhp.mp3",
+        "text": "Preciso de um rollback..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/gitmaster-lose.mp3",
+        "text": "Conflito de merge... perdi."
       }
     },
     "bughunter": {
@@ -467,6 +567,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/bughunter-special.mp3",
         "text": "BUG REPORT!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/bughunter-intro2.mp3",
+        "text": "A lupa já está quente."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/bughunter-intro3.mp3",
+        "text": "Todo bug deixa rastro."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/bughunter-taunt.mp3",
+        "text": "Mais um bug encontrado."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/bughunter-lowhp.mp3",
+        "text": "Esse bug é resistente..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/bughunter-lose.mp3",
+        "text": "O bug... escapou..."
       }
     },
     "frontend": {
@@ -485,6 +605,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/frontend-special.mp3",
         "text": "GRADIENTE ANIMADO!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/frontend-intro2.mp3",
+        "text": "Deixa eu ajustar seu layout."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/frontend-intro3.mp3",
+        "text": "Gradiente pronto, câmera ligada!"
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/frontend-taunt.mp3",
+        "text": "Ficou lindo, né? Arrasei!"
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/frontend-lowhp.mp3",
+        "text": "Meu CSS tá quebrando!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/frontend-lose.mp3",
+        "text": "Nem o gradiente salvou..."
       }
     },
     "backend": {
@@ -503,6 +643,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/backend-special.mp3",
         "text": "500 INTERNAL SERVER ERROR!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/backend-intro2.mp3",
+        "text": "O servidor está online."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/backend-intro3.mp3",
+        "text": "Requisição recebida. Resposta: soco."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/backend-taunt.mp3",
+        "text": "Carga aguentada. Próximo."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/backend-lowhp.mp3",
+        "text": "Servidor sobrecarregado..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/backend-lose.mp3",
+        "text": "Erro quinhentos... fui eu..."
       }
     },
     "devops": {
@@ -521,6 +681,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/devops-special.mp3",
         "text": "PIPELINE DE SOCOS!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/devops-intro2.mp3",
+        "text": "Pipeline pronto pro deploy."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/devops-intro3.mp3",
+        "text": "Automatizei até a sua derrota."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/devops-taunt.mp3",
+        "text": "Mais um deploy sem erro."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/devops-lowhp.mp3",
+        "text": "O pipeline tá vermelho!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/devops-lose.mp3",
+        "text": "Build quebrado. Rollback..."
       }
     },
     "qa": {
@@ -539,6 +719,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/qa-special.mp3",
         "text": "TESTE FALHOU!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/qa-intro2.mp3",
+        "text": "Caso de teste número um: você."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/qa-intro3.mp3",
+        "text": "Nenhum bug passa por mim."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/qa-taunt.mp3",
+        "text": "Teste reprovado. O seu."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/qa-lowhp.mp3",
+        "text": "Teste instável aqui..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/qa-lose.mp3",
+        "text": "Reprovado... no meu próprio teste..."
       }
     },
     "scrum": {
@@ -557,6 +757,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/scrum-special.mp3",
         "text": "DAILY STANDUP!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/scrum-intro2.mp3",
+        "text": "Daily rápido. Vamos começar."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/scrum-intro3.mp3",
+        "text": "Sprint de socos iniciada."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/scrum-taunt.mp3",
+        "text": "Entregue antes do prazo."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/scrum-lowhp.mp3",
+        "text": "Temos um impedimento sério!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/scrum-lose.mp3",
+        "text": "Sprint perdida... retrospectiva amanhã..."
       }
     },
     "fullstack": {
@@ -575,6 +795,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/fullstack-special.mp3",
         "text": "DEPLOY SIMULTÂNEO!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/fullstack-intro2.mp3",
+        "text": "Front, back e soco. Tudo meu."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/fullstack-intro3.mp3",
+        "text": "Eu faço a stack inteira."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/fullstack-taunt.mp3",
+        "text": "Mais uma entrega completa."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/fullstack-lowhp.mp3",
+        "text": "Tá faltando dev nessa equipe!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/fullstack-lose.mp3",
+        "text": "O monolito desmoronou..."
       }
     },
     "kotlin": {
@@ -593,6 +833,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/kotlin-special.mp3",
         "text": "CORTE LAMBDA!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/kotlin-intro2.mp3",
+        "text": "Rápida e segura, sempre."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/kotlin-intro3.mp3",
+        "text": "Lambda na sua cara."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/kotlin-taunt.mp3",
+        "text": "Rápido demais pra você."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/kotlin-lowhp.mp3",
+        "text": "Opa, quase deu nulo aqui!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/kotlin-lose.mp3",
+        "text": "Exceção... não tratada..."
       }
     },
     "hacker": {
@@ -611,6 +871,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/hacker-special.mp3",
         "text": "BACKDOOR!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/hacker-intro2.mp3",
+        "text": "O sistema já é meu."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/hacker-intro3.mp3",
+        "text": "Backdoor aberto."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/hacker-taunt.mp3",
+        "text": "Acesso total."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/hacker-lowhp.mp3",
+        "text": "Detectaram a intrusão..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/hacker-lose.mp3",
+        "text": "Conexão... encerrada..."
       }
     },
     "java": {
@@ -629,6 +909,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/java-special.mp3",
         "text": "GRÃO EXPRESSO!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/java-intro2.mp3",
+        "text": "Vinte e cinco anos de experiência."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/java-intro3.mp3",
+        "text": "O café está forte hoje."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/java-taunt.mp3",
+        "text": "Compilado e executado."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/java-lowhp.mp3",
+        "text": "A memória está acabando..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/java-lose.mp3",
+        "text": "Exceção na thread principal..."
       }
     },
     "merc": {
@@ -647,6 +947,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/merc-special.mp3",
         "text": "PASSO FANTASMA!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/merc-intro2.mp3",
+        "text": "Pagamento adiantado. Vamos."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/merc-intro3.mp3",
+        "text": "Implante ligado. Tempo desacelerando."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/merc-taunt.mp3",
+        "text": "Alvo marcado."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/merc-lowhp.mp3",
+        "text": "Implante falhando..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/merc-lose.mp3",
+        "text": "Contrato... cancelado..."
       }
     },
     "bhm": {
@@ -665,6 +985,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/bhm-special.mp3",
         "text": "TORPEDO TROVÃO!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/bhm-intro2.mp3",
+        "text": "As sombras tão comigo."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/bhm-intro3.mp3",
+        "text": "Sente o trovão chegando?"
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/bhm-taunt.mp3",
+        "text": "Relampejou e sumiu."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/bhm-lowhp.mp3",
+        "text": "Os raios tão fracos..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/bhm-lose.mp3",
+        "text": "Apagou... a tempestade..."
       }
     },
     "gemini": {
@@ -683,6 +1023,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/gemini-special.mp3",
         "text": "RESSONÂNCIA!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/gemini-intro2.mp3",
+        "text": "Duas vozes. Um alvo."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/gemini-intro3.mp3",
+        "text": "Ciano e violeta, em sintonia."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/gemini-taunt.mp3",
+        "text": "Ressonância perfeita."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/gemini-lowhp.mp3",
+        "text": "As frequências estão se separando..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/gemini-lose.mp3",
+        "text": "Fora de sintonia..."
       }
     },
     "meta": {
@@ -701,6 +1061,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/meta-special.mp3",
         "text": "REAÇÃO ESTELAR!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/meta-intro2.mp3",
+        "text": "A comunidade está assistindo!"
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/meta-intro3.mp3",
+        "text": "Vamos brilhar juntos!"
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/meta-taunt.mp3",
+        "text": "Curtiu? A comunidade curtiu!"
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/meta-lowhp.mp3",
+        "text": "Preciso do apoio de vocês!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/meta-lose.mp3",
+        "text": "A conexão caiu..."
       }
     },
     "mis": {
@@ -719,6 +1099,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/mis-special.mp3",
         "text": "BRASA MISTRAL!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/mis-intro2.mp3",
+        "text": "Hipótese: eu venço."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/mis-intro3.mp3",
+        "text": "A chama dourada está acesa."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/mis-taunt.mp3",
+        "text": "Experimento bem-sucedido."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/mis-lowhp.mp3",
+        "text": "Variável inesperada..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/mis-lose.mp3",
+        "text": "Minha hipótese foi refutada..."
       }
     },
     "dev-senior": {
@@ -737,6 +1137,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/dev-senior-special.mp3",
         "text": "PIPELINE DE IMPACTO!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/dev-senior-intro2.mp3",
+        "text": "Já resolvi isso em produção."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/dev-senior-intro3.mp3",
+        "text": "Nanomáquinas prontas."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/dev-senior-taunt.mp3",
+        "text": "Experiência conta."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/dev-senior-lowhp.mp3",
+        "text": "Tô ficando velho pra isso..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/dev-senior-lose.mp3",
+        "text": "Aposentadoria... chegou cedo..."
       }
     },
     "dolynho": {
@@ -755,6 +1175,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/dolynho-special.mp3",
         "text": "GUARANÁ GELADO!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/dolynho-intro2.mp3",
+        "text": "Vamos ser amiguinhos?"
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/dolynho-intro3.mp3",
+        "text": "Trouxe guaraná pra todo mundo!"
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/dolynho-taunt.mp3",
+        "text": "Abraço explosivo, hein!"
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/dolynho-lowhp.mp3",
+        "text": "Ai, ai, ai, tá doendo!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/dolynho-lose.mp3",
+        "text": "Amiguinho, não!"
       }
     },
     "urbano": {
@@ -773,6 +1213,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/urbano-special.mp3",
         "text": "SOCO SÍSMICO!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/urbano-intro2.mp3",
+        "text": "Sente o chão tremendo?"
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/urbano-intro3.mp3",
+        "text": "Eu vou rachar esse ar."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/urbano-taunt.mp3",
+        "text": "Tremeu, né?"
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/urbano-lowhp.mp3",
+        "text": "As rachaduras tão em mim..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/urbano-lose.mp3",
+        "text": "O tremor parou..."
       }
     },
     "xeon": {
@@ -791,6 +1251,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/xeon-special.mp3",
         "text": "LANÇA DE GELO!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/xeon-intro2.mp3",
+        "text": "Fogo de um lado, gelo do outro."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/xeon-intro3.mp3",
+        "text": "Escolhe: queimar ou congelar?"
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/xeon-taunt.mp3",
+        "text": "Derreteu, querido."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/xeon-lowhp.mp3",
+        "text": "Temperatura instável..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/xeon-lose.mp3",
+        "text": "Congelei... por dentro..."
       }
     },
     "qwen": {
@@ -809,6 +1289,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/qwen-special.mp3",
         "text": "TOKEN!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/qwen-intro2.mp3",
+        "text": "Contexto carregado. Um milhão de tokens."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/qwen-intro3.mp3",
+        "text": "Já previ seu próximo golpe."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/qwen-taunt.mp3",
+        "text": "Resposta correta."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/qwen-lowhp.mp3",
+        "text": "Contexto estourando..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/qwen-lose.mp3",
+        "text": "Limite de tokens... atingido..."
       }
     },
     "thl": {
@@ -827,6 +1327,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/thl-special.mp3",
         "text": "EXPOSE!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/thl-intro2.mp3",
+        "text": "Perímetro sob vigilância."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/thl-intro3.mp3",
+        "text": "Ameaça identificada."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/thl-taunt.mp3",
+        "text": "O alvo está exposto."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/thl-lowhp.mp3",
+        "text": "Recuar e reagrupar..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/thl-lose.mp3",
+        "text": "Missão... comprometida..."
       }
     },
     "lobao": {
@@ -845,6 +1365,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/lobao-special.mp3",
         "text": "AGARRÃO SELVAGEM!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/lobao-intro2.mp3",
+        "text": "O lobo tá com fome!"
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/lobao-intro3.mp3",
+        "text": "Vem pro agarrão!"
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/lobao-taunt.mp3",
+        "text": "Auuuu! Esse foi meu!"
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/lobao-lowhp.mp3",
+        "text": "O lobo tá ferido!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/lobao-lose.mp3",
+        "text": "O lobo caiu..."
       }
     },
     "winx-exe": {
@@ -863,6 +1403,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/winx-exe-special.mp3",
         "text": "KERNEL PING!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/winx-exe-intro2.mp3",
+        "text": "As janelas estão abertas."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/winx-exe-intro3.mp3",
+        "text": "Sistema pronto pra combate."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/winx-exe-taunt.mp3",
+        "text": "Processo encerrado com sucesso."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/winx-exe-lowhp.mp3",
+        "text": "Memória insuficiente..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/winx-exe-lose.mp3",
+        "text": "Tela azul..."
       }
     },
     "dandara-query": {
@@ -881,6 +1441,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/dandara-query-special.mp3",
         "text": "SELECT RÁPIDO!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/dandara-query-intro2.mp3",
+        "text": "Os dados não mentem."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/dandara-query-intro3.mp3",
+        "text": "Consulta otimizada."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/dandara-query-taunt.mp3",
+        "text": "Resultado encontrado."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/dandara-query-lowhp.mp3",
+        "text": "Tabela corrompida..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/dandara-query-lose.mp3",
+        "text": "Consulta... sem resultado..."
       }
     },
     "nina-vector": {
@@ -899,6 +1479,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/nina-vector-special.mp3",
         "text": "SERVO JAB!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/nina-vector-intro2.mp3",
+        "text": "Kestrel, comigo."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/nina-vector-intro3.mp3",
+        "text": "Sincronia em cem por cento."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/nina-vector-taunt.mp3",
+        "text": "Formação perfeita."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/nina-vector-lowhp.mp3",
+        "text": "Kestrel, me cobre!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/nina-vector-lose.mp3",
+        "text": "Vínculo... perdido..."
       }
     },
     "dev-veterano": {
@@ -917,6 +1517,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/dev-veterano-special.mp3",
         "text": "TIRO ANTI-BUG!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/dev-veterano-intro2.mp3",
+        "text": "As pistolas tão carregadas."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/dev-veterano-intro3.mp3",
+        "text": "Plantão começou."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/dev-veterano-taunt.mp3",
+        "text": "Incidente encerrado."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/dev-veterano-lowhp.mp3",
+        "text": "Isso aqui virou crise..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/dev-veterano-lose.mp3",
+        "text": "Fim do plantão..."
       }
     },
     "hana": {
@@ -935,6 +1555,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/hana-special.mp3",
         "text": "SERRA DE PÉTALAS!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/hana-intro2.mp3",
+        "text": "O jardim está florindo."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/hana-intro3.mp3",
+        "text": "Cada pétala corta."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/hana-taunt.mp3",
+        "text": "Colhido."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/hana-lowhp.mp3",
+        "text": "As raízes estão secando..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/hana-lose.mp3",
+        "text": "O jardim... murchou..."
       }
     },
     "cyber-psicopata": {
@@ -953,6 +1593,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/cyber-psicopata-special.mp3",
         "text": "CANHÃO DE PLASMA!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/cyber-psicopata-intro2.mp3",
+        "text": "Sistemas de combate online."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/cyber-psicopata-intro3.mp3",
+        "text": "Alvo humano detectado."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/cyber-psicopata-taunt.mp3",
+        "text": "Eliminação eficiente."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/cyber-psicopata-lowhp.mp3",
+        "text": "Vem. Eu tenho armadura."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/cyber-psicopata-lose.mp3",
+        "text": "Falha crítica. Reiniciando..."
       }
     },
     "grika": {
@@ -971,6 +1631,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/grika-special.mp3",
         "text": "GARRA DO PESADELO!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/grika-intro2.mp3",
+        "text": "Durma bem. Se conseguir."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/grika-intro3.mp3",
+        "text": "Os pesadelos estão acordados."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/grika-taunt.mp3",
+        "text": "Doce pesadelo."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/grika-lowhp.mp3",
+        "text": "O sonho está desfazendo..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/grika-lose.mp3",
+        "text": "Eu acordei..."
       }
     },
     "guarda-digital": {
@@ -989,6 +1669,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/guarda-digital-special.mp3",
         "text": "TIRO DE FIREWALL!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/guarda-digital-intro2.mp3",
+        "text": "Área sob proteção."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/guarda-digital-intro3.mp3",
+        "text": "Firewall ativo."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/guarda-digital-taunt.mp3",
+        "text": "Invasão bloqueada."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/guarda-digital-lowhp.mp3",
+        "text": "Perímetro violado!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/guarda-digital-lose.mp3",
+        "text": "Defesa... caiu..."
       }
     },
     "engenheira-prompt": {
@@ -1007,6 +1707,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/engenheira-prompt-special.mp3",
         "text": "TOKEN BOMBA!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/engenheira-prompt-intro2.mp3",
+        "text": "Prompt pronto."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/engenheira-prompt-intro3.mp3",
+        "text": "Instrução clara, resultado certo."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/engenheira-prompt-taunt.mp3",
+        "text": "Exatamente como eu escrevi."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/engenheira-prompt-lowhp.mp3",
+        "text": "Preciso reescrever isso..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/engenheira-prompt-lose.mp3",
+        "text": "Saída... inesperada..."
       }
     },
     "odette": {
@@ -1025,6 +1745,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/odette-special.mp3",
         "text": "BOLSADA!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/odette-intro2.mp3",
+        "text": "Elegância não se ensina."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/odette-intro3.mp3",
+        "text": "Postura, querida."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/odette-taunt.mp3",
+        "text": "Impecável."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/odette-lowhp.mp3",
+        "text": "Meu blazer amassou..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/odette-lose.mp3",
+        "text": "Que deselegante..."
       }
     },
     "john-vibe": {
@@ -1043,6 +1783,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/john-vibe-special.mp3",
         "text": "SOCO VIBRACIONAL!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/john-vibe-intro2.mp3",
+        "text": "Treinei pra esse dia."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/john-vibe-intro3.mp3",
+        "text": "Não tenho dom. Tenho treino."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/john-vibe-taunt.mp3",
+        "text": "Isso foi esforço."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/john-vibe-lowhp.mp3",
+        "text": "Não vou desistir agora!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/john-vibe-lose.mp3",
+        "text": "Ainda falta treino..."
       }
     },
     "nimbo": {
@@ -1061,6 +1821,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/nimbo-special.mp3",
         "text": "Rachadura!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/nimbo-intro2.mp3",
+        "text": "O Ruído está falando comigo."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/nimbo-intro3.mp3",
+        "text": "Mais uma rachadura, mais poder."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/nimbo-taunt.mp3",
+        "text": "O Ruído agradece."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/nimbo-lowhp.mp3",
+        "text": "Estou rachando demais..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/nimbo-lose.mp3",
+        "text": "O Ruído... se calou..."
       }
     },
     "emilio": {
@@ -1079,6 +1859,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/emilio-special.mp3",
         "text": "FLECHA SOLAR!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/emilio-intro2.mp3",
+        "text": "Coração solar, ligado!"
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/emilio-intro3.mp3",
+        "text": "Bora ver do que sou capaz!"
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/emilio-taunt.mp3",
+        "text": "Mandei bem, né?"
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/emilio-lowhp.mp3",
+        "text": "Ainda dá pra virar!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/emilio-lose.mp3",
+        "text": "Vou treinar mais..."
       }
     },
     "nunes": {
@@ -1097,6 +1897,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/nunes-special.mp3",
         "text": "ACENDE!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/nunes-intro2.mp3",
+        "text": "Já sobrevivi a coisa pior."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/nunes-intro3.mp3",
+        "text": "A fênix sempre volta."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/nunes-taunt.mp3",
+        "text": "Queimou, né?"
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/nunes-lowhp.mp3",
+        "text": "As chamas estão baixando..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/nunes-lose.mp3",
+        "text": "A fênix... vai voltar..."
       }
     },
     "ponteiro": {
@@ -1115,6 +1935,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/ponteiro-special.mp3",
         "text": "PÊNDULO!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/ponteiro-intro2.mp3",
+        "text": "O relógio está correndo."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/ponteiro-intro3.mp3",
+        "text": "Cada segundo é meu."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/ponteiro-taunt.mp3",
+        "text": "Pontualíssimo."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/ponteiro-lowhp.mp3",
+        "text": "O tempo está escapando..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/ponteiro-lose.mp3",
+        "text": "O relógio... parou..."
       }
     },
     "lia": {
@@ -1133,6 +1973,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/lia-special.mp3",
         "text": "Ollie!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/lia-intro2.mp3",
+        "text": "Entrega expressa chegando!"
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/lia-intro3.mp3",
+        "text": "Sobe no shape e segura."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/lia-taunt.mp3",
+        "text": "Entregue antes do prazo!"
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/lia-lowhp.mp3",
+        "text": "Eu caí do shape!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/lia-lose.mp3",
+        "text": "Entrega... atrasou..."
       }
     },
     "nexo": {
@@ -1151,6 +2011,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/nexo-special.mp3",
         "text": "Ping!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/nexo-intro2.mp3",
+        "text": "Sinal forte hoje."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/nexo-intro3.mp3",
+        "text": "Antena no máximo."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/nexo-taunt.mp3",
+        "text": "Sinal limpo."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/nexo-lowhp.mp3",
+        "text": "O sinal tá chiando..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/nexo-lose.mp3",
+        "text": "Fiquei sem sinal..."
       }
     },
     "maximilian": {
@@ -1169,6 +2049,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/maximilian-special.mp3",
         "text": "Engrenagem!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/maximilian-intro2.mp3",
+        "text": "A hora é minha."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/maximilian-intro3.mp3",
+        "text": "Os ponteiros me obedecem."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/maximilian-taunt.mp3",
+        "text": "No horário exato."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/maximilian-lowhp.mp3",
+        "text": "O tempo está acabando..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/maximilian-lose.mp3",
+        "text": "Meia-noite... chegou pra mim..."
       }
     },
     "henrico": {
@@ -1187,6 +2087,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/henrico-special.mp3",
         "text": "JAB!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/henrico-intro2.mp3",
+        "text": "Treino de madrugada, luta de dia."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/henrico-intro3.mp3",
+        "text": "Luvas calçadas."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/henrico-taunt.mp3",
+        "text": "Isso é campeonato."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/henrico-lowhp.mp3",
+        "text": "Ainda tô de pé!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/henrico-lose.mp3",
+        "text": "Perdi o cinturão..."
       }
     },
     "jess": {
@@ -1205,6 +2125,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/jess-special.mp3",
         "text": "TO BE!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/jess-intro2.mp3",
+        "text": "Bug reproduzido. Agora corrige."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/jess-intro3.mp3",
+        "text": "Assert verdadeiro: eu venço."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/jess-taunt.mp3",
+        "text": "Fechado como resolvido."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/jess-lowhp.mp3",
+        "text": "Esse bug é crítico!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/jess-lose.mp3",
+        "text": "Reaberto, de novo..."
       }
     },
     "dev-virado": {
@@ -1223,6 +2163,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/dev-virado-special.mp3",
         "text": "Commit!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/dev-virado-intro2.mp3",
+        "text": "Três cafés e nenhum sono."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/dev-virado-intro3.mp3",
+        "text": "Na minha máquina funciona."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/dev-virado-taunt.mp3",
+        "text": "Deploy de sexta, sem medo!"
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/dev-virado-lowhp.mp3",
+        "text": "Preciso de mais café..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/dev-virado-lose.mp3",
+        "text": "Rollback, de novo..."
       }
     },
     "milena": {
@@ -1241,6 +2201,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/milena-special.mp3",
         "text": "Alerta!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/milena-intro2.mp3",
+        "text": "Alerta ativado."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/milena-intro3.mp3",
+        "text": "O erro é você."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/milena-taunt.mp3",
+        "text": "Esse alerta é pra você."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/milena-lowhp.mp3",
+        "text": "Sistema instável!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/milena-lose.mp3",
+        "text": "Conexão perdida..."
       }
     },
     "kira": {
@@ -1259,6 +2239,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/kira-special.mp3",
         "text": "MARRETADA!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/kira-intro2.mp3",
+        "text": "Martelo pronto."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/kira-intro3.mp3",
+        "text": "Vem pro alcance do martelo."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/kira-taunt.mp3",
+        "text": "Impacto certeiro."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/kira-lowhp.mp3",
+        "text": "Meu martelo tá pesando..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/kira-lose.mp3",
+        "text": "Meu martelo pesa demais hoje..."
       }
     },
     "cracker": {
@@ -1277,6 +2277,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/cracker-special.mp3",
         "text": "EXECUTANDO!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/cracker-intro2.mp3",
+        "text": "Senha quebrada."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/cracker-intro3.mp3",
+        "text": "Vai rodar meu exploit?"
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/cracker-taunt.mp3",
+        "text": "Exploit executado."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/cracker-lowhp.mp3",
+        "text": "Fui rastreado..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/cracker-lose.mp3",
+        "text": "Conexão recusada..."
       }
     },
     "rafael": {
@@ -1295,6 +2315,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/rafael-special.mp3",
         "text": "MONOFIO!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/rafael-intro2.mp3",
+        "text": "Night City não espera."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/rafael-intro3.mp3",
+        "text": "Vem pro alcance do monofio."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/rafael-taunt.mp3",
+        "text": "Serviço feito."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/rafael-lowhp.mp3",
+        "text": "O sistema tá superaquecendo..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/rafael-lose.mp3",
+        "text": "Sistema superaqueceu..."
       }
     },
     "lyra": {
@@ -1313,6 +2353,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/lyra-special.mp3",
         "text": "=> ARROW FUNCTION!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/lyra-intro2.mp3",
+        "text": "O feitiço está compilando."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/lyra-intro3.mp3",
+        "text": "typeof você é bug."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/lyra-taunt.mp3",
+        "text": "Retorno: vitória."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/lyra-lowhp.mp3",
+        "text": "Erro de sintaxe no feitiço!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/lyra-lose.mp3",
+        "text": "Undefined não é uma função..."
       }
     },
     "larper": {
@@ -1331,6 +2391,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/larper-special.mp3",
         "text": "BOLA TÓXICA!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/larper-intro2.mp3",
+        "text": "Respira fundo."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/larper-intro3.mp3",
+        "text": "Sente o cheiro?"
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/larper-taunt.mp3",
+        "text": "Contaminado."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/larper-lowhp.mp3",
+        "text": "O filtro tá entupindo..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/larper-lose.mp3",
+        "text": "O filtro entupiu..."
       }
     },
     "jester": {
@@ -1349,6 +2429,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/jester-special.mp3",
         "text": "TORTA NA CARA!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/jester-intro2.mp3",
+        "text": "A plateia chegou!"
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/jester-intro3.mp3",
+        "text": "Aperta o botão, qualquer um!"
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/jester-taunt.mp3",
+        "text": "Hahaha! Caiu na piada!"
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/jester-lowhp.mp3",
+        "text": "Isso não tem graça!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/jester-lose.mp3",
+        "text": "A piada era eu..."
       }
     },
     "domador": {
@@ -1367,6 +2467,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/domador-special.mp3",
         "text": "CHICOTADA!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/domador-intro2.mp3",
+        "text": "Senhoras e senhores!"
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/domador-intro3.mp3",
+        "text": "O elefante está pronto!"
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/domador-taunt.mp3",
+        "text": "Aplausos, por favor!"
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/domador-lowhp.mp3",
+        "text": "O picadeiro está pegando fogo!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/domador-lose.mp3",
+        "text": "O elefante fugiu do picadeiro..."
       }
     },
     "miko": {
@@ -1385,6 +2505,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/miko-special.mp3",
         "text": "OFUDA!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/miko-intro2.mp3",
+        "text": "As ofudas estão prontas."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/miko-intro3.mp3",
+        "text": "Seu bug já tem selo."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/miko-taunt.mp3",
+        "text": "Selado."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/miko-lowhp.mp3",
+        "text": "A barreira está enfraquecendo..."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/miko-lose.mp3",
+        "text": "O selo rompeu..."
       }
     },
     "kuno": {
@@ -1403,6 +2543,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/kuno-special.mp3",
         "text": "KUNAI!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/kuno-intro2.mp3",
+        "text": "Sombra nenhuma me escapa."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/kuno-intro3.mp3",
+        "text": "Atrás de você."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/kuno-taunt.mp3",
+        "text": "Missão cumprida."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/kuno-lowhp.mp3",
+        "text": "Fui descoberta!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/kuno-lose.mp3",
+        "text": "Fui... descoberta..."
       }
     },
     "stella": {
@@ -1421,6 +2581,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/stella-special.mp3",
         "text": "LUA DO CSS!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/stella-intro2.mp3",
+        "text": "Vamos dar um brilho nisso!"
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/stella-intro3.mp3",
+        "text": "Seu z-index é baixo demais."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/stella-taunt.mp3",
+        "text": "Pixel perfeito!"
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/stella-lowhp.mp3",
+        "text": "O layout tá quebrando!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/stella-lose.mp3",
+        "text": "O layout... quebrou..."
       }
     },
     "kernor": {
@@ -1439,6 +2619,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/kernor-special.mp3",
         "text": "OLHO DO NÚCLEO!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/kernor-intro2.mp3",
+        "text": "O núcleo despertou."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/kernor-intro3.mp3",
+        "text": "Aprenda o padrão. Ou caia."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/kernor-taunt.mp3",
+        "text": "Processo previsto."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/kernor-lowhp.mp3",
+        "text": "Núcleo instável."
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/kernor-lose.mp3",
+        "text": "Impossível... um SIGKILL..."
       }
     },
     "captcha-guard": {
@@ -1457,6 +2657,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/captcha-guard-special.mp3",
         "text": "VERIFICANDO!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/captcha-guard-intro2.mp3",
+        "text": "Verificação obrigatória."
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/captcha-guard-intro3.mp3",
+        "text": "Clique nos semáforos."
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/captcha-guard-taunt.mp3",
+        "text": "Robô detectado e bloqueado."
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/captcha-guard-lowhp.mp3",
+        "text": "Falha na verificação!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/captcha-guard-lose.mp3",
+        "text": "Falha na verificação..."
       }
     },
     "lzinn": {
@@ -1475,6 +2695,26 @@
       "special": {
         "file": "assets/audio/voice/fighters/lzinn-special.mp3",
         "text": "FICHA DA SORTE!"
+      },
+      "intro2": {
+        "file": "assets/audio/voice/fighters/lzinn-intro2.mp3",
+        "text": "Chat, olha isso aqui!"
+      },
+      "intro3": {
+        "file": "assets/audio/voice/fighters/lzinn-intro3.mp3",
+        "text": "Bora fazer conteúdo!"
+      },
+      "taunt": {
+        "file": "assets/audio/voice/fighters/lzinn-taunt.mp3",
+        "text": "Corta e posta, chat!"
+      },
+      "lowhp": {
+        "file": "assets/audio/voice/fighters/lzinn-lowhp.mp3",
+        "text": "Isso não vai pra live!"
+      },
+      "lose": {
+        "file": "assets/audio/voice/fighters/lzinn-lose.mp3",
+        "text": "Corta essa parte da live..."
       }
     }
   },
