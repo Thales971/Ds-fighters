@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DS Fighters" />
   <link rel="icon" type="image/png" href="assets/share/favicon.png?v=1ec932d5" />
-  <link rel="stylesheet" href="css/style.css?v=6d5aea86" />
+  <link rel="stylesheet" href="css/style.css?v=3e944bc4" />
   <link rel="stylesheet" href="css/account.css?v=51d3dc8d" />
   <link rel="stylesheet" href="css/mobile.css?v=2f9c3920" />
 </head>
@@ -342,7 +342,22 @@
           <label class="chk"><input type="checkbox" data-set="haptic" checked /> Vibração ao tocar</label>
           <label>Servidor online <input type="text" data-set="serverUrl" placeholder="wss://seu-servidor.exemplo.com" /></label>
         </div>
+        <button class="btn" id="btn-controles" type="button">CONTROLES: TECLAS, COMANDOS NA TELA E DADOS DO GOLPE</button>
         <p class="sub small">Trilha atual: <span id="now-playing">—</span> · Envie seus rocks para <code>assets/music/rock/</code> e liste em <code>playlist.json</code>.</p>
+        <button class="nav btn" data-back>VOLTAR</button>
+      </div>
+    </section>
+
+    <section class="screen" id="scr-controles" data-screen="controles">
+      <div class="panel wide tall">
+        <h2>CONTROLES</h2>
+        <p class="sub small" id="ctrl-aviso" aria-live="polite"></p>
+        <div id="ctrl-lista" class="ctrl-lista"></div>
+        <div class="opts">
+          <label>Mostrar comandos na tela <select data-ctl="inputDisplay"><option value="treino">Só no treino</option><option value="sempre">Em toda luta local</option><option value="nunca">Nunca</option></select></label>
+          <label class="chk"><input type="checkbox" data-ctl="frameData" checked /> Dados do golpe no treino (dano, início, recuperação e vantagem)</label>
+        </div>
+        <button class="btn" id="ctrl-padrao" type="button">RESTAURAR TECLAS PADRÃO</button>
         <button class="nav btn" data-back>VOLTAR</button>
       </div>
     </section>
@@ -496,7 +511,7 @@
     <div class="turn-phone"><b>GIRE O CELULAR</b><p>A luta é na horizontal. A arena fica no meio e os botões nos cantos.</p></div>
   </div>
 
-  <script src="js/asset-hashes.js?v=f7041b37"></script>
+  <script src="js/asset-hashes.js?v=d8e813d5"></script>
   <script src="assets/sprites/layout.js?v=e39c5c77"></script>
   <script>
     /* Blindagem contra layout.js velho em cache: os arquivos de dados
@@ -590,6 +605,7 @@
   <script src="js/data/kits-final.js?v=014e3f78"></script>
   <script src="js/data/iniciantes.js?v=a109612c"></script>
   <script src="js/ui/ui.js?v=190ba002"></script>
+  <script src="js/ui/controles.js?v=48465584"></script>
   <script src="js/ui/account.js?v=2ca35397"></script>
   <script src="js/main.js?v=eba25c4e"></script>
   <script src="js/net/tournament.js?v=488b5f3e"></script>
