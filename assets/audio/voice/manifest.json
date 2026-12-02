@@ -1,5 +1,5 @@
 {
-  "_como_trocar": "Substitua o mp3 pelo mesmo caminho e o mesmo nome. A legenda usa o texto daqui. Se só o áudio mudar, não precisa editar este arquivo.",
+  "_como_trocar": "Gerado por tools/build_voices_v2.py a partir de tools/voice_lines.json. Para trocar uma fala, edite o texto la e rode o script (ou substitua o mp3 pelo mesmo nome).",
   "announcer": {
     "round1": {
       "file": "assets/audio/voice/round1.mp3",
@@ -78,11 +78,261 @@
       "text": "Desbloqueado."
     }
   },
+  "names": {
+    "du": {
+      "file": "assets/audio/voice/names/du.mp3",
+      "text": "Du Magma"
+    },
+    "iales": {
+      "file": "assets/audio/voice/names/iales.mp3",
+      "text": "Iales Omega"
+    },
+    "felipinho": {
+      "file": "assets/audio/voice/names/felipinho.mp3",
+      "text": "Felipinho Hydro"
+    },
+    "stack": {
+      "file": "assets/audio/voice/names/stack.mp3",
+      "text": "ET 1155"
+    },
+    "gitmaster": {
+      "file": "assets/audio/voice/names/gitmaster.mp3",
+      "text": "Kage Commit"
+    },
+    "bughunter": {
+      "file": "assets/audio/voice/names/bughunter.mp3",
+      "text": "Tracy"
+    },
+    "frontend": {
+      "file": "assets/audio/voice/names/frontend.mp3",
+      "text": "Mira Pixel"
+    },
+    "backend": {
+      "file": "assets/audio/voice/names/backend.mp3",
+      "text": "Titan 500"
+    },
+    "devops": {
+      "file": "assets/audio/voice/names/devops.mp3",
+      "text": "Cid Pipe"
+    },
+    "qa": {
+      "file": "assets/audio/voice/names/qa.mp3",
+      "text": "Ada Assert"
+    },
+    "scrum": {
+      "file": "assets/audio/voice/names/scrum.mp3",
+      "text": "Kairo Sprint"
+    },
+    "fullstack": {
+      "file": "assets/audio/voice/names/fullstack.mp3",
+      "text": "Omni Stack"
+    },
+    "kotlin": {
+      "file": "assets/audio/voice/names/kotlin.mp3",
+      "text": "Yumi Lambda"
+    },
+    "hacker": {
+      "file": "assets/audio/voice/names/hacker.mp3",
+      "text": "Root Phantom"
+    },
+    "java": {
+      "file": "assets/audio/voice/names/java.mp3",
+      "text": "Kael JVM"
+    },
+    "merc": {
+      "file": "assets/audio/voice/names/merc.mp3",
+      "text": "Cromo VX"
+    },
+    "bhm": {
+      "file": "assets/audio/voice/names/bhm.mp3",
+      "text": "BHM Noir"
+    },
+    "gemini": {
+      "file": "assets/audio/voice/names/gemini.mp3",
+      "text": "Gemini Twinbyte"
+    },
+    "meta": {
+      "file": "assets/audio/voice/names/meta.mp3",
+      "text": "Meta"
+    },
+    "mis": {
+      "file": "assets/audio/voice/names/mis.mp3",
+      "text": "Mis, a Brasa Mistral"
+    },
+    "dev-senior": {
+      "file": "assets/audio/voice/names/dev-senior.mp3",
+      "text": "Dev Senior"
+    },
+    "dolynho": {
+      "file": "assets/audio/voice/names/dolynho.mp3",
+      "text": "Dolynho"
+    },
+    "urbano": {
+      "file": "assets/audio/voice/names/urbano.mp3",
+      "text": "Urbano Tremor"
+    },
+    "xeon": {
+      "file": "assets/audio/voice/names/xeon.mp3",
+      "text": "Xeon"
+    },
+    "qwen": {
+      "file": "assets/audio/voice/names/qwen.mp3",
+      "text": "Qwen Astra"
+    },
+    "thl": {
+      "file": "assets/audio/voice/names/thl.mp3",
+      "text": "Vigilante"
+    },
+    "lobao": {
+      "file": "assets/audio/voice/names/lobao.mp3",
+      "text": "Lobão"
+    },
+    "winx-exe": {
+      "file": "assets/audio/voice/names/winx-exe.mp3",
+      "text": "Winx.exe"
+    },
+    "dandara-query": {
+      "file": "assets/audio/voice/names/dandara-query.mp3",
+      "text": "Dandara Query"
+    },
+    "nina-vector": {
+      "file": "assets/audio/voice/names/nina-vector.mp3",
+      "text": "Nina Vector"
+    },
+    "dev-veterano": {
+      "file": "assets/audio/voice/names/dev-veterano.mp3",
+      "text": "Dev Veterano"
+    },
+    "hana": {
+      "file": "assets/audio/voice/names/hana.mp3",
+      "text": "Hana"
+    },
+    "cyber-psicopata": {
+      "file": "assets/audio/voice/names/cyber-psicopata.mp3",
+      "text": "Cyber-Psicopata"
+    },
+    "grika": {
+      "file": "assets/audio/voice/names/grika.mp3",
+      "text": "Grika"
+    },
+    "guarda-digital": {
+      "file": "assets/audio/voice/names/guarda-digital.mp3",
+      "text": "Guarda Digital"
+    },
+    "engenheira-prompt": {
+      "file": "assets/audio/voice/names/engenheira-prompt.mp3",
+      "text": "Engenheira de Prompt"
+    },
+    "odette": {
+      "file": "assets/audio/voice/names/odette.mp3",
+      "text": "Odette"
+    },
+    "john-vibe": {
+      "file": "assets/audio/voice/names/john-vibe.mp3",
+      "text": "John the Vibe Coder"
+    },
+    "nimbo": {
+      "file": "assets/audio/voice/names/nimbo.mp3",
+      "text": "Nimbo"
+    },
+    "emilio": {
+      "file": "assets/audio/voice/names/emilio.mp3",
+      "text": "Emilio"
+    },
+    "nunes": {
+      "file": "assets/audio/voice/names/nunes.mp3",
+      "text": "Nunes"
+    },
+    "ponteiro": {
+      "file": "assets/audio/voice/names/ponteiro.mp3",
+      "text": "Ponteiro"
+    },
+    "lia": {
+      "file": "assets/audio/voice/names/lia.mp3",
+      "text": "Lia"
+    },
+    "nexo": {
+      "file": "assets/audio/voice/names/nexo.mp3",
+      "text": "Nexo"
+    },
+    "maximilian": {
+      "file": "assets/audio/voice/names/maximilian.mp3",
+      "text": "Maximilian"
+    },
+    "henrico": {
+      "file": "assets/audio/voice/names/henrico.mp3",
+      "text": "Henrico"
+    },
+    "jess": {
+      "file": "assets/audio/voice/names/jess.mp3",
+      "text": "Jess"
+    },
+    "dev-virado": {
+      "file": "assets/audio/voice/names/dev-virado.mp3",
+      "text": "Dev Virado"
+    },
+    "milena": {
+      "file": "assets/audio/voice/names/milena.mp3",
+      "text": "Milena"
+    },
+    "kira": {
+      "file": "assets/audio/voice/names/kira.mp3",
+      "text": "Kira"
+    },
+    "cracker": {
+      "file": "assets/audio/voice/names/cracker.mp3",
+      "text": "Cracker"
+    },
+    "rafael": {
+      "file": "assets/audio/voice/names/rafael.mp3",
+      "text": "Rafael"
+    },
+    "lyra": {
+      "file": "assets/audio/voice/names/lyra.mp3",
+      "text": "Lyra"
+    },
+    "larper": {
+      "file": "assets/audio/voice/names/larper.mp3",
+      "text": "Larper"
+    },
+    "jester": {
+      "file": "assets/audio/voice/names/jester.mp3",
+      "text": "Jester"
+    },
+    "domador": {
+      "file": "assets/audio/voice/names/domador.mp3",
+      "text": "Domador"
+    },
+    "miko": {
+      "file": "assets/audio/voice/names/miko.mp3",
+      "text": "Miko"
+    },
+    "kuno": {
+      "file": "assets/audio/voice/names/kuno.mp3",
+      "text": "Kuno"
+    },
+    "stella": {
+      "file": "assets/audio/voice/names/stella.mp3",
+      "text": "Stella"
+    },
+    "kernor": {
+      "file": "assets/audio/voice/names/kernor.mp3",
+      "text": "Kernor"
+    },
+    "captcha-guard": {
+      "file": "assets/audio/voice/names/captcha-guard.mp3",
+      "text": "Captcha Guard"
+    },
+    "lzinn": {
+      "file": "assets/audio/voice/names/lzinn.mp3",
+      "text": "Lzinn"
+    }
+  },
   "fighters": {
     "du": {
       "intro": {
         "file": "assets/audio/voice/fighters/du-intro.mp3",
-        "text": "Garoto,  o build vai quebrar. Em você."
+        "text": "Garoto, o build vai quebrar. Em você."
       },
       "ultimate": {
         "file": "assets/audio/voice/fighters/du-ultimate.mp3",
@@ -91,12 +341,16 @@
       "win": {
         "file": "assets/audio/voice/fighters/du-win.mp3",
         "text": "Meu código é impecável, garoto."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/du-special.mp3",
+        "text": "MACHADO $_POST!"
       }
     },
     "iales": {
       "intro": {
         "file": "assets/audio/voice/fighters/iales-intro.mp3",
-        "text": "Todos os seus poderes,  são meus agora."
+        "text": "Todos os seus poderes, são meus agora."
       },
       "ultimate": {
         "file": "assets/audio/voice/fighters/iales-ultimate.mp3",
@@ -105,6 +359,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/iales-win.mp3",
         "text": "Mais um poder para a minha coleção."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/iales-special.mp3",
+        "text": "PROMPT ENVIADO!"
       }
     },
     "felipinho": {
@@ -119,6 +377,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/felipinho-win.mp3",
         "text": "Re-render concluído. Você foi desmontado."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/felipinho-special.mp3",
+        "text": "ONDA RE-RENDER!"
       }
     },
     "stack": {
@@ -133,6 +395,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/stack-win.mp3",
         "text": "Ficou seco."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/stack-special.mp3",
+        "text": "CHIP 1155!"
       }
     },
     "gitmaster": {
@@ -147,6 +413,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/gitmaster-win.mp3",
         "text": "Commitado: vitória. Push na sua cara."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/gitmaster-special.mp3",
+        "text": "GIT DASH!"
       }
     },
     "bughunter": {
@@ -161,6 +431,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/bughunter-win.mp3",
         "text": "Bug corrigido: você. Status: derrotado."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/bughunter-special.mp3",
+        "text": "BUG REPORT!"
       }
     },
     "frontend": {
@@ -175,6 +449,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/frontend-win.mp3",
         "text": "#vitória { display: block; }"
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/frontend-special.mp3",
+        "text": "GRADIENTE ANIMADO!"
       }
     },
     "backend": {
@@ -189,12 +467,16 @@
       "win": {
         "file": "assets/audio/voice/fighters/backend-win.mp3",
         "text": "HTTP 200: você foi processado."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/backend-special.mp3",
+        "text": "500 INTERNAL SERVER ERROR!"
       }
     },
     "devops": {
       "intro": {
         "file": "assets/audio/voice/fighters/devops-intro.mp3",
-        "text": "Pipeline iniciado: build, test, deploy,  de soco."
+        "text": "Pipeline iniciado: build, test, deploy, de soco."
       },
       "ultimate": {
         "file": "assets/audio/voice/fighters/devops-ultimate.mp3",
@@ -203,12 +485,16 @@
       "win": {
         "file": "assets/audio/voice/fighters/devops-win.mp3",
         "text": "Deploy em produção: vitória. Zero downtime."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/devops-special.mp3",
+        "text": "PIPELINE DE SOCOS!"
       }
     },
     "qa": {
       "intro": {
         "file": "assets/audio/voice/fighters/qa-intro.mp3",
-        "text": "Vou rodar o teste,  em você."
+        "text": "Vou rodar o teste, em você."
       },
       "ultimate": {
         "file": "assets/audio/voice/fighters/qa-ultimate.mp3",
@@ -217,6 +503,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/qa-win.mp3",
         "text": "Teste aprovado: minha vitória. Bug seu: derrota."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/qa-special.mp3",
+        "text": "TESTE FALHOU!"
       }
     },
     "scrum": {
@@ -231,12 +521,16 @@
       "win": {
         "file": "assets/audio/voice/fighters/scrum-win.mp3",
         "text": "Sprint completa. Retrospectiva: você perdeu feio."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/scrum-special.mp3",
+        "text": "DAILY STANDUP!"
       }
     },
     "fullstack": {
       "intro": {
         "file": "assets/audio/voice/fighters/fullstack-intro.mp3",
-        "text": "Eu faço o front, o back,  e o KO."
+        "text": "Eu faço o front, o back, e o KO."
       },
       "ultimate": {
         "file": "assets/audio/voice/fighters/fullstack-ultimate.mp3",
@@ -245,6 +539,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/fullstack-win.mp3",
         "text": "Deploy completo: frontend, backend e vitória."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/fullstack-special.mp3",
+        "text": "DEPLOY SIMULTÂNEO!"
       }
     },
     "kotlin": {
@@ -259,6 +557,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/kotlin-win.mp3",
         "text": "Null-safe e invicta."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/kotlin-special.mp3",
+        "text": "CORTE LAMBDA!"
       }
     },
     "hacker": {
@@ -273,6 +575,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/hacker-win.mp3",
         "text": "Kernel em pânico."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/hacker-special.mp3",
+        "text": "BACKDOOR!"
       }
     },
     "java": {
@@ -287,6 +593,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/java-win.mp3",
         "text": "Garbage collected."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/java-special.mp3",
+        "text": "GRÃO EXPRESSO!"
       }
     },
     "merc": {
@@ -301,6 +611,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/merc-win.mp3",
         "text": "Pagamento recebido."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/merc-special.mp3",
+        "text": "PASSO FANTASMA!"
       }
     },
     "bhm": {
@@ -315,6 +629,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/bhm-win.mp3",
         "text": "Relampejou e acabou."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/bhm-special.mp3",
+        "text": "TORPEDO TROVÃO!"
       }
     },
     "gemini": {
@@ -329,6 +647,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/gemini-win.mp3",
         "text": "As duas frequências concordam."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/gemini-special.mp3",
+        "text": "RESSONÂNCIA!"
       }
     },
     "meta": {
@@ -343,6 +665,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/meta-win.mp3",
         "text": "A comunidade brilhou."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/meta-special.mp3",
+        "text": "REAÇÃO ESTELAR!"
       }
     },
     "mis": {
@@ -357,6 +683,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/mis-win.mp3",
         "text": "Hipótese confirmada."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/mis-special.mp3",
+        "text": "BRASA MISTRAL!"
       }
     },
     "dev-senior": {
@@ -371,48 +701,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/dev-senior-win.mp3",
         "text": "Patch aplicado."
-      }
-    },
-    "urbano": {
-      "intro": {
-        "file": "assets/audio/voice/fighters/urbano-intro.mp3",
-        "text": "Esse mundo vai tremer."
       },
-      "ultimate": {
-        "file": "assets/audio/voice/fighters/urbano-ultimate.mp3",
-        "text": "TERREMOTO TOTAL!!"
-      },
-      "win": {
-        "file": "assets/audio/voice/fighters/urbano-win.mp3",
-        "text": "Rachou, né?"
-      }
-    },
-    "xeon": {
-      "intro": {
-        "file": "assets/audio/voice/fighters/xeon-intro.mp3",
-        "text": "Gelo ou fogo? Os dois."
-      },
-      "ultimate": {
-        "file": "assets/audio/voice/fighters/xeon-ultimate.mp3",
-        "text": "CHOQUE TÉRMICO!!"
-      },
-      "win": {
-        "file": "assets/audio/voice/fighters/xeon-win.mp3",
-        "text": "Choque térmico, querido."
-      }
-    },
-    "qwen": {
-      "intro": {
-        "file": "assets/audio/voice/fighters/qwen-intro.mp3",
-        "text": "Já processei todos os seus movimentos."
-      },
-      "ultimate": {
-        "file": "assets/audio/voice/fighters/qwen-ultimate.mp3",
-        "text": "MODO PENSAMENTO!!"
-      },
-      "win": {
-        "file": "assets/audio/voice/fighters/qwen-win.mp3",
-        "text": "Resposta gerada."
+      "special": {
+        "file": "assets/audio/voice/fighters/dev-senior-special.mp3",
+        "text": "PIPELINE DE IMPACTO!"
       }
     },
     "dolynho": {
@@ -427,6 +719,64 @@
       "win": {
         "file": "assets/audio/voice/fighters/dolynho-win.mp3",
         "text": "Amizade que dá stun!"
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/dolynho-special.mp3",
+        "text": "GUARANÁ GELADO!"
+      }
+    },
+    "urbano": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/urbano-intro.mp3",
+        "text": "Esse mundo vai tremer."
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/urbano-ultimate.mp3",
+        "text": "TERREMOTO TOTAL!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/urbano-win.mp3",
+        "text": "Rachou, né?"
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/urbano-special.mp3",
+        "text": "SOCO SÍSMICO!"
+      }
+    },
+    "xeon": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/xeon-intro.mp3",
+        "text": "Gelo ou fogo? Os dois."
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/xeon-ultimate.mp3",
+        "text": "CHOQUE TÉRMICO!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/xeon-win.mp3",
+        "text": "Choque térmico, querido."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/xeon-special.mp3",
+        "text": "LANÇA DE GELO!"
+      }
+    },
+    "qwen": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/qwen-intro.mp3",
+        "text": "Já processei todos os seus movimentos."
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/qwen-ultimate.mp3",
+        "text": "MODO PENSAMENTO!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/qwen-win.mp3",
+        "text": "Resposta gerada."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/qwen-special.mp3",
+        "text": "TOKEN!"
       }
     },
     "thl": {
@@ -441,6 +791,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/thl-win.mp3",
         "text": "Ameaça neutralizada."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/thl-special.mp3",
+        "text": "EXPOSE!"
       }
     },
     "lobao": {
@@ -455,6 +809,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/lobao-win.mp3",
         "text": "Auuuu! Vitória selvagem!"
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/lobao-special.mp3",
+        "text": "AGARRÃO SELVAGEM!"
       }
     },
     "winx-exe": {
@@ -469,6 +827,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/winx-exe-win.mp3",
         "text": "Sistema estável: vitória."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/winx-exe-special.mp3",
+        "text": "KERNEL PING!"
       }
     },
     "dandara-query": {
@@ -483,6 +845,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/dandara-query-win.mp3",
         "text": "Dados íntegros."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/dandara-query-special.mp3",
+        "text": "SELECT RÁPIDO!"
       }
     },
     "nina-vector": {
@@ -497,6 +863,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/nina-vector-win.mp3",
         "text": "Vínculo estável."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/nina-vector-special.mp3",
+        "text": "SERVO JAB!"
       }
     },
     "dev-veterano": {
@@ -511,6 +881,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/dev-veterano-win.mp3",
         "text": "Incidente resolvido."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/dev-veterano-special.mp3",
+        "text": "TIRO ANTI-BUG!"
       }
     },
     "hana": {
@@ -525,6 +899,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/hana-win.mp3",
         "text": "Colheita completa."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/hana-special.mp3",
+        "text": "SERRA DE PÉTALAS!"
       }
     },
     "cyber-psicopata": {
@@ -539,6 +917,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/cyber-psicopata-win.mp3",
         "text": "SLA cumprido."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/cyber-psicopata-special.mp3",
+        "text": "CANHÃO DE PLASMA!"
       }
     },
     "grika": {
@@ -553,6 +935,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/grika-win.mp3",
         "text": "O pesadelo era seu."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/grika-special.mp3",
+        "text": "GARRA DO PESADELO!"
       }
     },
     "guarda-digital": {
@@ -567,6 +953,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/guarda-digital-win.mp3",
         "text": "Invasor contido."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/guarda-digital-special.mp3",
+        "text": "TIRO DE FIREWALL!"
       }
     },
     "engenheira-prompt": {
@@ -581,6 +971,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/engenheira-prompt-win.mp3",
         "text": "Resposta gerada."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/engenheira-prompt-special.mp3",
+        "text": "TOKEN BOMBA!"
       }
     },
     "odette": {
@@ -595,6 +989,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/odette-win.mp3",
         "text": "Desfile encerrado."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/odette-special.mp3",
+        "text": "BOLSADA!"
       }
     },
     "john-vibe": {
@@ -609,6 +1007,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/john-vibe-win.mp3",
         "text": "Isso foi construído, não herdado."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/john-vibe-special.mp3",
+        "text": "SOCO VIBRACIONAL!"
       }
     },
     "nimbo": {
@@ -623,6 +1025,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/nimbo-win.mp3",
         "text": "Isso foi devolvido, não roubado."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/nimbo-special.mp3",
+        "text": "Rachadura!"
       }
     },
     "emilio": {
@@ -637,6 +1043,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/emilio-win.mp3",
         "text": "Ainda tô aprendendo."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/emilio-special.mp3",
+        "text": "FLECHA SOLAR!"
       }
     },
     "nunes": {
@@ -651,6 +1061,10 @@
       "win": {
         "file": "assets/audio/voice/fighters/nunes-win.mp3",
         "text": "Acendeu mais rápido do que apagou."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/nunes-special.mp3",
+        "text": "ACENDE!"
       }
     },
     "ponteiro": {
@@ -665,6 +1079,370 @@
       "win": {
         "file": "assets/audio/voice/fighters/ponteiro-win.mp3",
         "text": "O relógio nunca mentiu pra mim."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/ponteiro-special.mp3",
+        "text": "PÊNDULO!"
+      }
+    },
+    "lia": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/lia-intro.mp3",
+        "text": "O shape chega antes de você."
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/lia-ultimate.mp3",
+        "text": "LINHA DO TREM!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/lia-win.mp3",
+        "text": "Entrega feita. Sem atraso."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/lia-special.mp3",
+        "text": "Ollie!"
+      }
+    },
+    "nexo": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/nexo-intro.mp3",
+        "text": "Tá me ouvindo? Agora vai ouvir."
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/nexo-ultimate.mp3",
+        "text": "ANTENA CHEIA!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/nexo-win.mp3",
+        "text": "Sinal limpo. Você caiu fora da área."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/nexo-special.mp3",
+        "text": "Ping!"
+      }
+    },
+    "maximilian": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/maximilian-intro.mp3",
+        "text": "A hora é minha. A sua já passou."
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/maximilian-ultimate.mp3",
+        "text": "MEIA-NOITE!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/maximilian-win.mp3",
+        "text": "Rebobinado."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/maximilian-special.mp3",
+        "text": "Engrenagem!"
+      }
+    },
+    "henrico": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/henrico-intro.mp3",
+        "text": "A quadra é minha casa."
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/henrico-ultimate.mp3",
+        "text": "K.O. SUPREMO!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/henrico-win.mp3",
+        "text": "O \"1\" não é sorte."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/henrico-special.mp3",
+        "text": "JAB!"
+      }
+    },
+    "jess": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/jess-intro.mp3",
+        "text": "Mais um bug pra fechar."
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/jess-ultimate.mp3",
+        "text": "DALTONIC MODE!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/jess-win.mp3",
+        "text": "Reproduzido, corrigido, fechado."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/jess-special.mp3",
+        "text": "TO BE!"
+      }
+    },
+    "dev-virado": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/dev-virado-intro.mp3",
+        "text": "Já virou a noite. Você não."
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/dev-virado-ultimate.mp3",
+        "text": "DEPLOY! DE SEXTA! À NOITE!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/dev-virado-win.mp3",
+        "text": "Deploy feito. Sem teste. Achismo."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/dev-virado-special.mp3",
+        "text": "Commit!"
+      }
+    },
+    "milena": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/milena-intro.mp3",
+        "text": "Erro 404: resistência não encontrada."
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/milena-ultimate.mp3",
+        "text": "TELA AZUL DE KERNEL!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/milena-win.mp3",
+        "text": "Sistema restaurado. O bug era você."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/milena-special.mp3",
+        "text": "Alerta!"
+      }
+    },
+    "kira": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/kira-intro.mp3",
+        "text": "Martelo carregado. Vamos resolver no impacto."
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/kira-ultimate.mp3",
+        "text": "MARTELADA FINAL!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/kira-win.mp3",
+        "text": "Impacto confirmado."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/kira-special.mp3",
+        "text": "MARRETADA!"
+      }
+    },
+    "cracker": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/cracker-intro.mp3",
+        "text": "Sistema aberto. Entra."
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/cracker-ultimate.mp3",
+        "text": "ROOTKIT ATIVADO!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/cracker-win.mp3",
+        "text": "Acesso concedido."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/cracker-special.mp3",
+        "text": "EXECUTANDO!"
+      }
+    },
+    "rafael": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/rafael-intro.mp3",
+        "text": "Night City não perdoa quem hesita."
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/rafael-ultimate.mp3",
+        "text": "QUEBRA-ICE!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/rafael-win.mp3",
+        "text": "Serviço entregue. Pago em eddies."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/rafael-special.mp3",
+        "text": "MONOFIO!"
+      }
+    },
+    "lyra": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/lyra-intro.mp3",
+        "text": "const vitoria = await voce.cair();"
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/lyra-ultimate.mp3",
+        "text": "STACK OVERFLOW!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/lyra-win.mp3",
+        "text": "return vitoria;"
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/lyra-special.mp3",
+        "text": "=> ARROW FUNCTION!"
+      }
+    },
+    "larper": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/larper-intro.mp3",
+        "text": "Respira fundo. Vai."
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/larper-ultimate.mp3",
+        "text": "NUVEM DA MORTE!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/larper-win.mp3",
+        "text": "Área contaminada."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/larper-special.mp3",
+        "text": "BOLA TÓXICA!"
+      }
+    },
+    "jester": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/jester-intro.mp3",
+        "text": "Vamos brincar?"
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/jester-ultimate.mp3",
+        "text": "GRANDE FINAL!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/jester-win.mp3",
+        "text": "A plateia amou!"
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/jester-special.mp3",
+        "text": "TORTA NA CARA!"
+      }
+    },
+    "domador": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/domador-intro.mp3",
+        "text": "Respeitável público!"
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/domador-ultimate.mp3",
+        "text": "PISÃO DO ELEFANTE!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/domador-win.mp3",
+        "text": "Aplausos para o elefante!"
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/domador-special.mp3",
+        "text": "CHICOTADA!"
+      }
+    },
+    "miko": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/miko-intro.mp3",
+        "text": "O santuário está protegido."
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/miko-ultimate.mp3",
+        "text": "KITSUNE, VENHA!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/miko-win.mp3",
+        "text": "Purificado."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/miko-special.mp3",
+        "text": "OFUDA!"
+      }
+    },
+    "kuno": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/kuno-intro.mp3",
+        "text": "Você nem me viu chegar."
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/kuno-ultimate.mp3",
+        "text": "DRAGÃO DAS MIL LÂMINAS!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/kuno-win.mp3",
+        "text": "Missão cumprida."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/kuno-special.mp3",
+        "text": "KUNAI!"
+      }
+    },
+    "stella": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/stella-intro.mp3",
+        "text": "Vou centralizar você... no chão!"
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/stella-ultimate.mp3",
+        "text": "HOT RELOAD!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/stella-win.mp3",
+        "text": "Pixel perfect!"
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/stella-special.mp3",
+        "text": "LUA DO CSS!"
+      }
+    },
+    "kernor": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/kernor-intro.mp3",
+        "text": "PROCESSO KERNOR INICIADO."
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/kernor-ultimate.mp3",
+        "text": "PÂNICO DO NÚCLEO!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/kernor-win.mp3",
+        "text": "Processo encerrado."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/kernor-special.mp3",
+        "text": "OLHO DO NÚCLEO!"
+      }
+    },
+    "captcha-guard": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/captcha-guard-intro.mp3",
+        "text": "Prove que você é humano."
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/captcha-guard-ultimate.mp3",
+        "text": "ACESSO NEGADO!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/captcha-guard-win.mp3",
+        "text": "Verificação concluída."
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/captcha-guard-special.mp3",
+        "text": "VERIFICANDO!"
+      }
+    },
+    "lzinn": {
+      "intro": {
+        "file": "assets/audio/voice/fighters/lzinn-intro.mp3",
+        "text": "Grava aí que essa vai viralizar."
+      },
+      "ultimate": {
+        "file": "assets/audio/voice/fighters/lzinn-ultimate.mp3",
+        "text": "JACKPOT!!"
+      },
+      "win": {
+        "file": "assets/audio/voice/fighters/lzinn-win.mp3",
+        "text": "Deixa o like e se inscreve!"
+      },
+      "special": {
+        "file": "assets/audio/voice/fighters/lzinn-special.mp3",
+        "text": "FICHA DA SORTE!"
       }
     }
   },
@@ -728,6 +1506,814 @@
       "b": "nina-vector",
       "file": "assets/audio/voice/rivalries/winx-exe__nina-vector.mp3",
       "text": "Nina, fecha as janelas. O processo vai acabar."
+    },
+    {
+      "a": "henrico",
+      "b": "lia",
+      "file": "assets/audio/voice/rivalries/henrico__lia.mp3",
+      "text": "Lia, a quadra tem um dono e o dono sou eu."
+    },
+    {
+      "a": "henrico",
+      "b": "nunes",
+      "file": "assets/audio/voice/rivalries/henrico__nunes.mp3",
+      "text": "Nunes, dois campeões. Um só cinturão."
+    },
+    {
+      "a": "henrico",
+      "b": "bhm",
+      "file": "assets/audio/voice/rivalries/henrico__bhm.mp3",
+      "text": "BHM, raio não derruba quem treina de madrugada."
+    },
+    {
+      "a": "lia",
+      "b": "nexo",
+      "file": "assets/audio/voice/rivalries/lia__nexo.mp3",
+      "text": "Nexo, entrega na antena ou o shape passa primeiro."
+    },
+    {
+      "a": "maximilian",
+      "b": "ponteiro",
+      "file": "assets/audio/voice/rivalries/maximilian__ponteiro.mp3",
+      "text": "Ponteiro, você PARA o tempo. Eu REBOBINO."
+    },
+    {
+      "a": "maximilian",
+      "b": "iales",
+      "file": "assets/audio/voice/rivalries/maximilian__iales.mp3",
+      "text": "Iales, roubar poderes é inútil contra quem já viveu tudo."
+    },
+    {
+      "a": "du",
+      "b": "felipinho",
+      "file": "assets/audio/voice/rivalries/du__felipinho.mp3",
+      "text": "Felipinho, PHP contra React: o velho vence de novo."
+    },
+    {
+      "a": "nunes",
+      "b": "bhm",
+      "file": "assets/audio/voice/rivalries/nunes__bhm.mp3",
+      "text": "BHM, fogo contra raio: a fênix não apaga."
+    },
+    {
+      "a": "thl",
+      "b": "hacker",
+      "file": "assets/audio/voice/rivalries/thl__hacker.mp3",
+      "text": "Phantom, a área foi isolada antes de você entrar."
+    },
+    {
+      "a": "qa",
+      "b": "bughunter",
+      "file": "assets/audio/voice/rivalries/qa__bughunter.mp3",
+      "text": "Tracy, você caça. Eu testo. E eu reprovo você."
     }
-  ]
+  ],
+  "voz": {
+    "du": {
+      "s": "m",
+      "t": -1
+    },
+    "iales": {
+      "s": "m",
+      "t": -2
+    },
+    "felipinho": {
+      "s": "m",
+      "t": 1
+    },
+    "stack": {
+      "s": "m",
+      "t": 0
+    },
+    "gitmaster": {
+      "s": "m",
+      "t": -1
+    },
+    "bughunter": {
+      "s": "f",
+      "t": 0
+    },
+    "frontend": {
+      "s": "f",
+      "t": 1
+    },
+    "backend": {
+      "s": "m",
+      "t": -3
+    },
+    "devops": {
+      "s": "m",
+      "t": 0
+    },
+    "qa": {
+      "s": "f",
+      "t": 0
+    },
+    "scrum": {
+      "s": "m",
+      "t": 0.5
+    },
+    "fullstack": {
+      "s": "m",
+      "t": 0
+    },
+    "kotlin": {
+      "s": "f",
+      "t": 1
+    },
+    "hacker": {
+      "s": "m",
+      "t": -1
+    },
+    "java": {
+      "s": "m",
+      "t": -0.5
+    },
+    "merc": {
+      "s": "m",
+      "t": -1
+    },
+    "bhm": {
+      "s": "m",
+      "t": -0.5
+    },
+    "gemini": {
+      "s": "f",
+      "t": -2
+    },
+    "meta": {
+      "s": "f",
+      "t": 1.5
+    },
+    "mis": {
+      "s": "f",
+      "t": 0.5
+    },
+    "dev-senior": {
+      "s": "m",
+      "t": -1.5
+    },
+    "dolynho": {
+      "s": "m",
+      "t": 4
+    },
+    "urbano": {
+      "s": "m",
+      "t": -1
+    },
+    "xeon": {
+      "s": "f",
+      "t": 0
+    },
+    "qwen": {
+      "s": "f",
+      "t": 0.5
+    },
+    "thl": {
+      "s": "m",
+      "t": -1
+    },
+    "lobao": {
+      "s": "m",
+      "t": -1.5
+    },
+    "winx-exe": {
+      "s": "f",
+      "t": 0.5
+    },
+    "dandara-query": {
+      "s": "f",
+      "t": -0.5
+    },
+    "nina-vector": {
+      "s": "f",
+      "t": 0
+    },
+    "dev-veterano": {
+      "s": "m",
+      "t": -1.5
+    },
+    "hana": {
+      "s": "f",
+      "t": 0
+    },
+    "cyber-psicopata": {
+      "s": "m",
+      "t": -3
+    },
+    "grika": {
+      "s": "f",
+      "t": -0.5
+    },
+    "guarda-digital": {
+      "s": "f",
+      "t": -0.5
+    },
+    "engenheira-prompt": {
+      "s": "f",
+      "t": 0
+    },
+    "odette": {
+      "s": "f",
+      "t": -0.5
+    },
+    "john-vibe": {
+      "s": "m",
+      "t": 0
+    },
+    "nimbo": {
+      "s": "m",
+      "t": -0.5
+    },
+    "emilio": {
+      "s": "m",
+      "t": 2
+    },
+    "nunes": {
+      "s": "m",
+      "t": -1
+    },
+    "ponteiro": {
+      "s": "m",
+      "t": -0.5
+    },
+    "lia": {
+      "s": "f",
+      "t": 1
+    },
+    "nexo": {
+      "s": "m",
+      "t": -0.5
+    },
+    "maximilian": {
+      "s": "m",
+      "t": -1
+    },
+    "henrico": {
+      "s": "m",
+      "t": -0.5
+    },
+    "jess": {
+      "s": "f",
+      "t": 1
+    },
+    "dev-virado": {
+      "s": "m",
+      "t": 1
+    },
+    "milena": {
+      "s": "f",
+      "t": 0.5
+    },
+    "kira": {
+      "s": "f",
+      "t": -1.5
+    },
+    "cracker": {
+      "s": "m",
+      "t": 0.5
+    },
+    "rafael": {
+      "s": "m",
+      "t": -1.5
+    },
+    "lyra": {
+      "s": "f",
+      "t": 1
+    },
+    "larper": {
+      "s": "f",
+      "t": -0.5
+    },
+    "jester": {
+      "s": "m",
+      "t": 3
+    },
+    "domador": {
+      "s": "m",
+      "t": -0.5
+    },
+    "miko": {
+      "s": "f",
+      "t": 0.5
+    },
+    "kuno": {
+      "s": "f",
+      "t": 0
+    },
+    "stella": {
+      "s": "f",
+      "t": 1
+    },
+    "kernor": {
+      "s": "m",
+      "t": -2
+    },
+    "captcha-guard": {
+      "s": "m",
+      "t": -1
+    },
+    "lzinn": {
+      "s": "m",
+      "t": 1
+    }
+  },
+  "shadow": {
+    "du": [
+      "assets/audio/voice/shadow/du-0.mp3",
+      "assets/audio/voice/shadow/du-1.mp3",
+      "assets/audio/voice/shadow/du-2.mp3",
+      "assets/audio/voice/shadow/du-3.mp3",
+      "assets/audio/voice/shadow/du-4.mp3",
+      "assets/audio/voice/shadow/du-5.mp3"
+    ],
+    "iales": [
+      "assets/audio/voice/shadow/iales-0.mp3",
+      "assets/audio/voice/shadow/iales-1.mp3",
+      "assets/audio/voice/shadow/iales-2.mp3",
+      "assets/audio/voice/shadow/iales-3.mp3",
+      "assets/audio/voice/shadow/iales-4.mp3",
+      "assets/audio/voice/shadow/iales-5.mp3"
+    ],
+    "felipinho": [
+      "assets/audio/voice/shadow/felipinho-0.mp3",
+      "assets/audio/voice/shadow/felipinho-1.mp3",
+      "assets/audio/voice/shadow/felipinho-2.mp3",
+      "assets/audio/voice/shadow/felipinho-3.mp3",
+      "assets/audio/voice/shadow/felipinho-4.mp3",
+      "assets/audio/voice/shadow/felipinho-5.mp3"
+    ],
+    "stack": [
+      "assets/audio/voice/shadow/stack-0.mp3",
+      "assets/audio/voice/shadow/stack-1.mp3",
+      "assets/audio/voice/shadow/stack-2.mp3",
+      "assets/audio/voice/shadow/stack-3.mp3",
+      "assets/audio/voice/shadow/stack-4.mp3",
+      "assets/audio/voice/shadow/stack-5.mp3"
+    ],
+    "gitmaster": [
+      "assets/audio/voice/shadow/gitmaster-0.mp3",
+      "assets/audio/voice/shadow/gitmaster-1.mp3",
+      "assets/audio/voice/shadow/gitmaster-2.mp3",
+      "assets/audio/voice/shadow/gitmaster-3.mp3",
+      "assets/audio/voice/shadow/gitmaster-4.mp3",
+      "assets/audio/voice/shadow/gitmaster-5.mp3"
+    ],
+    "bughunter": [
+      "assets/audio/voice/shadow/bughunter-0.mp3",
+      "assets/audio/voice/shadow/bughunter-1.mp3",
+      "assets/audio/voice/shadow/bughunter-2.mp3",
+      "assets/audio/voice/shadow/bughunter-3.mp3",
+      "assets/audio/voice/shadow/bughunter-4.mp3",
+      "assets/audio/voice/shadow/bughunter-5.mp3"
+    ],
+    "frontend": [
+      "assets/audio/voice/shadow/frontend-0.mp3",
+      "assets/audio/voice/shadow/frontend-1.mp3",
+      "assets/audio/voice/shadow/frontend-2.mp3",
+      "assets/audio/voice/shadow/frontend-3.mp3",
+      "assets/audio/voice/shadow/frontend-4.mp3",
+      "assets/audio/voice/shadow/frontend-5.mp3"
+    ],
+    "backend": [
+      "assets/audio/voice/shadow/backend-0.mp3",
+      "assets/audio/voice/shadow/backend-1.mp3",
+      "assets/audio/voice/shadow/backend-2.mp3",
+      "assets/audio/voice/shadow/backend-3.mp3",
+      "assets/audio/voice/shadow/backend-4.mp3",
+      "assets/audio/voice/shadow/backend-5.mp3"
+    ],
+    "devops": [
+      "assets/audio/voice/shadow/devops-0.mp3",
+      "assets/audio/voice/shadow/devops-1.mp3",
+      "assets/audio/voice/shadow/devops-2.mp3",
+      "assets/audio/voice/shadow/devops-3.mp3",
+      "assets/audio/voice/shadow/devops-4.mp3",
+      "assets/audio/voice/shadow/devops-5.mp3"
+    ],
+    "qa": [
+      "assets/audio/voice/shadow/qa-0.mp3",
+      "assets/audio/voice/shadow/qa-1.mp3",
+      "assets/audio/voice/shadow/qa-2.mp3",
+      "assets/audio/voice/shadow/qa-3.mp3",
+      "assets/audio/voice/shadow/qa-4.mp3",
+      "assets/audio/voice/shadow/qa-5.mp3"
+    ],
+    "scrum": [
+      "assets/audio/voice/shadow/scrum-0.mp3",
+      "assets/audio/voice/shadow/scrum-1.mp3",
+      "assets/audio/voice/shadow/scrum-2.mp3",
+      "assets/audio/voice/shadow/scrum-3.mp3",
+      "assets/audio/voice/shadow/scrum-4.mp3",
+      "assets/audio/voice/shadow/scrum-5.mp3"
+    ],
+    "fullstack": [
+      "assets/audio/voice/shadow/fullstack-0.mp3",
+      "assets/audio/voice/shadow/fullstack-1.mp3",
+      "assets/audio/voice/shadow/fullstack-2.mp3",
+      "assets/audio/voice/shadow/fullstack-3.mp3",
+      "assets/audio/voice/shadow/fullstack-4.mp3",
+      "assets/audio/voice/shadow/fullstack-5.mp3"
+    ],
+    "kotlin": [
+      "assets/audio/voice/shadow/kotlin-0.mp3",
+      "assets/audio/voice/shadow/kotlin-1.mp3",
+      "assets/audio/voice/shadow/kotlin-2.mp3",
+      "assets/audio/voice/shadow/kotlin-3.mp3",
+      "assets/audio/voice/shadow/kotlin-4.mp3",
+      "assets/audio/voice/shadow/kotlin-5.mp3"
+    ],
+    "hacker": [
+      "assets/audio/voice/shadow/hacker-0.mp3",
+      "assets/audio/voice/shadow/hacker-1.mp3",
+      "assets/audio/voice/shadow/hacker-2.mp3",
+      "assets/audio/voice/shadow/hacker-3.mp3",
+      "assets/audio/voice/shadow/hacker-4.mp3",
+      "assets/audio/voice/shadow/hacker-5.mp3"
+    ],
+    "java": [
+      "assets/audio/voice/shadow/java-0.mp3",
+      "assets/audio/voice/shadow/java-1.mp3",
+      "assets/audio/voice/shadow/java-2.mp3",
+      "assets/audio/voice/shadow/java-3.mp3",
+      "assets/audio/voice/shadow/java-4.mp3",
+      "assets/audio/voice/shadow/java-5.mp3"
+    ],
+    "merc": [
+      "assets/audio/voice/shadow/merc-0.mp3",
+      "assets/audio/voice/shadow/merc-1.mp3",
+      "assets/audio/voice/shadow/merc-2.mp3",
+      "assets/audio/voice/shadow/merc-3.mp3",
+      "assets/audio/voice/shadow/merc-4.mp3",
+      "assets/audio/voice/shadow/merc-5.mp3"
+    ],
+    "bhm": [
+      "assets/audio/voice/shadow/bhm-0.mp3",
+      "assets/audio/voice/shadow/bhm-1.mp3",
+      "assets/audio/voice/shadow/bhm-2.mp3",
+      "assets/audio/voice/shadow/bhm-3.mp3",
+      "assets/audio/voice/shadow/bhm-4.mp3",
+      "assets/audio/voice/shadow/bhm-5.mp3"
+    ],
+    "gemini": [
+      "assets/audio/voice/shadow/gemini-0.mp3",
+      "assets/audio/voice/shadow/gemini-1.mp3",
+      "assets/audio/voice/shadow/gemini-2.mp3",
+      "assets/audio/voice/shadow/gemini-3.mp3",
+      "assets/audio/voice/shadow/gemini-4.mp3",
+      "assets/audio/voice/shadow/gemini-5.mp3"
+    ],
+    "meta": [
+      "assets/audio/voice/shadow/meta-0.mp3",
+      "assets/audio/voice/shadow/meta-1.mp3",
+      "assets/audio/voice/shadow/meta-2.mp3",
+      "assets/audio/voice/shadow/meta-3.mp3",
+      "assets/audio/voice/shadow/meta-4.mp3",
+      "assets/audio/voice/shadow/meta-5.mp3"
+    ],
+    "mis": [
+      "assets/audio/voice/shadow/mis-0.mp3",
+      "assets/audio/voice/shadow/mis-1.mp3",
+      "assets/audio/voice/shadow/mis-2.mp3",
+      "assets/audio/voice/shadow/mis-3.mp3",
+      "assets/audio/voice/shadow/mis-4.mp3",
+      "assets/audio/voice/shadow/mis-5.mp3"
+    ],
+    "dev-senior": [
+      "assets/audio/voice/shadow/dev-senior-0.mp3",
+      "assets/audio/voice/shadow/dev-senior-1.mp3",
+      "assets/audio/voice/shadow/dev-senior-2.mp3",
+      "assets/audio/voice/shadow/dev-senior-3.mp3",
+      "assets/audio/voice/shadow/dev-senior-4.mp3",
+      "assets/audio/voice/shadow/dev-senior-5.mp3"
+    ],
+    "dolynho": [
+      "assets/audio/voice/shadow/dolynho-0.mp3",
+      "assets/audio/voice/shadow/dolynho-1.mp3",
+      "assets/audio/voice/shadow/dolynho-2.mp3",
+      "assets/audio/voice/shadow/dolynho-3.mp3",
+      "assets/audio/voice/shadow/dolynho-4.mp3",
+      "assets/audio/voice/shadow/dolynho-5.mp3"
+    ],
+    "urbano": [
+      "assets/audio/voice/shadow/urbano-0.mp3",
+      "assets/audio/voice/shadow/urbano-1.mp3",
+      "assets/audio/voice/shadow/urbano-2.mp3",
+      "assets/audio/voice/shadow/urbano-3.mp3",
+      "assets/audio/voice/shadow/urbano-4.mp3",
+      "assets/audio/voice/shadow/urbano-5.mp3"
+    ],
+    "xeon": [
+      "assets/audio/voice/shadow/xeon-0.mp3",
+      "assets/audio/voice/shadow/xeon-1.mp3",
+      "assets/audio/voice/shadow/xeon-2.mp3",
+      "assets/audio/voice/shadow/xeon-3.mp3",
+      "assets/audio/voice/shadow/xeon-4.mp3",
+      "assets/audio/voice/shadow/xeon-5.mp3"
+    ],
+    "qwen": [
+      "assets/audio/voice/shadow/qwen-0.mp3",
+      "assets/audio/voice/shadow/qwen-1.mp3",
+      "assets/audio/voice/shadow/qwen-2.mp3",
+      "assets/audio/voice/shadow/qwen-3.mp3",
+      "assets/audio/voice/shadow/qwen-4.mp3",
+      "assets/audio/voice/shadow/qwen-5.mp3"
+    ],
+    "thl": [
+      "assets/audio/voice/shadow/thl-0.mp3",
+      "assets/audio/voice/shadow/thl-1.mp3",
+      "assets/audio/voice/shadow/thl-2.mp3",
+      "assets/audio/voice/shadow/thl-3.mp3",
+      "assets/audio/voice/shadow/thl-4.mp3",
+      "assets/audio/voice/shadow/thl-5.mp3"
+    ],
+    "lobao": [
+      "assets/audio/voice/shadow/lobao-0.mp3",
+      "assets/audio/voice/shadow/lobao-1.mp3",
+      "assets/audio/voice/shadow/lobao-2.mp3",
+      "assets/audio/voice/shadow/lobao-3.mp3",
+      "assets/audio/voice/shadow/lobao-4.mp3",
+      "assets/audio/voice/shadow/lobao-5.mp3"
+    ],
+    "winx-exe": [
+      "assets/audio/voice/shadow/winx-exe-0.mp3",
+      "assets/audio/voice/shadow/winx-exe-1.mp3",
+      "assets/audio/voice/shadow/winx-exe-2.mp3",
+      "assets/audio/voice/shadow/winx-exe-3.mp3",
+      "assets/audio/voice/shadow/winx-exe-4.mp3",
+      "assets/audio/voice/shadow/winx-exe-5.mp3"
+    ],
+    "dandara-query": [
+      "assets/audio/voice/shadow/dandara-query-0.mp3",
+      "assets/audio/voice/shadow/dandara-query-1.mp3",
+      "assets/audio/voice/shadow/dandara-query-2.mp3",
+      "assets/audio/voice/shadow/dandara-query-3.mp3",
+      "assets/audio/voice/shadow/dandara-query-4.mp3",
+      "assets/audio/voice/shadow/dandara-query-5.mp3"
+    ],
+    "nina-vector": [
+      "assets/audio/voice/shadow/nina-vector-0.mp3",
+      "assets/audio/voice/shadow/nina-vector-1.mp3",
+      "assets/audio/voice/shadow/nina-vector-2.mp3",
+      "assets/audio/voice/shadow/nina-vector-3.mp3",
+      "assets/audio/voice/shadow/nina-vector-4.mp3",
+      "assets/audio/voice/shadow/nina-vector-5.mp3"
+    ],
+    "dev-veterano": [
+      "assets/audio/voice/shadow/dev-veterano-0.mp3",
+      "assets/audio/voice/shadow/dev-veterano-1.mp3",
+      "assets/audio/voice/shadow/dev-veterano-2.mp3",
+      "assets/audio/voice/shadow/dev-veterano-3.mp3",
+      "assets/audio/voice/shadow/dev-veterano-4.mp3",
+      "assets/audio/voice/shadow/dev-veterano-5.mp3"
+    ],
+    "hana": [
+      "assets/audio/voice/shadow/hana-0.mp3",
+      "assets/audio/voice/shadow/hana-1.mp3",
+      "assets/audio/voice/shadow/hana-2.mp3",
+      "assets/audio/voice/shadow/hana-3.mp3",
+      "assets/audio/voice/shadow/hana-4.mp3",
+      "assets/audio/voice/shadow/hana-5.mp3"
+    ],
+    "cyber-psicopata": [
+      "assets/audio/voice/shadow/cyber-psicopata-0.mp3",
+      "assets/audio/voice/shadow/cyber-psicopata-1.mp3",
+      "assets/audio/voice/shadow/cyber-psicopata-2.mp3",
+      "assets/audio/voice/shadow/cyber-psicopata-3.mp3",
+      "assets/audio/voice/shadow/cyber-psicopata-4.mp3",
+      "assets/audio/voice/shadow/cyber-psicopata-5.mp3"
+    ],
+    "grika": [
+      "assets/audio/voice/shadow/grika-0.mp3",
+      "assets/audio/voice/shadow/grika-1.mp3",
+      "assets/audio/voice/shadow/grika-2.mp3",
+      "assets/audio/voice/shadow/grika-3.mp3",
+      "assets/audio/voice/shadow/grika-4.mp3",
+      "assets/audio/voice/shadow/grika-5.mp3"
+    ],
+    "guarda-digital": [
+      "assets/audio/voice/shadow/guarda-digital-0.mp3",
+      "assets/audio/voice/shadow/guarda-digital-1.mp3",
+      "assets/audio/voice/shadow/guarda-digital-2.mp3",
+      "assets/audio/voice/shadow/guarda-digital-3.mp3",
+      "assets/audio/voice/shadow/guarda-digital-4.mp3",
+      "assets/audio/voice/shadow/guarda-digital-5.mp3"
+    ],
+    "engenheira-prompt": [
+      "assets/audio/voice/shadow/engenheira-prompt-0.mp3",
+      "assets/audio/voice/shadow/engenheira-prompt-1.mp3",
+      "assets/audio/voice/shadow/engenheira-prompt-2.mp3",
+      "assets/audio/voice/shadow/engenheira-prompt-3.mp3",
+      "assets/audio/voice/shadow/engenheira-prompt-4.mp3",
+      "assets/audio/voice/shadow/engenheira-prompt-5.mp3"
+    ],
+    "odette": [
+      "assets/audio/voice/shadow/odette-0.mp3",
+      "assets/audio/voice/shadow/odette-1.mp3",
+      "assets/audio/voice/shadow/odette-2.mp3",
+      "assets/audio/voice/shadow/odette-3.mp3",
+      "assets/audio/voice/shadow/odette-4.mp3",
+      "assets/audio/voice/shadow/odette-5.mp3"
+    ],
+    "john-vibe": [
+      "assets/audio/voice/shadow/john-vibe-0.mp3",
+      "assets/audio/voice/shadow/john-vibe-1.mp3",
+      "assets/audio/voice/shadow/john-vibe-2.mp3",
+      "assets/audio/voice/shadow/john-vibe-3.mp3",
+      "assets/audio/voice/shadow/john-vibe-4.mp3",
+      "assets/audio/voice/shadow/john-vibe-5.mp3"
+    ],
+    "nimbo": [
+      "assets/audio/voice/shadow/nimbo-0.mp3",
+      "assets/audio/voice/shadow/nimbo-1.mp3",
+      "assets/audio/voice/shadow/nimbo-2.mp3",
+      "assets/audio/voice/shadow/nimbo-3.mp3",
+      "assets/audio/voice/shadow/nimbo-4.mp3",
+      "assets/audio/voice/shadow/nimbo-5.mp3"
+    ],
+    "emilio": [
+      "assets/audio/voice/shadow/emilio-0.mp3",
+      "assets/audio/voice/shadow/emilio-1.mp3",
+      "assets/audio/voice/shadow/emilio-2.mp3",
+      "assets/audio/voice/shadow/emilio-3.mp3",
+      "assets/audio/voice/shadow/emilio-4.mp3",
+      "assets/audio/voice/shadow/emilio-5.mp3"
+    ],
+    "nunes": [
+      "assets/audio/voice/shadow/nunes-0.mp3",
+      "assets/audio/voice/shadow/nunes-1.mp3",
+      "assets/audio/voice/shadow/nunes-2.mp3",
+      "assets/audio/voice/shadow/nunes-3.mp3",
+      "assets/audio/voice/shadow/nunes-4.mp3",
+      "assets/audio/voice/shadow/nunes-5.mp3"
+    ],
+    "ponteiro": [
+      "assets/audio/voice/shadow/ponteiro-0.mp3",
+      "assets/audio/voice/shadow/ponteiro-1.mp3",
+      "assets/audio/voice/shadow/ponteiro-2.mp3",
+      "assets/audio/voice/shadow/ponteiro-3.mp3",
+      "assets/audio/voice/shadow/ponteiro-4.mp3",
+      "assets/audio/voice/shadow/ponteiro-5.mp3"
+    ],
+    "lia": [
+      "assets/audio/voice/shadow/lia-0.mp3",
+      "assets/audio/voice/shadow/lia-1.mp3",
+      "assets/audio/voice/shadow/lia-2.mp3",
+      "assets/audio/voice/shadow/lia-3.mp3",
+      "assets/audio/voice/shadow/lia-4.mp3",
+      "assets/audio/voice/shadow/lia-5.mp3"
+    ],
+    "nexo": [
+      "assets/audio/voice/shadow/nexo-0.mp3",
+      "assets/audio/voice/shadow/nexo-1.mp3",
+      "assets/audio/voice/shadow/nexo-2.mp3",
+      "assets/audio/voice/shadow/nexo-3.mp3",
+      "assets/audio/voice/shadow/nexo-4.mp3",
+      "assets/audio/voice/shadow/nexo-5.mp3"
+    ],
+    "maximilian": [
+      "assets/audio/voice/shadow/maximilian-0.mp3",
+      "assets/audio/voice/shadow/maximilian-1.mp3",
+      "assets/audio/voice/shadow/maximilian-2.mp3",
+      "assets/audio/voice/shadow/maximilian-3.mp3",
+      "assets/audio/voice/shadow/maximilian-4.mp3",
+      "assets/audio/voice/shadow/maximilian-5.mp3"
+    ],
+    "henrico": [
+      "assets/audio/voice/shadow/henrico-0.mp3",
+      "assets/audio/voice/shadow/henrico-1.mp3",
+      "assets/audio/voice/shadow/henrico-2.mp3",
+      "assets/audio/voice/shadow/henrico-3.mp3",
+      "assets/audio/voice/shadow/henrico-4.mp3",
+      "assets/audio/voice/shadow/henrico-5.mp3"
+    ],
+    "jess": [
+      "assets/audio/voice/shadow/jess-0.mp3",
+      "assets/audio/voice/shadow/jess-1.mp3",
+      "assets/audio/voice/shadow/jess-2.mp3",
+      "assets/audio/voice/shadow/jess-3.mp3",
+      "assets/audio/voice/shadow/jess-4.mp3",
+      "assets/audio/voice/shadow/jess-5.mp3"
+    ],
+    "dev-virado": [
+      "assets/audio/voice/shadow/dev-virado-0.mp3",
+      "assets/audio/voice/shadow/dev-virado-1.mp3",
+      "assets/audio/voice/shadow/dev-virado-2.mp3",
+      "assets/audio/voice/shadow/dev-virado-3.mp3",
+      "assets/audio/voice/shadow/dev-virado-4.mp3",
+      "assets/audio/voice/shadow/dev-virado-5.mp3"
+    ],
+    "milena": [
+      "assets/audio/voice/shadow/milena-0.mp3",
+      "assets/audio/voice/shadow/milena-1.mp3",
+      "assets/audio/voice/shadow/milena-2.mp3",
+      "assets/audio/voice/shadow/milena-3.mp3",
+      "assets/audio/voice/shadow/milena-4.mp3",
+      "assets/audio/voice/shadow/milena-5.mp3"
+    ],
+    "kira": [
+      "assets/audio/voice/shadow/kira-0.mp3",
+      "assets/audio/voice/shadow/kira-1.mp3",
+      "assets/audio/voice/shadow/kira-2.mp3",
+      "assets/audio/voice/shadow/kira-3.mp3",
+      "assets/audio/voice/shadow/kira-4.mp3",
+      "assets/audio/voice/shadow/kira-5.mp3"
+    ],
+    "cracker": [
+      "assets/audio/voice/shadow/cracker-0.mp3",
+      "assets/audio/voice/shadow/cracker-1.mp3",
+      "assets/audio/voice/shadow/cracker-2.mp3",
+      "assets/audio/voice/shadow/cracker-3.mp3",
+      "assets/audio/voice/shadow/cracker-4.mp3",
+      "assets/audio/voice/shadow/cracker-5.mp3"
+    ],
+    "rafael": [
+      "assets/audio/voice/shadow/rafael-0.mp3",
+      "assets/audio/voice/shadow/rafael-1.mp3",
+      "assets/audio/voice/shadow/rafael-2.mp3",
+      "assets/audio/voice/shadow/rafael-3.mp3",
+      "assets/audio/voice/shadow/rafael-4.mp3",
+      "assets/audio/voice/shadow/rafael-5.mp3"
+    ],
+    "lyra": [
+      "assets/audio/voice/shadow/lyra-0.mp3",
+      "assets/audio/voice/shadow/lyra-1.mp3",
+      "assets/audio/voice/shadow/lyra-2.mp3",
+      "assets/audio/voice/shadow/lyra-3.mp3",
+      "assets/audio/voice/shadow/lyra-4.mp3",
+      "assets/audio/voice/shadow/lyra-5.mp3"
+    ],
+    "larper": [
+      "assets/audio/voice/shadow/larper-0.mp3",
+      "assets/audio/voice/shadow/larper-1.mp3",
+      "assets/audio/voice/shadow/larper-2.mp3",
+      "assets/audio/voice/shadow/larper-3.mp3",
+      "assets/audio/voice/shadow/larper-4.mp3",
+      "assets/audio/voice/shadow/larper-5.mp3"
+    ],
+    "jester": [
+      "assets/audio/voice/shadow/jester-0.mp3",
+      "assets/audio/voice/shadow/jester-1.mp3",
+      "assets/audio/voice/shadow/jester-2.mp3",
+      "assets/audio/voice/shadow/jester-3.mp3",
+      "assets/audio/voice/shadow/jester-4.mp3",
+      "assets/audio/voice/shadow/jester-5.mp3"
+    ],
+    "domador": [
+      "assets/audio/voice/shadow/domador-0.mp3",
+      "assets/audio/voice/shadow/domador-1.mp3",
+      "assets/audio/voice/shadow/domador-2.mp3",
+      "assets/audio/voice/shadow/domador-3.mp3",
+      "assets/audio/voice/shadow/domador-4.mp3",
+      "assets/audio/voice/shadow/domador-5.mp3"
+    ],
+    "miko": [
+      "assets/audio/voice/shadow/miko-0.mp3",
+      "assets/audio/voice/shadow/miko-1.mp3",
+      "assets/audio/voice/shadow/miko-2.mp3",
+      "assets/audio/voice/shadow/miko-3.mp3",
+      "assets/audio/voice/shadow/miko-4.mp3",
+      "assets/audio/voice/shadow/miko-5.mp3"
+    ],
+    "kuno": [
+      "assets/audio/voice/shadow/kuno-0.mp3",
+      "assets/audio/voice/shadow/kuno-1.mp3",
+      "assets/audio/voice/shadow/kuno-2.mp3",
+      "assets/audio/voice/shadow/kuno-3.mp3",
+      "assets/audio/voice/shadow/kuno-4.mp3",
+      "assets/audio/voice/shadow/kuno-5.mp3"
+    ],
+    "stella": [
+      "assets/audio/voice/shadow/stella-0.mp3",
+      "assets/audio/voice/shadow/stella-1.mp3",
+      "assets/audio/voice/shadow/stella-2.mp3",
+      "assets/audio/voice/shadow/stella-3.mp3",
+      "assets/audio/voice/shadow/stella-4.mp3",
+      "assets/audio/voice/shadow/stella-5.mp3"
+    ],
+    "kernor": [
+      "assets/audio/voice/shadow/kernor-0.mp3",
+      "assets/audio/voice/shadow/kernor-1.mp3",
+      "assets/audio/voice/shadow/kernor-2.mp3",
+      "assets/audio/voice/shadow/kernor-3.mp3",
+      "assets/audio/voice/shadow/kernor-4.mp3",
+      "assets/audio/voice/shadow/kernor-5.mp3"
+    ],
+    "captcha-guard": [
+      "assets/audio/voice/shadow/captcha-guard-0.mp3",
+      "assets/audio/voice/shadow/captcha-guard-1.mp3",
+      "assets/audio/voice/shadow/captcha-guard-2.mp3",
+      "assets/audio/voice/shadow/captcha-guard-3.mp3",
+      "assets/audio/voice/shadow/captcha-guard-4.mp3",
+      "assets/audio/voice/shadow/captcha-guard-5.mp3"
+    ],
+    "lzinn": [
+      "assets/audio/voice/shadow/lzinn-0.mp3",
+      "assets/audio/voice/shadow/lzinn-1.mp3",
+      "assets/audio/voice/shadow/lzinn-2.mp3",
+      "assets/audio/voice/shadow/lzinn-3.mp3",
+      "assets/audio/voice/shadow/lzinn-4.mp3",
+      "assets/audio/voice/shadow/lzinn-5.mp3"
+    ]
+  }
 }

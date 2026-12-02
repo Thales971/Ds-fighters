@@ -125,7 +125,7 @@ const MECHS = {
       ctx.restore();
     },
   },
-  lava: { every: 300, fire(g) { g.hazard({ x: g.randX(), label: 'LAVA!', sheet: ['fx2:fire', 1], dmg: 9, burn: 180, warnColor: '#ff6a1c', sound: 'fire', scale: 2.2 }); } },
+  lava: { every: 300, fire(g) { g.hazard({ x: g.randX(), label: 'LAVA!', sheet: ['fx2:fire', 1], dmg: 9, burn: 180, warnColor: '#ff6a1c', sound: 'lava', scale: 2.2 }); } },
   lowgrav: {},
   lightning: {
     every: 250,

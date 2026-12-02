@@ -198,7 +198,28 @@ class Fighter {
       }
     }
     if (['burn', 'poison', 'bleed'].includes(s) && expiry >= (this.status[s] || 0)) this.statusSource[s] = source;
+    /* veneno novo: borbulha toxica (so quando comeca, nao a cada renovacao) */
+    if (s === 'poison' && !((this.status[s] || 0) > this.now) && this.game && this.game.audio && this.game.audio.play) this.game.audio.play('toxic', { vol: 0.5 });
     this.status[s] = Math.max(this.status[s] || 0, expiry);
+  }
+  /* gemido de dor (golpe forte) e grito de nocaute, no timbre do lutador
+     (sexo e tom vem do VOICE_BOOK.voz, gerado por tools/build_voices_v2.py) */
+  grunt(ko) {
+    const g = this.game;
+    if (!g || !g.audio || !g.audio.play) return;
+    if (!ko && this._gruntAt > 0 && g.time - this._gruntAt < 75) return;
+    const book = typeof VOICE_BOOK !== 'undefined' ? VOICE_BOOK : null;
+    const v = book && book.voz && book.voz[this.def.id];
+    if (!v) return;
+    this._gruntAt = g.time;
+    const sx = v.s === 'f' ? 'f' : 'm';
+    /* sem Math.random: e so som, nao pode mexer na sequencia aleatoria do jogo */
+    const k = (this._gruntN = (this._gruntN || 0) + 1);
+    let rate = Math.pow(2, (v.t || 0) / 12) * (0.96 + (k % 5) * 0.02);
+    if (this.shadowSelf) rate *= 0.72;
+    g.audio.play(ko ? 'ko_' + sx : 'hurt_' + sx + (1 + (k % 4)), { vol: ko ? 0.7 : 0.55, rate, exact: true });
+    /* luta contra a sombra: quando VOCE cai, ela ri */
+    if (ko && g.shadow && !this.shadowSelf) g.audio.play('evil_laugh', { vol: 0.62, exact: true });
   }
   left(s) { return Math.max(0, (this.status[s] || 0) - this.now); }
   weight() { return this.def.stats.weight || 1; }
@@ -579,6 +600,7 @@ class Fighter {
     const heavyHit = !!(ultHit || o.heavy || (o.ability && d >= 12) || d >= 16);
     const kindHit = (atk && atk.attack && String(atk.attack.kind || '').includes('kick')) ? 'kick' : 'punch';
     game.audio.impact(kindHit, heavyHit, ultHit);
+    if (heavyHit && this.hp > 0 && (ultHit || (this._hitN = (this._hitN || 0) + 1) % 5 < 3)) this.grunt(false);
     const stop = ultHit ? 20 : heavyHit ? 13 : (o.hitstop || 6);
     game.shake(ultHit ? 16 : heavyHit ? 11 : 5);
     if (heavyHit) game.spawnBurst(ultHit ? 'fire' : 'impact', ultHit ? 3 : 2, this.x, this.y - 100, sign || this.dir || 1, ultHit ? 2.6 : 1.9);
@@ -783,6 +805,7 @@ class Fighter {
     this.hitstun = 0;
     this.cast = null;
     this.rush = null;
+    this.grunt(true);
     this.game.audio.ko();
     this.game.onKO(this);
   }
@@ -936,7 +959,10 @@ class Fighter {
       if (q && q.length) game.say(this, q[0]);
     } else {
       const q = this.def.quotes.special;
-      if (q && q.length && (this.game.rnd ? this.game.rnd() : Math.random()) < 0.4) game.say(this, q[((this.game.rnd ? this.game.rnd() : Math.random()) * q.length) | 0]);
+      if (q && q.length && (this.game.rnd ? this.game.rnd() : Math.random()) < 0.4) {
+        const fala = q[((this.game.rnd ? this.game.rnd() : Math.random()) * q.length) | 0];
+        if (typeof game.voicedSpecial === 'function') game.voicedSpecial(this, fala); else game.say(this, fala);
+      }
     }
     if (ult) {
       this.stats.ults = (this.stats.ults || 0) + 1;

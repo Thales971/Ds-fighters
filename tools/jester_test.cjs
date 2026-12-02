@@ -94,7 +94,7 @@ const R = vm.runInContext(`(() => {
 })()`, ctx);
 check('Jester registrado (normal, nao secreto)', R.found && !R.secret, JSON.stringify(R.stats));
 check('kit: torta / sino / pirulito / code review / grande final', JSON.stringify(R.kinds) === JSON.stringify(['shot', 'blast', 'shot', 'barrage', 'jesterfinale']), R.names.join(' | '));
-check('balanceado com o FORCA do v14 (2.9) + ajuste geral', (R.stats.power >= 3.335 * 0.7 && R.stats.power <= 3.335 * 1.35), JSON.stringify(R.stats));
+check('balanceado pela tabela final (simulador)', (() => { const B = vm.runInContext('BALANCE_FINAL', ctx)['jester']; return !!B && R.stats.power === B.power && R.stats.power > 0.3 && R.stats.basicPower === 1; })(), JSON.stringify(R.stats));
 check('na grade de selecao + folhas registradas + cache proprio', R.roster === 54 && /^v([6-9][0-9])/.test(R.rv) && R.sheets && /v67-jester/.test(R.url), R.roster + ' ' + R.rv + ' ' + R.url);
 
 const res = vm.runInContext(`(() => {

@@ -118,11 +118,12 @@ class LiveFauna {
         a.vx = (a.x < (near ? near.x : 480) ? -1 : 1) * (a.k === 'bird' || a.k === 'pigeon' ? 5 : 3.4);
         a.dir = a.vx < 0 ? -1 : 1;
         if (a.k === 'pigeon' || a.k === 'bird') { a.vy = -3.2; a.flying = true; }
-        /* SONS da fauna (sintetizados, curtinhos) */
+        /* SONS da fauna: gravacoes (latido, passaros, asas) e miado; sem o arquivo, o bipe antigo */
         const snd = (freq, dur, type, vol, slide) => { try { if (g.audio && g.audio.tone) g.audio.tone(freq, dur, type, vol, slide); } catch (e) {} };
-        if (a.k === 'dog' && g.floatText) { g.floatText(a.x, a.y - 60, 'AU AU!', '#ffd27d'); snd(280, 0.09, 'square', 0.12, 180); }
-        if (a.k === 'cat' && g.floatText) { g.floatText(a.x, a.y - 60, 'MIAU!', '#ffb0e0'); snd(620, 0.16, 'sine', 0.10, 900); }
-        if (a.k === 'pigeon' || a.k === 'bird') snd(1250, 0.05, 'sine', 0.08, 1500);
+        const rec = (name, vol) => { try { return !!(g.audio && g.audio.play && g.audio.play(name, { vol })); } catch (e) { return false; } };
+        if (a.k === 'dog' && g.floatText) { g.floatText(a.x, a.y - 60, 'AU AU!', '#ffd27d'); rec('dog_bark', 0.55) || snd(280, 0.09, 'square', 0.12, 180); }
+        if (a.k === 'cat' && g.floatText) { g.floatText(a.x, a.y - 60, 'MIAU!', '#ffb0e0'); rec('cat_meow', 0.5) || snd(620, 0.16, 'sine', 0.10, 900); }
+        if (a.k === 'pigeon' || a.k === 'bird') { rec('wings', 0.45); rec('bird_chirp', 0.35) || snd(1250, 0.05, 'sine', 0.08, 1500); }
         if (a.k === 'seagull') snd(880, 0.14, 'sawtooth', 0.09, 660);
         if (a.k === 'squirrel') snd(1500, 0.04, 'square', 0.07, 1800);
         if (a.k === 'frog') snd(140, 0.12, 'square', 0.10, 110);

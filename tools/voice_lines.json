@@ -1,0 +1,1438 @@
+{
+ "_leia": "Textos das falas. \"text\" vira a legenda; \"fala\" (opcional) e como a voz pronuncia. Gere os mp3 com tools/build_voices_v2.py.",
+ "announcer": {
+  "round1": {
+   "text": "Round um.",
+   "fala": "Ráund um!"
+  },
+  "round2": {
+   "text": "Round dois.",
+   "fala": "Ráund dois!"
+  },
+  "round3": {
+   "text": "Round três.",
+   "fala": "Ráund três!"
+  },
+  "final": {
+   "text": "Round final.",
+   "fala": "Ráund final!"
+  },
+  "fight": {
+   "text": "Lutem!"
+  },
+  "ko": {
+   "text": "Ká ô!",
+   "fala": "Cá ô!"
+  },
+  "combo": {
+   "text": "Combo perfeito!",
+   "fala": "Côm-bo perfeito!"
+  },
+  "perfect": {
+   "text": "Vitória perfeita!"
+  },
+  "timeup": {
+   "text": "Tempo esgotado."
+  },
+  "youwin": {
+   "text": "Você venceu!"
+  },
+  "youlose": {
+   "text": "Você perdeu."
+  },
+  "draw": {
+   "text": "Empate."
+  },
+  "title": {
+   "text": "Dê esse Fighters.",
+   "fala": "Dê Ésse Fáiters!"
+  },
+  "ultimate": {
+   "text": "Ultimate!",
+   "fala": "Últimeit!"
+  },
+  "choose": {
+   "text": "Escolha seu lutador."
+  },
+  "stolen": {
+   "text": "Poder roubado."
+  },
+  "storm": {
+   "text": "Tempestade!"
+  },
+  "powerup": {
+   "text": "Poder!"
+  },
+  "unlocked": {
+   "text": "Desbloqueado."
+  }
+ },
+ "names": {
+  "du": {
+   "text": "Du Magma",
+   "fala": "Dú Magma!"
+  },
+  "iales": {
+   "text": "Iales Omega",
+   "fala": "Iáles Ômega!"
+  },
+  "felipinho": {
+   "text": "Felipinho Hydro",
+   "fala": "Felipinho Rídro!"
+  },
+  "stack": {
+   "text": "ET 1155",
+   "fala": "É Tê, onze cinquenta e cinco!"
+  },
+  "gitmaster": {
+   "text": "Kage Commit",
+   "fala": "Kágue Comít!"
+  },
+  "bughunter": {
+   "text": "Tracy",
+   "fala": "Trêici!"
+  },
+  "frontend": {
+   "text": "Mira Pixel",
+   "fala": "Mira Píxel!"
+  },
+  "backend": {
+   "text": "Titan 500",
+   "fala": "Táitan quinhentos!"
+  },
+  "devops": {
+   "text": "Cid Pipe",
+   "fala": "Cid Páipe!"
+  },
+  "qa": {
+   "text": "Ada Assert",
+   "fala": "Ada Assért!"
+  },
+  "scrum": {
+   "text": "Kairo Sprint",
+   "fala": "Káiro Isprínt!"
+  },
+  "fullstack": {
+   "text": "Omni Stack",
+   "fala": "Ômni Isték!"
+  },
+  "kotlin": {
+   "text": "Yumi Lambda",
+   "fala": "Iúmi Lâmbda!"
+  },
+  "hacker": {
+   "text": "Root Phantom",
+   "fala": "Rút Fântom!"
+  },
+  "java": {
+   "text": "Kael JVM",
+   "fala": "Kael, jota vê eme!"
+  },
+  "merc": {
+   "text": "Cromo VX",
+   "fala": "Cromo vê xis!"
+  },
+  "bhm": {
+   "text": "BHM Noir",
+   "fala": "Bê agá eme Nuár!"
+  },
+  "gemini": {
+   "text": "Gemini Twinbyte",
+   "fala": "Jêmini Tuínbait!"
+  },
+  "meta": {
+   "text": "Meta",
+   "fala": "Méta!"
+  },
+  "mis": {
+   "text": "Mis, a Brasa Mistral",
+   "fala": "Mís, a Brasa Mistrál!"
+  },
+  "dev-senior": {
+   "text": "Dev Senior",
+   "fala": "Dév Sênior!"
+  },
+  "dolynho": {
+   "text": "Dolynho",
+   "fala": "Dolínho!"
+  },
+  "urbano": {
+   "text": "Urbano Tremor",
+   "fala": "Urbano Tremor!"
+  },
+  "xeon": {
+   "text": "Xeon",
+   "fala": "Zíon!"
+  },
+  "qwen": {
+   "text": "Qwen Astra",
+   "fala": "Kuén Astra!"
+  },
+  "thl": {
+   "text": "Vigilante",
+   "fala": "Vigilante!"
+  },
+  "lobao": {
+   "text": "Lobão",
+   "fala": "Lobão!"
+  },
+  "winx-exe": {
+   "text": "Winx.exe",
+   "fala": "Uínx ponto exe!"
+  },
+  "dandara-query": {
+   "text": "Dandara Query",
+   "fala": "Dandara Kuéri!"
+  },
+  "nina-vector": {
+   "text": "Nina Vector",
+   "fala": "Nina Véctor!"
+  },
+  "dev-veterano": {
+   "text": "Dev Veterano",
+   "fala": "Dév Veterano!"
+  },
+  "hana": {
+   "text": "Hana",
+   "fala": "Rána!"
+  },
+  "cyber-psicopata": {
+   "text": "Cyber-Psicopata",
+   "fala": "Sáiber Psicopata!"
+  },
+  "grika": {
+   "text": "Grika",
+   "fala": "Gríka!"
+  },
+  "guarda-digital": {
+   "text": "Guarda Digital",
+   "fala": "Guarda Digital!"
+  },
+  "engenheira-prompt": {
+   "text": "Engenheira de Prompt",
+   "fala": "Engenheira de Prômpt!"
+  },
+  "odette": {
+   "text": "Odette",
+   "fala": "Odéte!"
+  },
+  "john-vibe": {
+   "text": "John the Vibe Coder",
+   "fala": "Djón, de váibe côuder!"
+  },
+  "nimbo": {
+   "text": "Nimbo",
+   "fala": "Nimbo!"
+  },
+  "emilio": {
+   "text": "Emilio",
+   "fala": "Emílio!"
+  },
+  "nunes": {
+   "text": "Nunes",
+   "fala": "Nunes!"
+  },
+  "ponteiro": {
+   "text": "Ponteiro",
+   "fala": "Ponteiro!"
+  },
+  "lia": {
+   "text": "Lia",
+   "fala": "Lía!"
+  },
+  "nexo": {
+   "text": "Nexo",
+   "fala": "Néksso!"
+  },
+  "maximilian": {
+   "text": "Maximilian",
+   "fala": "Maximílian!"
+  },
+  "henrico": {
+   "text": "Henrico",
+   "fala": "Henríco!"
+  },
+  "jess": {
+   "text": "Jess",
+   "fala": "Djés!"
+  },
+  "dev-virado": {
+   "text": "Dev Virado",
+   "fala": "Dév Virado!"
+  },
+  "milena": {
+   "text": "Milena",
+   "fala": "Milena!"
+  },
+  "kira": {
+   "text": "Kira",
+   "fala": "Kíra!"
+  },
+  "cracker": {
+   "text": "Cracker",
+   "fala": "Crá-quer!"
+  },
+  "rafael": {
+   "text": "Rafael",
+   "fala": "Rafael!"
+  },
+  "lyra": {
+   "text": "Lyra",
+   "fala": "Láira!"
+  },
+  "larper": {
+   "text": "Larper",
+   "fala": "Lárper!"
+  },
+  "jester": {
+   "text": "Jester",
+   "fala": "Djéster!"
+  },
+  "domador": {
+   "text": "Domador",
+   "fala": "Domador!"
+  },
+  "miko": {
+   "text": "Miko",
+   "fala": "Míko!"
+  },
+  "kuno": {
+   "text": "Kuno",
+   "fala": "Kúno!"
+  },
+  "stella": {
+   "text": "Stella",
+   "fala": "Istéla!"
+  },
+  "kernor": {
+   "text": "Kernor",
+   "fala": "Kérnor!"
+  },
+  "captcha-guard": {
+   "text": "Captcha Guard",
+   "fala": "Képtcha Gárd!"
+  },
+  "lzinn": {
+   "text": "Lzinn",
+   "fala": "Élzin!"
+  }
+ },
+ "fighters": {
+  "du": {
+   "intro": {
+    "text": "Garoto, o build vai quebrar. Em você.",
+    "fala": "Garoto... o bíld vai quebrar. Em você."
+   },
+   "ultimate": {
+    "text": "FATAL ERROR: APOCALIPSE PHP!!",
+    "fala": "Fêitou érror! Apocalipse, pê agá pê!"
+   },
+   "win": {
+    "text": "Meu código é impecável, garoto."
+   },
+   "special": {
+    "text": "MACHADO $_POST!",
+    "fala": "Machado dólar póst!"
+   }
+  },
+  "iales": {
+   "intro": {
+    "text": "Todos os seus poderes, são meus agora."
+   },
+   "ultimate": {
+    "text": "ALL FOR ONE: MERGE TOTAL!!",
+    "fala": "Ól fór uân! Mârdji total!"
+   },
+   "win": {
+    "text": "Mais um poder para a minha coleção."
+   },
+   "special": {
+    "text": "PROMPT ENVIADO!",
+    "fala": "Prômpt enviado!"
+   }
+  },
+  "felipinho": {
+   "intro": {
+    "text": "Teu estado vai mudar agora, doido."
+   },
+   "ultimate": {
+    "text": "TSUNAMI REACT 19!!",
+    "fala": "Tsunami Ríact dezenove!"
+   },
+   "win": {
+    "text": "Re-render concluído. Você foi desmontado.",
+    "fala": "Rí-rênder concluído. Você foi desmontado."
+   },
+   "special": {
+    "text": "ONDA RE-RENDER!",
+    "fala": "Onda rí-rênder!"
+   }
+  },
+  "stack": {
+   "intro": {
+    "text": "Essa lata ainda liga."
+   },
+   "ultimate": {
+    "text": "DEBLOAT TOTAL!!",
+    "fala": "Dí-blôuti total!"
+   },
+   "win": {
+    "text": "Ficou seco."
+   },
+   "special": {
+    "text": "CHIP 1155!",
+    "fala": "Chípi, onze cinquenta e cinco!"
+   }
+  },
+  "gitmaster": {
+   "intro": {
+    "text": "Você não me viu chegar."
+   },
+   "ultimate": {
+    "text": "REBASE INTERATIVO!",
+    "fala": "Rí-bêiz interativo!"
+   },
+   "win": {
+    "text": "Commitado: vitória. Push na sua cara.",
+    "fala": "Comitado: vitória. Púsh na sua cara."
+   },
+   "special": {
+    "text": "GIT DASH!",
+    "fala": "Guíti déchi!"
+   }
+  },
+  "bughunter": {
+   "intro": {
+    "text": "Achamos o bug. E o bug é você.",
+    "fala": "Achamos o bâg. E o bâg é você."
+   },
+   "ultimate": {
+    "text": "HOTFIX EM ÁREA!",
+    "fala": "Rót-fíks em área!"
+   },
+   "win": {
+    "text": "Bug corrigido: você. Status: derrotado.",
+    "fala": "Bâg corrigido: você. Status: derrotado."
+   },
+   "special": {
+    "text": "BUG REPORT!",
+    "fala": "Bâgui ripórti!"
+   }
+  },
+  "frontend": {
+   "intro": {
+    "text": "Essa luta vai ficar LINDA. Like e share!",
+    "fala": "Essa luta vai ficar LINDA! Láik e chér!"
+   },
+   "ultimate": {
+    "text": "CSS ULTRA INSTINCT!",
+    "fala": "Cê ésse ésse! Últra instínti!"
+   },
+   "win": {
+    "text": "#vitória { display: block; }",
+    "fala": "Vitória: display, blóque."
+   },
+   "special": {
+    "text": "GRADIENTE ANIMADO!"
+   }
+  },
+  "backend": {
+   "intro": {
+    "text": "Bem-vindo ao servidor. Check-in: agora. Check-out: nunca.",
+    "fala": "Bem-vindo ao servidor. Tchéc-ín: agora. Tchéc-áut: nunca."
+   },
+   "ultimate": {
+    "text": "DDoS DE SOCOS!",
+    "fala": "Dê-dós de socos!"
+   },
+   "win": {
+    "text": "HTTP 200: você foi processado.",
+    "fala": "Agá tê tê pê duzentos: você foi processado."
+   },
+   "special": {
+    "text": "500 INTERNAL SERVER ERROR!",
+    "fala": "Quinhentos! Ínternal sérver érror!"
+   }
+  },
+  "devops": {
+   "intro": {
+    "text": "Pipeline iniciado: build, test, deploy, de soco.",
+    "fala": "Páipláin iniciado: bíld, tést, deplói... de soco."
+   },
+   "ultimate": {
+    "text": "DEPLOY CONTÍNUO!",
+    "fala": "Deplói contínuo!"
+   },
+   "win": {
+    "text": "Deploy em produção: vitória. Zero downtime.",
+    "fala": "Deplói em produção: vitória. Zero dáun-táim."
+   },
+   "special": {
+    "text": "PIPELINE DE SOCOS!",
+    "fala": "Páipláin de socos!"
+   }
+  },
+  "qa": {
+   "intro": {
+    "text": "Vou rodar o teste, em você."
+   },
+   "ultimate": {
+    "text": "SUÍTE DE TESTES COMPLETA!"
+   },
+   "win": {
+    "text": "Teste aprovado: minha vitória. Bug seu: derrota."
+   },
+   "special": {
+    "text": "TESTE FALHOU!"
+   }
+  },
+  "scrum": {
+   "intro": {
+    "text": "Daily rápido: 3 rounds. Impedimentos? Nenhum.",
+    "fala": "Déili rápido: três ráunds. Impedimentos? Nenhum."
+   },
+   "ultimate": {
+    "text": "PLANNING POKER!",
+    "fala": "Plâning pôquer!"
+   },
+   "win": {
+    "text": "Sprint completa. Retrospectiva: você perdeu feio.",
+    "fala": "Isprínt completa. Retrospectiva: você perdeu feio."
+   },
+   "special": {
+    "text": "DAILY STANDUP!",
+    "fala": "Dêili istêndâpi!"
+   }
+  },
+  "fullstack": {
+   "intro": {
+    "text": "Eu faço o front, o back, e o KO.",
+    "fala": "Eu faço o frônt, o bék... e o cá ô."
+   },
+   "ultimate": {
+    "text": "MONOLITO PERFEITO!"
+   },
+   "win": {
+    "text": "Deploy completo: frontend, backend e vitória.",
+    "fala": "Deplói completo: frôntend, békend e vitória."
+   },
+   "special": {
+    "text": "DEPLOY SIMULTÂNEO!",
+    "fala": "Deplói simultâneo!"
+   }
+  },
+  "kotlin": {
+   "intro": {
+    "text": "Null pointer? Não comigo.",
+    "fala": "Nâl pôinter? Não comigo."
+   },
+   "ultimate": {
+    "text": "CHUVA DE LAMBDAS!!"
+   },
+   "win": {
+    "text": "Null-safe e invicta.",
+    "fala": "Nâl sêifi, e invicta."
+   },
+   "special": {
+    "text": "CORTE LAMBDA!"
+   }
+  },
+  "hacker": {
+   "intro": {
+    "text": "Já estou dentro."
+   },
+   "ultimate": {
+    "text": "KERNEL PANIC!!",
+    "fala": "Kérnel pânique!"
+   },
+   "win": {
+    "text": "Kernel em pânico.",
+    "fala": "Kérnel em pânico."
+   },
+   "special": {
+    "text": "BACKDOOR!",
+    "fala": "Béqui-dór!"
+   }
+  },
+  "java": {
+   "intro": {
+    "text": "Write once. Bate everywhere.",
+    "fala": "Ráit uãns. Bate évri-uér."
+   },
+   "ultimate": {
+    "text": "METEORO DE BEANS!!",
+    "fala": "Meteoro de bíns!"
+   },
+   "win": {
+    "text": "Garbage collected.",
+    "fala": "Gárbedj colécted."
+   },
+   "special": {
+    "text": "GRÃO EXPRESSO!"
+   }
+  },
+  "merc": {
+   "intro": {
+    "text": "Contrato aceito. Você é o alvo."
+   },
+   "ultimate": {
+    "text": "CIBERPSICOSE!!"
+   },
+   "win": {
+    "text": "Pagamento recebido."
+   },
+   "special": {
+    "text": "PASSO FANTASMA!"
+   }
+  },
+  "bhm": {
+   "intro": {
+    "text": "Vai chover raio."
+   },
+   "ultimate": {
+    "text": "TEMPESTADE DO SUBMUNDO!!"
+   },
+   "win": {
+    "text": "Relampejou e acabou."
+   },
+   "special": {
+    "text": "TORPEDO TROVÃO!"
+   }
+  },
+  "gemini": {
+   "intro": {
+    "text": "Duas ideias. Um só golpe.",
+    "fala": "Duas ideias. Um só golpe."
+   },
+   "ultimate": {
+    "text": "ECLIPSE GEMINADO!"
+   },
+   "win": {
+    "text": "As duas frequências concordam."
+   },
+   "special": {
+    "text": "RESSONÂNCIA!"
+   }
+  },
+  "meta": {
+   "intro": {
+    "text": "Todo mundo conectado?"
+   },
+   "ultimate": {
+    "text": "PULSO COLETIVO!"
+   },
+   "win": {
+    "text": "A comunidade brilhou."
+   },
+   "special": {
+    "text": "REAÇÃO ESTELAR!"
+   }
+  },
+  "mis": {
+   "intro": {
+    "text": "Anote: combustão controlada."
+   },
+   "ultimate": {
+    "text": "VÓRTICE DE CABEÇA PARA BAIXO!",
+    "fala": "Vórtice de cabeça para baixo!"
+   },
+   "win": {
+    "text": "Hipótese confirmada."
+   },
+   "special": {
+    "text": "BRASA MISTRAL!"
+   }
+  },
+  "dev-senior": {
+   "intro": {
+    "text": "Já vi esse bug antes.",
+    "fala": "Já vi esse bâg antes."
+   },
+   "ultimate": {
+    "text": "NANOMACHINES, RELEASE TOTAL!",
+    "fala": "Nanomachines! Rilís total!"
+   },
+   "win": {
+    "text": "Patch aplicado.",
+    "fala": "Pétch aplicado."
+   },
+   "special": {
+    "text": "PIPELINE DE IMPACTO!",
+    "fala": "Páipláin de impacto!"
+   }
+  },
+  "dolynho": {
+   "intro": {
+    "text": "Oi pessoal, eu sou o Dolynho, seu amiguinho!",
+    "fala": "Oi, pessoal! Eu sou o Dolínho, seu amiguinho!"
+   },
+   "ultimate": {
+    "text": "AMIZADE EXPLOSIVA!!"
+   },
+   "win": {
+    "text": "Amizade que dá stun!",
+    "fala": "Amizade que dá istân!"
+   },
+   "special": {
+    "text": "GUARANÁ GELADO!"
+   }
+  },
+  "urbano": {
+   "intro": {
+    "text": "Esse mundo vai tremer."
+   },
+   "ultimate": {
+    "text": "TERREMOTO TOTAL!!"
+   },
+   "win": {
+    "text": "Rachou, né?"
+   },
+   "special": {
+    "text": "SOCO SÍSMICO!"
+   }
+  },
+  "xeon": {
+   "intro": {
+    "text": "Gelo ou fogo? Os dois."
+   },
+   "ultimate": {
+    "text": "CHOQUE TÉRMICO!!"
+   },
+   "win": {
+    "text": "Choque térmico, querido.",
+    "fala": "Choque térmico, querido."
+   },
+   "special": {
+    "text": "LANÇA DE GELO!"
+   }
+  },
+  "qwen": {
+   "intro": {
+    "text": "Já processei todos os seus movimentos."
+   },
+   "ultimate": {
+    "text": "MODO PENSAMENTO!!"
+   },
+   "win": {
+    "text": "Resposta gerada."
+   },
+   "special": {
+    "text": "TOKEN!",
+    "fala": "Tôuquen!"
+   }
+  },
+  "thl": {
+   "intro": {
+    "text": "A área está sob controle."
+   },
+   "ultimate": {
+    "text": "BARRAGE LOCKDOWN!!",
+    "fala": "Barrádji! Lóqui-dáun!"
+   },
+   "win": {
+    "text": "Ameaça neutralizada."
+   },
+   "special": {
+    "text": "EXPOSE!",
+    "fala": "Ékspôuz!"
+   }
+  },
+  "lobao": {
+   "intro": {
+    "text": "Auuu! O lobo chegou!",
+    "fala": "Auuuu! O lobo chegou!"
+   },
+   "ultimate": {
+    "text": "MODO SELVAGEM!! AUUUU!!",
+    "fala": "Modo selvagem! Auuuu!"
+   },
+   "win": {
+    "text": "Auuuu! Vitória selvagem!",
+    "fala": "Auuuu! Vitória selvagem!"
+   },
+   "special": {
+    "text": "AGARRÃO SELVAGEM!"
+   }
+  },
+  "winx-exe": {
+   "intro": {
+    "text": "Desktop carregado.",
+    "fala": "Désktop carregado."
+   },
+   "ultimate": {
+    "text": "TASK MANAGER!",
+    "fala": "Tésk mânager!"
+   },
+   "win": {
+    "text": "Sistema estável: vitória."
+   },
+   "special": {
+    "text": "KERNEL PING!",
+    "fala": "Kérnel píng!"
+   }
+  },
+  "dandara-query": {
+   "intro": {
+    "text": "Consulta preparada."
+   },
+   "ultimate": {
+    "text": "BACKUP TOTAL!!",
+    "fala": "Bécâp total!"
+   },
+   "win": {
+    "text": "Dados íntegros."
+   },
+   "special": {
+    "text": "SELECT RÁPIDO!",
+    "fala": "Seléct rápido!"
+   }
+  },
+  "nina-vector": {
+   "intro": {
+    "text": "Kestrel, em formação.",
+    "fala": "Késtrel, em formação."
+   },
+   "ultimate": {
+    "text": "FULL SYNCHRONY!",
+    "fala": "Fúl síncroni!"
+   },
+   "win": {
+    "text": "Vínculo estável."
+   },
+   "special": {
+    "text": "SERVO JAB!",
+    "fala": "Sérvo djéb!"
+   }
+  },
+  "dev-veterano": {
+   "intro": {
+    "text": "Já apaguei incidente pior que você."
+   },
+   "ultimate": {
+    "text": "TURBINA DE SOCOS!!"
+   },
+   "win": {
+    "text": "Incidente resolvido."
+   },
+   "special": {
+    "text": "TIRO ANTI-BUG!",
+    "fala": "Tiro anti-bâgui!"
+   }
+  },
+  "hana": {
+   "intro": {
+    "text": "Reguei o jardim pra você."
+   },
+   "ultimate": {
+    "text": "ÁRVORE SAKURA!!",
+    "fala": "Árvore Sakúra!"
+   },
+   "win": {
+    "text": "Colheita completa."
+   },
+   "special": {
+    "text": "SERRA DE PÉTALAS!"
+   }
+  },
+  "cyber-psicopata": {
+   "intro": {
+    "text": "Contrato assinado. Bônus garantido."
+   },
+   "ultimate": {
+    "text": "CIBERNEUROSE!!",
+    "fala": "Ciberneurose!"
+   },
+   "win": {
+    "text": "SLA cumprido.",
+    "fala": "Ésse éle á cumprido."
+   },
+   "special": {
+    "text": "CANHÃO DE PLASMA!"
+   }
+  },
+  "grika": {
+   "intro": {
+    "text": "Apague a luz. O sonho começa."
+   },
+   "ultimate": {
+    "text": "SINGULARIDADE DO PESADELO!"
+   },
+   "win": {
+    "text": "O pesadelo era seu."
+   },
+   "special": {
+    "text": "GARRA DO PESADELO!"
+   }
+  },
+  "guarda-digital": {
+   "intro": {
+    "text": "Perímetro protegido."
+   },
+   "ultimate": {
+    "text": "LOCKDOWN TOTAL!",
+    "fala": "Lóqui-dáun total!"
+   },
+   "win": {
+    "text": "Invasor contido."
+   },
+   "special": {
+    "text": "TIRO DE FIREWALL!",
+    "fala": "Tiro de fáier-uól!"
+   }
+  },
+  "engenheira-prompt": {
+   "intro": {
+    "text": "Deixa que eu escrevo o final."
+   },
+   "ultimate": {
+    "text": "PROMPT SUPREMO!!",
+    "fala": "Prômpiti supremo!"
+   },
+   "win": {
+    "text": "Resposta gerada."
+   },
+   "special": {
+    "text": "TOKEN BOMBA!",
+    "fala": "Tôuquen bomba!"
+   }
+  },
+  "odette": {
+   "intro": {
+    "text": "Postura primeiro."
+   },
+   "ultimate": {
+    "text": "DEFILE FINAL!!",
+    "fala": "Desfile final!"
+   },
+   "win": {
+    "text": "Desfile encerrado."
+   },
+   "special": {
+    "text": "BOLSADA!"
+   }
+  },
+  "john-vibe": {
+   "intro": {
+    "text": "Treino é a única coisa que ninguém te rouba."
+   },
+   "ultimate": {
+    "text": "HERANÇA DO FUZIL!!"
+   },
+   "win": {
+    "text": "Isso foi construído, não herdado."
+   },
+   "special": {
+    "text": "SOCO VIBRACIONAL!"
+   }
+  },
+  "nimbo": {
+   "intro": {
+    "text": "O Ruído me deu isso. Eu não pedi.",
+    "fala": "O Ruído me deu isso. Eu não pedi."
+   },
+   "ultimate": {
+    "text": "TEMPESTADE DEVIADA!!",
+    "fala": "Tempestade desviada!"
+   },
+   "win": {
+    "text": "Isso foi devolvido, não roubado."
+   },
+   "special": {
+    "text": "Rachadura!"
+   }
+  },
+  "emilio": {
+   "intro": {
+    "text": "Esquenta, coração."
+   },
+   "ultimate": {
+    "text": "TRANSFORMAÇÃO SUPREMA!!"
+   },
+   "win": {
+    "text": "Ainda tô aprendendo."
+   },
+   "special": {
+    "text": "FLECHA SOLAR!"
+   }
+  },
+  "nunes": {
+   "intro": {
+    "text": "O fogo não me queima. Você não é o fogo."
+   },
+   "ultimate": {
+    "text": "RENASCE, FÊNIX!!"
+   },
+   "win": {
+    "text": "Acendeu mais rápido do que apagou."
+   },
+   "special": {
+    "text": "ACENDE!"
+   }
+  },
+  "ponteiro": {
+   "intro": {
+    "text": "O tempo é meu cliente mais fiel."
+   },
+   "ultimate": {
+    "text": "PARE O RELÓGIO!!"
+   },
+   "win": {
+    "text": "O relógio nunca mentiu pra mim."
+   },
+   "special": {
+    "text": "PÊNDULO!"
+   }
+  },
+  "lia": {
+   "intro": {
+    "text": "O shape chega antes de você.",
+    "fala": "O chêip chega antes de você."
+   },
+   "ultimate": {
+    "text": "LINHA DO TREM!!"
+   },
+   "win": {
+    "text": "Entrega feita. Sem atraso."
+   },
+   "special": {
+    "text": "Ollie!",
+    "fala": "Óli!"
+   }
+  },
+  "nexo": {
+   "intro": {
+    "text": "Tá me ouvindo? Agora vai ouvir."
+   },
+   "ultimate": {
+    "text": "ANTENA CHEIA!!"
+   },
+   "win": {
+    "text": "Sinal limpo. Você caiu fora da área."
+   },
+   "special": {
+    "text": "Ping!",
+    "fala": "Píng!"
+   }
+  },
+  "maximilian": {
+   "intro": {
+    "text": "A hora é minha. A sua já passou."
+   },
+   "ultimate": {
+    "text": "MEIA-NOITE!!"
+   },
+   "win": {
+    "text": "Rebobinado."
+   },
+   "special": {
+    "text": "Engrenagem!"
+   }
+  },
+  "henrico": {
+   "intro": {
+    "text": "A quadra é minha casa."
+   },
+   "ultimate": {
+    "text": "K.O. SUPREMO!!",
+    "fala": "Cá ô supremo!"
+   },
+   "win": {
+    "text": "O \"1\" não é sorte.",
+    "fala": "O número um não é sorte."
+   },
+   "special": {
+    "text": "JAB!",
+    "fala": "Djéb!"
+   }
+  },
+  "jess": {
+   "intro": {
+    "text": "Mais um bug pra fechar.",
+    "fala": "Mais um bâg pra fechar."
+   },
+   "ultimate": {
+    "text": "DALTONIC MODE!!",
+    "fala": "Daltônique môudi!"
+   },
+   "win": {
+    "text": "Reproduzido, corrigido, fechado.",
+    "fala": "Reproduzido. Corrigido. Fechado."
+   },
+   "special": {
+    "text": "TO BE!",
+    "fala": "Tu bí!"
+   }
+  },
+  "dev-virado": {
+   "intro": {
+    "text": "Já virou a noite. Você não."
+   },
+   "ultimate": {
+    "text": "DEPLOY! DE SEXTA! À NOITE!",
+    "fala": "Diplói! De sexta! À noite!"
+   },
+   "win": {
+    "text": "Deploy feito. Sem teste. Achismo.",
+    "fala": "Diplói feito. Sem teste. Achismo."
+   },
+   "special": {
+    "text": "Commit!",
+    "fala": "Comíti!"
+   }
+  },
+  "milena": {
+   "intro": {
+    "text": "Erro 404: resistência não encontrada.",
+    "fala": "Erro quatrocentos e quatro: resistência não encontrada."
+   },
+   "ultimate": {
+    "text": "TELA AZUL DE KERNEL!!",
+    "fala": "Tela azul de kérnel!"
+   },
+   "win": {
+    "text": "Sistema restaurado. O bug era você.",
+    "fala": "Sistema restaurado. O bâg era você."
+   },
+   "special": {
+    "text": "Alerta!"
+   }
+  },
+  "kira": {
+   "intro": {
+    "text": "Martelo carregado. Vamos resolver no impacto."
+   },
+   "ultimate": {
+    "text": "MARTELADA FINAL!!"
+   },
+   "win": {
+    "text": "Impacto confirmado."
+   },
+   "special": {
+    "text": "MARRETADA!"
+   }
+  },
+  "cracker": {
+   "intro": {
+    "text": "Sistema aberto. Entra."
+   },
+   "ultimate": {
+    "text": "ROOTKIT ATIVADO!!",
+    "fala": "Rút-kit ativado!"
+   },
+   "win": {
+    "text": "Acesso concedido."
+   },
+   "special": {
+    "text": "EXECUTANDO!"
+   }
+  },
+  "rafael": {
+   "intro": {
+    "text": "Night City não perdoa quem hesita.",
+    "fala": "Náit Síti não perdoa quem hesita."
+   },
+   "ultimate": {
+    "text": "QUEBRA-ICE!!",
+    "fala": "Quebra-áis!"
+   },
+   "win": {
+    "text": "Serviço entregue. Pago em eddies.",
+    "fala": "Serviço entregue. Pago em édis."
+   },
+   "special": {
+    "text": "MONOFIO!"
+   }
+  },
+  "lyra": {
+   "intro": {
+    "text": "const vitoria = await voce.cair();",
+    "fala": "Const vitória, igual, euêit, você ponto cair."
+   },
+   "ultimate": {
+    "text": "STACK OVERFLOW!!",
+    "fala": "Isték ôuverflôu!"
+   },
+   "win": {
+    "text": "return vitoria;",
+    "fala": "Ritârni vitória."
+   },
+   "special": {
+    "text": "=> ARROW FUNCTION!",
+    "fala": "Érrou fânquichon!"
+   }
+  },
+  "larper": {
+   "intro": {
+    "text": "Respira fundo. Vai."
+   },
+   "ultimate": {
+    "text": "NUVEM DA MORTE!!"
+   },
+   "win": {
+    "text": "Área contaminada."
+   },
+   "special": {
+    "text": "BOLA TÓXICA!"
+   }
+  },
+  "jester": {
+   "intro": {
+    "text": "Vamos brincar?"
+   },
+   "ultimate": {
+    "text": "GRANDE FINAL!!"
+   },
+   "win": {
+    "text": "A plateia amou!"
+   },
+   "special": {
+    "text": "TORTA NA CARA!"
+   }
+  },
+  "domador": {
+   "intro": {
+    "text": "Respeitável público!",
+    "fala": "Respeitável público!"
+   },
+   "ultimate": {
+    "text": "PISÃO DO ELEFANTE!!"
+   },
+   "win": {
+    "text": "Aplausos para o elefante!"
+   },
+   "special": {
+    "text": "CHICOTADA!"
+   }
+  },
+  "miko": {
+   "intro": {
+    "text": "O santuário está protegido."
+   },
+   "ultimate": {
+    "text": "KITSUNE, VENHA!!"
+   },
+   "win": {
+    "text": "Purificado."
+   },
+   "special": {
+    "text": "OFUDA!"
+   }
+  },
+  "kuno": {
+   "intro": {
+    "text": "Você nem me viu chegar."
+   },
+   "ultimate": {
+    "text": "DRAGÃO DAS MIL LÂMINAS!!"
+   },
+   "win": {
+    "text": "Missão cumprida."
+   },
+   "special": {
+    "text": "KUNAI!"
+   }
+  },
+  "stella": {
+   "intro": {
+    "text": "Vou centralizar você... no chão!"
+   },
+   "ultimate": {
+    "text": "HOT RELOAD!!",
+    "fala": "Róti rilôudi!"
+   },
+   "win": {
+    "text": "Pixel perfect!",
+    "fala": "Píksel pérféqui!"
+   },
+   "special": {
+    "text": "LUA DO CSS!",
+    "fala": "Lua do cê ésse ésse!"
+   }
+  },
+  "kernor": {
+   "intro": {
+    "text": "PROCESSO KERNOR INICIADO.",
+    "fala": "Processo Kérnor iniciado."
+   },
+   "ultimate": {
+    "text": "PÂNICO DO NÚCLEO!!"
+   },
+   "win": {
+    "text": "Processo encerrado.",
+    "fala": "Processo encerrado."
+   },
+   "special": {
+    "text": "OLHO DO NÚCLEO!"
+   }
+  },
+  "captcha-guard": {
+   "intro": {
+    "text": "Prove que você é humano.",
+    "fala": "Prove que você é humano."
+   },
+   "ultimate": {
+    "text": "ACESSO NEGADO!!"
+   },
+   "win": {
+    "text": "Verificação concluída."
+   },
+   "special": {
+    "text": "VERIFICANDO!"
+   }
+  },
+  "lzinn": {
+   "intro": {
+    "text": "Grava aí que essa vai viralizar.",
+    "fala": "Grava aí, que essa vai viralizar!"
+   },
+   "ultimate": {
+    "text": "JACKPOT!!",
+    "fala": "Djéque-póti!"
+   },
+   "win": {
+    "text": "Deixa o like e se inscreve!",
+    "fala": "Deixa o láique e se inscreve!"
+   },
+   "special": {
+    "text": "FICHA DA SORTE!"
+   }
+  }
+ },
+ "rivalries": [
+  {
+   "a": "emilio",
+   "b": "odette",
+   "text": "Odette, a prancheta não ganha de quem overclocka o SESI.",
+   "fala": "Odéte, a prancheta não ganha de quem ôverclóca o SESI."
+  },
+  {
+   "a": "emilio",
+   "b": "ponteiro",
+   "text": "Ponteiro, o relógio não salva quem chega atrasado."
+  },
+  {
+   "a": "nunes",
+   "b": "ponteiro",
+   "text": "Ponteiro, a fênix não espera a hora certa."
+  },
+  {
+   "a": "iales",
+   "b": "du",
+   "text": "Du, o seu PHP é só mais um poder na minha coleção.",
+   "fala": "Dú, o seu pê agá pê é só mais um poder na minha coleção."
+  },
+  {
+   "a": "qwen",
+   "b": "gemini",
+   "text": "Gemini, dois modelos na arena. Só um responde.",
+   "fala": "Jêmini, dois modelos na arena. Só um responde."
+  },
+  {
+   "a": "urbano",
+   "b": "xeon",
+   "text": "Xeon, o cais não esquece quem largou o convés.",
+   "fala": "Zíon, o cais não esquece quem largou o convés."
+  },
+  {
+   "a": "stack",
+   "b": "gitmaster",
+   "text": "Git, esse merge não entra sem revisão.",
+   "fala": "Guít, esse mérdj não entra sem revisão."
+  },
+  {
+   "a": "frontend",
+   "b": "backend",
+   "text": "Backend, a tela chegou antes da sua API.",
+   "fala": "Békend, a tela chegou antes da sua API."
+  },
+  {
+   "a": "hacker",
+   "b": "guarda-digital",
+   "text": "Guarda, o firewall nem me viu entrar.",
+   "fala": "Guarda, o fáier-uól nem me viu entrar."
+  },
+  {
+   "a": "winx-exe",
+   "b": "nina-vector",
+   "text": "Nina, fecha as janelas. O processo vai acabar."
+  },
+  {
+   "a": "henrico",
+   "b": "lia",
+   "text": "Lia, a quadra tem um dono e o dono sou eu.",
+   "fala": "Lía, a quadra tem um dono, e o dono sou eu."
+  },
+  {
+   "a": "henrico",
+   "b": "nunes",
+   "text": "Nunes, dois campeões. Um só cinturão."
+  },
+  {
+   "a": "henrico",
+   "b": "bhm",
+   "text": "BHM, raio não derruba quem treina de madrugada.",
+   "fala": "Bê agá eme, raio não derruba quem treina de madrugada."
+  },
+  {
+   "a": "lia",
+   "b": "nexo",
+   "text": "Nexo, entrega na antena ou o shape passa primeiro.",
+   "fala": "Néksso, entrega na antena ou o chêip passa primeiro."
+  },
+  {
+   "a": "maximilian",
+   "b": "ponteiro",
+   "text": "Ponteiro, você PARA o tempo. Eu REBOBINO."
+  },
+  {
+   "a": "maximilian",
+   "b": "iales",
+   "text": "Iales, roubar poderes é inútil contra quem já viveu tudo.",
+   "fala": "Iáles, roubar poderes é inútil contra quem já viveu tudo."
+  },
+  {
+   "a": "du",
+   "b": "felipinho",
+   "text": "Felipinho, PHP contra React: o velho vence de novo.",
+   "fala": "Felipinho, pê agá pê contra Ríact: o velho vence de novo."
+  },
+  {
+   "a": "nunes",
+   "b": "bhm",
+   "text": "BHM, fogo contra raio: a fênix não apaga.",
+   "fala": "Bê agá eme, fogo contra raio: a fênix não apaga."
+  },
+  {
+   "a": "thl",
+   "b": "hacker",
+   "text": "Phantom, a área foi isolada antes de você entrar.",
+   "fala": "Fântom, a área foi isolada antes de você entrar."
+  },
+  {
+   "a": "qa",
+   "b": "bughunter",
+   "text": "Tracy, você caça. Eu testo. E eu reprovo você.",
+   "fala": "Trêici, você caça. Eu testo. E eu reprovo você."
+  }
+ ],
+ "shadow": [
+  {
+   "text": "Eu sou o que você esconde."
+  },
+  {
+   "text": "Eu já sei o seu próximo golpe."
+  },
+  {
+   "text": "Você treinou. Eu lembrei."
+  },
+  {
+   "text": "Não existe golpe que eu não conheça."
+  },
+  {
+   "text": "Fica. Ninguém sai daqui."
+  },
+  {
+   "text": "Você ainda acha que é o original?"
+  }
+ ]
+}

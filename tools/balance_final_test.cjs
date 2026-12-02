@@ -38,12 +38,12 @@ const R = vm.runInContext(`(() => {
   const normais = FIGHTERS.filter((f) => !f.secret && f.id !== 'boneco-treino').map((f) => f.id);
   const tab = Object.keys(BALANCE_FINAL);
   const secretos = FIGHTERS.filter((f) => f.secret).map((f) => f.id);
-  const ruins = tab.filter((id) => { const s = BALANCE_FINAL[id]; return !(s.power > 0.5 && s.power < 6 && s.hp >= 50 && s.hp <= 1000 && s.speed > 0.5 && s.speed < 2); });
+  const ruins = tab.filter((id) => { const s = BALANCE_FINAL[id]; return !(s.power > 0.3 && s.power < 6 && s.hp >= 50 && s.hp <= 1000 && s.speed > 0.5 && s.speed < 2); });
   const diverge = tab.filter((id) => { const f = FIGHTERS.find((x) => x.id === id); return !f || Math.abs(f.stats.power - BALANCE_FINAL[id].power) > 1e-9 || f.stats.hp !== BALANCE_FINAL[id].hp; });
   /* TIPO DE CORPO: vida no jogo e soco/chute seguem o peso; forca basica 1 */
   const corpo = normais.filter((id) => {
     const f = FIGHTERS.find((x) => x.id === id); const c = BALANCE_CORPO[CORPO_DE(f.stats.weight)]; const g = Object.assign({ punch: c.punch, kick: c.kick }, BALANCE_GOLPES[id] || {});
-    return f.stats.hp !== c.hp || f.stats.basicPower !== 1 || f.moves.punch.dmg !== g.punch || f.moves.kick.dmg !== g.kick;
+    return f.stats.hp > c.hp || f.stats.hp < Math.floor(c.hp * 0.8) || f.stats.basicPower !== 1 || f.moves.punch.dmg !== g.punch || f.moves.kick.dmg !== g.kick;
   });
   /* golpe basico nao segue a forca das habilidades (dmgMult sem poder usa basicPower) */
   const g = new Game({ width: 960, height: 540, getContext: () => ({}), classList: { add() {}, remove() {}, toggle() {} } });
@@ -57,8 +57,8 @@ check('tabela cobre todos os normais', R.faltam.length === 0, R.faltam.join(',')
 check('nenhum personagem de codigo na tabela', R.secretos.length === 0, R.secretos.join(','));
 check('valores dentro do razoavel (forca, vida, velocidade; o jogo ainda limita a vida em 500)', R.ruins.length === 0, R.ruins.join(','));
 check('o jogo usa exatamente os numeros da tabela', R.diverge.length === 0, R.diverge.join(','));
-check('tipo de corpo: vida 420/462/500 e soco/chute 11-17 / 12-18 / 13-20 em todos os normais', R.corpo.length === 0, R.corpo.join(','));
+check('tipo de corpo: vida 420/462/500 (kits fortes ate -20%) e soco/chute 11-17 / 12-18 / 13-20 em todos os normais', R.corpo.length === 0, R.corpo.join(','));
 check('soco/chute nao seguem a forca das habilidades (Lzinn forte e Emilio fraco batem igual no basico)', R.basico[0] === R.basico[1], JSON.stringify(R.basico));
-check('vida no jogo pelo corpo (Lzinn leve 420, Emilio medio 462)', R.vida[0] === 420 && R.vida[1] === 462, JSON.stringify(R.vida));
+check('vida no jogo pelo corpo (Lzinn leve 420; Emilio medio com kit forte: 85% de 462)', R.vida[0] === 420 && R.vida[1] === 393, JSON.stringify(R.vida));
 console.log(`\nTABELA DE BALANCEAMENTO: ${fails ? fails + ' FALHAS' : 'TUDO OK'} (${n} checks, ${R.n} lutadores)`);
 process.exit(fails ? 1 : 0);

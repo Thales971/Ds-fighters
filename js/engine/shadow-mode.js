@@ -285,7 +285,12 @@
   G.say = function (f, text, file) {
     if (this.shadow && f && f.shadowSelf) {
       const k = (this.shadow.lineK = (this.shadow.lineK || 0) + 1);
-      return oSay.call(this, f, SHADOW_LINES[(k - 1) % SHADOW_LINES.length], null);
+      /* a sombra fala com a voz do proprio lutador, com efeito maligno
+         (assets/audio/voice/shadow/<id>-<n>.mp3, tools/build_voices_v2.py) */
+      const n = (k - 1) % SHADOW_LINES.length;
+      const book = typeof VOICE_BOOK !== 'undefined' ? VOICE_BOOK : null;
+      const files = book && book.shadow && book.shadow[f.def.id];
+      return oSay.call(this, f, SHADOW_LINES[n], files && files[n] ? files[n] : null);
     }
     return oSay.call(this, f, text, file);
   };
