@@ -27,11 +27,11 @@
     return this._narr;
   };
   /* pede pro narrador falar: prioridade maior substitui o que esta na fila */
-  G.narrar = function (chave, texto, cor, prioridade) {
+  G.narrar = function (chave, texto, cor, prioridade, espera) {
     const n = this.narrEstado();
     const prio = prioridade || 1;
     if (n.fila && n.fila.prio > prio) return false;
-    n.fila = { chave, texto, cor, prio, ate: this.time + ESPERA };
+    n.fila = { chave, texto, cor, prio, ate: this.time + (espera || ESPERA) };
     return true;
   };
   G.narrTick = function () {
@@ -68,9 +68,13 @@
     const antes = !!this.firstHit;
     const r = oHit.apply(this, arguments);
     if (!blocked && atk && this.narrAtivo(true)) {
-      if (!antes && this.firstHit && this.narrAtivo()) this.narrar('primeiro_sangue', null, null, 2); /* o texto PRIMEIRO GOLPE! ja aparece (game.js) */
+      if (!antes && this.firstHit && this.narrAtivo()) this.narrar('primeiro_sangue', null, null, 2, 240);
+      /* o texto PRIMEIRO GOLPE! ja aparece (game.js). A fala acontece uma vez so e costuma cair enquanto o
+         "LUTE!" ainda toca: espera mais, e a contagem do combo que vem logo atras nao toma o lugar dela
+         (em aparelho lento o "5 golpes!" apagava o "Primeiro sangue!"; a contagem volta no proximo marco) */
       const c = this.combo && this.combo.owner === atk ? this.combo.count : 0;
-      if (COMBO[c]) this.narrar(COMBO[c], null, null, 3);
+      const n = this._narr;
+      if (COMBO[c] && !(n && n.fila && n.fila.chave === 'primeiro_sangue')) this.narrar(COMBO[c], null, null, 3);
     }
     return r;
   };
