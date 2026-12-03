@@ -1045,3 +1045,29 @@ body.reduced .menu-parade, body.reduced .menu-motes, body.perf-xlow .menu-parade
 #desafio-combo .dc-dica { font-size: 10px; color: #8a93a8; }
 #desafio-combo[hidden] { display: none; }
 @media (max-width: 700px) { #desafio-combo { top: 70px; font-size: 10px; padding: 4px 6px; } #desafio-combo .dc-dica { display: none; } }
+
+/* ---------- DOMINIO + CARD DE VITORIA (js/ui/dominio.js) ---------- */
+.dom-res { display: grid; gap: 6px; margin: 10px 0; }
+.dom-linha { display: grid; grid-template-columns: 1fr auto auto; gap: 2px 10px; align-items: center; padding: 6px 10px; background: rgba(8, 6, 20, 0.6); border-left: 3px solid #7dff9a; font-size: 10px; text-align: left; }
+.dom-linha.subiu { border-left-color: #ffd27d; box-shadow: 0 0 12px rgba(255, 210, 125, 0.35); }
+.dom-linha .dom-nome { color: #fff; }
+.dom-linha .dom-nv { color: #7dff9a; }
+.dom-linha b { color: #ffd27d; }
+.dom-linha small { grid-column: 1 / -1; color: #8a93a8; font-size: 9px; }
+.dom-linha small em { color: #ffd27d; font-style: normal; }
+.dom-barra { grid-column: 1 / -1; height: 8px; background: rgba(255, 255, 255, 0.1); }
+.dom-barra i { display: block; height: 100%; width: calc(var(--v) * 100%); background: #7dff9a; transition: width 0.8s; }
+.dom-tag { position: relative; display: inline-block; margin: 2px auto 4px; padding: 3px 8px 6px; font-size: 8px; color: #b9ffcb; border: 1px solid #3c6b4a; }
+.dom-tag i { position: absolute; left: 0; bottom: 0; height: 3px; width: calc(var(--v) * 100%); background: #7dff9a; }
+.dom-tag.nv5 { border-color: #c9d3e6; color: #eef3ff; box-shadow: 0 0 8px rgba(201, 211, 230, 0.4); }
+.dom-tag.nv10 { border-color: #ffcf3a; color: #ffe7a0; box-shadow: 0 0 10px rgba(255, 207, 58, 0.55); }
+.dom-tag.nv10 i { background: #ffcf3a; }
+.dom-cab { margin-top: 18px; color: #7dff9a; font-size: 12px; }
+.dom-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+.dom-item { position: relative; display: grid; gap: 2px; padding: 6px 8px 8px; background: rgba(8, 6, 20, 0.6); border: 1px solid #3c6b4a; font-size: 9px; text-align: left; }
+.dom-item.nv5 { border-color: #c9d3e6; } .dom-item.nv10 { border-color: #ffcf3a; }
+.dom-item span { color: #7dff9a; } .dom-item small { color: #8a93a8; }
+.dom-item i { position: absolute; left: 0; bottom: 0; height: 3px; width: calc(var(--v) * 100%); background: #7dff9a; }
+.card-vitoria { margin-top: 10px; }
+.card-vitoria[hidden] { display: none; }
+.card-prev .card-img { width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto 8px; border: 2px solid #ffd27d; }

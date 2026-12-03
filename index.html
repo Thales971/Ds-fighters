@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DS Fighters" />
   <link rel="icon" type="image/png" href="assets/share/favicon.png?v=1ec932d5" />
-  <link rel="stylesheet" href="css/style.css?v=e2c6ce70" />
+  <link rel="stylesheet" href="css/style.css?v=063fb626" />
   <link rel="stylesheet" href="css/account.css?v=51d3dc8d" />
   <link rel="stylesheet" href="css/mobile.css?v=2f9c3920" />
 </head>
@@ -242,6 +242,14 @@
           <button class="nav btn" id="btn-res-select">TROCAR LUTADOR</button>
           <button class="nav btn" id="btn-res-tournament" hidden>VOLTAR AO TORNEIO</button>
           <button class="nav btn" id="btn-res-menu">MENU</button>
+          <button class="nav btn" id="btn-card" type="button" hidden>CARD DE VITÓRIA</button>
+        </div>
+        <div class="card-vitoria" id="card-vitoria" hidden>
+          <div id="card-prev" class="card-prev"></div>
+          <div class="row">
+            <button class="nav btn primary" id="card-salvar" type="button">COMPARTILHAR / SALVAR</button>
+            <button class="nav btn" id="card-fechar" type="button">FECHAR</button>
+          </div>
         </div>
       </div>
     </section>
@@ -524,7 +532,7 @@
     <div class="turn-phone"><b>GIRE O CELULAR</b><p>A luta é na horizontal. A arena fica no meio e os botões nos cantos.</p></div>
   </div>
 
-  <script src="js/asset-hashes.js?v=d81310bd"></script>
+  <script src="js/asset-hashes.js?v=601223a9"></script>
   <script src="assets/sprites/layout.js?v=e39c5c77"></script>
   <script>
     /* Blindagem contra layout.js velho em cache: os arquivos de dados
@@ -621,6 +629,7 @@
   <script src="js/ui/ui.js?v=190ba002"></script>
   <script src="js/ui/controles.js?v=48465584"></script>
   <script src="js/ui/desafios.js?v=a69cd1e8"></script>
+  <script src="js/ui/dominio.js?v=36dc1a79"></script>
   <script src="js/ui/account.js?v=2ca35397"></script>
   <script src="js/main.js?v=eba25c4e"></script>
   <script src="js/net/tournament.js?v=488b5f3e"></script>
