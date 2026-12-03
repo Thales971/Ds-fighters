@@ -907,14 +907,14 @@ try {
    (antigo js/data/fighters-v18.js) — isolado: um erro aqui nao derruba os outros lutadores
    ================================================================ */
 try {
-/* DS Fighters V18 — EMILIO: o garoto da energia solar que se transforma
+/* DS Fighters V18 — ÍCARO: o garoto da energia solar que se transforma
    numa raposa espiritual verde/azul. Arte do dono em
-   arte-fonte/personagens/ (emilio-*.jpg), recortada por
+   arte-fonte/personagens/ (icaro-*.jpg), recortada por
    tools/integrate_fighter.py. Forma normal + forma TRANSFORMADA
-   (emilio-trans.png, ativada pela ultimate). Carregado apos o V17. */
+   (icaro-trans.png, ativada pela ultimate). Carregado apos o V17. */
 (() => {
-  const id = 'emilio';
-  const tid = 'emilio-trans';
+  const id = 'icaro';
+  const tid = 'icaro-trans';
   SPRITE_LAYOUT.files[id] = `assets/sprites/${id}.png`;
   SPRITE_LAYOUT.files[tid] = `assets/sprites/${tid}.png`;
   SPRITE_LAYOUT.perFighter[id] = Object.assign(SPRITE_LAYOUT.perFighter[id] || {}, {
@@ -932,7 +932,7 @@ try {
   FIGHTERS.push(
     {
       id,
-      name: 'EMILIO',
+      name: 'ÍCARO',
       title: 'O Coração Solar',
       bio: 'Garoto do bairro novo de Nexo City. Descobriu cedo que a energia que corria nas linhas da cidade respondia a ele — treino de rua, caderno de sketches e um segredo: quando o peito esquenta demais, ele vira outra coisa. Uma raposa espiritual verde e azul que não pede licença.',
       colors: { skin: '#e8c39e', hair: '#6a4a28', shirt: '#1a1a20', pants: '#2a4a7a', shoes: '#101014', accent: '#ffd54a' },
@@ -1017,13 +1017,13 @@ try {
    (antigo js/data/fighters-v19.js) — isolado: um erro aqui nao derruba os outros lutadores
    ================================================================ */
 try {
-/* DS Fighters V19 — NUNES, a Fênix de Nexo City.
+/* DS Fighters V19 — DANTE, a Fênix de Nexo City.
    Zoner de dano contínuo: cada chama que ele acende fica na arena, queimando
    e travando o oponente, enquanto ele se cura dentro do próprio fogo
    (Passiva: Fagulha Viva). Arte do dono em arte-fonte/personagens/
-   (nunes-*.jpg), recortada por tools/integrate_fighter.py. */
+   (dante-*.jpg), recortada por tools/integrate_fighter.py. */
 (() => {
-  const id = 'nunes';
+  const id = 'dante';
   SPRITE_LAYOUT.files[id] = `assets/sprites/${id}.png`;
   SPRITE_LAYOUT.perFighter[id] = Object.assign(SPRITE_LAYOUT.perFighter[id] || {}, {
     frames: Object.fromEntries(SPRITE_LAYOUT.poses.map((pose) => [pose, 4])),
@@ -1036,7 +1036,7 @@ try {
   FIGHTERS.push(
     {
       id,
-      name: 'NUNES',
+      name: 'DANTE',
       title: 'A Fênix de Nexo City',
       bio: 'Bombeiro aposentado que sobreviveu a um incêndio que não devia ter sobrevivido — 60% do corpo em cicatrizes de queimadura. Descobriu que o fogo reconhece quem ele não queima: as chamas dele obedecem. Agora luta ouvindo música no fone branco, calmo demais pra quem faz a arena pegar fogo.',
       colors: { skin: '#c8956b', hair: '#2a1a12', shirt: '#1A1216', pants: '#241a20', shoes: '#101014', accent: '#FF7A1A' },
@@ -1106,7 +1106,7 @@ try {
     [id]: { sheet: id, color: '#FF7A1A' },
   });
 
-  /* STATUS: todo acerto de habilidade do NUNES aplica QUEIMANDO + LENTO —
+  /* STATUS: todo acerto de habilidade do DANTE aplica QUEIMANDO + LENTO —
      o zoner transforma a arena numa cozinha. */
   Object.assign(SIGNATURES, {
     [id]: {
@@ -1345,15 +1345,15 @@ try {
 } catch (e) { if (typeof console !== 'undefined') console.error('[roster] fighters-pack.js falhou:', e); }
 
 /* ================================================================
-   (antigo js/data/fighters-henrico.js) — isolado: um erro aqui nao derruba os outros lutadores
+   (antigo js/data/fighters-kaue.js) — isolado: um erro aqui nao derruba os outros lutadores
    ================================================================ */
 try {
-/* DS Fighters — HENRICO, o Campeão da Quadra.
-   Arte do dono em arte-fonte/henrico-personagem/ (recortada para
-   assets/sprites/henrico.png). Pedido: nível do BHM e Nunes PRA CIMA.
+/* DS Fighters — KAUÊ, o Campeão da Quadra.
+   Arte do dono em arte-fonte/kaue-personagem/ (recortada para
+   assets/sprites/kaue.png). Pedido: nível do BHM e Dante PRA CIMA.
    Arquétipo: boxeador de rua — pressão constante, status em tudo. */
 (() => {
-  const id = 'henrico';
+  const id = 'kaue';
   SPRITE_LAYOUT.files[id] = `assets/sprites/${id}.png`;
   SPRITE_LAYOUT.perFighter[id] = Object.assign(SPRITE_LAYOUT.perFighter[id] || {}, {
     frames: Object.fromEntries(SPRITE_LAYOUT.poses.map((pose) => [pose, 4])),
@@ -1366,7 +1366,7 @@ try {
   FIGHTERS.push(
     {
       id,
-      name: 'HENRICO',
+      name: 'KAUÊ',
       title: 'O Campeão da Quadra',
       bio: 'Campeão de boxe da quadra de Valinhos. Treina de madrugada com o som do ginásio vazando pela fresta. O "1" na regata não é vaidade: é aviso.',
       colors: { skin: '#8a5a3a', hair: '#1a120c', shirt: '#f2f2f2', pants: '#111111', shoes: '#e8e8e8', accent: '#f0c040' },
@@ -1447,7 +1447,7 @@ try {
     },
   });
 })();
-} catch (e) { if (typeof console !== 'undefined') console.error('[roster] fighters-henrico.js falhou:', e); }
+} catch (e) { if (typeof console !== 'undefined') console.error('[roster] fighters-kaue.js falhou:', e); }
 
 /* ================================================================
    (antigo js/data/fighters-jess.js) — isolado: um erro aqui nao derruba os outros lutadores

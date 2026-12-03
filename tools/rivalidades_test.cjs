@@ -41,7 +41,7 @@ const R = vm.runInContext(`(() => {
   const out = {};
   __ditas.length = 0; luta('dev-veterano', 'john-vibe'); out.normal = __ditas.slice(0, 2);
   __ditas.length = 0; luta('john-vibe', 'dev-veterano'); out.invertido = __ditas.slice(0, 2);
-  __ditas.length = 0; luta('emilio', 'odette'); out.antiga = __ditas.slice(0, 2);
+  __ditas.length = 0; luta('icaro', 'odette'); out.antiga = __ditas.slice(0, 2);
   return out;
 })()`, ctx);
 const book = vm.runInContext('VOICE_BOOK', ctx);
@@ -59,6 +59,6 @@ check('pelo menos 50 lutadores diferentes tem rival', envolvidos.size >= 50, env
 const rv = R2.find((r) => r.a === 'dev-veterano' && r.b === 'john-vibe');
 check('Dev Veterano provoca e John responde, com voz e nessa ordem', R.normal.length === 2 && R.normal[0][0] === 'dev-veterano' && R.normal[0][1] === rv.text && R.normal[1][0] === 'john-vibe' && R.normal[1][1] === rv.resposta.text && /__resposta\.mp3$/.test(R.normal[1][2] || ''), JSON.stringify(R.normal));
 check('com os lados trocados na tela, quem provoca continua sendo o Dev Veterano', R.invertido.length === 2 && R.invertido[0][0] === 'dev-veterano' && R.invertido[1][0] === 'john-vibe', JSON.stringify(R.invertido));
-check('rivalidade antiga (Emilio x Odette) agora tem resposta', R.antiga.length === 2 && R.antiga[1][0] === 'odette', JSON.stringify(R.antiga));
+check('rivalidade antiga (Ícaro x Odette) agora tem resposta', R.antiga.length === 2 && R.antiga[1][0] === 'odette', JSON.stringify(R.antiga));
 console.log(fails ? 'RIVALIDADES: ' + fails + ' FALHAS de ' + n : 'RIVALIDADES: TUDO OK (' + n + ' checks)');
 process.exit(fails ? 1 : 0);

@@ -1,4 +1,4 @@
-// Testa a transformação do Emilio: ult ativa status 'trans', spriteKey troca,
+// Testa a transformação do Ícaro: ult ativa status 'trans', spriteKey troca,
 // buffs de dano/velocidade aplicam e expiram.
 const fs = require('fs');
 const path = require('path');
@@ -77,29 +77,52 @@ setTimeout(() => {
   const vmc = dom.getInternalVMContext();
   const g = w.DSGame || vm.runInContext('DSGame', vmc);
   const UI = vm.runInContext('UI', vmc);
-  const outDir = path.join(ROOT, '.vibe', 'emilio');
+  const outDir = path.join(ROOT, '.vibe', 'icaro');
   fs.mkdirSync(outDir, { recursive: true });
 
   UI.show('fight');
   const wrap = w.document.getElementById('stage-wrap');
   if (wrap) wrap.classList.add('on');
-  g.start({ mode: 'training', teams: [['nunes'], ['boneco-treino']], stage: 'treino-dojo', cpu: [false, false], dummy: 'stand', roundsToWin: 2, timer: Infinity, weather: 'clear' });
+  g.start({ mode: 'training', teams: [['icaro'], ['boneco-treino']], stage: 'treino-dojo', cpu: [false, false], dummy: 'stand', roundsToWin: 2, timer: Infinity, weather: 'clear' });
   for (let k = 0; k < 700 && g.roundState !== 'fight'; k++) g.tick();
 
   const [f, o] = g.activePair();
-  const snap = (name) => { g.render && g.render(); fs.writeFileSync(path.join(outDir, 'nunesfix-' + name + '.png'), gameCanvas.toBuffer('image/png')); console.log('snap', name); };
-  // H4: Avanco Flamejante (dash com rastro)
-  f.x = 300; o.x = 640; f.charge = [100, 100]; f.ultimate = 100;
-  f.tryCast(3);
-  for (let t = 0; t < 30; t++) g.tick();
-  snap('h4-dash');
-  for (let t = 0; t < 40; t++) g.tick();
-  snap('h4-rastro');
-  // H5: Renascer das Cinzas (fenix)
-  f.cd = [0,0,0,0,0,0,0,0,0,0]; f.castLock = 0; f.state = 'idle'; f.cast = null; f.ultimate = 100;
+  f.x = 340; o.x = 620; f.ultimate = 100; f.charge = [100, 100];
+  const baseDmg = f.dmgMult(null);
+  const baseSpd = f.speedMult();
+
+  const ok = f.tryCast(4);
+  console.log('cast ult:', ok, 'state:', f.state);
+  for (let k = 0; k < 30; k++) g.tick(); // cast termina, transformacao ativa
+  console.log('has trans:', f.has('trans'), '| spriteKey:', f.spriteKey());
+  console.log('dmgMult:', (f.dmgMult(null) / baseDmg).toFixed(2) + 'x base | speedMult:', (f.speedMult() / baseSpd).toFixed(2) + 'x base');
+  console.log('armor:', f.has('armor'), '| hp curado:', Math.round(f.hp));
+  g.render && g.render();
+  fs.writeFileSync(path.join(outDir, 'transformado.png'), gameCanvas.toBuffer('image/png'));
+
+  // espera expirar (620 frames)
+  for (let k = 0; k < 900; k++) g.tick();
+  console.log('apos expirar -> has trans:', f.has('trans'), '| spriteKey:', f.spriteKey(), !f.has('trans') ? '(OK)' : '(FALHOU: nao expirou)');
+
+  // habilidades transformadas usam o atlas icaro-trans
+  f.ultimate = 100; f.state = 'idle'; f.cast = null; f.stolen = null;
   f.tryCast(4);
-  for (let t = 0; t < 100; t++) g.tick();
-  snap('h5-fenix');
-  console.log('zonas do rastro:', g.zones.filter((z) => z.owner === f).length, '| fenix:', f.has('phoenix'));
+  for (let k = 0; k < 40; k++) g.tick();
+  f.cd = [0,0,0,0,0,0,0,0,0,0]; f.charge = [100,100]; f.ultimate = 100;
+  f.state = 'idle'; f.cast = null;
+  f.tryCast(0);
+  console.log('H1 transformado -> visualSheet:', f.cast && f.cast.p.visualSheet, f.cast && f.cast.p.visualSheet === 'icaro-trans' ? '(OK: arte da raposa)' : '(FALHOU)');
+  for (let k = 0; k < 900; k++) g.tick();
+  f.has('trans') && console.log('aviso: trans ainda ativa apos 900 ticks');
+
+  // H1-H4 tambem castam
+  f.stolen = null; f.cd = [0,0,0,0,0,0,0,0,0,0]; f.charge = [100,100]; f.ultimate = 100;
+  [0,1,2,3].forEach((i) => {
+    f.state = 'idle'; f.stateTime = 0; f.cast = null;
+    const c = f.tryCast(i);
+    for (let k = 0; k < 60; k++) g.tick();
+    console.log('H' + (i + 1), f.currentKit()[i].name, '-> cast:', c, 'dmg no boneco:', Math.round(o.maxHp - o.hp));
+    o.hp = o.maxHp; o.status = {}; f.cd = [0,0,0,0,0,0,0,0,0,0]; f.charge = [100,100]; f.ultimate = 100;
+  });
   process.exit(0);
 }, 3000);

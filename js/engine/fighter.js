@@ -273,13 +273,13 @@ class Fighter {
   ownKit() { return (this.kit && this.kit.powers) || []; }
   currentKit() { return this.stolen ? this.stolen.powers : this.ownKit(); }
   kitOwnerId(p) { return (p && p._fid) || this.def.id; }
-  /* EMILIO: nome e atlas de habilidade da forma RAPOSA quando transformado. */
+  /* ÍCARO: nome e atlas de habilidade da forma RAPOSA quando transformado. */
   powerLabel(p) {
-    if (this.def.id === 'emilio' && this.has('trans') && p.transName) return p.transName;
+    if (this.def.id === 'icaro' && this.has('trans') && p.transName) return p.transName;
     return p.name;
   }
   powerSheetId(p) {
-    if (this.def.id === 'emilio' && this.has('trans')) return 'emilio-trans';
+    if (this.def.id === 'icaro' && this.has('trans')) return 'icaro-trans';
     return this.kitOwnerId(p);
   }
   elementOf(p) { const f = this.kitOwnerId(p); return (POWERS[f] && POWERS[f].element) || this.element; }
@@ -289,7 +289,7 @@ class Fighter {
   spriteKey() {
     if (this.def.id === 'qwen' && this.has('astra')) return 'qwen-astra';
     if (this.def.id === 'dev-senior' && this.has('nanomachines')) return 'dev-senior-nano';
-    if (this.def.id === 'emilio' && this.has('trans')) return 'emilio-trans';
+    if (this.def.id === 'icaro' && this.has('trans')) return 'icaro-trans';
     return this.def.id;
   }
   nanoElectricPulse() {
@@ -335,7 +335,7 @@ class Fighter {
     if (this.has('spot')) m *= 1.25;
     if (this.has('astra')) m *= 1.35;
     if (this.has('trans')) m *= 1.5;
-    if (this.has('phoenix')) m *= 1.1; /* NUNES: Renascer das Cinzas */
+    if (this.has('phoenix')) m *= 1.1; /* DANTE: Renascer das Cinzas */
     m *= 1 + (this.pfx.dmg || 0);
     m *= 1 + this.afo * 0.04;
     if (this.sig.lowHpRage && this.hp < this.maxHp * 0.35) m *= this.sig.lowHpRage;
@@ -580,7 +580,7 @@ class Fighter {
     this.hp = game.cfg && game.cfg.infiniteLife ? this.maxHp : Math.max(0, this.hp - d);
     if (atk) { atk.stats.dmg += d; atk.stats.hits++; }
     if (atk && atk.petOnHit && atk.pet && atk.pet.fx && atk.pet.fx.goroutines) atk.petOnHit(this, d, o);
-    /* NUNES — vampirismo da Fênix: cura 25% do dano causado. */
+    /* DANTE — vampirismo da Fênix: cura 25% do dano causado. */
     if (atk && atk.has && atk.has('phoenix') && atk.alive) atk.heal(d * 0.25);
     const armored = this.has('armor') && !o.heavy && d < 16 && this.hp > 0;
     if (counter) game.floatText(this.x, this.y - 230, 'CONTRA-ATAQUE!', '#ff4b4b');
@@ -757,9 +757,9 @@ class Fighter {
       if (!this._jpSaveT || this.now - this._jpSaveT > 40) { this._jpSaveT = this.now; this.game.floatText(this.x, this.y - 240, 'IMORTAL!', '#FFD23A'); }
       return;
     }
-    /* NUNES — Renascer das Cinzas: se morrer com a FÊNIX ativa, revive no
+    /* DANTE — Renascer das Cinzas: se morrer com a FÊNIX ativa, revive no
        clone de fogo com 40% de vida em vez de cair. */
-    if (this.def.id === 'nunes' && this.has('phoenix') && this.phoenixClone) {
+    if (this.def.id === 'dante' && this.has('phoenix') && this.phoenixClone) {
       this.hp = Math.max(1, Math.round(this.maxHp * 0.4));
       /* alive é um getter (hp > 0 + estado sadio) — basta vida e estado. */
       this.x = Math.max(60, Math.min(this.game.W - 60, this.phoenixClone.x));
@@ -792,7 +792,7 @@ class Fighter {
       const foe = this.enemy();
       if (foe && foe.alive && Math.abs(foe.x - this.x) < 230) {
         foe.takeHit(30, { attacker: this, height: 'unblockable', kx: 13, dirSign: Math.sign(foe.x - this.x) || 1, launch: -11, stun: 34, ability: true, heavy: true, fx: { burn: 220, slow: 110 } });
-        this.game.spawnBurst('abil:nunes', 4, this.x, this.y - 110, 1, 2.6);
+        this.game.spawnBurst('abil:dante', 4, this.x, this.y - 110, 1, 2.6);
         this.game.spawnBurst('fire', 2, foe.x, foe.y - 90, 1, 2.2);
         this.game.shake(12);
       }
@@ -884,11 +884,11 @@ class Fighter {
   }
   startCast(i, p) {
     const game = this.game;
-    /* EMILIO TRANSFORMADO: usa o atlas de habilidades da RAPOSA ESPIRITUAL
-       (assets/abilities/emilio-trans.png) em todas as habilidades — inclusive
+    /* ÍCARO TRANSFORMADO: usa o atlas de habilidades da RAPOSA ESPIRITUAL
+       (assets/abilities/icaro-trans.png) em todas as habilidades — inclusive
        na própria ultimate, que já ativa a forma antes de disparar. */
-    if (this.def.id === 'emilio' && (this.has('trans') || p.transform === 'trans') && p.visualSheet === 'emilio') {
-      p = Object.assign({}, p, { visualSheet: 'emilio-trans' });
+    if (this.def.id === 'icaro' && (this.has('trans') || p.transform === 'trans') && p.visualSheet === 'icaro') {
+      p = Object.assign({}, p, { visualSheet: 'icaro-trans' });
     }
     /* Anti-spam em 3 camadas: multiplicador global x2 + PISO de 110 frames
        (~1.8s) nas simples/extras + trava GLOBAL de 45 frames depois de
@@ -1234,7 +1234,7 @@ class Fighter {
           game.spawnBurst(dkey.replace('fx2:', 'abil:').replace('-fx', ''), drow, this.x, this.y - 100, this.dir, 2.2);
           if (p.id === 'fenda-temporal') game.floatText(this.x, this.y - 230, 'FENDA TEMPORAL', '#00FFFF');
         }
-        /* NUNES — Avanço Flamejante: o rastro de chamas fica no chão. */
+        /* DANTE — Avanço Flamejante: o rastro de chamas fica no chão. */
         if (p.fireTrail) {
           game.zones.push(new Zone(this, { fid, key, row: Number.isInteger(p.visualRow) ? p.visualRow : p.row, x: this.x, w: 150, time: p.fireTrail, dmg: 0.1, burn: 140, slow: 50, power: p }));
           game.zones.push(new Zone(this, { fid, key, row: Number.isInteger(p.visualRow) ? p.visualRow : p.row, x: this.x + this.dir * 120, w: 150, time: p.fireTrail, dmg: 0.1, burn: 140, slow: 50, power: p }));
@@ -1270,7 +1270,7 @@ class Fighter {
         if (p.dmgMult && p.id === 'rage') { this.addStatus('rage', t); this.status.rageMult = p.dmgMult; }
         if (p.invuln) this.addStatus('invuln', p.invuln);
         if (p.grant) this.addStatus(p.grant, t);
-        /* NUNES — Renascer das Cinzas: guarda a posição do clone de fogo. */
+        /* DANTE — Renascer das Cinzas: guarda a posição do clone de fogo. */
         if (p.grant === 'phoenix') this.phoenixClone = { x: this.x };
         if (p.regen) this.addStatus('regen', t);
         if (p.heal) this.heal(p.heal);
@@ -1700,9 +1700,9 @@ class Fighter {
         if (foe.alive && Math.abs(foe.x - this.x) < 190) foe.addStatus('slow', 14);
       }
     }
-    /* NUNES — Passiva Fagulha Viva: dentro do próprio fogo ele regenera vida
+    /* DANTE — Passiva Fagulha Viva: dentro do próprio fogo ele regenera vida
        (desativada no modo MORTE SÚBITA, onde a arena já é um incêndio). */
-    if (this.def.id === 'nunes' && this.alive && this.onGround && this.hp > 0
+    if (this.def.id === 'dante' && this.alive && this.onGround && this.hp > 0
         && !(game.inferno && game.inferno.active) && this.now % 10 === 0
         && game.zones && game.zones.some((z) => z.owner === this && Math.abs(this.x - z.x) < z.w / 2)) {
       this.hp = Math.min(this.maxHp, this.hp + 0.7); /* era 1.4 (8,4 HP/s): curava rapido demais */

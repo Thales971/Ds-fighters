@@ -1,4 +1,4 @@
-// HENRICO + REWIND: o Campeão da Quadra (nível Nunes pra cima) e o
+// KAUÊ + REWIND: o Campeão da Quadra (nível Dante pra cima) e o
 // Rebobinar do Maximilian (volta 3s no tempo em vez de parar).
 const fs = require('fs');
 const vm = require('vm');
@@ -29,16 +29,16 @@ const mk = (me, opp, mode) => {
 let fails = 0, n = 0;
 const check = (name, c, x) => { n++; console.log((c ? 'OK   ' : 'FALHA') + ' ' + name + (x ? ' — ' + x : '')); if (!c) fails++; };
 
-// ==== HENRICO: nivel Nunes pra cima ====
-const h = FIGHTERS.find((f) => f.id === 'henrico');
-check('Henrico registrado', !!h);
+// ==== KAUÊ: nivel Dante pra cima ====
+const h = FIGHTERS.find((f) => f.id === 'kaue');
+check('Kauê registrado', !!h);
 check('power 1.74 (maior do jogo)', h.stats.power === 1.74, 'power=' + h.stats.power);
 check('vida 492 em jogo', h.stats.hp * 3 === 492, h.stats.hp * 3 + '');
-const ns = FIGHTERS.find((f) => f.id === 'nunes');
-check('power acima do Nunes', h.stats.power > ns.stats.power, h.stats.power + ' vs ' + ns.stats.power);
-check('vida acima do Nunes', h.stats.hp > ns.stats.hp, h.stats.hp + ' vs ' + ns.stats.hp);
+const ns = FIGHTERS.find((f) => f.id === 'dante');
+check('power acima do Dante', h.stats.power > ns.stats.power, h.stats.power + ' vs ' + ns.stats.power);
+check('vida acima do Dante', h.stats.hp > ns.stats.hp, h.stats.hp + ' vs ' + ns.stats.hp);
 
-let g = mk('henrico');
+let g = mk('kaue');
 let f = g.activeOf(0), o = g.activeOf(1);
 const kit = f.currentKit();
 check('kit de 5 com status em TODAS', kit.every((p) => p.fx && Object.keys(p.fx).length > 0), kit.map((p) => p.id + ':' + Object.keys(p.fx || {}).join('+')).join(' '));
@@ -53,7 +53,7 @@ for (let i = 0; i < 5; i++) {
   /* ZONAS dao chip gradual — o treino tem vida infinita, entao zonas sao
      medidas em modo VERSUS contra um rival parado. */
   if (kit[i].kind === 'zone') {
-    const gv = mk('henrico', 'du', 'versus');
+    const gv = mk('kaue', 'du', 'versus');
     const fv = gv.activeOf(0), ov = gv.activeOf(1);
     fv.x = 300; ov.x = 360; fv.dir = 1; ov.dir = -1;
     fv.cd = [0,0,0,0,0,0,0,0,0,0]; fv.castLock = 0; fv.spamShared = 0; fv.state = 'idle'; fv.cast = null; fv.charge = [100, 100]; fv.ultimate = 100;
@@ -90,7 +90,7 @@ check('ult K.O. Supremo pesada (78 base)', ult.dmg === 78, 'dmg=' + ult.dmg);
 g.cfg.cpu[0] = true;
 let ticks = 0;
 for (let t = 0; t < 900; t++) { g.tick(); ticks++; }
-check('IA controla Henrico sem crash', ticks === 900);
+check('IA controla Kauê sem crash', ticks === 900);
 
 // ==== MAXIMILIAN: REBOBINAR (volta no tempo) ====
 g = mk('maximilian');
@@ -126,5 +126,5 @@ for (const id of ['lia', 'nexo']) {
 }
 
 console.log('---');
-console.log(fails === 0 ? 'HENRICO/REWIND: TUDO OK (' + n + ' checks)' : 'HENRICO/REWIND: ' + fails + ' FALHAS de ' + n);
+console.log(fails === 0 ? 'KAUÊ/REWIND: TUDO OK (' + n + ' checks)' : 'KAUÊ/REWIND: ' + fails + ' FALHAS de ' + n);
 `, ctx);

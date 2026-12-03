@@ -120,7 +120,7 @@ check('fauna FOGE em todos os palcos com animal terrestre', fogeOk >= 10, fogeOk
 
 // ==== 6. PARTIDAS COMPLETAS IA-vs-IA (as mecanicas novas em acao) ====
 let partidasOk = 0, usouDJ = 0, crashes = 0;
-const pares = [['du','stack'], ['henrico','nunes'], ['lia','nexo'], ['maximilian','ponteiro'], ['meta','bhm'], ['cyber-psicopata','urbano'], ['engenheira-prompt','qwen'], ['iales','felipinho']];
+const pares = [['du','stack'], ['kaue','dante'], ['lia','nexo'], ['maximilian','ponteiro'], ['meta','bhm'], ['cyber-psicopata','urbano'], ['engenheira-prompt','qwen'], ['iales','felipinho']];
 for (const [a, b] of pares) {
   try {
     const g6 = mk(a, b, 'versus', 'parque-lago');
@@ -142,7 +142,7 @@ check('IA usa o double jump nas lutas', usouDJ >= 4, usouDJ + '/8 partidas com D
 // ==== 7. TAG (4 lutadores) com fauna + double jump ====
 try {
   const g7 = new Game({ width: 960, height: 540, getContext: () => fake2d(), toBuffer: () => Buffer.alloc(10), classList: { remove() {}, add() {}, toggle() {} } });
-  g7.start({ mode: 'tag', teams: [['du', 'stack'], ['henrico', 'nunes']], stage: 'parque-lago', cpu: [true, true], roundsToWin: 1, timer: 99 });
+  g7.start({ mode: 'tag', teams: [['du', 'stack'], ['kaue', 'dante']], stage: 'parque-lago', cpu: [true, true], roundsToWin: 1, timer: 99 });
   for (let t = 0; t < 700 && g7.roundState !== 'fight'; t++) g7.tick();
   for (let t = 0; t < 1500; t++) g7.tick();
   check('tag 2x2 com fauna + DJ: 1500 ticks sem crash', true, 'fauna: ' + (g7.stage.liveFauna ? g7.stage.liveFauna.animals.length : 0) + ' animais');
@@ -175,7 +175,7 @@ for (const r of VOICE_BOOK.rivalries) {
 check('as ' + VOICE_BOOK.rivalries.length + ' rivalidades resolvem (nos dois sentidos)', rivOk === VOICE_BOOK.rivalries.length && VOICE_BOOK.rivalries.length >= 60, rivOk + '/' + VOICE_BOOK.rivalries.length);
 
 // ==== 10. CONTADOR DE DANO: combo acumula certo ====
-const g10 = mk('henrico', 'du');
+const g10 = mk('kaue', 'du');
 const atk = g10.activeOf(0), vit = g10.activeOf(1);
 atk.x = 300; vit.x = 340; atk.dir = 1;
 g10.combo = { owner: atk, count: 1, dmg: 10, until: g10.time + 48 };
@@ -183,7 +183,7 @@ vit.hp = vit.maxHp;
 atk.stats.dmg = 0;
 vit.takeHit(12, { attacker: atk });
 const dmgApos = g10.combo.dmg;
-/* o takeHit escala com o power do atacante (henrico 1.74): 12 * ~1.74 ~ 21 */
+/* o takeHit escala com o power do atacante (kaue 1.74): 12 * ~1.74 ~ 21 */
 check('contador de dano acumula no combo', dmgApos > 10 + 12 * 0.8 && dmgApos < 10 + 12 * 2.2, 'dmg combo=' + dmgApos.toFixed(1) + ' (10 + 12 escalado)');
 
 console.log('---');

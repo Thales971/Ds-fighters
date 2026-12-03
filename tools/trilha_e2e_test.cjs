@@ -42,12 +42,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.waitForFunction(() => AudioSys.buffers.heartbeat && AudioSys.buffers.tension_loop, null, { timeout: 40000 }).catch(() => {});
     const ok = await p.evaluate(() => !!(AudioSys.buffers.heartbeat && AudioSys.buffers.tension_loop) && [AudioSys.buffers.heartbeat.duration, AudioSys.buffers.tension_loop.duration]);
     check('camadas decodificadas (coracao ~1 s, tensao ~8 s)', ok && ok[0] > 0.9 && ok[0] < 1.2 && ok[1] > 7.9 && ok[1] < 8.3, JSON.stringify(ok));
-    const inicia = (cpu, wins) => p.evaluate(([cpu, wins]) => { UI.screen = 'fight'; DSGame.start({ mode: 'versus', teams: [['emilio'], ['kira']], stage: 'treino-dojo', cpu, difficulty: 0, roundsToWin: 2, timer: 99 }); DSGame.__wins = wins; }, [cpu, wins]);
+    const inicia = (cpu, wins) => p.evaluate(([cpu, wins]) => { UI.screen = 'fight'; DSGame.start({ mode: 'versus', teams: [['icaro'], ['kira']], stage: 'treino-dojo', cpu, difficulty: 0, roundsToWin: 2, timer: 99 }); DSGame.__wins = wins; }, [cpu, wins]);
     await inicia([false, false], null); /* dois humanos parados: ninguem ataca durante o teste */
     await p.waitForFunction(() => DSGame.roundState === 'fight', null, { timeout: 20000 });
     const normal = await p.evaluate(() => { const e = DSGame.trilhaEstado(); return { e, camadas: Object.keys(AudioSys.camadas) }; });
     check('luta normal, vida cheia: nenhuma camada', normal.e.tensao === 0 && normal.e.coracao === 0 && normal.camadas.length === 0, JSON.stringify(normal));
-    /* vida baixa do jogador humano (Emilio, time 0) */
+    /* vida baixa do jogador humano (Ícaro, time 0) */
     const baixo = await p.evaluate(async () => {
       const g = DSGame, me = g.activeOf(0);
       me.hp = me.maxHp * 0.2; await new Promise((r) => setTimeout(r, 900));

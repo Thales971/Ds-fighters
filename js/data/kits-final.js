@@ -548,31 +548,31 @@ const KITS_FINAL = {
     ],
     "signature": {"ability":{},"basic":{},"desc":"Cópia fraca da Colheita que rouba poderes ao custo do próprio corpo — mas aprendeu a devolver.","trait":"PORTADOR RACHADO"},
   },
-  /* EMILIO */
-  "emilio": {
+  /* ÍCARO */
+  "icaro": {
     "element": "energia",
     "spamProfile": "chain",
     "theme": "energia solar amarela, espirais e a raposa espiritual verde/azul",
     "powers": [
-      {"cd":36,"desc":"Flecha de energia solar AUTO-AIM que queima o rival.","dmg":11.5,"fx":{"burn":120},"id":"solar-arrow","impactColor":"#ffd54a","impactSheets":[],"kind":"shot","name":"Flecha Solar","row":0,"seek":true,"sfx":"magic","slot":"simple","speed":11,"transName":"Flecha Espiritual","visualRow":0,"visualSheet":"emilio"},
-      {"cd":58,"desc":"Espiral dupla que ATRAVESSA o alvo e desacelera.","dmg":15,"fx":{"slow":90},"id":"double-spiral","impactColor":"#ffb84a","impactSheets":[],"kind":"shot","multiHit":2,"name":"Espiral Dupla","pierce":true,"row":1,"sfx":"magic","slot":"simple","speed":8,"transName":"Espiral da Raposa","visualRow":1,"visualSheet":"emilio"},
-      {"cd":80,"defMult":0.5,"desc":"Cúpula que REFLETE projéteis, reduz dano pela metade e regenera.","heal":12,"id":"energy-dome","impactColor":"#ffe14d","impactSheets":[],"kind":"aura","meter":0,"name":"Cúpula de Energia","reflect":true,"regen":0.04,"row":2,"sfx":"shield","slot":"charge","time":380,"transName":"Cúpula Ancestral","visualRow":2,"visualSheet":"emilio"},
-      {"at":"target","burn":180,"cd":90,"delay":10,"desc":"Meteoro solar AUTO-AIM: dano em área, queimadura longa e stun.","dmg":23,"id":"solar-meteor","impactColor":"#ff9a2a","impactSheets":[],"kind":"pillar","launch":-8,"meter":1,"name":"Meteoro Solar","row":3,"seek":true,"sfx":"thunder_cast","slot":"charge","stun":50,"transName":"Cometa Ancestral","visualRow":3,"visualSheet":"emilio"},
-      {"armor":true,"cd":120,"cleanse":true,"desc":"TELEPORTE atrás do rival + invulnerabilidade na ativação. Vira a RAPOSA ESPIRITUAL por 12s: +50% de dano, +25% de velocidade, armadura, cura, regeneração e habilidades com a arte transformada. Só ele pode fazer isso.","dmgMult":1.3,"heal":38,"hitDmg":42,"hitRadius":280,"id":"supreme-transformation","impactColor":"#7dff5e","impactSheets":[],"invuln":60,"kind":"aura","name":"Transformação Suprema","regen":0.03,"row":4,"sfx":"ultimate","slot":"ultimate","speedMult":1.25,"teleportBehind":true,"time":480,"transName":"Despertar da Raposa","transform":"trans","visualRow":4,"visualSheet":"emilio"},
+      {"cd":36,"desc":"Flecha de energia solar AUTO-AIM que queima o rival.","dmg":11.5,"fx":{"burn":120},"id":"solar-arrow","impactColor":"#ffd54a","impactSheets":[],"kind":"shot","name":"Flecha Solar","row":0,"seek":true,"sfx":"magic","slot":"simple","speed":11,"transName":"Flecha Espiritual","visualRow":0,"visualSheet":"icaro"},
+      {"cd":58,"desc":"Espiral dupla que ATRAVESSA o alvo e desacelera.","dmg":15,"fx":{"slow":90},"id":"double-spiral","impactColor":"#ffb84a","impactSheets":[],"kind":"shot","multiHit":2,"name":"Espiral Dupla","pierce":true,"row":1,"sfx":"magic","slot":"simple","speed":8,"transName":"Espiral da Raposa","visualRow":1,"visualSheet":"icaro"},
+      {"cd":80,"defMult":0.5,"desc":"Cúpula que REFLETE projéteis, reduz dano pela metade e regenera.","heal":12,"id":"energy-dome","impactColor":"#ffe14d","impactSheets":[],"kind":"aura","meter":0,"name":"Cúpula de Energia","reflect":true,"regen":0.04,"row":2,"sfx":"shield","slot":"charge","time":380,"transName":"Cúpula Ancestral","visualRow":2,"visualSheet":"icaro"},
+      {"at":"target","burn":180,"cd":90,"delay":10,"desc":"Meteoro solar AUTO-AIM: dano em área, queimadura longa e stun.","dmg":23,"id":"solar-meteor","impactColor":"#ff9a2a","impactSheets":[],"kind":"pillar","launch":-8,"meter":1,"name":"Meteoro Solar","row":3,"seek":true,"sfx":"thunder_cast","slot":"charge","stun":50,"transName":"Cometa Ancestral","visualRow":3,"visualSheet":"icaro"},
+      {"armor":true,"cd":120,"cleanse":true,"desc":"TELEPORTE atrás do rival + invulnerabilidade na ativação. Vira a RAPOSA ESPIRITUAL por 12s: +50% de dano, +25% de velocidade, armadura, cura, regeneração e habilidades com a arte transformada. Só ele pode fazer isso.","dmgMult":1.3,"heal":38,"hitDmg":42,"hitRadius":280,"id":"supreme-transformation","impactColor":"#7dff5e","impactSheets":[],"invuln":60,"kind":"aura","name":"Transformação Suprema","regen":0.03,"row":4,"sfx":"ultimate","slot":"ultimate","speedMult":1.25,"teleportBehind":true,"time":480,"transName":"Despertar da Raposa","transform":"trans","visualRow":4,"visualSheet":"icaro"},
     ],
     "signature": {"ability":{"burn":40},"basic":{},"desc":"Energia solar que queima e a transformação em raposa espiritual — dano e velocidade dobrados de perigo.","trait":"CORAÇÃO SOLAR"},
   },
-  /* NUNES */
-  "nunes": {
+  /* DANTE */
+  "dante": {
     "element": "fogo",
     "spamProfile": "chain",
     "theme": "zoner de fogo persistente: poças, muralhas e rastros que queimam e travam",
     "powers": [
-      {"arc":true,"cd":46,"desc":"Granada em arco que vira POÇA DE FOGO PERSISTENTE: quem pisar QUEIMA e fica LENTO.","dmg":13.4,"heavy":true,"id":"incendiary-bang","impactColor":"#FF7A1A","impactSheets":[],"kind":"shot","name":"Bang Incendiária","row":0,"sfx":"fire","slot":"simple","speed":7,"visualRow":0,"visualSheet":"nunes","zone":{"burn":260,"dmg":0.15,"slow":110,"time":560,"w":180}},
-      {"cd":40,"desc":"Projétil direto que EXPLODE no impacto e deixa CHAMAS no chão.","dmg":15.7,"fx":{"explode":3},"id":"fireball","impactColor":"#E8402A","impactSheets":[],"kind":"shot","name":"Bola de Fogo","row":1,"seek":false,"sfx":"fire","slot":"simple","speed":10,"visualRow":1,"visualSheet":"nunes","zone":{"burn":220,"dmg":0.11,"slow":60,"time":420,"w":150}},
-      {"burn":240,"cd":58,"desc":"Parede vertical de fogo PERSISTENTE: queima e desacelera quem atravessar.","dmg":16,"id":"flame-wall","impactColor":"#FFD24A","impactSheets":[],"kind":"wall","meter":0,"name":"Muralha de Chamas","row":2,"sfx":"fire","slot":"charge","slow":90,"time":500,"visualRow":2,"visualSheet":"nunes"},
-      {"burn":160,"cd":50,"desc":"Investida envolta em fogo — o RASTRO DE CHAMAS fica queimando no chão.","dmg":18,"fireTrail":380,"fx":{"burn":140,"slow":60},"id":"flame-dash","impactColor":"#FF7A1A","impactSheets":[],"kind":"dash","meter":1,"name":"Avanço Flamejante","row":3,"sfx":"dash","slot":"charge","speed":16,"stun":24,"visualRow":3,"visualSheet":"nunes"},
-      {"armor":true,"cd":120,"desc":"Deixa um CLONE DE FOGO na arena: se morrer com a Fênix ativa, REVIVE no clone com 40% de vida. Enquanto dura: +10% de força, -10% de recarga e +25% de vampirismo.","grant":"phoenix","heal":26,"id":"phoenix-rebirth","impactColor":"#FFF8E0","impactSheets":[],"kind":"aura","name":"Renascer das Cinzas","row":4,"sfx":"ultimate","slot":"ultimate","time":720,"visualRow":4,"visualSheet":"nunes"},
+      {"arc":true,"cd":46,"desc":"Granada em arco que vira POÇA DE FOGO PERSISTENTE: quem pisar QUEIMA e fica LENTO.","dmg":13.4,"heavy":true,"id":"incendiary-bang","impactColor":"#FF7A1A","impactSheets":[],"kind":"shot","name":"Bang Incendiária","row":0,"sfx":"fire","slot":"simple","speed":7,"visualRow":0,"visualSheet":"dante","zone":{"burn":260,"dmg":0.15,"slow":110,"time":560,"w":180}},
+      {"cd":40,"desc":"Projétil direto que EXPLODE no impacto e deixa CHAMAS no chão.","dmg":15.7,"fx":{"explode":3},"id":"fireball","impactColor":"#E8402A","impactSheets":[],"kind":"shot","name":"Bola de Fogo","row":1,"seek":false,"sfx":"fire","slot":"simple","speed":10,"visualRow":1,"visualSheet":"dante","zone":{"burn":220,"dmg":0.11,"slow":60,"time":420,"w":150}},
+      {"burn":240,"cd":58,"desc":"Parede vertical de fogo PERSISTENTE: queima e desacelera quem atravessar.","dmg":16,"id":"flame-wall","impactColor":"#FFD24A","impactSheets":[],"kind":"wall","meter":0,"name":"Muralha de Chamas","row":2,"sfx":"fire","slot":"charge","slow":90,"time":500,"visualRow":2,"visualSheet":"dante"},
+      {"burn":160,"cd":50,"desc":"Investida envolta em fogo — o RASTRO DE CHAMAS fica queimando no chão.","dmg":18,"fireTrail":380,"fx":{"burn":140,"slow":60},"id":"flame-dash","impactColor":"#FF7A1A","impactSheets":[],"kind":"dash","meter":1,"name":"Avanço Flamejante","row":3,"sfx":"dash","slot":"charge","speed":16,"stun":24,"visualRow":3,"visualSheet":"dante"},
+      {"armor":true,"cd":120,"desc":"Deixa um CLONE DE FOGO na arena: se morrer com a Fênix ativa, REVIVE no clone com 40% de vida. Enquanto dura: +10% de força, -10% de recarga e +25% de vampirismo.","grant":"phoenix","heal":26,"id":"phoenix-rebirth","impactColor":"#FFF8E0","impactSheets":[],"kind":"aura","name":"Renascer das Cinzas","row":4,"sfx":"ultimate","slot":"ultimate","time":720,"visualRow":4,"visualSheet":"dante"},
     ],
     "signature": {"ability":{"burn":120,"slow":80},"basic":{"burn":40},"desc":"Zoner de fogo persistente: poças, muralhas e rastros que QUEIMAM e deixam LENTOS; dentro do próprio fogo ele regenera (Fagulha Viva).","trait":"FÊNIX DE NEXO CITY"},
   },
@@ -626,17 +626,17 @@ const KITS_FINAL = {
       {"cd":700,"desc":"O relógio anda PARA TRÁS: Maximilian volta 3 segundos no tempo — vida e posição restauradas.","dmg":0,"id":"rebobinar","impactColor":"#ffd27d","impactSheets":[],"kind":"rewind","name":"Rebobinar","row":4,"sfx":"ultimate","slot":"ultimate","visualRow":4,"visualSheet":"maximilian-fx"},
     ],
   },
-  /* HENRICO */
-  "henrico": {
+  /* KAUÊ */
+  "kaue": {
     "element": "terra",
     "spamProfile": "chain",
     "theme": "boxe de rua: jabs em série, gancho que atordoa e o K.O. da quadra",
     "powers": [
-      {"cd":60,"count":3,"desc":"Dois jabs direto do treinamento — o segundo risca o corte.","dmg":14,"fx":{"bleed":100},"id":"jab-duplo","impactColor":"#f0c040","impactSheets":[],"kind":"shot","name":"Jab Duplo","row":0,"sfx":"punch","slot":"simple","speed":10,"spread":0.09,"visualRow":0,"visualSheet":"henrico"},
-      {"at":"target","cd":85,"desc":"O gancho que fecha o olho de todo rival da quadra (vertigem).","dmg":28,"fx":{"vertigo":90},"id":"gancho","impactColor":"#ff8a3b","impactSheets":[],"kind":"blast","name":"Gancho","radius":220,"row":1,"sfx":"heavy","slot":"simple","stun":26,"visualRow":1,"visualSheet":"henrico"},
-      {"at":"self","cd":180,"desc":"A corda varre o chão: quem entra fica lento e sangrando.","dmg":0.22,"fx":{"bleed":80,"slow":90},"id":"corda-de-pular","impactColor":"#7dff9a","impactSheets":[],"kind":"zone","meter":0,"name":"Corda de Pular","row":2,"sfx":"whoosh","slot":"charge","time":300,"visualRow":2,"visualSheet":"henrico","w":240},
-      {"cd":150,"desc":"Treino de sombra: atravessa o rival — o choque do ombro desliga o passo.","dmg":24,"fx":{"shock":110},"iFrames":10,"id":"sombra","impactColor":"#9adcff","impactSheets":[],"kind":"dash","meter":1,"name":"Sombra","row":3,"sfx":"dash","slot":"charge","speed":19,"visualRow":3,"visualSheet":"henrico"},
-      {"at":"target","cd":1100,"desc":"A sequência completa da madrugada. Quem toma, vai ao chão da quadra.","dmg":78,"fx":{"bleed":200,"slow":140,"vertigo":120},"id":"ko-supremo","impactColor":"#ffd27d","impactSheets":[],"kind":"blast","name":"K.O. Supremo","radius":330,"row":4,"sfx":"ultimate","slot":"ultimate","stun":60,"visualRow":4,"visualSheet":"henrico"},
+      {"cd":60,"count":3,"desc":"Dois jabs direto do treinamento — o segundo risca o corte.","dmg":14,"fx":{"bleed":100},"id":"jab-duplo","impactColor":"#f0c040","impactSheets":[],"kind":"shot","name":"Jab Duplo","row":0,"sfx":"punch","slot":"simple","speed":10,"spread":0.09,"visualRow":0,"visualSheet":"kaue"},
+      {"at":"target","cd":85,"desc":"O gancho que fecha o olho de todo rival da quadra (vertigem).","dmg":28,"fx":{"vertigo":90},"id":"gancho","impactColor":"#ff8a3b","impactSheets":[],"kind":"blast","name":"Gancho","radius":220,"row":1,"sfx":"heavy","slot":"simple","stun":26,"visualRow":1,"visualSheet":"kaue"},
+      {"at":"self","cd":180,"desc":"A corda varre o chão: quem entra fica lento e sangrando.","dmg":0.22,"fx":{"bleed":80,"slow":90},"id":"corda-de-pular","impactColor":"#7dff9a","impactSheets":[],"kind":"zone","meter":0,"name":"Corda de Pular","row":2,"sfx":"whoosh","slot":"charge","time":300,"visualRow":2,"visualSheet":"kaue","w":240},
+      {"cd":150,"desc":"Treino de sombra: atravessa o rival — o choque do ombro desliga o passo.","dmg":24,"fx":{"shock":110},"iFrames":10,"id":"sombra","impactColor":"#9adcff","impactSheets":[],"kind":"dash","meter":1,"name":"Sombra","row":3,"sfx":"dash","slot":"charge","speed":19,"visualRow":3,"visualSheet":"kaue"},
+      {"at":"target","cd":1100,"desc":"A sequência completa da madrugada. Quem toma, vai ao chão da quadra.","dmg":78,"fx":{"bleed":200,"slow":140,"vertigo":120},"id":"ko-supremo","impactColor":"#ffd27d","impactSheets":[],"kind":"blast","name":"K.O. Supremo","radius":330,"row":4,"sfx":"ultimate","slot":"ultimate","stun":60,"visualRow":4,"visualSheet":"kaue"},
     ],
     "signature": {"ability":{"bleed":80},"basic":{},"desc":"Boxeador de pressão: tudo que acerta deixa status — sangramento, vertigem, lentidão e choque.","trait":"SANGUE NO OLHO"},
   },

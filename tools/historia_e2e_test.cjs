@@ -94,14 +94,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     check('cena abre com o narrador e o titulo do capitulo', c1.nar && /Nexo City/.test(c1.txt) && c1.tit === 'CAPÍTULO 1 · Faísca' && c1.pos === '1/5', JSON.stringify(c1));
     await p.click('#cena-avanca');
     const c2 = await p.evaluate(() => ({ nar: document.getElementById('cena-box').classList.contains('narrador'), quem: document.getElementById('cena-quem').textContent, bg: document.getElementById('cena-rosto').style.backgroundImage }));
-    check('AVANCAR: fala do Emilio com retrato', !c2.nar && c2.quem === 'EMILIO' && /face-emilio/.test(c2.bg), JSON.stringify(c2));
+    check('AVANCAR: fala do Ícaro com retrato', !c2.nar && c2.quem === 'ÍCARO' && /face-icaro/.test(c2.bg), JSON.stringify(c2));
     if (S) await p.screenshot({ path: path.join(S, 'historia-cena.png') });
     await p.keyboard.press('Space');
     check('Espaco avanca a fala', await p.evaluate(() => document.getElementById('cena-pos').textContent === '3/5'));
     await p.keyboard.press('Space'); await p.keyboard.press('Space'); await p.keyboard.press('Space');
     await p.waitForFunction(() => DSGame.running && DSGame.mode === 'historia', null, { timeout: 15000 });
     const l1 = await p.evaluate(() => ({ eu: DSGame.activeOf(0).def.id, ele: DSGame.activeOf(1).def.id, mapa: DSGame.cfg.stage }));
-    check('fim da cena: luta do capitulo 1 (Emilio x Cracker na Rua do Centro)', l1.eu === 'emilio' && l1.ele === 'cracker' && l1.mapa === 'rua-centro-noite', JSON.stringify(l1));
+    check('fim da cena: luta do capitulo 1 (Ícaro x Cracker na Rua do Centro)', l1.eu === 'icaro' && l1.ele === 'cracker' && l1.mapa === 'rua-centro-noite', JSON.stringify(l1));
 
     const fimLuta = async (vence) => p.evaluate(async (vence) => {
       for (let k = 0; k < 300 && DSGame.roundState !== 'fight'; k++) await new Promise((r) => setTimeout(r, 20));
@@ -153,7 +153,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     /* fora da historia o botao TROCAR LUTADOR volta */
     const vs = await p.evaluate(async () => {
       UI.flow = { mode: 'versus' }; UI.screen = 'fight';
-      DSGame.start({ mode: 'versus', teams: [['emilio'], ['kira']], stage: 'treino-dojo', cpu: [false, true], difficulty: 0, roundsToWin: 1, timer: 99 });
+      DSGame.start({ mode: 'versus', teams: [['icaro'], ['kira']], stage: 'treino-dojo', cpu: [false, true], difficulty: 0, roundsToWin: 1, timer: 99 });
       for (let k = 0; k < 300 && DSGame.roundState !== 'fight'; k++) await new Promise((r) => setTimeout(r, 20));
       DSGame.teamWins = [1, 0]; DSGame.finishMatch();
       return { sel: document.getElementById('btn-res-select').hidden, next: document.getElementById('btn-next').hidden };

@@ -56,7 +56,7 @@ check('frame data sadia em todos', frameOk === ids.length, frameOk + '/' + ids.l
 
 // ==== 3. DOUBLE JUMP: um pulo extra no ar pra TODO mundo ====
 let djOk = 0, djProbs = [];
-for (const id of ['du', 'iales', 'henrico', 'lia', 'maximilian', 'nunes', 'meta', 'winx-exe']) {
+for (const id of ['du', 'iales', 'kaue', 'lia', 'maximilian', 'dante', 'meta', 'winx-exe']) {
   const g = mk(id, 'du');
   const f = g.activeOf(0);
   f.x = 300; f.dir = 1;
@@ -75,7 +75,7 @@ for (const id of ['du', 'iales', 'henrico', 'lia', 'maximilian', 'nunes', 'meta'
 check('double jump funciona (amostra de 8)', djOk === 8, djOk + '/8' + (djProbs.length ? ' falhos: ' + djProbs.join(',') : ''));
 
 // ==== 4. GUARDA ALTA: andar pra tras absorve 15% ====
-const g = mk('du', 'henrico');
+const g = mk('du', 'kaue');
 const atk = g.activeOf(1), def = g.activeOf(0);
 atk.x = 400; def.x = 300; atk.dir = -1; def.dir = 1;
 def.state = 'idle'; atk.state = 'idle'; atk.cast = null; atk.cd = [0,0,0,0,0,0,0,0,0,0]; atk.castLock = 0;
@@ -123,11 +123,11 @@ const vgf = animais.filter((a) => a.k === 'firefly').length;
 const morro = STAGES.find((s) => s.id === 'antena-morro');
 check('vagalumes no palco antena-morro', !!(morro && morro.fauna && morro.fauna.includes('fireflies')), JSON.stringify(morro && morro.fauna));
 
-// ==== 7. RIVALIDADES: 20 pares, henrico x lia dispara ====
+// ==== 7. RIVALIDADES: 20 pares, kaue x lia dispara ====
 check('70 rivalidades (dialogo) no voice-book', VOICE_BOOK.rivalries.length === 70, VOICE_BOOK.rivalries.length + ' pares');
-const r = g.rivalry('henrico', 'lia');
-check('rivalidade henrico x lia existe', !!r && r.a === 'henrico' && r.b === 'lia', r ? r.text : 'NAO');
-const r2 = g.rivalry('lia', 'henrico');
+const r = g.rivalry('kaue', 'lia');
+check('rivalidade kaue x lia existe', !!r && r.a === 'kaue' && r.b === 'lia', r ? r.text : 'NAO');
+const r2 = g.rivalry('lia', 'kaue');
 check('rivalidade funciona nos dois sentidos', !!r2);
 
 console.log('---');

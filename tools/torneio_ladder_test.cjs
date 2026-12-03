@@ -45,7 +45,7 @@ const out = vm.runInContext(`(() => {
   const cv = { width: 960, height: 540, getContext: () => (${fake2d.toString()})(), classList: { toggle() {}, add() {}, remove() {} } };
   const activity = (opp, diff) => {
     const g = new Game(cv);
-    g.start({ mode: 'arcade', teams: [['emilio'], [opp]], stage: 'torneio-praca-hello-world', cpu: [false, true], difficulty: 0, cpuDifficulty: diff, roundsToWin: 1, timer: 99, pets: [none, none], bossFight: opp === 'kernor' });
+    g.start({ mode: 'arcade', teams: [['icaro'], [opp]], stage: 'torneio-praca-hello-world', cpu: [false, true], difficulty: 0, cpuDifficulty: diff, roundsToWin: 1, timer: 99, pets: [none, none], bossFight: opp === 'kernor' });
     let atk = 0, move = 0, abi = 0;
     for (let i = 0; i < 280; i++) {
       g.tick();
@@ -62,7 +62,7 @@ const out = vm.runInContext(`(() => {
   const fauna = TORNEIO.stages.map((id) => {
     const s = STAGE_LIST.find((x) => x.id === id);
     const g = new Game(cv);
-    g.start({ mode: 'versus', teams: [['emilio'], ['larper']], stage: id, cpu: [false, false], roundsToWin: 1, timer: 99, pets: [none, none] });
+    g.start({ mode: 'versus', teams: [['icaro'], ['larper']], stage: id, cpu: [false, false], roundsToWin: 1, timer: 99, pets: [none, none] });
     const live = g.stage.liveFauna ? g.stage.liveFauna.animals : [];
     const vector = g.stage.fauna || [];
     const bats = live.filter((a) => a.k === 'bat').length + vector.filter((f) => f.kind === 'bat').length;
@@ -75,7 +75,7 @@ const out = vm.runInContext(`(() => {
   capped.start({ mode: 'arcade', teams: [['kernor'], ['fullstack']], stage: 'torneio-fortaleza-do-dev', cpu: [false, true], difficulty: 0, cpuDifficulty: 3, roundsToWin: 2, timer: 180, pets: [none, none], bossFight: true, tourneyBuffs: ['vida', 'vida'] });
   const intro = new Game(cv);
   intro._bossIntro = true;
-  intro.start({ mode: 'arcade', teams: [['emilio'], ['kernor']], stage: 'torneio-fortaleza-do-dev', cpu: [false, true], difficulty: 0, cpuDifficulty: 3, roundsToWin: 2, timer: 180, pets: [none, none], bossFight: true });
+  intro.start({ mode: 'arcade', teams: [['icaro'], ['kernor']], stage: 'torneio-fortaleza-do-dev', cpu: [false, true], difficulty: 0, cpuDifficulty: 3, roundsToWin: 2, timer: 180, pets: [none, none], bossFight: true });
   const introReset = intro._bossIntro === false;
   let introPlayed = false;
   for (let i = 0; i < 20; i++) { intro.tick(); if (intro._bossIntro) introPlayed = true; }

@@ -2,7 +2,7 @@
 // - ficha antiga do Dolynho (V5) ainda entrava na lista junto da secreta
 // - dash que acerta um oponente que DEVOLVE o golpe (espinhos/reflexo/contra-ataque)
 //   cancelava a habilidade do atacante no meio do laco e o jogo quebrava lendo
-//   dashHit.t de null (nunes x meta, nunes x cyber-psicopata). Todo lutador com
+//   dashHit.t de null (dante x meta, dante x cyber-psicopata). Todo lutador com
 //   habilidade de dash: nao pode quebrar e o atacante fica atordoado (state hit).
 const fs = require('fs'); const path = require('path'); const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');

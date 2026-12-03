@@ -40,15 +40,15 @@ const R = vm.runInContext(`(() => {
   const mk = (ids, extra) => { const g = new Game(cv); const os = g.say; g.say = function (f, text, file) { __ditas.push([f.def.id, text, file || null]); return os.apply(this, arguments); }; g.start(Object.assign({ mode: 'versus', teams: [[ids[0]], [ids[1]]], stage: 'treino-dojo', cpu: [false, false], difficulty: 1, roundsToWin: 2, timer: 99 }, extra || {})); return g; };
   const roda = (g, f) => { for (let t = 0; t < f; t++) g.tick(); };
   const out = {};
-  /* entradas: 6 lutas seguidas do Emilio x Kira -> varias entradas diferentes, nunca igual a anterior */
+  /* entradas: 6 lutas seguidas do Ícaro x Kira -> varias entradas diferentes, nunca igual a anterior */
   const entradasA = [], entradasB = [];
-  for (let k = 0; k < 6; k++) { __ditas.length = 0; const g = mk(['emilio', 'kira']); roda(g, 400);
-    const da = __ditas.filter((x) => x[0] === 'emilio'), db = __ditas.filter((x) => x[0] === 'kira');
+  for (let k = 0; k < 6; k++) { __ditas.length = 0; const g = mk(['icaro', 'kira']); roda(g, 400);
+    const da = __ditas.filter((x) => x[0] === 'icaro'), db = __ditas.filter((x) => x[0] === 'kira');
     entradasA.push(da[0] && da[0][1]); entradasB.push(db[0] && [db[0][1], db[0][2]]); }
   out.entradasA = entradasA; out.entradasB = entradasB;
   /* round 1 decidido no meio da luta: vencedor provoca; round 2 decide: vitoria + derrota */
   __ditas.length = 0;
-  const g = mk(['emilio', 'kira']); roda(g, 400);
+  const g = mk(['icaro', 'kira']); roda(g, 400);
   __ditas.length = 0;
   const a = g.activeOf(0), b = g.activeOf(1);
   b.hp = 1; b.status = {}; b.takeHit(50, { attacker: a, height: 'unblockable', kx: 1, dirSign: 1, stun: 5, noScale: true });
@@ -65,16 +65,16 @@ const R = vm.runInContext(`(() => {
 })()`, ctx);
 const book = vm.runInContext('VOICE_BOOK', ctx);
 const txt = (id, k) => book.fighters[id] && book.fighters[id][k] && book.fighters[id][k].text;
-const intros = ['intro', 'intro2', 'intro3'].map((k) => txt('emilio', k));
-check('Emilio: 3 entradas diferentes gravadas', new Set(intros).size === 3, intros.join(' | '));
+const intros = ['intro', 'intro2', 'intro3'].map((k) => txt('icaro', k));
+check('Ícaro: 3 entradas diferentes gravadas', new Set(intros).size === 3, intros.join(' | '));
 check('6 lutas: usa pelo menos 2 entradas e nunca repete a da luta anterior', new Set(R.entradasA).size >= 2 && R.entradasA.every((x, i) => i === 0 || x !== R.entradasA[i - 1]) && R.entradasA.every((x) => intros.includes(x)), R.entradasA.join(' | '));
 check('o segundo lutador responde COM voz (antes era so legenda)', R.entradasB.every((x) => x && x[1] && /fighters\/kira-intro/.test(x[1])), JSON.stringify(R.entradasB[0]));
-check('round ganho no meio da luta: vencedor provoca (taunt), nao diz a vitoria', R.round1.some((x) => x[0] === 'emilio' && x[1] === txt('emilio', 'taunt')) && !R.round1.some((x) => x[1] === txt('emilio', 'win')), JSON.stringify(R.round1));
+check('round ganho no meio da luta: vencedor provoca (taunt), nao diz a vitoria', R.round1.some((x) => x[0] === 'icaro' && x[1] === txt('icaro', 'taunt')) && !R.round1.some((x) => x[1] === txt('icaro', 'win')), JSON.stringify(R.round1));
 check('perdedor do round do meio nao diz derrota', !R.round1.some((x) => x[0] === 'kira' && x[1] === txt('kira', 'lose')));
 check('vida baixa (20%): Kira fala uma vez so', R.vidaBaixa.filter((x) => x[0] === 'kira' && x[1] === txt('kira', 'lowhp')).length === 1, JSON.stringify(R.vidaBaixa));
-const iv = R.final.findIndex((x) => x[0] === 'emilio' && x[1] === txt('emilio', 'win'));
+const iv = R.final.findIndex((x) => x[0] === 'icaro' && x[1] === txt('icaro', 'win'));
 const id = R.final.findIndex((x) => x[0] === 'kira' && x[1] === txt('kira', 'lose'));
-check('round que decide: vitoria do Emilio e DEPOIS a derrota da Kira, com arquivo de voz', iv >= 0 && id > iv && /kira-lose\.mp3$/.test(R.final[id][2] || ''), JSON.stringify(R.final));
+check('round que decide: vitoria do Ícaro e DEPOIS a derrota da Kira, com arquivo de voz', iv >= 0 && id > iv && /kira-lose\.mp3$/.test(R.final[id][2] || ''), JSON.stringify(R.final));
 const ids = Object.keys(book.fighters);
 const kinds = ['intro2', 'intro3', 'taunt', 'lowhp', 'lose'];
 const falt = [];

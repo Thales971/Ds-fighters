@@ -655,7 +655,10 @@ const Net = {
     const four = r.mode === '2x2-4';
     /* Id desconocido (cliente viejo / id inventado) vira 'stack': a tela VS
        nunca quebra e o sprite sempre cai num lutador real. */
-    const sanitize = (id) => (FIGHTERS.find((f) => f.id === id) ? id : 'stack');
+    const sanitize = (id0) => {
+      const id = typeof Profile !== 'undefined' && Profile.idAtual ? Profile.idAtual(id0) : id0; /* cliente com nome antigo */
+      return FIGHTERS.find((f) => f.id === id) ? id : 'stack';
+    };
     const teams = [0, 1].map((t) => {
       if (four) return r.players.filter((p) => p.team === t).sort((a, b) => a.slot - b.slot).map((p) => sanitize(p.picks[0]));
       return ((r.players.find((p) => p.team === t) || { picks: ['stack'] }).picks || ['stack']).map(sanitize);

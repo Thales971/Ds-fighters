@@ -42,7 +42,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       await p.waitForFunction(() => UI.screen === 'fight' && DSGame.roundState === 'fight', null, { timeout: 20000 });
       await sleep(600);
     };
-    await fight([['du'], ['nunes']], 'versus');
+    await fight([['du'], ['dante']], 'versus');
     /* CPU parada: so o jogador mexe */
     await p.evaluate(() => { DSGame.cfg.cpu[1] = false; });
 
@@ -209,7 +209,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
     /* 2x2: TROCA aparece */
     await p.evaluate(() => UI.toMenu());
-    await fight([['du', 'stack'], ['nunes', 'rafael']], 'tag');
+    await fight([['du', 'stack'], ['dante', 'rafael']], 'tag');
     await sleep(400);
     const tag = await p.evaluate(() => { const e = document.querySelector('.t-tag'); return !!(e && !e.hidden && e.offsetParent); });
     check('TROCA aparece no 2x2', tag);

@@ -182,7 +182,7 @@ for (const d of FIGHTERS) {
 check('frame data disponivel nos 46', fdOk >= 44, fdOk + '/45' + (fdProbs.length ? ' | ' + fdProbs.slice(0, 4).join(',') : ''));
 /* renderiza a tabela pra 5 lutadores sem crash */
 let fdRender = 0;
-for (const id of ['du', 'henrico', 'meta', 'lia', 'iales']) {
+for (const id of ['du', 'kaue', 'meta', 'lia', 'iales']) {
   try { const gF = mk('training', id); gF.hitboxDebug = true; for (let t = 0; t < 20; t++) { gF.tick(); gF.render(); } fdRender++; } catch (e) {}
 }
 check('tabela renderiza pra 5 lutadores sem crash', fdRender === 5, fdRender + '/5');

@@ -354,7 +354,7 @@ var TORNEIO_BUFFS = [
 /* Se o jogador escolheu um rival da chave, entra um substituto.
    A última luta continua sendo de chefe mesmo quando o Kernor é o jogador. */
 function torneioLadderFor(playerId) {
-  const standIn = { larper: 'ponteiro', 'cyber-psicopata': 'odette', rafael: 'emilio', 'dev-senior': 'jess', lyra: 'nunes', nimbo: 'fullstack', kernor: 'fullstack' };
+  const standIn = { larper: 'ponteiro', 'cyber-psicopata': 'odette', rafael: 'icaro', 'dev-senior': 'jess', lyra: 'dante', nimbo: 'fullstack', kernor: 'fullstack' };
   return TORNEIO_LADDER.map((row) => {
     if (row.id !== playerId) return Object.assign({}, row);
     const id = standIn[row.id] || 'ponteiro';

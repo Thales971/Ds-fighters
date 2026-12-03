@@ -36,7 +36,7 @@ for (const f of files) { try { vm.runInContext(fs.readFileSync(path.join(ROOT, f
 ctx.__falas = falas;
 const R = vm.runInContext(`(() => {
   const cv = { width: 960, height: 540, getContext: () => (${fake2d.toString()})(), classList: { toggle() {}, add() {}, remove() {} } };
-  const mk = (mode, extra) => { const g = new Game(cv); g.start(Object.assign({ mode, teams: [['emilio'], ['kira']], stage: 'treino-dojo', cpu: [false, false], difficulty: 1, roundsToWin: 2, timer: 99 }, extra || {})); for (let t = 0; t < 400 && g.roundState !== 'fight'; t++) g.tick(); return g; };
+  const mk = (mode, extra) => { const g = new Game(cv); g.start(Object.assign({ mode, teams: [['icaro'], ['kira']], stage: 'treino-dojo', cpu: [false, false], difficulty: 1, roundsToWin: 2, timer: 99 }, extra || {})); for (let t = 0; t < 400 && g.roundState !== 'fight'; t++) g.tick(); return g; };
   const roda = (g, f) => { for (let t = 0; t < f; t++) g.tick(); };
   const out = {};
   const g = mk('versus');
@@ -65,7 +65,7 @@ const R = vm.runInContext(`(() => {
   /* por um fio: uma vez por lutador por round */
   __falas.length = 0; g._narr.ultimo = -1e9; a.hp = a.maxHp; b.hp = b.maxHp * 0.1; roda(g, 3);
   g._narr.ultimo = -1e9; roda(g, 3); out.fio = __falas.slice();
-  /* virada: Emilio fica 60 pontos atras e depois passa */
+  /* virada: Ícaro fica 60 pontos atras e depois passa */
   __falas.length = 0; g._narr.ultimo = -1e9; g._narr.deficit = [0, 0]; g._narr.virou = false;
   a.hp = a.maxHp * 0.2; b.hp = b.maxHp * 0.8; roda(g, 2);
   a.hp = a.maxHp * 0.6; b.hp = b.maxHp * 0.5; g._narr.ultimo = -1e9; roda(g, 2);

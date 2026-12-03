@@ -34,7 +34,7 @@ const mk = (id) => {
   for (let t = 0; t < 700 && g.roundState !== 'fight'; t++) g.tick();
   return g;
 };
-for (const id of ['lia', 'nexo', 'maximilian', 'henrico']) {
+for (const id of ['lia', 'nexo', 'maximilian', 'kaue']) {
   const g = mk(id);
   const f = g.activeOf(0), o = g.activeOf(1);
   check(id + ' entra na luta', g.roundState === 'fight');
@@ -72,7 +72,7 @@ check('Maximilian e SECRETO', mx.secret === true, 'secret=' + mx.secret);
 check('Ponteiro e normal', pt.secret !== true);
 
 // ==== 3. sprites e atlas dos novos ====
-for (const id of ['lia', 'nexo', 'maximilian', 'henrico']) {
+for (const id of ['lia', 'nexo', 'maximilian', 'kaue']) {
   check('sprite de ' + id + ' existe', SPRITE_LAYOUT.files[id] === 'assets/sprites/' + id + '.png' && fs.existsSync('assets/sprites/' + id + '.png'));
   check('atlas de ' + id + ' existe', fs.existsSync('assets/abilities/' + id + '.png'));
   /* dois padroes de folha de FX: pack (-fx em assets/fx/) e classico (abilities/) */

@@ -73,7 +73,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const depois = await p.evaluate(() => ({ a0: Input.p1.a0, kick: Input.p1.kick }));
     check('recarregou a pagina: as teclas novas continuam', JSON.stringify(depois.a0) === '["KeyQ"]' && JSON.stringify(depois.kick) === '["KeyF"]', JSON.stringify(depois));
     /* a tecla nova funciona na luta (treino) */
-    await p.evaluate(() => { UI.screen = 'fight'; DSGame.start({ mode: 'training', teams: [['emilio'], ['boneco-treino']], stage: 'treino-dojo', cpu: [false, false], difficulty: 0, roundsToWin: 1, timer: 99 }); document.getElementById('hud').classList.remove('hidden'); });
+    await p.evaluate(() => { UI.screen = 'fight'; DSGame.start({ mode: 'training', teams: [['icaro'], ['boneco-treino']], stage: 'treino-dojo', cpu: [false, false], difficulty: 0, roundsToWin: 1, timer: 99 }); document.getElementById('hud').classList.remove('hidden'); });
     await p.waitForFunction(() => DSGame.roundState === 'fight', null, { timeout: 20000 });
     await p.keyboard.down('KeyD'); await sleep(150); await p.keyboard.up('KeyD');
     await p.keyboard.press('KeyF'); await sleep(200);
@@ -93,7 +93,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     /* versus: comandos escondidos por padrao; ligando "sempre" aparecem */
     const vs = await p.evaluate(async () => {
       DSGame.stop(); UI.screen = 'fight';
-      DSGame.start({ mode: 'versus', teams: [['emilio'], ['kira']], stage: 'treino-dojo', cpu: [false, true], difficulty: 0, roundsToWin: 1, timer: 99 });
+      DSGame.start({ mode: 'versus', teams: [['icaro'], ['kira']], stage: 'treino-dojo', cpu: [false, true], difficulty: 0, roundsToWin: 1, timer: 99 });
       document.getElementById('hud').classList.remove('hidden');
       for (let k = 0; k < 200 && DSGame.roundState !== 'fight'; k++) await new Promise((r) => setTimeout(r, 30));
       await new Promise((r) => setTimeout(r, 200));

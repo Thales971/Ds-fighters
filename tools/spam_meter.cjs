@@ -28,7 +28,7 @@ const measure = (aId, bId) => {
   casts = g.events.slice(t0).filter((e) => e.t === 'cast').length;
   return casts;
 };
-const pairs = [['iales','du'], ['qwen','bhm'], ['emilio','nunes'], ['felipinho','urbano'], ['thl','merc']];
+const pairs = [['iales','du'], ['qwen','bhm'], ['icaro','dante'], ['felipinho','urbano'], ['thl','merc']];
 let total = 0;
 for (const [a, b] of pairs) {
   const c = measure(a, b);

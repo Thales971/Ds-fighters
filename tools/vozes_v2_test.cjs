@@ -23,7 +23,7 @@ const existe = (f) => { try { const st = fs.statSync(path.join(ROOT, f)); return
 check('62 lutadores com falas no roteiro (todos menos o boneco de treino)', ids.length >= 62 && !ids.includes('boneco-treino'), ids.length + ' lutadores');
 const semVoz = ids.filter((id) => !VB.fighters[id] || !['intro', 'ultimate', 'win', 'special'].every((k) => VB.fighters[id][k] && existe(VB.fighters[id][k].file)));
 check('cada lutador tem intro, ultimate, vitoria e especial gravados', semVoz.length === 0, semVoz.join(' ') || 'todos');
-const novos = ['lzinn', 'kira', 'rafael', 'lyra', 'larper', 'jester', 'domador', 'miko', 'kuno', 'stella', 'kernor', 'captcha-guard', 'henrico', 'jess', 'milena', 'cracker', 'lia', 'nexo', 'maximilian', 'dev-virado'];
+const novos = ['lzinn', 'kira', 'rafael', 'lyra', 'larper', 'jester', 'domador', 'miko', 'kuno', 'stella', 'kernor', 'captcha-guard', 'kaue', 'jess', 'milena', 'cracker', 'lia', 'nexo', 'maximilian', 'dev-virado'];
 check('os 20 lutadores que estavam mudos agora falam', novos.every((id) => VB.fighters[id] && VB.fighters[id].intro), novos.filter((id) => !VB.fighters[id]).join(' '));
 const semNome = ids.filter((id) => !VB.names || !VB.names[id] || !existe(VB.names[id].file));
 check('narrador grava o nome de cada lutador', semNome.length === 0, semNome.join(' ') || ids.length + ' nomes');

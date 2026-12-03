@@ -23,14 +23,14 @@ const dados = [
   { lutador: 'winx-exe', lutas: 200, vitorias: 140, pct: 70, lutas_vs_humano: 40, pct_vs_humano: 65 },
   { lutador: 'jester', lutas: 180, vitorias: 54, pct: 30, lutas_vs_humano: 30, pct_vs_humano: 33.3 },
   { lutador: 'gemini', lutas: 8, vitorias: 7, pct: 87.5, lutas_vs_humano: 0, pct_vs_humano: null },
-  { lutador: 'emilio', lutas: 300, vitorias: 151, pct: 50.3, lutas_vs_humano: 60, pct_vs_humano: 50 },
+  { lutador: 'icaro', lutas: 300, vitorias: 151, pct: 50.3, lutas_vs_humano: 60, pct_vs_humano: 50 },
 ];
 const md = relatorio(dados, 7, new Date('2026-12-07T12:00:00Z'));
 const secao = (t) => (md.split('### ').find((s) => s.startsWith(t)) || '').split('<details>')[0];
-check('forte demais: so a Winx', /Winx/i.test(secao('Forte')) && !/Jester|Gemini|Emilio/i.test(secao('Forte')), secao('Forte').split('\n')[1]);
-check('fraco demais: so o Jester', /Jester/i.test(secao('Fraco')) && !/Winx|Gemini|Emilio/i.test(secao('Fraco')), secao('Fraco').split('\n')[1]);
+check('forte demais: so a Winx', /Winx/i.test(secao('Forte')) && !/Jester|Gemini|Ícaro/i.test(secao('Forte')), secao('Forte').split('\n')[1]);
+check('fraco demais: so o Jester', /Jester/i.test(secao('Fraco')) && !/Winx|Gemini|Ícaro/i.test(secao('Fraco')), secao('Fraco').split('\n')[1]);
 check('8 lutas a 87%: vai pra "de olho", nao pra forte', /Gemini/i.test(secao('De olho')) && !/Gemini/i.test(secao('Forte')));
-check('Emilio equilibrado nao aparece em nenhum alerta', !/Emilio/.test(secao('Forte') + secao('Fraco') + secao('De olho')));
+check('Ícaro equilibrado nao aparece em nenhum alerta', !/Ícaro/.test(secao('Forte') + secao('Fraco') + secao('De olho')));
 check('tabela completa com os 4, nomes do jogo e percentual em pt-BR', (md.match(/^\| (?!Lutador|---)/gm) || []).length === 4 && /70,0%/.test(md) && /Winx\.exe|Winx/.test(md));
 check('sem dados: mensagem clara', /Nenhuma luta/.test(relatorio([], 7)));
 

@@ -123,7 +123,7 @@ function mk(opts = {}) {
 /* 4) luta de verdade: parado contra a CPU, com e sem ajuda */
 function idleFight(assist, seed) {
   if (!assist) settings.touchAssist = false; else delete settings.touchAssist;
-  const g = mk({ cpu2: true, opp: 'nunes', seed });
+  const g = mk({ cpu2: true, opp: 'dante', seed });
   P1.cur = blank();
   const me = g.activeOf(0);
   const h0 = me.hp;

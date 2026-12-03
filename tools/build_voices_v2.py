@@ -19,7 +19,7 @@ Modelos (baixar uma vez, ~500 MB) numa pasta e apontar DSF_VOZ_MODELOS:
 
 Uso:
   python3 tools/build_voices_v2.py                # gera tudo
-  python3 tools/build_voices_v2.py emilio du      # so esses lutadores
+  python3 tools/build_voices_v2.py icaro du      # so esses lutadores
   python3 tools/build_voices_v2.py --so-narrador
 
 Textos: tools/voice_lines.json ("text" = legenda, "fala" = como pronunciar).
@@ -84,13 +84,13 @@ CAST = {
     'odette':            {'voz': 'k:pf_dora+bf_emma@0.7', 'vel': 0.94, 'tom': -0.5, 'fx': ['salao']},
     'john-vibe':         {'voz': 'k:pm_alex+am_adam@0.5', 'vel': 1.04, 'tom': 0, 'fx': []},
     'nimbo':             {'voz': 'k:pm_alex+bm_fable@0.6', 'vel': 0.95, 'tom': -0.5, 'fx': ['rachado']},
-    'emilio':            {'voz': 'k:pm_alex+am_echo@0.6', 'vel': 1.05, 'tom': 2, 'fx': []},
-    'nunes':             {'voz': 'k:pm_santa+am_onyx@0.5', 'vel': 0.92, 'tom': -1, 'fx': ['rouco', 'calor']},
+    'icaro':            {'voz': 'k:pm_alex+am_echo@0.6', 'vel': 1.05, 'tom': 2, 'fx': []},
+    'dante':             {'voz': 'k:pm_santa+am_onyx@0.5', 'vel': 0.92, 'tom': -1, 'fx': ['rouco', 'calor']},
     'ponteiro':          {'voz': 'k:pm_santa+bm_george@0.7', 'vel': 0.92, 'tom': -0.5, 'fx': ['relogio']},
     'lia':               {'voz': 'k:pf_dora+af_jessica@0.6', 'vel': 1.12, 'tom': 1, 'fx': []},
     'nexo':              {'voz': 'k:pm_alex+am_adam@0.7', 'vel': 1.0, 'tom': -0.5, 'fx': ['radio']},
     'maximilian':        {'voz': 'k:pm_santa+bm_lewis@0.6', 'vel': 0.92, 'tom': -1, 'fx': ['relogio']},
-    'henrico':           {'voz': 'k:pm_alex+am_michael@0.7', 'vel': 1.0, 'tom': -0.5, 'fx': ['ginasio']},
+    'kaue':           {'voz': 'k:pm_alex+am_michael@0.7', 'vel': 1.0, 'tom': -0.5, 'fx': ['ginasio']},
     'jess':              {'voz': 'k:pf_dora+af_alloy@0.6', 'vel': 1.06, 'tom': 1, 'fx': []},
     'dev-virado':        {'voz': 'p:jeff', 'vel': 1.15, 'tom': 1, 'fx': ['tremido']},
     'milena':            {'voz': 'k:pf_dora+bf_lily@0.6', 'vel': 1.02, 'tom': 0.5, 'fx': ['glitch']},

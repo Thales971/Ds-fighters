@@ -42,7 +42,7 @@ const dashDmg = o.maxHp - o.hp;
 check('dash da engenheira ALCANCA e machuca (antes: 0)', dashDmg > 30, Math.round(dashDmg) + ' de dano');
 
 // ==== 2. todos os dashes do roster cruzam 200px ====
-const dashers = ['nunes', 'ponteiro', 'bhm', 'merc', 'emilio', 'urbano'];
+const dashers = ['dante', 'ponteiro', 'bhm', 'merc', 'icaro', 'urbano'];
 let dashFails = 0;
 for (const id of dashers) {
   const g2 = new Game({ width: 960, height: 540, getContext: () => fake2d(), toBuffer: () => Buffer.alloc(10), classList: { remove() {}, add() {}, toggle() {} } });

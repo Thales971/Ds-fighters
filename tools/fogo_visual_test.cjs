@@ -1,4 +1,4 @@
-// Testa a transformação do Emilio: ult ativa status 'trans', spriteKey troca,
+// Testa a transformação do Ícaro: ult ativa status 'trans', spriteKey troca,
 // buffs de dano/velocidade aplicam e expiram.
 const fs = require('fs');
 const path = require('path');
@@ -77,13 +77,13 @@ setTimeout(() => {
   const vmc = dom.getInternalVMContext();
   const g = w.DSGame || vm.runInContext('DSGame', vmc);
   const UI = vm.runInContext('UI', vmc);
-  const outDir = path.join(ROOT, '.vibe', 'emilio');
+  const outDir = path.join(ROOT, '.vibe', 'icaro');
   fs.mkdirSync(outDir, { recursive: true });
 
   UI.show('fight');
   const wrap = w.document.getElementById('stage-wrap');
   if (wrap) wrap.classList.add('on');
-  g.start({ mode: 'morte-subita', teams: [['emilio'], ['du']], stage: '06-sakura-dojo', cpu: [false, true], roundsToWin: 2, timer: 99, weather: 'clear' });
+  g.start({ mode: 'morte-subita', teams: [['icaro'], ['du']], stage: '06-sakura-dojo', cpu: [false, true], roundsToWin: 2, timer: 99, weather: 'clear' });
   for (let k = 0; k < 700 && g.roundState !== 'fight'; k++) g.tick();
 
   const [f, o] = g.activePair();

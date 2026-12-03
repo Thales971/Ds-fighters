@@ -61,7 +61,7 @@ check('TO BE aplica ASSERTION FAILED (vuln)', marcou);
 
 // ==== 2. JESS: partida IA-vs-IA em 3 palcos diferentes ====
 let jPartidas = 0;
-for (const [a, b, st] of [['jess', 'du', 'treino-dojo'], ['jess', 'henrico', 'arquibancada'], ['jess', 'iales', 'parque-lago']]) {
+for (const [a, b, st] of [['jess', 'du', 'treino-dojo'], ['jess', 'kaue', 'arquibancada'], ['jess', 'iales', 'parque-lago']]) {
   try {
     const g = mk(a, b, st);
     g.cfg.cpu[0] = true; g.cfg.cpu[1] = true;
@@ -167,7 +167,7 @@ for (let t = 0; t < 100; t++) gT.tick();
 check('hype decai com o tempo', gT.stage.crowdHype < hype0, hype0 + ' -> ' + gT.stage.crowdHype);
 
 // ==== 6. JESS + PITOCO (sinergia da ficha: a dupla joga junta) ====
-const gS = mk('jess', 'henrico');
+const gS = mk('jess', 'kaue');
 const jess = gS.activeOf(0);
 jess.pet = { id: 'pitoco', fx: { regen: 15 / 60, dodge: 0.5 } };
 jess.hp = jess.maxHp * 0.5;

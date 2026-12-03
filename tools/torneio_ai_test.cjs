@@ -56,7 +56,7 @@ const out = vm.runInContext(`(() => {
     seed(salt);
     const boss = opp === 'kernor';
     const g = new Game(cv);
-    g.start({ mode: 'arcade', teams: [['emilio'], [opp]], stage: 'torneio-praca-hello-world', cpu: [style === 'solid', true], difficulty: 0, cpuDifficulty: diff, roundsToWin: 1, timer: boss ? 120 : 80, pets: [none, none], bossFight: boss });
+    g.start({ mode: 'arcade', teams: [['icaro'], [opp]], stage: 'torneio-praca-hello-world', cpu: [style === 'solid', true], difficulty: 0, cpuDifficulty: diff, roundsToWin: 1, timer: boss ? 120 : 80, pets: [none, none], bossFight: boss });
     if (style === 'solid') g.teams[0].members[0].aiLevel = 2;
     const cpu = g.teams[1].members[0];
     let atk = 0, blk = 0, cast = 0, idle = 0, fight = 0;

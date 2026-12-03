@@ -94,7 +94,7 @@ const res = vm.runInContext(`(() => {
   const none = PETS.find((p) => p.id === 'none') || PETS[0];
   const mk = () => {
     const g = new Game(cv);
-    g.start({ mode: 'versus', teams: [['miko'], ['emilio']], stage: 'treino-dojo', cpu: [false, false], difficulty: 2, roundsToWin: 1, timer: 99, pets: [none, none] });
+    g.start({ mode: 'versus', teams: [['miko'], ['icaro']], stage: 'treino-dojo', cpu: [false, false], difficulty: 2, roundsToWin: 1, timer: 99, pets: [none, none] });
     if (g.weather) { g.weather.set('clear'); g.weather.pool = ['clear']; }
     if (g.mech) g.mech.m = {};
     for (let t = 0; t < 700 && g.roundState !== 'fight'; t++) g.tick();

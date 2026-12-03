@@ -47,7 +47,7 @@ const R = vm.runInContext(`(() => {
   });
   /* golpe basico nao segue a forca das habilidades (dmgMult sem poder usa basicPower) */
   const g = new Game({ width: 960, height: 540, getContext: () => ({}), classList: { add() {}, remove() {}, toggle() {} } });
-  g.start({ mode: 'versus', teams: [['lzinn'], ['emilio']], stage: 'treino-dojo', cpu: [false, false], roundsToWin: 1, timer: 99 });
+  g.start({ mode: 'versus', teams: [['lzinn'], ['icaro']], stage: 'treino-dojo', cpu: [false, false], roundsToWin: 1, timer: 99 });
   const a = g.activeOf(0), b = g.activeOf(1);
   const basico = [a.dmgMult(null), b.dmgMult(null)].map((x) => +x.toFixed(3));
   const vida = [a.maxHp, b.maxHp];
@@ -58,7 +58,7 @@ check('nenhum personagem de codigo na tabela', R.secretos.length === 0, R.secret
 check('valores dentro do razoavel (forca, vida, velocidade; o jogo ainda limita a vida em 500)', R.ruins.length === 0, R.ruins.join(','));
 check('o jogo usa exatamente os numeros da tabela', R.diverge.length === 0, R.diverge.join(','));
 check('tipo de corpo: vida 420/462/500 (kits fortes ate -20%) e soco/chute 11-17 / 12-18 / 13-20 em todos os normais', R.corpo.length === 0, R.corpo.join(','));
-check('soco/chute nao seguem a forca das habilidades (Lzinn forte e Emilio fraco batem igual no basico)', R.basico[0] === R.basico[1], JSON.stringify(R.basico));
-check('vida no jogo pelo corpo (Lzinn leve 420; Emilio medio com kit forte: 85% de 462)', R.vida[0] === 420 && R.vida[1] === 393, JSON.stringify(R.vida));
+check('soco/chute nao seguem a forca das habilidades (Lzinn forte e Ícaro fraco batem igual no basico)', R.basico[0] === R.basico[1], JSON.stringify(R.basico));
+check('vida no jogo pelo corpo (Lzinn leve 420; Ícaro medio com kit forte: 85% de 462)', R.vida[0] === 420 && R.vida[1] === 393, JSON.stringify(R.vida));
 console.log(`\nTABELA DE BALANCEAMENTO: ${fails ? fails + ' FALHAS' : 'TUDO OK'} (${n} checks, ${R.n} lutadores)`);
 process.exit(fails ? 1 : 0);

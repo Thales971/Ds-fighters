@@ -28,7 +28,7 @@ check('Dolynho travado por padrao', Profile.isUnlocked('dolynho') === false);
 // 2) Winx e Qwen NORMAIS (destravadas)
 check('Qwen destravada (normal)', Profile.isUnlocked('qwen') === true);
 check('Winx destravada (normal)', Profile.isUnlocked('winx-exe') === true);
-check('Nunes destravado (normal)', Profile.isUnlocked('nunes') === true);
+check('Dante destravado (normal)', Profile.isUnlocked('dante') === true);
 // 3) codigo ADM desbloqueia os tres
 const r = Profile.redeem('ADM');
 check('ADM desbloqueia', r.ok === true, r.msg);

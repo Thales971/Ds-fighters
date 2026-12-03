@@ -1,4 +1,4 @@
-// NUNES INTENSIVO: edge cases do zoner — zonas, muralha, fênix, interações.
+// DANTE INTENSIVO: edge cases do zoner — zonas, muralha, fênix, interações.
 const fs = require('fs');
 const vm = require('vm');
 const ctx = {
@@ -21,7 +21,7 @@ vm.runInContext(`
 const fake2d = () => ({ canvas: null, save() {}, restore() {}, clearRect() {}, fillRect() {}, drawImage() {}, translate() {}, scale() {}, rotate() {}, beginPath() {}, ellipse() {}, fill() {}, fillText() {}, measureText: () => ({ width: 10 }), createLinearGradient: () => ({ addColorStop() {} }), createRadialGradient: () => ({ addColorStop() {} }), set imageSmoothingEnabled(v) {} });
 const mk = (mode, teams) => {
   const g = new Game({ width: 960, height: 540, getContext: () => fake2d(), toBuffer: () => Buffer.alloc(10), classList: { remove() {}, add() {}, toggle() {} } });
-  g.start({ mode: mode || 'versus', teams: teams || [['nunes'], ['du']], stage: 'treino-dojo', cpu: [false, false], roundsToWin: 2, timer: 99 });
+  g.start({ mode: mode || 'versus', teams: teams || [['dante'], ['du']], stage: 'treino-dojo', cpu: [false, false], roundsToWin: 2, timer: 99 });
   for (let t = 0; t < 700 && g.roundState !== 'fight'; t++) g.tick();
   return g;
 };
@@ -42,7 +42,7 @@ check('granada: zona criada perto do ALVO (nao do caster)', z1 && Math.abs(z1.x 
 for (let t = 0; t < 520; t++) g.tick();
 check('poça expira sozinha', !g.zones.some((z) => z === z1), g.zones.length + ' zona(s) restante(s)');
 
-// ==== 3. so o PROPRIOR fogo cura o Nunes (fogo inimigo nao) ====
+// ==== 3. so o PROPRIOR fogo cura o Dante (fogo inimigo nao) ====
 reset(g, f, o);
 f.tryCast(0);
 for (let t = 0; t < 120; t++) g.tick();
@@ -54,9 +54,9 @@ f.hp = f.maxHp * 0.5;
 f.x = enemyZone.x; f.status = {};
 for (let t = 0; t < 60; t++) g.tick();
 const hpInEnemyFire = f.hp;
-check('fogo INIMIGO nao cura o Nunes', hpInEnemyFire <= f.maxHp * 0.5 + 2, 'hp=' + Math.round(hpInEnemyFire) + ' (queimou: ' + (hpInEnemyFire < f.maxHp * 0.5) + ')');
+check('fogo INIMIGO nao cura o Dante', hpInEnemyFire <= f.maxHp * 0.5 + 2, 'hp=' + Math.round(hpInEnemyFire) + ' (queimou: ' + (hpInEnemyFire < f.maxHp * 0.5) + ')');
 
-// ==== 4. passiva: cura no fogo proprio; inimigo no fogo do nunes leva dano ====
+// ==== 4. passiva: cura no fogo proprio; inimigo no fogo do dante leva dano ====
 f.x = own.x; f.status = {}; f.hp = f.maxHp * 0.5;
 const hpa = f.hp;
 for (let t = 0; t < 60; t++) g.tick();
@@ -64,7 +64,7 @@ check('passiva cura no proprio fogo', f.hp > hpa + 3, Math.round(hpa) + ' -> ' +
 o.x = own.x; o.hp = o.maxHp;
 const ho = o.hp;
 for (let t = 0; t < 60; t++) g.tick();
-check('inimigo no fogo do Nunes leva dano', o.hp < ho - 5, Math.round(ho) + ' -> ' + Math.round(o.hp));
+check('inimigo no fogo do Dante leva dano', o.hp < ho - 5, Math.round(ho) + ' -> ' + Math.round(o.hp));
 
 // ==== 5. muralha: so uma por cast; expira; bloqueia projétil (jogo limpo) ====
 g = mk(); f = g.activeOf(0); o = g.activeOf(1);
@@ -150,29 +150,29 @@ f.tryCast(0);
 const cdFenix = f.cd[0];
 check('CD com fenix (piso chain 120)', f.cd[0] === 120, 'cd=' + f.cd[0]);
 
-// ==== 10. IA joga com o Nunes (nenhum crash, usa as habilidades) ====
-g = mk('versus', [['nunes'], ['du']]);
-// deixa a IA controlar o Nunes
+// ==== 10. IA joga com o Dante (nenhum crash, usa as habilidades) ====
+g = mk('versus', [['dante'], ['du']]);
+// deixa a IA controlar o Dante
 g.cfg.cpu[0] = true;
 let aiTicks = 0, aiCastCount = 0;
 const evensBefore = g.events.length;
 for (let t = 0; t < 1200; t++) { g.tick(); aiTicks++; }
 aiCastCount = g.events.filter((e) => e.t === 'cast').length - g.events.slice(0, evensBefore).filter((e) => e.t === 'cast').length;
-check('IA controla Nunes sem crash (1200 ticks)', aiTicks === 1200);
+check('IA controla Dante sem crash (1200 ticks)', aiTicks === 1200);
 console.log('INFO  IA castou ' + aiCastCount + ' habilidades (probabilistica — o que importa e nao travar)');
 
-// ==== 11. roubo de kit do Iales: kit do Nunes roubado funciona pro ladrao ====
-g = mk('versus', [['iales'], ['nunes']]);
+// ==== 11. roubo de kit do Iales: kit do Dante roubado funciona pro ladrao ====
+g = mk('versus', [['iales'], ['dante']]);
 const [ia, nu] = g.activePair();
 ia.x = 300; nu.x = 340;
 ia.charge = [100, 100]; ia.ultimate = 100; ia.cd = [0,0,0,0,0,0,0,0,0,0]; ia.state = 'idle';
 ia.tryCast(2); // Ctrl+C dos Poderes (roubo)
 for (let t = 0; t < 60; t++) g.tick();
 const stolenKit = ia.currentKit();
-check('Iales roubou o kit do Nunes', ia.stolen && ia.stolen.from === 'nunes', 'kit: ' + (ia.stolen ? ia.stolen.from : 'null'));
-check('kit roubado tem as habilidades do Nunes', stolenKit.some((p) => p.id === 'incendiary-bang'), stolenKit.slice(0, 5).map((p) => p.id).join(','));
+check('Iales roubou o kit do Dante', ia.stolen && ia.stolen.from === 'dante', 'kit: ' + (ia.stolen ? ia.stolen.from : 'null'));
+check('kit roubado tem as habilidades do Dante', stolenKit.some((p) => p.id === 'incendiary-bang'), stolenKit.slice(0, 5).map((p) => p.id).join(','));
 
-// ==== 12. Nunes no online (snapshot): nenhum crash ====
+// ==== 12. Dante no online (snapshot): nenhum crash ====
 const snap = g.snapshot();
 check('snapshot com zonas/fenix nao crasha', snap && typeof snap === 'object' && snap.t != null, 't=' + snap.t);
 
@@ -189,5 +189,5 @@ check('as 5 habilidades castam em sequencia', allOk);
 check('sem crash apos sequencia completa', true);
 
 console.log('---');
-console.log(fails === 0 ? 'NUNES INTENSIVO: TUDO OK (' + n + ' checks)' : 'NUNES INTENSIVO: ' + fails + ' FALHAS de ' + n);
+console.log(fails === 0 ? 'DANTE INTENSIVO: TUDO OK (' + n + ' checks)' : 'DANTE INTENSIVO: ' + fails + ' FALHAS de ' + n);
 `, ctx);
