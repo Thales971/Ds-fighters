@@ -1,0 +1,44 @@
+name: Relatório semanal de equilíbrio
+
+on:
+  schedule:
+    # toda segunda, 11:23 UTC (08:23 em Brasília)
+    - cron: '23 11 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  relatorio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Gerar relatório (partidas reais da última semana)
+        id: gerar
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          set +e
+          node tools/relatorio_equilibrio.cjs --dias 7 > relatorio.md
+          code=$?
+          cat relatorio.md >> "$GITHUB_STEP_SUMMARY"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ $code -eq 1 ] && exit 1 || exit 0
+      - name: Publicar na issue fixa do relatório
+        if: steps.gerar.outputs.code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titulo="Relatório semanal de equilíbrio (partidas reais)"
+          num=$(gh issue list --state open --search "\"$titulo\" in:title" --json number --jq '.[0].number')
+          if [ -z "$num" ]; then
+            gh issue create --title "$titulo" --body-file relatorio.md
+          else
+            gh issue comment "$num" --body-file relatorio.md
+          fi
