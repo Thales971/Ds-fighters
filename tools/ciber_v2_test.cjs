@@ -82,8 +82,9 @@ vm.createContext(ctx);
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const files = [...html.matchAll(/<script src="([^"?]+)/g)].map((m) => m[1])
   .filter((f) => /^(assets\/sprites|js\/data|js\/engine)\//.test(f)).filter((f) => !/engine\/(audio|input)\.js$/.test(f));
-check('index.html carrega o fighters-cyber-v2.js depois do rafael e antes do kits-final',
-  files.indexOf('js/data/fighters-cyber-v2.js') > files.indexOf('js/data/fighters-rafael.js') && files.indexOf('js/data/fighters-cyber-v2.js') < files.indexOf('js/data/kits-final.js'));
+const rosterSrc = fs.readFileSync(path.join(ROOT, 'js/data/roster.js'), 'utf8');
+check('roster.js: secao do Ciber v2 depois da do Rafael, e roster antes do kits-final',
+  rosterSrc.indexOf('(antigo js/data/fighters-cyber-v2.js)') > rosterSrc.indexOf('(antigo js/data/fighters-rafael.js)') && rosterSrc.indexOf('(antigo js/data/fighters-rafael.js)') > 0 && files.indexOf('js/data/roster.js') < files.indexOf('js/data/kits-final.js'));
 for (const f of files) {
   try { vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f }); } catch (e) { check('carga ' + f, false, e.message.slice(0, 80)); }
 }

@@ -17,7 +17,8 @@ check('carimbo em dia (node tools/stamp.cjs --check)', r.status === 0, (r.stdout
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const refs = [...html.matchAll(/(?:src|href)="([^"?#:]+\.(?:js|css|png|jpe?g|webp|webmanifest))(\?v=([^"]*))?"/g)].filter((m) => fs.existsSync(path.join(ROOT, m[1])) && !/\.webmanifest$/.test(m[1])); /* manifesto: identidade do app instalado, sem versao */
 const semHash = refs.filter((m) => !m[3] || !/^[0-9a-f]{8}$/.test(m[3]));
-check('todo arquivo local do index.html tem ?v=<hash> (' + refs.length + ')', refs.length > 100 && semHash.length === 0, semHash.slice(0, 4).map((m) => m[1] + (m[2] || '')).join(', ') || 'ok');
+/* 31 arquivos de lutador viraram fighters.js + roster.js: sao ~86 refs agora */
+check('todo arquivo local do index.html tem ?v=<hash> (' + refs.length + ')', refs.length > 60 && semHash.length === 0, semHash.slice(0, 4).map((m) => m[1] + (m[2] || '')).join(', ') || 'ok');
 const errado = refs.filter((m) => m[1] !== 'js/asset-hashes.js' && m[3] !== h8(m[1]));
 check('hash do index.html bate com o conteudo de cada arquivo', errado.length === 0, errado.slice(0, 4).map((m) => m[1]).join(', ') || 'ok');
 check('asset-hashes.js e o PRIMEIRO script (antes de layout.js e do motor)', /<script src="js\/asset-hashes\.js\?v=[0-9a-f]{8}"><\/script>\s*<script src="assets\/sprites\/layout\.js/.test(html));

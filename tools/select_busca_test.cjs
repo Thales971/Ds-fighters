@@ -20,7 +20,7 @@ const files = ['assets/sprites/layout.js', 'js/engine/sprites.js', 'js/data/pets
   'js/data/powers.js', 'js/data/powers-turbo.js', 'js/data/powers-v4.js', 'js/data/powers-v5.js', 'js/data/powers-v6.js',
   'js/data/powers-v7.js', 'js/data/powers-v8.js', 'js/data/powers-v9.js', 'js/data/powers-v10.js', 'js/data/powers-v11.js',];
 for (const f of files) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: f }); } catch (e) {} }
-for (const f of fs.readdirSync('js/data').filter((f) => /^fighters.*\.js$/.test(f)).sort()) {
+for (const f of ['roster.js']) { /* lutadores depois dos powers (antes: fighters-*.js soltos) */
   try { vm.runInContext(fs.readFileSync('js/data/' + f, 'utf8'), ctx, { filename: f }); } catch (e) { console.log('ERRO', f, e.message.slice(0, 60)); }
 }
 

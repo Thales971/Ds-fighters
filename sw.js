@@ -5,11 +5,19 @@
      (mesmo com o cache HTTP do GitHub Pages); o cache so e usado sem internet
    - imagens/fontes: cache primeiro e atualiza em segundo plano
    - musica (audio com Range) e API: passam direto, nunca entram no cache */
-const CACHE = 'dsf-944f02a6'; /* trocar o nome apaga os caches antigos no activate */
+const CACHE = 'dsf-60000b48'; /* trocar o nome apaga os caches antigos no activate */
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', 'index.html', 'manifest.webmanifest'])).catch(() => {}));
   self.skipWaiting();
+});
+
+/* A pagina pede pra assumir DE NOVO enquanto houver versao esperando: o Chromium
+   adia a ativacao se o worker antigo estiver ocupado no instante da instalacao e
+   nao tenta outra vez sozinho (a versao nova ficava "waiting" ate fechar todas as
+   abas). Chamar skipWaiting() de novo faz ele reavaliar. */
+self.addEventListener('message', (e) => {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', (e) => {

@@ -16,7 +16,7 @@ const ctx = { console, Math, Date, Image: class { set src(v) {} }, createCanvas,
   document: { getElementById: () => null, createElement: () => createCanvas(960, 540), querySelectorAll: () => [], addEventListener() {}, body: { classList: { toggle() {}, add() {}, remove() {} }, dataset: {} } },
   window: { addEventListener() {} }, setTimeout, clearTimeout, requestAnimationFrame: (cb) => setTimeout(cb, 16) };
 ctx.globalThis = ctx; vm.createContext(ctx);
-const files = ['assets/sprites/layout.js', 'js/engine/sprites.js', 'js/data/pets.js', 'js/data/fighters.js', 'js/data/fighters-v10.js', 'js/data/fighters-v11.js', 'js/data/powers.js', 'js/data/powers-turbo.js', 'js/data/powers-v4.js', 'js/data/powers-v5.js', 'js/data/powers-v6.js', 'js/data/powers-v7.js', 'js/data/powers-v8.js', 'js/data/powers-v9.js', 'js/data/powers-v10.js', 'js/data/powers-v11.js', 'js/data/fighters-v12.js', 'js/data/fighters-v13.js', 'js/data/fighters-v14.js', 'js/data/fighters-v15.js', 'js/data/fighters-v16.js', 'js/data/fighters-v17.js', 'js/data/fighters-v18.js', 'js/data/fighters-v19.js', 'js/data/fighters-v20.js', 'js/data/fighters-pack.js', 'js/data/fighters-henrico.js', 'js/data/fighters-jess.js', 'js/data/kits-final.js', 'js/data/stages.js', 'js/data/stages-v21.js', 'js/data/stages-brasil.js', 'js/data/stages-events.js', 'js/data/voice-book.js', 'js/data/achievements.js', 'js/engine/stage.js', 'js/engine/mechanics.js', 'js/engine/fx.js', 'js/engine/projectile.js', 'js/engine/vfx.js', 'js/engine/fighter.js', 'js/engine/weather.js', 'js/engine/game.js', 'js/engine/ai.js'];
+const files = ['assets/sprites/layout.js', 'js/engine/sprites.js', 'js/data/pets.js', 'js/data/fighters.js', 'js/data/powers.js', 'js/data/powers-turbo.js', 'js/data/powers-v4.js', 'js/data/powers-v5.js', 'js/data/powers-v6.js', 'js/data/powers-v7.js', 'js/data/powers-v8.js', 'js/data/powers-v9.js', 'js/data/powers-v10.js', 'js/data/powers-v11.js', 'js/data/roster.js', 'js/data/kits-final.js', 'js/data/stages.js', 'js/data/stages-v21.js', 'js/data/stages-brasil.js', 'js/data/stages-events.js', 'js/data/voice-book.js', 'js/data/achievements.js', 'js/engine/stage.js', 'js/engine/mechanics.js', 'js/engine/fx.js', 'js/engine/projectile.js', 'js/engine/vfx.js', 'js/engine/fighter.js', 'js/engine/weather.js', 'js/engine/game.js', 'js/engine/ai.js'];
 for (const f of files) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: f }); } catch (e) { console.log('ERRO CARGA', f, e.message.slice(0, 80)); } }
 
 vm.runInContext(`
@@ -81,6 +81,10 @@ check('03-underwater-lab (agua) NAO tem flora terrestre', (gU.stage.flora || [])
 const gS = mk('spring');
 const kindsS = new Set((gS.stage.flora || []).map((p) => p.k));
 check('bioma spring inclui flower_red', kindsS.has('flower_red'), [...kindsS].join(','));
+/* toda especie do bioma aparece (antes era sorteio puro: ~5% dos palcos sem flor vermelha) */
+let faltou = 0;
+for (let k = 0; k < 25; k++) { const gk = mk('spring'); const ks = new Set(gk.stage.flora.map((p) => p.k)); if (!['grass', 'grass_tall', 'flower_red', 'flower_yellow', 'snowdrop', 'clover', 'fern'].every((x) => ks.has(x))) faltou++; }
+check('25 palcos de primavera: todas as especies do bioma sempre aparecem', faltou === 0, faltou + ' sem alguma especie');
 /* FLORA SO EM MAPA NATURAL: urbano/tecnico sem flora, natural com flora */
 const URBANOS = ['treino-dojo', 'sesi', 'sesi-patio', 'cyberpunk', 'corredor-datacenter', 'sala-deploy', 'pizzaria', 'dojo-noite', 'circo', 'docker', 'chrome', '02-volcanic-forge', '09-orbital-core', 'kali', 'senai-valinhos', 'area-de-trabalho', 'estudio-pixel', 'hackerspace', 'biblioteca-noturna', 'rua-centro-noite', 'quadra-areia', 'pista-skate', 'terminal-onibus', 'arquibancada', 'oficina-senai', 'cafe-madrugada', 'telhado-escola', 'mercado-municipal', 'estacao-valinhos', 'senai-valinhos'];
 let urbRuim = [];

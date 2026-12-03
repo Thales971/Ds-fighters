@@ -10,7 +10,7 @@ let fails = 0, n = 0;
 const check = (name, c, x) => { n++; console.log((c ? 'OK   ' : 'FALHA') + ' ' + name + (x ? ' — ' + x : '')); if (!c) fails++; };
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const files = [...html.matchAll(/<script src="([^"?]+)/g)].map((m) => m[1]);
-check('fighters-lzinn.js carregado antes da tabela e dos kits', files.includes('js/data/fighters-lzinn.js') && files.indexOf('js/data/fighters-lzinn.js') < files.indexOf('js/data/balance-final.js') && files.indexOf('js/data/fighters-lzinn.js') < files.indexOf('js/data/kits-final.js'));
+check('fighters-lzinn.js carregado antes da tabela e dos kits', files.includes('js/data/roster.js') && files.indexOf('js/data/roster.js') < files.indexOf('js/data/balance-final.js') && files.indexOf('js/data/roster.js') < files.indexOf('js/data/kits-final.js'));
 let seed = 7;
 const M = Object.create(Math);
 M.random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };

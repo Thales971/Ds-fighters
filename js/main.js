@@ -213,7 +213,12 @@ function buildToken() {
 (function pwa() {
   const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) || navigator.standalone === true;
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').then((reg) => {
+        /* versao nova esperando: insiste pra ela assumir (ver sw.js, evento 'message') */
+        setInterval(() => { if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' }); }, 2500);
+      }).catch(() => {});
+    });
     /* VERSAO NOVA PUBLICADA: o sw.js muda a cada build (cache 'dsf-<BUILD_ID>'),
        o navegador instala o novo e ele assume a pagina. Recarrega sozinho na
        proxima vez que o jogador estiver no titulo/menu (nunca no meio da luta),

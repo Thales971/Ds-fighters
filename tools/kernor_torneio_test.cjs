@@ -58,7 +58,7 @@ const files = [...html.matchAll(/<script src="([^"?]+)/g)].map((m) => m[1])
 for (const f of files) {
   try { vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f }); } catch (e) { check('carga ' + f, false, e.message.slice(0, 80)); }
 }
-check('index.html carrega fighters-kernor.js e torneio.js', files.includes('js/data/fighters-kernor.js') && files.includes('js/engine/torneio.js'));
+check('index.html carrega fighters-kernor.js e torneio.js', files.includes('js/data/roster.js') && files.includes('js/engine/torneio.js'));
 
 const R = vm.runInContext(`(() => {
   const k = FIGHTERS.find((x) => x.id === 'kernor');

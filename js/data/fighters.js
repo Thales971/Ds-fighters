@@ -429,3 +429,183 @@ const FIGHTERS = [
     super: { name: 'Tempestade', type: 'aoe', dmg: 24, radius: 220 },
   },
 ];
+
+/* ===== Lutadores que antes ficavam em fighters-v10.js, fighters-v11.js e fighters-dolynho.js.
+   Ficam AQUI (antes dos powers*.js) porque os powers-v8/v9 ajustam lutadores ja cadastrados. ===== */
+
+/* ================================================================
+   (antigo js/data/fighters-v10.js) — isolado: um erro aqui nao derruba os outros lutadores
+   ================================================================ */
+try {
+/* DS Fighters V10 — Gemini e Meta. Carregado após fighters.js e antes dos kits. */
+(() => {
+  const ids = ['gemini', 'meta'];
+  // Folhas V10/V11 sao 4x15 (uma linha por pose) apos a correcao de sprites;
+  // nao precisa mais de rows custom — o padrao do motor (linha = indice da pose) vale.
+  ids.forEach((id) => {
+    SPRITE_LAYOUT.files[id] = `assets/sprites/${id}.png`;
+    SPRITE_LAYOUT.perFighter[id] = {
+      frames: Object.fromEntries(SPRITE_LAYOUT.poses.map((pose) => [pose, 4])),
+    };
+  });
+
+  FIGHTERS.push(
+    {
+      id: 'gemini',
+      name: 'GEMINI TWINBYTE',
+      title: 'A Combatente das Duas Frequências',
+      bio: 'Lutador adulto de presença andrógina, acompanhado por dois prismas espelhados. Alterna golpes ciano e violeta e marca o rival com Resonância.',
+      colors: { skin: '#d9ad8d', hair: '#142344', shirt: '#edf4ff', pants: '#18233e', shoes: '#202c4c', accent: '#56eaff' },
+      traits: { dualTone: true, prismDrones: true, hairStyle: 'short' },
+      stats: { power: 1.52, speed: 1.32, weight: 0.96, hp: 142, meterRate: 1.30 },
+      quotes: {
+        intro: ['Duas ideias. Um só golpe.', 'Sincronizando os prismas.'],
+        win: ['As duas frequências concordam.', 'Dueto concluído.'],
+        special: ['RESSONÂNCIA!', 'PRISMA DUPLO!', 'ÓRBITA EM DUPLA!'],
+        super: ['ECLIPSE GEMINADO!'],
+      },
+      moves: {
+        punch: { dmg: 9, range: 54, startup: 4, active: 4, recovery: 9 },
+        kick: { dmg: 13, range: 66, startup: 6, active: 4, recovery: 11 },
+      },
+      special: {
+        name: 'Pulso de Dois Prismas', type: 'projectile', cost: 25,
+        proj: { row: 0, speed: 10, dmg: 10, w: 26, h: 22, color: '#67eaff', shape: 'orb', visualSheet: 'gemini', visualRow: 0 },
+      },
+      super: { name: 'Eclipse Geminado', type: 'aoe', dmg: 34, radius: 210, visualSheet: 'gemini', visualRow: 4 },
+    },
+    {
+      id: 'meta',
+      name: 'META',
+      title: 'A Conectora de Comunidades',
+      bio: 'Mulher adulta de anime kawaii, cabelo azul-claro, óculos redondos cianos e presilhas de estrela. Usa ondas luminosas e protege-se com o Véu da Comunidade.',
+      colors: { skin: '#f1c6ac', hair: '#75d9ff', shirt: '#f5f5ff', pants: '#25273a', shoes: '#eaf8ff', accent: '#62dfff' },
+      traits: { glasses: 'round', starClips: true, longHair: true, kawaii: true },
+      stats: { power: 1.52, speed: 1.32, weight: 0.96, hp: 142, meterRate: 1.30 },
+      quotes: {
+        intro: ['Todo mundo conectado?', 'Brilho, foco e movimento!'],
+        win: ['A comunidade brilhou.', 'Conexão encerrada com estilo.'],
+        special: ['REAÇÃO ESTELAR!', 'LAÇO DE FEED!', 'REPOST PRISMÁTICO!'],
+        super: ['PULSO COLETIVO!'],
+      },
+      moves: {
+        punch: { dmg: 9, range: 54, startup: 4, active: 4, recovery: 9 },
+        kick: { dmg: 13, range: 66, startup: 6, active: 4, recovery: 11 },
+      },
+      special: {
+        name: 'Reação Estelar', type: 'projectile', cost: 25,
+        proj: { row: 0, speed: 10, dmg: 14, w: 25, h: 22, color: '#70dcff', shape: 'orb', visualSheet: 'meta', visualRow: 0 },
+      },
+      super: { name: 'Pulso Coletivo', type: 'aoe', dmg: 46, radius: 240, visualSheet: 'meta', visualRow: 4 },
+    },
+  );
+})();
+} catch (e) { if (typeof console !== 'undefined') console.error('[roster] fighters-v10.js falhou:', e); }
+
+/* ================================================================
+   (antigo js/data/fighters-v11.js) — isolado: um erro aqui nao derruba os outros lutadores
+   ================================================================ */
+try {
+/* DS Fighters V11 — Mis e Dev Senior. Carregado após V10. */
+(() => {
+  const ids = ['mis', 'dev-senior', 'dev-senior-nano'];
+  // Folhas V10/V11 sao 4x15 (uma linha por pose) apos a correcao de sprites;
+  // nao precisa mais de rows custom — o padrao do motor (linha = indice da pose) vale.
+  ids.forEach((id) => {
+    SPRITE_LAYOUT.files[id] = `assets/sprites/${id}.png`;
+    SPRITE_LAYOUT.perFighter[id] = Object.assign(SPRITE_LAYOUT.perFighter[id] || {}, {
+      frames: Object.fromEntries(SPRITE_LAYOUT.poses.map((pose) => [pose, 4])),
+    });
+  });
+
+  const moves = {
+    punch: { dmg: 7, range: 52, startup: 5, active: 4, recovery: 11 },
+    kick: { dmg: 10, range: 65, startup: 8, active: 4, recovery: 14 },
+  };
+  FIGHTERS.push(
+    {
+      id: 'mis',
+      name: 'MIS, A BRASA MISTRAL',
+      title: 'A Nerd da Chama Dourada',
+      bio: 'Feiticeira adulta, estudiosa e kawaii. O vestido preto de detalhes laranja, a gravata vermelha e o cabelo dourado em fogo anunciam as chamas que ela escreve no ar.',
+      colors: { skin: '#f0c5a6', hair: '#ff9b31', shirt: '#1b1720', pants: '#25202a', shoes: '#17151b', accent: '#ff7b25' },
+      traits: { hairGradient: ['#ffdf62', '#ff9b31', '#ed4b27'], nerd: true, fireMage: true },
+      stats: { power: 1.37, speed: 1.10, weight: 0.98, hp: 126, meterRate: 1.18 },
+      quotes: {
+        intro: ['Anote: combustão controlada.', 'O experimento começa agora.'],
+        win: ['Hipótese confirmada.', 'A chama ficou no ponto.'],
+        special: ['BRASA MISTRAL!', 'CHAMA DE CACHE!', 'FOGO, EM LETRAS GRANDES!'],
+        super: ['VÓRTICE DE CABEÇA PARA BAIXO!'],
+      },
+      moves,
+      special: {
+        name: 'Brasa Mistral', type: 'projectile', cost: 25,
+        proj: { row: 0, speed: 10, dmg: 12, w: 28, h: 24, color: '#ff8427', shape: 'orb', visualSheet: 'mis', visualRow: 0 },
+      },
+      super: { name: 'Vórtice de Cabeça para Baixo', type: 'aoe', dmg: 30, radius: 210, visualSheet: 'mis', visualRow: 4 },
+    },
+    {
+      id: 'dev-senior',
+      name: 'DEV SENIOR, ENGENHEIRO DE NANOS',
+      title: 'O Último Deploy',
+      bio: 'Veterano de ombros largos, cabeça raspada e barba cinza. Resolve tudo no braço — e, no overdrive, libera nanomáquinas que reforçam o corpo e cada impacto.',
+      colors: { skin: '#c98f69', hair: '#b9b3aa', shirt: '#22232a', pants: '#17191d', shoes: '#101114', accent: '#f29438' },
+      traits: { veteran: true, nanomachines: true, heavyBrawler: true },
+      stats: { power: 1.46, speed: 1.04, weight: 1.1, hp: 155, meterRate: 1.35 },
+      quotes: {
+        intro: ['Já vi esse bug antes.', 'Sem camisa, sem desculpas.'],
+        win: ['Patch aplicado.', 'Pode subir para produção.'],
+        special: ['PIPELINE DE IMPACTO!', 'NANOMÁQUINAS!', 'SEM DÍVIDA TÉCNICA!'],
+        super: ['NANOMACHINES, RELEASE TOTAL!'],
+      },
+      moves,
+      special: {
+        name: 'Punho de Pipeline', type: 'projectile', cost: 25,
+        proj: { row: 0, speed: 10, dmg: 13, w: 32, h: 26, color: '#f29438', shape: 'bolt', visualSheet: 'dev-senior', visualRow: 0 },
+      },
+      super: { name: 'Nano Overdrive', type: 'aoe', dmg: 34, radius: 200, visualSheet: 'dev-senior', visualRow: 4 },
+    },
+  );
+})();
+} catch (e) { if (typeof console !== 'undefined') console.error('[roster] fighters-v11.js falhou:', e); }
+
+/* ================================================================
+   (antigo js/data/fighters-dolynho.js) — isolado: um erro aqui nao derruba os outros lutadores
+   ================================================================ */
+try {
+/* ============================================================
+   DOLYNHO — lutador SECRETO: so entra com o codigo proprio dele
+   (a comparacao do codigo fica so em profile.js — nunca escrito
+   aqui, nem em README, nem em mensagem de erro).
+   Sprite (assets/sprites/dolynho.png), sheet de habilidades
+   (assets/abilities/dolynho.png), retrato no atlas e vozes pt-BR
+   ja existiam nos assets — faltava so a ficha na grade.
+   Stats no nivel dos outros secretos top-tier (Du Magma /
+   Felipinho Hydro): power/HP/meter altos, kit de "fizz" com
+   muito stun (POWERS.dolynho em powers-v5.js + buff do v9).
+   ============================================================ */
+(() => {
+  FIGHTERS.push({
+    id: 'dolynho',
+    name: 'DOLYNHO',
+    title: 'O Amiguinho Explosivo',
+    bio: 'O amiguinho que virou lenda: garrafa de guaran\u00e1, tampinha explosiva e um abra\u00e7o que d\u00e1 stun. Secret\u00e3o de verdade \u2014 s\u00f3 entra com c\u00f3digo.',
+    colors: { skin: '#e8b88a', hair: '#241408', shirt: '#7a3a12', pants: '#2e1c0c', shoes: '#f2e2c0', accent: '#ffd24d' },
+    traits: { kid: true, cap: 'forward' },
+    /* BUFF no nivel do Du (1.38/1.02/1.25/138/1.38) e do Felipinho Hydro
+       (1.44/1.24/1.0/142/1.55): power e meter no topo, HP alto, peso medio. */
+    stats: { power: 2.25, speed: 1.24, weight: 1.10, hp: 166, meterRate: 1.55 }, /* fase 3: no nivel do Du (torneio CPU x CPU entre secretos); hp 166 = teto de 500 na luta */
+    secret: true,
+    quotes: {
+      intro: ['Oi pessoal, eu sou o Dolynho, seu amiguinho!', 'Vai de guaran\u00e1, vai!'],
+      win: ['Amizade que d\u00e1 stun!', 'Foi de abra\u00e7o e foi embora!'],
+      special: ['GUARAN\u00c1 GELADO!', 'TAMPINHA NO AR!', 'ESPUMA AT\u00c9 O TETO!'],
+      super: ['AMIZADE EXPLOSIVA!!'],
+    },
+    moves: {
+      punch: { dmg: 6, range: 54, startup: 4, active: 4, recovery: 9 },
+      kick: { dmg: 9, range: 66, startup: 7, active: 4, recovery: 12 },
+    },
+  });
+})();
+} catch (e) { if (typeof console !== 'undefined') console.error('[roster] fighters-dolynho.js falhou:', e); }
