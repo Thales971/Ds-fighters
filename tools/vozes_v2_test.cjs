@@ -29,7 +29,7 @@ const semNome = ids.filter((id) => !VB.names || !VB.names[id] || !existe(VB.name
 check('narrador grava o nome de cada lutador', semNome.length === 0, semNome.join(' ') || ids.length + ' nomes');
 const anunc = ['round1', 'round2', 'round3', 'final', 'fight', 'ko', 'combo', 'perfect', 'timeup', 'youwin', 'youlose', 'draw', 'title', 'ultimate', 'choose'];
 check('narrador: round, lutem, KO, vitoria...', anunc.every((k) => VB.announcer[k] && existe(VB.announcer[k].file)), anunc.filter((k) => !(VB.announcer[k] && existe(VB.announcer[k].file))).join(' '));
-check('20 rivalidades com voz', VB.rivalries.length === 20 && VB.rivalries.every((r) => existe(r.file)));
+check('60-80 rivalidades com voz, ida e volta', VB.rivalries.length >= 60 && VB.rivalries.length <= 80 && VB.rivalries.every((r) => existe(r.file) && r.resposta && existe(r.resposta.file)), VB.rivalries.length + ' pares');
 const sombraFalta = ids.filter((id) => !(VB.shadow && VB.shadow[id] && VB.shadow[id].length === 6 && VB.shadow[id].every(existe)));
 check('sombra: 6 falas malignas na voz de cada lutador', sombraFalta.length === 0, sombraFalta.join(' ') || '6 x ' + ids.length);
 check('timbre de cada lutador (sexo e tom) pros gemidos', ids.every((id) => VB.voz && VB.voz[id] && /^[mf]$/.test(VB.voz[id].s)), Object.keys(VB.voz || {}).length + ' timbres');
