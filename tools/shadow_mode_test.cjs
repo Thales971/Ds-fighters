@@ -285,7 +285,7 @@ let musicDone = Promise.resolve();
     await A._ready;
     const picks = new Set();
     for (let k = 0; k < 60; k++) picks.add(A.pickBattleTrack('shadow').file);
-    check('modo sombrio sorteia SO faixas sombrias', [...picks].every((f) => dark.includes(f)) && picks.size >= 4, picks.size + ' faixas');
+    check('modo sombrio sorteia SO faixas sombrias', [...picks].every((f) => dark.includes(f)) && picks.size === dark.length, picks.size + ' faixas');
     const normal = new Set();
     for (let k = 0; k < 300; k++) normal.add(A.pickBattleTrack('battle').file);
     check('luta normal nunca toca faixa sombria nem faixa calma', ![...normal].some((f) => dark.includes(f) || MENU1.test(f)), normal.size);
