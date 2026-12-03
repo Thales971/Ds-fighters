@@ -659,7 +659,8 @@ class Fighter {
       this.addStatus('dizzy', dizzy);
       this.hitstun = Math.max(this.hitstun, dizzy);
       game.floatText(this.x, this.y - 240, 'TONTO!', '#ffe14d');
-      game.audio.voice('combo');
+      /* com o narrador (narrador.js): "Ficou tonto!" respeitando a vez dele; antes tocava "Combo perfeito!" */
+      if (typeof game.narrar === 'function') { if (game.narrAtivo()) game.narrar('tonto', null, null, 2); } else game.audio.voice('combo');
     }
     return true;
   }

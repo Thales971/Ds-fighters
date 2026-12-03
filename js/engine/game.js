@@ -703,7 +703,7 @@ class Game {
         this.combo.dmg = (this.combo.dmg || 0) + Math.max(1, Math.round(d));
         if (this.combo.count > atk.stats.maxCombo) atk.stats.maxCombo = this.combo.count;
         if (this.combo.count >= 2) { UI.hud.combo(atk.team, this.combo.count, this.combo.dmg); if (this.netRole === 'host') this.netFx.push(['h', atk.team, this.combo.count, this.combo.dmg]); }
-        if (this.combo.count === 6) this.audio.voice('combo');
+        if (this.combo.count === 6 && typeof this.narrar !== 'function') this.audio.voice('combo'); /* com o narrador (narrador.js) a contagem e falada em 5/8/10/15 */
         if (this.combo.count >= 10) Profile.grantAchievement('combo-10');
         if (this.combo.count >= 20) Profile.grantAchievement('combo-20');
         if (this.combo.count >= 30) Profile.grantAchievement('combo-30');
