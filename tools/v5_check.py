@@ -26,16 +26,10 @@ for cid in ['thl','dolynho']:
 for sid in ['japan','cyberpunk']:
     assert Image.open(ROOT/f'assets/maps/{sid}.jpg').size==(960,540)
     assert Image.open(ROOT/f'assets/maps/anim/{sid}.png').size==(3840,1440)
-report=json.loads((ROOT/'assets/music/import-report.json').read_text())
 playlist=json.loads((ROOT/'assets/music/playlist.json').read_text())
-assert len(report['tracks'])==len(playlist['tracks'])==38
-assert len({x['file'] for x in playlist['tracks']})==38
-for track in report['tracks']:
-    file=ROOT/track['file'];assert file.is_file() and file.stat().st_size==track['bytes']
-    assert track['duration_seconds']>10 and track['normalization'].get('output_i')
-    assert float(track['normalization']['output_tp'])<=-1.7
-assert not list((ROOT/'assets/music/rock').glob('*.tmp.mp3'))
-print('PASS 38 músicas reais, duração e pico normalizados, sem temporários',flush=True)
+for track in playlist['tracks']+playlist['boss']+playlist['shadow']:
+    assert (ROOT/track['file']).is_file() and 0<track['gain']<=1
+print('PASS trilhas originais no disco, com volume medido',flush=True)
 errors=[]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/chromium')
@@ -81,7 +75,7 @@ with sync_playwright() as p:
         page.evaluate("(()=>{let f=DSGame.activeOf(0);f.hardControl.chain=3;f.statusPulse.blind={count:3};DSGame.beginRound();return f.hardControl.chain===0&&Object.keys(f.statusPulse).length===0;})()")
         assert page.evaluate('DSGame.activeOf(0).hardControl.chain===0')
         print('PASS mapa '+sid+', vida real, redução movimento e memória limpa',flush=True)
-    # Reprodução real de uma faixa enviada; o narrador aciona ducking no áudio real.
+    # Reprodução real de uma trilha original; o narrador aciona ducking no áudio real.
     page.evaluate('UI.pressStart()')
     page.wait_for_function("AudioSys.buffers.v_fight")
     page.evaluate("AudioSys.playMusic('battle')")
@@ -91,8 +85,8 @@ with sync_playwright() as p:
     # O ganho de fundo foi elevado levemente a pedido do proprietário; o teste
     # mantém o limite moderado e continua exigindo ducking real do narrador.
     assert audio['normal']<=0.26 and audio['duck']<audio['normal']
-    assert '/assets/music/rock/' in audio['file']
-    print('PASS música enviada realmente tocando, ducking real do narrador',flush=True)
+    assert '/assets/music/trilhas/' in audio['file'] or '/assets/music/battle_rock_' in audio['file']
+    print('PASS trilha original realmente tocando, ducking real do narrador',flush=True)
     b.close()
 assert not errors,errors
 print('v5_check: PASS; nenhum erro JavaScript',flush=True)

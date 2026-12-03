@@ -48,7 +48,7 @@ Arte: quatro blocos transparentes (4 × 8 e 4 × 7 por lutador), normalizados em
 
 Divisão: código de personagens/balanceamento em `js/data/powers-v5.js` + `fighter.js`; áudio em `audio.js` e defaults de perfil; integração de arte, tempo, UI, protocolo, mapa e testes de ponta a ponta pela tarefa principal. Não delegar alterações de Git nem imagens pagas; somente o agente principal gera a arte.
 
-**Atualização de anexos:** às 10:38–10:39 o proprietário enviou os vídeos das músicas e fotos adicionais do rosto. Usar a foto grande já fornecida para a identidade do THL; as novas imagens pequenas são complementares, sem refazer arte consistente. Extrair somente o áudio de todos os MP4 recebidos, normalizar loudness/true peak e codificar MP3 compacto com títulos de faixa, preservando vídeos originais. Registrar o lote em `assets/music/playlist.json` e relatório de duração/tamanho; a ausência inicial de música foi resolvida. Conversão em script único com concorrência limitada, não pesquisas por música.
+**Atualização de anexos:** às 10:38–10:39 o proprietário enviou os vídeos das músicas e fotos adicionais do rosto. Usar a foto grande já fornecida para a identidade do THL; as novas imagens pequenas são complementares, sem refazer arte consistente. (Depois substituído: a trilha de luta passou a ser 100% original, gerada em `tools/trilhas/`.)
 
 ## Correção mobile e verificação de serviços — 01/11/2026
 

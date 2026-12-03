@@ -3,8 +3,8 @@
    - Efeitos (assets/audio/sfx/*.mp3) e narrador (assets/audio/voice/*.mp3)
      decodificados em WebAudio, com sintetizador de reserva.
    - Música: assets/music/playlist.json. A cada batalha uma faixa aleatória
-     é sorteada (sem repetir a anterior). Coloque seus rocks em
-     assets/music/rock/ e liste em "tracks". Sem faixas próprias, usa "fallback".
+     é sorteada (sem repetir a anterior). Trilhas originais em
+     assets/music/trilhas/ (geradas por tools/trilhas/). Sem lista, usa "fallback".
    - Nada toca antes do primeiro gesto do jogador (política dos navegadores).
    ============================================================ */
 const SFX_FILES = ['axe', 'bees_loop', 'block', 'crowd', 'dash', 'dragon', 'explosion', 'fire', 'hazard', 'heavy', 'jump', 'kick', 'ko', 'magic', 'menu_back', 'menu_move', 'menu_ok', 'pickup', 'punch', 'rain_loop', 'shield', 'steal', 'thunder', 'thunder_cast', 'ultimate', 'unlock', 'water', 'whoosh', 'wind_loop', 'metal', 'neon', 'ice', 'poison', 'zap', 'amb_gym', 'amb_workshop', 'amb_metro', 'amb_rain', 'amb_park', 'amb_cafe', 'amb_server', 'amb_market', 'amb_night', 'amb_sesi', 'amb_estacao-valinhos', 'amb_feira-valinhos', 'amb_represa', 'amb_rua-centro-noite', 'amb_quadra-areia', 'amb_arquibancada', 'amb_oficina-senai', 'amb_terminal-onibus', 'amb_cafe-madrugada', 'amb_corredor-datacenter', 'amb_sala-deploy', 'amb_hackerspace', 'amb_telhado-escola', 'amb_ponte-rio', 'amb_parque-lago', 'amb_mercado-municipal', 'amb_estudio-pixel', 'amb_antena-morro', 'amb_biblioteca-noturna', 'amb_pista-skate', 'amb_torneio-praca', 'amb_torneio-floresta', 'amb_torneio-ponte', 'amb_torneio-fabrica', 'amb_torneio-git', 'amb_torneio-fortaleza',
@@ -403,7 +403,7 @@ const AudioSys = {
   sfx(name) { if (name && !this.play(name)) this.special(); },
 
   /* ---------- música ---------- */
-  /* MENU: "menuTracks" alterna (Helena primeiro, depois o tema do jogo...).
+  /* MENU: "menuTracks" alterna (faixa calma primeiro, depois o tema do jogo...).
      Sem a lista, so o tema em loop. */
   menuList() {
     const l = (this.playlist.menuTracks || []).filter((t) => t && t.file);
@@ -443,7 +443,7 @@ const AudioSys = {
         return true;
       });
     };
-    /* modo chefe: so as faixas mais AMV da lista "boss" (Skillet Monster etc.) */
+    /* modo chefe: so as faixas da lista "boss" (metal epico, industrial, speed metal) */
     if (kind === 'boss' && this.playlist.boss && this.playlist.boss.length) {
       const boss = uniqueByFile(this.playlist.boss);
       const ch = boss.length > 1 && this.lastTrack ? boss.filter((t) => t.file !== this.lastTrack) : boss;
@@ -475,7 +475,7 @@ const AudioSys = {
     if (!this.unlocked && !force) { this.pending = kind; return; }
     if ((kind === 'menu' || kind === 'boss' || kind === 'shadow') && this.musicKind === kind && this.music && !this.music.paused) return this.music;
     /* faixa do menu que o navegador ainda nao deixou comecar (autoplay barrado,
-       pedido pendente): retoma a MESMA faixa (Helena) em vez de pular pra
+       pedido pendente): retoma a MESMA faixa em vez de pular pra
        proxima e criar uma segunda musica por cima */
     if (kind === 'menu' && this.musicKind === 'menu' && this.music && this.music.paused && !this.music.ended && !(this.music.currentTime > 0)) {
       const m = this.music;
@@ -498,7 +498,7 @@ const AudioSys = {
     a.loop = kind === 'menu' && this.menuList().length <= 1;
     a.volume = 0;
     a.onended = () => {
-      /* menu: acabou a faixa, entra a proxima da lista (Helena <-> tema) */
+      /* menu: acabou a faixa, entra a proxima da lista (faixa calma <-> tema) */
       if (this.music === a && this.musicKind === kind) { this.stopMusic(); this.playMusic(kind, true); } /* stop antes: nunca "retoma" a faixa que acabou */
     };
     a.onerror = () => {

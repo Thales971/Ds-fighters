@@ -109,7 +109,7 @@ Três camadas, fáceis de misturar:
 2. **Partículas da arena** (`Stage`, flags do mapa). Pétalas e neon usam `assets/weather/petals.png` e `neon.png`. Brasa, fagulha, vaga-lume, bolha, poeira, glitch e chuva de código saem dessas flags. Não é um sistema novo: é um `if (d.petals)` na montagem das partículas.
 3. **Mecânica nomeada** (`mech`). Perigo de verdade (lava, gongo, abelha, container, query, drone…) mora em `MECHS`. Vazio (`lowgrav`, `highjump`, `bounce`) só altera física lida em outro ponto. Mascote é outra coisa: `js/data/pets.js` + linha em `assets/pets/pets.png`.
 
-Música de luta: `assets/music/playlist.json` aponta os MP3 em `assets/music/rock/`. O menu tem faixa própria (`menu`). Fotos de referência de personagem futuro **não** são música e não devem ser apagadas só porque nenhum script cita o arquivo (ver o fim deste texto).
+Música de luta: `assets/music/playlist.json` aponta os MP3 originais em `assets/music/trilhas/` (gerados por `tools/trilhas/`). O menu tem faixa própria (`menu`). Fotos de referência de personagem futuro **não** são música e não devem ser apagadas só porque nenhum script cita o arquivo (ver o fim deste texto).
 
 ## Quem pôs o quê, e a dívida
 
@@ -184,6 +184,6 @@ Fotos que o dono guardou para personagem que ainda não é ficha, mesmo sem nenh
 - `assets/pets/mistral-cat.png` e `assets/pets/MISTRAL-FONTE.md` — fonte do mascote.
 - `arte-fonte/art-pack/` — pacote de arte à parte, com `LEIA-ME.md` e `manifest.json`. O jogo não carrega `art-pack.js`; o pacote se referencia sozinho.
 - `assets/stages/source/*.gif` — fontes dos clássicos animados. A luta usa o PNG de `sheets.js`.
-- `assets/fonts/OFL.txt`, `assets/music/FAIXAS.md`, `assets/music/import-report.json` — licença, lista e relatório das faixas.
+- `assets/fonts/OFL.txt`, `assets/music/FAIXAS.md` — licença e lista das faixas.
 
 Apagar isso não diminui o histórico do Git. O tamanho do clone só cai com uma reescrita de história, que este repositório não deve fazer.

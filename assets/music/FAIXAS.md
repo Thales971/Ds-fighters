@@ -1,66 +1,56 @@
-# Músicas de batalha recebidas
+# Trilha sonora do DS Fighters
 
-Foram importadas **38 faixas** dos vídeos fornecidos pelo proprietário. Somente áudio MP3 estéreo 44,1 kHz / 112 kbps vai para o jogo, total de **123.1 MiB**. Os arquivos originais foram preservados na área de upload e não incluídos no repositório.
+Toda a música do jogo é **original**. As faixas de `trilhas/` foram geradas por síntese
+em `tools/trilhas/` (osciladores, cordas Karplus-Strong, bateria sintetizada, reverb,
+compressor e limitador próprios). Não há samples nem trechos de músicas de terceiros.
+`battle_rock_1.mp3`, `battle_rock_2.mp3` e `menu_theme.mp3` são as faixas originais
+que o jogo já tinha.
 
-A playlist sorteia uma faixa por luta sem repetir imediatamente quando houver alternativas. Mixagem moderada e ducking durante a voz do narrador. Normalização com alvo −18 LUFS e pico verdadeiro −2 dB. As faixas comerciais não são trilha original do DS Fighters; uso e redistribuição dependem das respectivas licenças.
+## Lutas
 
-## Faixas
+- **Curto-Circuito** — punk rock, 176 BPM (`trilhas/curto-circuito.mp3`)
+- **Ferro Quente** — hard rock, 128 BPM (`trilhas/ferro-quente.mp3`)
+- **Thrash de Garagem** — thrash metal, 168 BPM (`trilhas/thrash-de-garagem.mp3`)
+- **Groove Pesado** — groove/nu metal, 100 BPM (`trilhas/groove-pesado.mp3`)
+- **Onda de Choque** — surf rock, 164 BPM (`trilhas/onda-de-choque.mp3`)
+- **Telhado às 3h** — indie rock, 140 BPM (`trilhas/telhado-as-3h.mp3`)
+- **Pixel Riot** — chiptune rock, 150 BPM (`trilhas/pixel-riot.mp3`)
+- **Garagem Elétrica** — stoner / fuzz rock, 112 BPM (`trilhas/garagem-eletrica.mp3`)
+- **Pancadaria** — pop punk / skate punk, 188 BPM (`trilhas/pancadaria.mp3`)
+- **Neon na Pista** — dance-punk / indie eletrônico, 124 BPM (`trilhas/neon-na-pista.mp3`)
+- **Festa Proibida** — darksynth / electro house, 118 BPM (`trilhas/festa-proibida.mp3`)
+- **Retrovisor** — synthwave com guitarra, 110 BPM (`trilhas/retrovisor.mp3`)
+- **Overclock Riff** — rock (`battle_rock_1.mp3`)
+- **Kernel Panic Rock** — rock (`battle_rock_2.mp3`)
 
-1. **Audioslave — Like a Stone** — 5:02.
-2. **Disturbed — Down with the Sickness** — 3:38.
-3. **Drowning Pool — Bodies** — 3:30.
-4. **Godsmack — I Stand Alone** — 4:41.
-5. **Korn — Falling Away from Me** — 4:59.
-6. **Korn — Freak on a Leash** — 4:27.
-7. **Limp Bizkit — Break Stuff** — 2:47.
-8. **Limp Bizkit — My Way** — 4:53.
-9. **Limp Bizkit — Rollin' (Air Raid Vehicle)** — 4:03.
-10. **Linkin Park — Faint** — 2:48.
-11. **Linkin Park — One Step Closer** — 2:57.
-12. **Linkin Park — Papercut** — 3:13.
-13. **Metal Gear Rising — It Has to Be This Way** — 5:04.
-14. **Metal Gear Rising — The Hot Wind Blowing (Platinum Mix)** — 2:19.
-15. **Nirvana — Smells Like Teen Spirit** — 4:38.
-16. **Pantera — Walk** — 5:16.
-17. **Papa Roach — Between Angels and Insects** — 3:57.
-18. **Papa Roach — Last Resort (Squeaky Clean Version)** — 3:19.
-19. **Rage Against the Machine — Killing in the Name** — 5:14.
-20. **Skillet — Hero** — 3:17.
-21. **Skillet — Monster** — 3:07.
-22. **Slipknot — Before I Forget** — 4:03.
-23. **Slipknot — Dead Memories** — 4:54.
-24. **Slipknot — Duality** — 3:35.
-25. **Slipknot — Killpop** — 4:05.
-26. **Slipknot — Left Behind** — 3:38.
-27. **Slipknot — Nero Forte** — 5:18.
-28. **Slipknot — Psychosocial** — 5:02.
-29. **Slipknot — Spit It Out** — 3:00.
-30. **Slipknot — Sulfur** — 5:04.
-31. **Slipknot — The Devil in I** — 5:54.
-32. **Slipknot — Unsainted** — 4:45.
-33. **Slipknot — Wait and Bleed** — 2:48.
-34. **System of a Down — Aerials** — 4:04.
-35. **System of a Down — Chop Suey!** — 3:29.
-36. **System of a Down — Toxicity** — 3:44.
-37. **Three Days Grace — I Hate Everything About You** — 3:40.
-38. **Three Days Grace — Riot** — 3:28.
+## Chefe (luta final do torneio)
 
-## Músicas novas (nov/2026) e volume por faixa
+- **Chefão do Kernel** — metal épico, 150 BPM (`trilhas/chefao-do-kernel.mp3`)
+- **Última Fase** — metal industrial, 132 BPM (`trilhas/ultima-fase.mp3`)
+- **Boss Rush** — speed metal 8-bit, 180 BPM (`trilhas/boss-rush.mp3`)
 
-Entraram **37 faixas novas** (Three Days Grace — álbuns *Life Starts Now* e *One-X*,
-Skillet, Starset, Breaking Benjamin, Weezer). Tudo que está na pasta `rock/AMV/`
-também toca na **luta contra o chefe** (lista `boss`, agora com 60 faixas).
+## O seu maior inimigo (luta sombria)
 
-As faixas novas vieram masterizadas bem mais altas (≈ −6 LUFS) que as antigas
-(≈ −17 LUFS) e com pico acima de 0 dB. Sem ajuste, a música estouraria quando
-uma delas fosse sorteada. Nenhum arquivo de áudio foi alterado: cada faixa da
-playlist tem agora um campo `gain` (0–1), medido em LUFS, e o jogo toca a faixa
-nesse volume.
+- **Espelho Quebrado** — doom / sludge, 66 BPM (`trilhas/espelho-quebrado.mp3`)
+- **Reflexo** — dark synth, 92 BPM (`trilhas/reflexo.mp3`)
 
-**Colocou música nova?** Coloque o MP3 em `assets/music/rock/` (ou em
-`rock/AMV/` para também tocar no chefe) e rode:
+## Menu
 
-    python3 tools/music_playlist.py
+- **Sala de Espera** — indie calmo, 96 BPM (`trilhas/sala-de-espera.mp3`)
+- **Tema do Menu** (`menu_theme.mp3`), alternando com a faixa acima
 
-O script inclui na playlist o que ainda não está lá (uma vez só, mesmo que a
-mesma música esteja copiada em várias pastas) e mede o volume de todas.
+## Como mexer
+
+Mudou uma ficha (andamento, tom, riff, melodia) em `tools/trilhas/fichas.py`? Rode:
+
+```bash
+python3 tools/trilhas/gerar.py
+```
+
+Ele renderiza, converte para MP3 (128 kbps), refaz `playlist.json` e mede o volume
+de cada faixa (LUFS, alvo −12) para o jogo tocar tudo no mesmo nível.
+Para uma faixa só: `python3 tools/trilhas/gerar.py ferro-quente`.
+
+## Licença
+
+Trilha composta para o DS Fighters; pode ser usada junto com o jogo.

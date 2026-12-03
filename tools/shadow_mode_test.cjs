@@ -237,18 +237,19 @@ let musicDone = Promise.resolve();
   check('cada luta zera a marca e a nota do torneio usa ela', /Input\.touchUsed = false/.test(uiSrc) && uiSrc.split('\n').some((l) => l.includes('torneioRank(') && l.includes('Input.touchUsed')));
 }
 
-/* ---------- 8. musica: lista sombria exclusiva + Helena no menu ---------- */
+/* ---------- 8. musica: lista sombria exclusiva + faixa calma no menu ---------- */
 {
   const pl = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/music/playlist.json'), 'utf8'));
   const dark = (pl.shadow || []).map((t) => t.file);
-  check('lista "shadow" tem as 5 faixas sombrias do commit', dark.length === 5 && dark.some((f) => /Sweet Decadance/.test(f)) && dark.filter((f) => /Blade and Bath/.test(f)).length === 3 && dark.some((f) => /\/Shot\.mp3$/.test(f)), dark.length);
+  const MENU1 = /sala-de-espera\.mp3$/; /* primeira faixa do menu */
+  check('lista "shadow" tem as faixas sombrias originais', dark.length >= 2 && dark.every((f) => /^assets\/music\/trilhas\//.test(f)), dark.length);
   check('faixas sombrias existem no disco', dark.every((f) => fs.existsSync(path.join(ROOT, f))));
   check('faixas sombrias tem volume medido (gain)', (pl.shadow || []).every((t) => t.gain > 0 && t.gain <= 1));
   const tracks = (pl.tracks || []).map((t) => t.file);
   check('faixas sombrias fora do sorteio normal', !dark.some((f) => tracks.includes(f)));
-  check('Helena fora da luta normal', !tracks.some((f) => /Helena/.test(f)));
+  check('faixa do menu fora da luta normal', !tracks.some((f) => MENU1.test(f)));
   const mt = (pl.menuTracks || []).map((t) => t.file);
-  check('menu: Helena primeiro, depois o tema do jogo', /Misfits - Helena\.mp3$/.test(mt[0] || '') && mt[1] === pl.menu.file, mt.join(' | '));
+  check('menu: faixa calma primeiro, depois o tema do jogo', MENU1.test(mt[0] || '') && mt[1] === pl.menu.file, mt.join(' | '));
   check('faixas do menu existem no disco', mt.every((f) => fs.existsSync(path.join(ROOT, f))));
   const bs = fs.readFileSync(path.join(ROOT, 'tools/build_site.cjs'), 'utf8');
   check('build do site publica "shadow" e "menuTracks"', /'shadow', 'menuTracks'/.test(bs));
@@ -287,24 +288,24 @@ let musicDone = Promise.resolve();
     check('modo sombrio sorteia SO faixas sombrias', [...picks].every((f) => dark.includes(f)) && picks.size >= 4, picks.size + ' faixas');
     const normal = new Set();
     for (let k = 0; k < 300; k++) normal.add(A.pickBattleTrack('battle').file);
-    check('luta normal nunca toca faixa sombria nem Helena', ![...normal].some((f) => dark.includes(f) || /Helena/.test(f)), normal.size);
+    check('luta normal nunca toca faixa sombria nem faixa calma', ![...normal].some((f) => dark.includes(f) || MENU1.test(f)), normal.size);
     const seq = [A.nextMenuTrack().file, A.nextMenuTrack().file, A.nextMenuTrack().file];
-    check('menu alterna Helena -> tema -> Helena', /Helena/.test(seq[0]) && seq[1] === pl.menu.file && /Helena/.test(seq[2]));
+    check('menu alterna faixa calma -> tema -> faixa calma', MENU1.test(seq[0]) && seq[1] === pl.menu.file && MENU1.test(seq[2]));
 
-    /* tela de START com autoplay liberado: Helena ja toca, START continua a mesma */
+    /* tela de START com autoplay liberado: faixa calma ja toca, START continua a mesma */
     const T = mkAudio(true);
     await T.A._ready;
     T.A.titleMusic();
     await new Promise((r) => setImmediate(r)); await new Promise((r) => setImmediate(r));
     const m0 = T.A.music;
-    check('START: Helena toca depois dos assets', m0 && /Helena/.test(m0.src) && !m0.paused && T.A.musicKind === 'menu', m0 && m0.src);
-    check('menu de Helena nao fica em loop (alterna com o tema)', m0 && m0.loop === false);
+    check('START: faixa calma toca depois dos assets', m0 && MENU1.test(m0.src) && !m0.paused && T.A.musicKind === 'menu', m0 && m0.src);
+    check('menu de faixa calma nao fica em loop (alterna com o tema)', m0 && m0.loop === false);
     T.A.unlocked = true; /* ensure() sem AudioContext */
     T.A.flushPending();
     T.A.playMusic('menu');
     check('apertar START continua a mesma faixa no menu', T.A.music === m0);
     m0.paused = true; m0.onended();
-    check('Helena acabou: entra o tema do jogo', T.A.music && T.A.music.src === pl.menu.file, T.A.music && T.A.music.src);
+    check('faixa calma acabou: entra o tema do jogo', T.A.music && T.A.music.src === pl.menu.file, T.A.music && T.A.music.src);
 
     /* navegador bloqueia autoplay: fica pendente ate o 1o toque */
     const B = mkAudio(false);
@@ -313,10 +314,10 @@ let musicDone = Promise.resolve();
     await new Promise((r) => setImmediate(r)); await new Promise((r) => setImmediate(r)); await new Promise((r) => setImmediate(r));
     check('sem autoplay: musica do menu fica pendente', B.A.pending === 'menu' && !B.A.music, B.A.pending);
     B.A.unlocked = true; B.A.flushPending();
-    check('1o toque: comeca pela Helena', B.A.music && /Helena/.test(B.A.music.src), B.A.music && B.A.music.src);
+    check('1o toque: comeca pela faixa calma', B.A.music && MENU1.test(B.A.music.src), B.A.music && B.A.music.src);
 
     /* Firefox no celular: o pedido de tocar fica pendurado e o navegador solta
-       depois do toque. Antes: pulava a Helena, criava o tema e a Helena voltava
+       depois do toque. Antes: pulava a faixa calma, criava o tema e a faixa calma voltava
        por tras (duas musicas). */
     const H = mkAudio('held');
     await H.A._ready;
@@ -328,12 +329,12 @@ let musicDone = Promise.resolve();
     H.A.playMusic('menu');         /* START -> menu */
     held.list.forEach((a) => { a.paused = false; a.emit('play'); }); /* o navegador solta o pedido antigo */
     const tocando = H.played.filter((a) => !a.paused);
-    check('Firefox: o toque retoma a MESMA Helena (nao pula pro tema)', H.A.music === h0 && /Helena/.test(h0.src), H.A.music && H.A.music.src);
+    check('Firefox: o toque retoma a MESMA faixa calma (nao pula pro tema)', H.A.music === h0 && MENU1.test(h0.src), H.A.music && H.A.music.src);
     check('Firefox: so UMA musica tocando no menu', tocando.length === 1 && tocando[0] === H.A.music, tocando.map((a) => a.src).join(' + '));
     /* musica fantasma: elemento antigo que o navegador solta depois e calado */
     const ghost = H.played.length;
     H.A.playMusic('battle', true);
-    const old = H.played.find((a) => a !== H.A.music && /Helena/.test(String(a._src || a.src || '')) ) || h0;
+    const old = H.played.find((a) => a !== H.A.music && MENU1.test(String(a._src || a.src || '')) ) || h0;
     old.paused = false; old.emit('play');
     check('musica antiga que volta a tocar sozinha e calada na hora', old.paused === true && H.played.filter((a) => !a.paused).length === 1, ghost + ' elementos');
 

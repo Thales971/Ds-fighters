@@ -72,7 +72,7 @@ function preloadAll() {
     } else {
       box.classList.add('done');
       setTimeout(() => box.remove(), 400);
-      /* assets prontos: a musica do menu (Helena primeiro) ja toca na tela de
+      /* assets prontos: a musica do menu (faixa calma primeiro) ja toca na tela de
          START. Sem autoplay, fica pendente ate o 1o toque e o START continua
          a mesma faixa no menu. */
       if (typeof AudioSys !== 'undefined' && AudioSys.titleMusic && typeof UI !== 'undefined' && UI.screen === 'title') AudioSys.titleMusic();

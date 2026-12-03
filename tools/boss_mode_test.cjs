@@ -1,5 +1,5 @@
-// TORNEIO ATE O CHEFE (arcade melhorado) + musica AMV do chefe + tela inicial animada + responsividade.
-// - playlist.json tem lista "boss" so com as faixas mais AMV e todos os arquivos existem
+// TORNEIO ATE O CHEFE (arcade melhorado) + musica de chefe + tela inicial animada + responsividade.
+// - playlist.json tem lista "boss" so com as faixas de chefe e todos os arquivos existem
 // - AudioSys.pickBattleTrack('boss') sorteia so da lista boss; playMusic('boss') toca e nao reinicia
 // - game.start usa cfg.music (chefe entra com 'boss')
 // - escada do torneio: 6 mais fortes/insuportaveis (sem secretos), ordem crescente, chefe IALES no fim
@@ -15,10 +15,9 @@ const check = (name, c, x) => { n++; console.log((c ? 'OK   ' : 'FALHA') + ' ' +
 
 // ===== 1. playlist boss =====
 const pl = JSON.parse(fs.readFileSync('assets/music/playlist.json', 'utf8'));
-check('playlist.json tem lista "boss" com >=10 faixas AMV', Array.isArray(pl.boss) && pl.boss.length >= 10, (pl.boss || []).length + ' faixas');
-const trackFiles = new Set((pl.tracks || []).map((t) => t.file));
-check('toda faixa boss existe em tracks e o arquivo existe no disco', (pl.boss || []).every((t) => trackFiles.has(t.file) && fs.existsSync(t.file)), '');
-check('boss inclui Skillet Monster (a pedida)', (pl.boss || []).some((t) => /Skillet — Monster/.test(t.title)), '');
+check('playlist.json tem lista "boss" com >=3 faixas de chefe', Array.isArray(pl.boss) && pl.boss.length >= 3, (pl.boss || []).length + ' faixas');
+check('todo arquivo da lista boss existe no disco', (pl.boss || []).every((t) => fs.existsSync(t.file)), '');
+check('so trilhas originais (nada de musica licenciada)', [...(pl.boss || []), ...(pl.tracks || [])].every((t) => /^assets\/music\/(trilhas\/|battle_rock_\d\.mp3$)/.test(t.file)), '');
 
 // ===== 2. AudioSys real: pickBattleTrack('boss') e playMusic('boss') =====
 const ctx = { console, Math, Date, setTimeout, clearTimeout,
@@ -51,7 +50,7 @@ JSON.stringify({ inBoss, bossN: picks.size, normalN: normal.size, kind1, src1, i
 `, ctx);
 const bossRes = JSON.parse(r);
 check('pickBattleTrack(\'boss\') sorteia SOMENTE da lista boss', bossRes.inBoss && bossRes.bossN >= 3, bossRes.bossN + ' Nafas distintas de ' + bossFilesSize());
-check('pickBattleTrack() normal continua das 57 faixas', bossRes.normalN >= 3, bossRes.normalN + ' distintas');
+check('pickBattleTrack() normal continua do pool de luta', bossRes.normalN >= 3, bossRes.normalN + ' distintas');
 check("playMusic('boss') liga musicKind='boss' com faixa da lista boss", bossRes.kind1 === 'boss' && bossRes.inBossSrc, bossRes.kind1 + ' ' + bossRes.src1);
 check("playMusic('boss') de novo NAO reinicia a faixa (nao troca de musica no meio)", bossRes.sameEl === true);
 check("playMusic('battle') volta pro pool normal", bossRes.kindB === 'battle');

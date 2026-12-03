@@ -14,7 +14,7 @@ const DIRS = ['css', 'js', 'assets'];
 const SKIP = []; /* a arte-fonte mora em arte-fonte/ (fora de assets/): nada pra pular aqui */
 /* MUSICA: so publica o audio que o jogo usa (playlist.json + caminhos citados
    no codigo). As copias repetidas que o dono guarda em varias pastas
-   (rock/AMV/, rock/One-X/...) ficam no repositorio mas nao vao pro site:
+   em outras pastas ficam no repositorio mas nao vao pro site:
    sem isso o site passava de 1 GB (limite do GitHub Pages). */
 const MUSIC_DIR = path.join('assets', 'music');
 const usedAudio = new Set();

@@ -20,9 +20,9 @@ Decisão de implementação: vida global 2,00 × a vida-base, contra 1,12 × ant
 
 ## Música
 
-Após a mensagem inicial chegaram **38 vídeos de músicas fornecidos pelo proprietário**, incluindo Linkin Park, Slipknot, System of a Down e Metal Gear Rising. O importador extrai somente áudio, normaliza loudness com alvo −18 LUFS / pico verdadeiro −2 dB e exporta MP3 estéreo compacto. Os vídeos e fotos originais não vão para o repositório do jogo. A playlist usa faixas reais recebidas, sem downloads adicionais.
+A trilha é toda original: faixas geradas por síntese (sem samples, sem música de terceiros) em `tools/trilhas/`, com vários estilos de rock e indie/synth. Lista e estilos em `assets/music/FAIXAS.md`.
 
-O volume padrão da música é 0,35, com mixagem 0,60: ganho inicial 0,21. Durante narração o fundo cai a 25% desse ganho e só retorna quando todas as falas terminam. As preferências de volume salvas continuam editáveis. Sorteio não repete a faixa anterior quando houver alternativas. As músicas comerciais não são obras originais do DS Fighters; uso e redistribuição devem respeitar as licenças dos respectivos titulares.
+O volume padrão da música é 0,35, com mixagem 0,60: ganho inicial 0,21. Durante narração o fundo cai a 25% desse ganho e só retorna quando todas as falas terminam. As preferências de volume salvas continuam editáveis. Sorteio não repete a faixa anterior quando houver alternativas.
 
 O login Google continua adiado por decisão do proprietário. Esta expansão não muda as tabelas/provedores do Supabase.
 
