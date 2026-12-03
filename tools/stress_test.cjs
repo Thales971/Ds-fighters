@@ -166,13 +166,13 @@ try {
   check('double jump deterministico (host = guest)', f9._doubleJumped === snap.dj && Math.abs(f9.x - snap.x) < 1 && Math.abs(f9.y - snap.y) < 1, 'dj=' + f9._doubleJumped + ' dx=' + Math.abs(f9.x - snap.x).toFixed(2) + ' dy=' + Math.abs(f9.y - snap.y).toFixed(2));
 } catch (e) { check('double jump deterministico (host = guest)', false, String(e).slice(0, 60)); }
 
-// ==== 9. RIVALIDADES: TODAS as 20 disparam ====
+// ==== 9. RIVALIDADES: TODAS disparam (70 dialogos desde dez/2026) ====
 let rivOk = 0;
 for (const r of VOICE_BOOK.rivalries) {
-  const achou = g3.rivalry(r.a, r.b);
-  if (achou && (achou.text === r.text)) rivOk++;
+  const achou = g3.rivalry(r.a, r.b), volta = g3.rivalry(r.b, r.a);
+  if (achou && achou.text === r.text && volta && volta.text === r.text) rivOk++;
 }
-check('as 20 rivalidades resolvem', rivOk === 20, rivOk + '/20');
+check('as ' + VOICE_BOOK.rivalries.length + ' rivalidades resolvem (nos dois sentidos)', rivOk === VOICE_BOOK.rivalries.length && VOICE_BOOK.rivalries.length >= 60, rivOk + '/' + VOICE_BOOK.rivalries.length);
 
 // ==== 10. CONTADOR DE DANO: combo acumula certo ====
 const g10 = mk('henrico', 'du');

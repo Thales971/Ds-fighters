@@ -124,7 +124,7 @@ const morro = STAGES.find((s) => s.id === 'antena-morro');
 check('vagalumes no palco antena-morro', !!(morro && morro.fauna && morro.fauna.includes('fireflies')), JSON.stringify(morro && morro.fauna));
 
 // ==== 7. RIVALIDADES: 20 pares, henrico x lia dispara ====
-check('20 rivalidades no voice-book', VOICE_BOOK.rivalries.length === 20, VOICE_BOOK.rivalries.length + ' pares');
+check('70 rivalidades (dialogo) no voice-book', VOICE_BOOK.rivalries.length === 70, VOICE_BOOK.rivalries.length + ' pares');
 const r = g.rivalry('henrico', 'lia');
 check('rivalidade henrico x lia existe', !!r && r.a === 'henrico' && r.b === 'lia', r ? r.text : 'NAO');
 const r2 = g.rivalry('lia', 'henrico');

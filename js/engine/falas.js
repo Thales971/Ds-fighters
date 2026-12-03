@@ -4,6 +4,7 @@
    - round que decide a luta: o vencedor diz a frase de VITORIA e, quando ela
      termina, o perdedor diz a de DERROTA (lose)
    - vida abaixo de 25%: frase de VIDA BAIXA (uma vez por lutador por round)
+   - RIVAIS (70 pares): quem provoca fala e o outro responde, como um dialogo
    Sem arquivo de voz, cai nas falas escritas (def.quotes) so na legenda.
    Textos: tools/voice_lines.json; voz: tools/build_voices_v2.py. */
 (() => {
@@ -47,7 +48,15 @@
   const oOpening = G.openingLines;
   G.openingLines = function () {
     const [a, b] = this.fighters();
-    if (!a || !b || this.rivalry(a.def.id, b.def.id)) return oOpening.apply(this, arguments);
+    if (!a || !b) return oOpening.apply(this, arguments);
+    /* RIVALIDADE vira dialogo: quem provoca fala, o rival responde quando ele terminar */
+    const rival = this.rivalry(a.def.id, b.def.id);
+    if (rival) {
+      const quem = a.def.id === rival.a ? a : b, outro = quem === a ? b : a;
+      this.say(quem, rival.text, rival.file);
+      if (rival.resposta && rival.resposta.text) this.depoisDaFala(outro, rival.resposta, 300);
+      return;
+    }
     this.voicedLine(a, 'intro');
     const row = this.falaDoLutador(b, this.escolheEntrada(b));
     if (row) this.depoisDaFala(b, row, 240);

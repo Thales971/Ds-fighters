@@ -2417,116 +2417,627 @@
    "a": "emilio",
    "b": "odette",
    "text": "Odette, a prancheta não ganha de quem overclocka o SESI.",
-   "fala": "Odéte, a prancheta não ganha de quem ôverclóca o SESI."
+   "fala": "Odéte, a prancheta não ganha de quem ôverclóca o SESI.",
+   "resposta": {
+    "text": "Postura, menino. Overclock sem postura queima.",
+    "fala": "Postura, menino. Ôverclóque sem postura queima."
+   }
   },
   {
    "a": "emilio",
    "b": "ponteiro",
-   "text": "Ponteiro, o relógio não salva quem chega atrasado."
+   "text": "Ponteiro, o relógio não salva quem chega atrasado.",
+   "resposta": {
+    "text": "Garoto, eu tenho todo o tempo do mundo."
+   }
   },
   {
    "a": "nunes",
    "b": "ponteiro",
-   "text": "Ponteiro, a fênix não espera a hora certa."
+   "text": "Ponteiro, a fênix não espera a hora certa.",
+   "resposta": {
+    "text": "Toda chama tem a hora de apagar, bombeiro."
+   }
   },
   {
    "a": "iales",
    "b": "du",
    "text": "Du, o seu PHP é só mais um poder na minha coleção.",
-   "fala": "Dú, o seu pê agá pê é só mais um poder na minha coleção."
+   "fala": "Dú, o seu pê agá pê é só mais um poder na minha coleção.",
+   "resposta": {
+    "text": "Garoto, PHP roda em meia web. E vai rodar em você.",
+    "fala": "Garoto, pê agá pê roda em meia web. E vai rodar em você."
+   }
   },
   {
    "a": "qwen",
    "b": "gemini",
    "text": "Gemini, dois modelos na arena. Só um responde.",
-   "fala": "Jêmini, dois modelos na arena. Só um responde."
+   "fala": "Jêmini, dois modelos na arena. Só um responde.",
+   "resposta": {
+    "text": "Duas frequências contra uma. Faz as contas."
+   }
   },
   {
    "a": "urbano",
    "b": "xeon",
    "text": "Xeon, o cais não esquece quem largou o convés.",
-   "fala": "Zíon, o cais não esquece quem largou o convés."
+   "fala": "Zíon, o cais não esquece quem largou o convés.",
+   "resposta": {
+    "text": "O cais congelou, Urbano. Já superei."
+   }
   },
   {
    "a": "stack",
    "b": "gitmaster",
    "text": "Git, esse merge não entra sem revisão.",
-   "fala": "Guít, esse mérdj não entra sem revisão."
+   "fala": "Guít, esse mérdj não entra sem revisão.",
+   "resposta": {
+    "text": "Já está na main. Você nem viu.",
+    "fala": "Já está na mêin. Você nem viu."
+   }
   },
   {
    "a": "frontend",
    "b": "backend",
    "text": "Backend, a tela chegou antes da sua API.",
-   "fala": "Békend, a tela chegou antes da sua API."
+   "fala": "Békend, a tela chegou antes da sua API.",
+   "resposta": {
+    "text": "Sem minha API, sua tela é só um quadro bonito.",
+    "fala": "Sem minha á pê í, sua tela é só um quadro bonito."
+   }
   },
   {
    "a": "hacker",
    "b": "guarda-digital",
    "text": "Guarda, o firewall nem me viu entrar.",
-   "fala": "Guarda, o fáier-uól nem me viu entrar."
+   "fala": "Guarda, o fáier-uól nem me viu entrar.",
+   "resposta": {
+    "text": "Viu sim. Deixei você entrar pra fechar a porta."
+   }
   },
   {
    "a": "winx-exe",
    "b": "nina-vector",
-   "text": "Nina, fecha as janelas. O processo vai acabar."
+   "text": "Nina, fecha as janelas. O processo vai acabar.",
+   "resposta": {
+    "text": "Kestrel, finalizar processo Winx.",
+    "fala": "Késtrel, finalizar processo Uínx."
+   }
   },
   {
    "a": "henrico",
    "b": "lia",
    "text": "Lia, a quadra tem um dono e o dono sou eu.",
-   "fala": "Lía, a quadra tem um dono, e o dono sou eu."
+   "fala": "Lía, a quadra tem um dono, e o dono sou eu.",
+   "resposta": {
+    "text": "E a entrega tem prazo. O seu acabou."
+   }
   },
   {
    "a": "henrico",
    "b": "nunes",
-   "text": "Nunes, dois campeões. Um só cinturão."
+   "text": "Nunes, dois campeões. Um só cinturão.",
+   "resposta": {
+    "text": "Cinturão derrete no meu fogo, campeão."
+   }
   },
   {
    "a": "henrico",
    "b": "bhm",
    "text": "BHM, raio não derruba quem treina de madrugada.",
-   "fala": "Bê agá eme, raio não derruba quem treina de madrugada."
+   "fala": "Bê agá eme, raio não derruba quem treina de madrugada.",
+   "resposta": {
+    "text": "Madrugada é quando chove mais raio."
+   }
   },
   {
    "a": "lia",
    "b": "nexo",
    "text": "Nexo, entrega na antena ou o shape passa primeiro.",
-   "fala": "Néksso, entrega na antena ou o chêip passa primeiro."
+   "fala": "Néksso, entrega na antena ou o chêip passa primeiro.",
+   "resposta": {
+    "text": "Manda a entrega. Meu sinal chega antes."
+   }
   },
   {
    "a": "maximilian",
    "b": "ponteiro",
-   "text": "Ponteiro, você PARA o tempo. Eu REBOBINO."
+   "text": "Ponteiro, você PARA o tempo. Eu REBOBINO.",
+   "resposta": {
+    "text": "Rebobina quanto quiser. O fim é o mesmo."
+   }
   },
   {
    "a": "maximilian",
    "b": "iales",
    "text": "Iales, roubar poderes é inútil contra quem já viveu tudo.",
-   "fala": "Iáles, roubar poderes é inútil contra quem já viveu tudo."
+   "fala": "Iáles, roubar poderes é inútil contra quem já viveu tudo.",
+   "resposta": {
+    "text": "Então vou roubar a sua experiência também."
+   }
   },
   {
    "a": "du",
    "b": "felipinho",
    "text": "Felipinho, PHP contra React: o velho vence de novo.",
-   "fala": "Felipinho, pê agá pê contra Ríact: o velho vence de novo."
+   "fala": "Felipinho, pê agá pê contra Ríact: o velho vence de novo.",
+   "resposta": {
+    "text": "Velho demais, tio. Hoje é re-render.",
+    "fala": "Velho demais, tio. Hoje é rí-rênder."
+   }
   },
   {
    "a": "nunes",
    "b": "bhm",
    "text": "BHM, fogo contra raio: a fênix não apaga.",
-   "fala": "Bê agá eme, fogo contra raio: a fênix não apaga."
+   "fala": "Bê agá eme, fogo contra raio: a fênix não apaga.",
+   "resposta": {
+    "text": "Fogo não segura trovão."
+   }
   },
   {
    "a": "thl",
    "b": "hacker",
    "text": "Phantom, a área foi isolada antes de você entrar.",
-   "fala": "Fântom, a área foi isolada antes de você entrar."
+   "fala": "Fântom, a área foi isolada antes de você entrar.",
+   "resposta": {
+    "text": "Isolada? Eu já estou dentro."
+   }
   },
   {
    "a": "qa",
    "b": "bughunter",
    "text": "Tracy, você caça. Eu testo. E eu reprovo você.",
-   "fala": "Trêici, você caça. Eu testo. E eu reprovo você."
+   "fala": "Trêici, você caça. Eu testo. E eu reprovo você.",
+   "resposta": {
+    "text": "Então testa isso: o bug é você.",
+    "fala": "Então testa isso: o bâgui é você."
+   }
+  },
+  {
+   "a": "dev-veterano",
+   "b": "john-vibe",
+   "text": "John, ainda tá segurando a pistola errado.",
+   "resposta": {
+    "text": "Aprendi com o melhor. Agora vou superar."
+   }
+  },
+  {
+   "a": "john-vibe",
+   "b": "lobao",
+   "text": "Lobão, hoje o agarrão não vai me pegar.",
+   "resposta": {
+    "text": "Auuuu! Moleque corajoso. Vem!"
+   }
+  },
+  {
+   "a": "jess",
+   "b": "qa",
+   "text": "Ada, seu teste tem falso positivo.",
+   "resposta": {
+    "text": "Meu teste nunca erra. O seu bug é que é real.",
+    "fala": "Meu teste nunca erra. O seu bâgui é que é real."
+   }
+  },
+  {
+   "a": "jess",
+   "b": "bughunter",
+   "text": "Tracy, eu reproduzo o que você só procura.",
+   "fala": "Trêici, eu reproduzo o que você só procura.",
+   "resposta": {
+    "text": "E eu encontro o que você nem viu."
+   }
+  },
+  {
+   "a": "milena",
+   "b": "winx-exe",
+   "text": "Winx, sua janela vai travar.",
+   "fala": "Uínx, sua janela vai travar.",
+   "resposta": {
+    "text": "Minhas janelas não travam. Eu fecho as suas."
+   }
+  },
+  {
+   "a": "cracker",
+   "b": "hacker",
+   "text": "Phantom, dois invasores no mesmo sistema?",
+   "fala": "Fântom, dois invasores no mesmo sistema?",
+   "resposta": {
+    "text": "Só cabe um root aqui. Eu.",
+    "fala": "Só cabe um rúti aqui. Eu."
+   }
+  },
+  {
+   "a": "cracker",
+   "b": "guarda-digital",
+   "text": "Guarda, seu firewall tem buraco.",
+   "fala": "Guarda, seu fáier-uól tem buraco.",
+   "resposta": {
+    "text": "Tem. E é uma armadilha."
+   }
+  },
+  {
+   "a": "rafael",
+   "b": "merc",
+   "text": "Cromo, quanto te pagaram pra perder?",
+   "resposta": {
+    "text": "O suficiente pra te derrubar de graça."
+   }
+  },
+  {
+   "a": "rafael",
+   "b": "cyber-psicopata",
+   "text": "Ciber, você é chrome demais pra ser gente.",
+   "fala": "Sáiber, você é crôume demais pra ser gente.",
+   "resposta": {
+    "text": "Gente era meu ponto fraco. Removido."
+   }
+  },
+  {
+   "a": "merc",
+   "b": "cyber-psicopata",
+   "text": "Contrato pra desligar você, máquina.",
+   "resposta": {
+    "text": "Contrato recusado. Novo alvo: você."
+   }
+  },
+  {
+   "a": "lyra",
+   "b": "stella",
+   "text": "Stella, magia de verdade é JavaScript.",
+   "fala": "Istéla, magia de verdade é Djáva-iscrípti.",
+   "resposta": {
+    "text": "E sem CSS o seu feitiço fica feio.",
+    "fala": "E sem cê ésse ésse o seu feitiço fica feio."
+   }
+  },
+  {
+   "a": "stella",
+   "b": "frontend",
+   "text": "Mira, vamos ver quem centraliza melhor.",
+   "resposta": {
+    "text": "Eu centralizo e ainda faço viralizar."
+   }
+  },
+  {
+   "a": "kuno",
+   "b": "gitmaster",
+   "text": "Kage, ninja bom é o que ninguém vê.",
+   "fala": "Kágue, ninja bom é o que ninguém vê.",
+   "resposta": {
+    "text": "Exato. Por isso você nem me viu aqui."
+   }
+  },
+  {
+   "a": "miko",
+   "b": "grika",
+   "text": "Grika, seus pesadelos não passam do torii.",
+   "resposta": {
+    "text": "Todo santuário dorme, sacerdotisa."
+   }
+  },
+  {
+   "a": "miko",
+   "b": "kuno",
+   "text": "Kuno, sombra não entra no santuário.",
+   "resposta": {
+    "text": "Já entrei. Três vezes."
+   }
+  },
+  {
+   "a": "jester",
+   "b": "domador",
+   "text": "Domador, seu circo precisa de um bobo.",
+   "resposta": {
+    "text": "Meu picadeiro tem um elefante. Cuidado."
+   }
+  },
+  {
+   "a": "domador",
+   "b": "dandara-query",
+   "text": "Dandara, meu elefante obedece suas consultas?",
+   "resposta": {
+    "text": "Elefante sem índice é só um elefante lento."
+   }
+  },
+  {
+   "a": "dandara-query",
+   "b": "backend",
+   "text": "Titan, servidor sem banco não guarda nada.",
+   "fala": "Táitan, servidor sem banco não guarda nada.",
+   "resposta": {
+    "text": "Eu guardo a força. Os dados ficam com você."
+   }
+  },
+  {
+   "a": "larper",
+   "b": "hana",
+   "text": "Hana, seu jardim respira veneno agora.",
+   "fala": "Rána, seu jardim respira veneno agora.",
+   "resposta": {
+    "text": "Minhas plantas filtram tudo. Até você."
+   }
+  },
+  {
+   "a": "kira",
+   "b": "urbano",
+   "text": "Urbano, você racha o ar. Eu racho o chão.",
+   "resposta": {
+    "text": "Então vamos ver quem treme primeiro."
+   }
+  },
+  {
+   "a": "kira",
+   "b": "lobao",
+   "text": "Lobão, vem pro alcance do martelo.",
+   "resposta": {
+    "text": "O lobo morde martelo, moça."
+   }
+  },
+  {
+   "a": "kernor",
+   "b": "captcha-guard",
+   "text": "Guardião de login. Você também é só um processo.",
+   "fala": "Guardião de lóguin. Você também é só um processo.",
+   "resposta": {
+    "text": "Processo não autorizado. Verificação falhou."
+   }
+  },
+  {
+   "a": "captcha-guard",
+   "b": "hacker",
+   "text": "Phantom, clique nos semáforos.",
+   "fala": "Fântom, clique nos semáforos.",
+   "resposta": {
+    "text": "Já cliquei. Com um robô que eu fiz."
+   }
+  },
+  {
+   "a": "captcha-guard",
+   "b": "iales",
+   "text": "Iales, detectei um enxame de robôs.",
+   "fala": "Iáles, detectei um enxame de robôs.",
+   "resposta": {
+    "text": "E eles já resolveram o seu captcha.",
+    "fala": "E eles já resolveram o seu képtcha."
+   }
+  },
+  {
+   "a": "lzinn",
+   "b": "meta",
+   "text": "Meta, bora fazer um feat pra comunidade?",
+   "fala": "Méta, bora fazer um fít pra comunidade?",
+   "resposta": {
+    "text": "Só se a comunidade votar em mim."
+   }
+  },
+  {
+   "a": "lzinn",
+   "b": "frontend",
+   "text": "Mira, minha live tem mais view que seu layout.",
+   "fala": "Mira, minha láive tem mais víu que seu léiaute.",
+   "resposta": {
+    "text": "Seu chat ainda tá carregando meu CSS.",
+    "fala": "Seu chét ainda tá carregando meu cê ésse ésse."
+   }
+  },
+  {
+   "a": "lzinn",
+   "b": "jester",
+   "text": "Jester, a palhaçada aqui sou eu, na live.",
+   "fala": "Djéster, a palhaçada aqui sou eu, na láive.",
+   "resposta": {
+    "text": "Hahaha! A plateia é minha, influencer.",
+    "fala": "Rarará! A plateia é minha, influênser."
+   }
+  },
+  {
+   "a": "dev-virado",
+   "b": "devops",
+   "text": "Cid, deploy de sexta à noite. Bora?",
+   "fala": "Cid, diplói de sexta à noite. Bora?",
+   "resposta": {
+    "text": "Nem pensar. Meu pipeline tem regras.",
+    "fala": "Nem pensar. Meu páipláin tem regras."
+   }
+  },
+  {
+   "a": "dev-virado",
+   "b": "dev-senior",
+   "text": "Senior, na minha máquina funciona!",
+   "fala": "Sênior, na minha máquina funciona!",
+   "resposta": {
+    "text": "Na produção, garoto, não funciona."
+   }
+  },
+  {
+   "a": "dev-senior",
+   "b": "dev-veterano",
+   "text": "Veterano, quem apaga mais incêndio?",
+   "resposta": {
+    "text": "Eu. Você ainda está lendo o log.",
+    "fala": "Eu. Você ainda está lendo o lógui."
+   }
+  },
+  {
+   "a": "scrum",
+   "b": "devops",
+   "text": "Cid, isso entra na sprint?",
+   "fala": "Cid, isso entra na isprínt?",
+   "resposta": {
+    "text": "Entra no pipeline. A sprint que espere.",
+    "fala": "Entra no páipláin. A isprínt que espere."
+   }
+  },
+  {
+   "a": "fullstack",
+   "b": "backend",
+   "text": "Titan, eu faço o seu trabalho e o do front.",
+   "fala": "Táitan, eu faço o seu trabalho e o do frônt.",
+   "resposta": {
+    "text": "Metade de cada. Eu faço o meu inteiro."
+   }
+  },
+  {
+   "a": "kotlin",
+   "b": "java",
+   "text": "Kael, null pointer de novo?",
+   "fala": "Kael, nâl pôinter de novo?",
+   "resposta": {
+    "text": "Vinte e cinco anos de JVM, menina. Respeita.",
+    "fala": "Vinte e cinco anos de jota vê eme, menina. Respeita."
+   }
+  },
+  {
+   "a": "mis",
+   "b": "xeon",
+   "text": "Xeon, minha chama é mais quente que a sua.",
+   "fala": "Zíon, minha chama é mais quente que a sua.",
+   "resposta": {
+    "text": "A minha também congela. Escolhe."
+   }
+  },
+  {
+   "a": "mis",
+   "b": "nunes",
+   "text": "Nunes, posso estudar o seu fogo?",
+   "resposta": {
+    "text": "Estuda de longe. Ele queima."
+   }
+  },
+  {
+   "a": "engenheira-prompt",
+   "b": "qwen",
+   "text": "Qwen, eu escrevo o prompt. Você obedece.",
+   "fala": "Kuén, eu escrevo o prômpiti. Você obedece.",
+   "resposta": {
+    "text": "Já li o seu prompt inteiro. Tem um erro.",
+    "fala": "Já li o seu prômpiti inteiro. Tem um erro."
+   }
+  },
+  {
+   "a": "engenheira-prompt",
+   "b": "iales",
+   "text": "Iales, todo enxame começa com uma instrução.",
+   "fala": "Iáles, todo enxame começa com uma instrução.",
+   "resposta": {
+    "text": "E a minha instrução é vencer você."
+   }
+  },
+  {
+   "a": "nimbo",
+   "b": "iales",
+   "text": "Iales, foi você que me deu esse Ruído.",
+   "fala": "Iáles, foi você que me deu esse Ruído.",
+   "resposta": {
+    "text": "E posso pegar de volta quando quiser."
+   }
+  },
+  {
+   "a": "nimbo",
+   "b": "emilio",
+   "text": "Emilio, seu coração brilha demais.",
+   "fala": "Emílio, seu coração brilha demais.",
+   "resposta": {
+    "text": "E o seu Ruído grita demais."
+   }
+  },
+  {
+   "a": "emilio",
+   "b": "felipinho",
+   "text": "Felipinho, energia solar contra a sua onda!",
+   "resposta": {
+    "text": "Doido, água apaga sol fácil."
+   }
+  },
+  {
+   "a": "dolynho",
+   "b": "lobao",
+   "text": "Lobão, vem ganhar um abraço!",
+   "resposta": {
+    "text": "Abraço de amiguinho? Não, valeu."
+   }
+  },
+  {
+   "a": "dolynho",
+   "b": "jester",
+   "text": "Jester, vamos brincar de explodir?",
+   "fala": "Djéster, vamos brincar de explodir?",
+   "resposta": {
+    "text": "Hahaha! Finalmente alguém divertido!",
+    "fala": "Rarará! Finalmente alguém divertido!"
+   }
+  },
+  {
+   "a": "odette",
+   "b": "stella",
+   "text": "Stella, brilho demais é falta de elegância.",
+   "fala": "Istéla, brilho demais é falta de elegância.",
+   "resposta": {
+    "text": "E elegância sem brilho é só cinza."
+   }
+  },
+  {
+   "a": "xeon",
+   "b": "hana",
+   "text": "Hana, o seu jardim vai congelar.",
+   "fala": "Rána, o seu jardim vai congelar.",
+   "resposta": {
+    "text": "Sakura floresce até no inverno."
+   }
+  },
+  {
+   "a": "cyber-psicopata",
+   "b": "dev-veterano",
+   "text": "Veterano, sua carne cansa. Meu chrome não.",
+   "fala": "Veterano, sua carne cansa. Meu crôume não.",
+   "resposta": {
+    "text": "Já desliguei máquina maior que você."
+   }
+  },
+  {
+   "a": "thl",
+   "b": "guarda-digital",
+   "text": "Guarda, eu cuido do campo. Você cuida da porta.",
+   "resposta": {
+    "text": "Então ninguém passa. Nem você."
+   }
+  },
+  {
+   "a": "meta",
+   "b": "gemini",
+   "text": "Gemini, a comunidade prefere quem conversa.",
+   "fala": "Jêmini, a comunidade prefere quem conversa.",
+   "resposta": {
+    "text": "Nós conversamos em duas vozes."
+   }
+  },
+  {
+   "a": "grika",
+   "b": "ponteiro",
+   "text": "Ponteiro, o sono não tem relógio.",
+   "resposta": {
+    "text": "Todo sono acaba quando o despertador toca."
+   }
+  },
+  {
+   "a": "bhm",
+   "b": "urbano",
+   "text": "Urbano, seu tremor não segura raio.",
+   "resposta": {
+    "text": "O raio cai. O chão racha. Vamos ver."
+   }
+  },
+  {
+   "a": "lia",
+   "b": "lzinn",
+   "text": "Lzinn, para de filmar e sai da frente do shape!",
+   "fala": "Élzin, para de filmar e sai da frente do chêip!",
+   "resposta": {
+    "text": "Chat, olha a entregadora brava!",
+    "fala": "Chét, olha a entregadora brava!"
+   }
   }
  ],
  "shadow": [
