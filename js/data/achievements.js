@@ -33,4 +33,5 @@ const ACHIEVEMENTS = [
   { id: 'pet-1',         name: 'Melhor Amigo',         desc: 'Equipe um mascote' },
   { id: 'login-1',       name: 'Humano Verificado',   desc: 'Entre com sua conta e libere o Captcha Guard e a raposa' },
   { id: 'pitoco-1',      name: 'O Cão Mais Fiel',     desc: 'Desbloqueie o mascote secreto' },
+  { id: 'historia-fim',  name: 'Último Deploy',        desc: 'Termine o modo história' },
 ];
