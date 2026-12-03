@@ -267,13 +267,13 @@
       "file": "assets/audio/voice/names/nimbo.mp3",
       "text": "Nimbo"
     },
-    "emilio": {
-      "file": "assets/audio/voice/names/emilio.mp3",
-      "text": "Emilio"
+    "icaro": {
+      "file": "assets/audio/voice/names/icaro.mp3",
+      "text": "Ícaro"
     },
-    "nunes": {
-      "file": "assets/audio/voice/names/nunes.mp3",
-      "text": "Nunes"
+    "dante": {
+      "file": "assets/audio/voice/names/dante.mp3",
+      "text": "Dante"
     },
     "ponteiro": {
       "file": "assets/audio/voice/names/ponteiro.mp3",
@@ -291,9 +291,9 @@
       "file": "assets/audio/voice/names/maximilian.mp3",
       "text": "Maximilian"
     },
-    "henrico": {
-      "file": "assets/audio/voice/names/henrico.mp3",
-      "text": "Henrico"
+    "kaue": {
+      "file": "assets/audio/voice/names/kaue.mp3",
+      "text": "Kauê"
     },
     "jess": {
       "file": "assets/audio/voice/names/jess.mp3",
@@ -1843,79 +1843,79 @@
         "text": "O Ruído... se calou..."
       }
     },
-    "emilio": {
+    "icaro": {
       "intro": {
-        "file": "assets/audio/voice/fighters/emilio-intro.mp3",
+        "file": "assets/audio/voice/fighters/icaro-intro.mp3",
         "text": "Esquenta, coração."
       },
       "ultimate": {
-        "file": "assets/audio/voice/fighters/emilio-ultimate.mp3",
+        "file": "assets/audio/voice/fighters/icaro-ultimate.mp3",
         "text": "TRANSFORMAÇÃO SUPREMA!!"
       },
       "win": {
-        "file": "assets/audio/voice/fighters/emilio-win.mp3",
+        "file": "assets/audio/voice/fighters/icaro-win.mp3",
         "text": "Ainda tô aprendendo."
       },
       "special": {
-        "file": "assets/audio/voice/fighters/emilio-special.mp3",
+        "file": "assets/audio/voice/fighters/icaro-special.mp3",
         "text": "FLECHA SOLAR!"
       },
       "intro2": {
-        "file": "assets/audio/voice/fighters/emilio-intro2.mp3",
+        "file": "assets/audio/voice/fighters/icaro-intro2.mp3",
         "text": "Coração solar, ligado!"
       },
       "intro3": {
-        "file": "assets/audio/voice/fighters/emilio-intro3.mp3",
+        "file": "assets/audio/voice/fighters/icaro-intro3.mp3",
         "text": "Bora ver do que sou capaz!"
       },
       "taunt": {
-        "file": "assets/audio/voice/fighters/emilio-taunt.mp3",
+        "file": "assets/audio/voice/fighters/icaro-taunt.mp3",
         "text": "Mandei bem, né?"
       },
       "lowhp": {
-        "file": "assets/audio/voice/fighters/emilio-lowhp.mp3",
+        "file": "assets/audio/voice/fighters/icaro-lowhp.mp3",
         "text": "Ainda dá pra virar!"
       },
       "lose": {
-        "file": "assets/audio/voice/fighters/emilio-lose.mp3",
+        "file": "assets/audio/voice/fighters/icaro-lose.mp3",
         "text": "Vou treinar mais..."
       }
     },
-    "nunes": {
+    "dante": {
       "intro": {
-        "file": "assets/audio/voice/fighters/nunes-intro.mp3",
+        "file": "assets/audio/voice/fighters/dante-intro.mp3",
         "text": "O fogo não me queima. Você não é o fogo."
       },
       "ultimate": {
-        "file": "assets/audio/voice/fighters/nunes-ultimate.mp3",
+        "file": "assets/audio/voice/fighters/dante-ultimate.mp3",
         "text": "RENASCE, FÊNIX!!"
       },
       "win": {
-        "file": "assets/audio/voice/fighters/nunes-win.mp3",
+        "file": "assets/audio/voice/fighters/dante-win.mp3",
         "text": "Acendeu mais rápido do que apagou."
       },
       "special": {
-        "file": "assets/audio/voice/fighters/nunes-special.mp3",
+        "file": "assets/audio/voice/fighters/dante-special.mp3",
         "text": "ACENDE!"
       },
       "intro2": {
-        "file": "assets/audio/voice/fighters/nunes-intro2.mp3",
+        "file": "assets/audio/voice/fighters/dante-intro2.mp3",
         "text": "Já sobrevivi a coisa pior."
       },
       "intro3": {
-        "file": "assets/audio/voice/fighters/nunes-intro3.mp3",
+        "file": "assets/audio/voice/fighters/dante-intro3.mp3",
         "text": "A fênix sempre volta."
       },
       "taunt": {
-        "file": "assets/audio/voice/fighters/nunes-taunt.mp3",
+        "file": "assets/audio/voice/fighters/dante-taunt.mp3",
         "text": "Queimou, né?"
       },
       "lowhp": {
-        "file": "assets/audio/voice/fighters/nunes-lowhp.mp3",
+        "file": "assets/audio/voice/fighters/dante-lowhp.mp3",
         "text": "As chamas estão baixando..."
       },
       "lose": {
-        "file": "assets/audio/voice/fighters/nunes-lose.mp3",
+        "file": "assets/audio/voice/fighters/dante-lose.mp3",
         "text": "A fênix... vai voltar..."
       }
     },
@@ -2071,41 +2071,41 @@
         "text": "Meia-noite... chegou pra mim..."
       }
     },
-    "henrico": {
+    "kaue": {
       "intro": {
-        "file": "assets/audio/voice/fighters/henrico-intro.mp3",
+        "file": "assets/audio/voice/fighters/kaue-intro.mp3",
         "text": "A quadra é minha casa."
       },
       "ultimate": {
-        "file": "assets/audio/voice/fighters/henrico-ultimate.mp3",
+        "file": "assets/audio/voice/fighters/kaue-ultimate.mp3",
         "text": "K.O. SUPREMO!!"
       },
       "win": {
-        "file": "assets/audio/voice/fighters/henrico-win.mp3",
+        "file": "assets/audio/voice/fighters/kaue-win.mp3",
         "text": "O \"1\" não é sorte."
       },
       "special": {
-        "file": "assets/audio/voice/fighters/henrico-special.mp3",
+        "file": "assets/audio/voice/fighters/kaue-special.mp3",
         "text": "JAB!"
       },
       "intro2": {
-        "file": "assets/audio/voice/fighters/henrico-intro2.mp3",
+        "file": "assets/audio/voice/fighters/kaue-intro2.mp3",
         "text": "Treino de madrugada, luta de dia."
       },
       "intro3": {
-        "file": "assets/audio/voice/fighters/henrico-intro3.mp3",
+        "file": "assets/audio/voice/fighters/kaue-intro3.mp3",
         "text": "Luvas calçadas."
       },
       "taunt": {
-        "file": "assets/audio/voice/fighters/henrico-taunt.mp3",
+        "file": "assets/audio/voice/fighters/kaue-taunt.mp3",
         "text": "Isso é campeonato."
       },
       "lowhp": {
-        "file": "assets/audio/voice/fighters/henrico-lowhp.mp3",
+        "file": "assets/audio/voice/fighters/kaue-lowhp.mp3",
         "text": "Ainda tô de pé!"
       },
       "lose": {
-        "file": "assets/audio/voice/fighters/henrico-lose.mp3",
+        "file": "assets/audio/voice/fighters/kaue-lose.mp3",
         "text": "Perdi o cinturão..."
       }
     },
@@ -2720,32 +2720,32 @@
   },
   "rivalries": [
     {
-      "a": "emilio",
+      "a": "icaro",
       "b": "odette",
-      "file": "assets/audio/voice/rivalries/emilio__odette.mp3",
+      "file": "assets/audio/voice/rivalries/icaro__odette.mp3",
       "text": "Odette, a prancheta não ganha de quem overclocka o SESI.",
       "resposta": {
-        "file": "assets/audio/voice/rivalries/emilio__odette__resposta.mp3",
+        "file": "assets/audio/voice/rivalries/icaro__odette__resposta.mp3",
         "text": "Postura, menino. Overclock sem postura queima."
       }
     },
     {
-      "a": "emilio",
+      "a": "icaro",
       "b": "ponteiro",
-      "file": "assets/audio/voice/rivalries/emilio__ponteiro.mp3",
+      "file": "assets/audio/voice/rivalries/icaro__ponteiro.mp3",
       "text": "Ponteiro, o relógio não salva quem chega atrasado.",
       "resposta": {
-        "file": "assets/audio/voice/rivalries/emilio__ponteiro__resposta.mp3",
+        "file": "assets/audio/voice/rivalries/icaro__ponteiro__resposta.mp3",
         "text": "Garoto, eu tenho todo o tempo do mundo."
       }
     },
     {
-      "a": "nunes",
+      "a": "dante",
       "b": "ponteiro",
-      "file": "assets/audio/voice/rivalries/nunes__ponteiro.mp3",
+      "file": "assets/audio/voice/rivalries/dante__ponteiro.mp3",
       "text": "Ponteiro, a fênix não espera a hora certa.",
       "resposta": {
-        "file": "assets/audio/voice/rivalries/nunes__ponteiro__resposta.mp3",
+        "file": "assets/audio/voice/rivalries/dante__ponteiro__resposta.mp3",
         "text": "Toda chama tem a hora de apagar, bombeiro."
       }
     },
@@ -2820,32 +2820,32 @@
       }
     },
     {
-      "a": "henrico",
+      "a": "kaue",
       "b": "lia",
-      "file": "assets/audio/voice/rivalries/henrico__lia.mp3",
+      "file": "assets/audio/voice/rivalries/kaue__lia.mp3",
       "text": "Lia, a quadra tem um dono e o dono sou eu.",
       "resposta": {
-        "file": "assets/audio/voice/rivalries/henrico__lia__resposta.mp3",
+        "file": "assets/audio/voice/rivalries/kaue__lia__resposta.mp3",
         "text": "E a entrega tem prazo. O seu acabou."
       }
     },
     {
-      "a": "henrico",
-      "b": "nunes",
-      "file": "assets/audio/voice/rivalries/henrico__nunes.mp3",
-      "text": "Nunes, dois campeões. Um só cinturão.",
+      "a": "kaue",
+      "b": "dante",
+      "file": "assets/audio/voice/rivalries/kaue__dante.mp3",
+      "text": "Dante, dois campeões. Um só cinturão.",
       "resposta": {
-        "file": "assets/audio/voice/rivalries/henrico__nunes__resposta.mp3",
+        "file": "assets/audio/voice/rivalries/kaue__dante__resposta.mp3",
         "text": "Cinturão derrete no meu fogo, campeão."
       }
     },
     {
-      "a": "henrico",
+      "a": "kaue",
       "b": "bhm",
-      "file": "assets/audio/voice/rivalries/henrico__bhm.mp3",
+      "file": "assets/audio/voice/rivalries/kaue__bhm.mp3",
       "text": "BHM, raio não derruba quem treina de madrugada.",
       "resposta": {
-        "file": "assets/audio/voice/rivalries/henrico__bhm__resposta.mp3",
+        "file": "assets/audio/voice/rivalries/kaue__bhm__resposta.mp3",
         "text": "Madrugada é quando chove mais raio."
       }
     },
@@ -2890,12 +2890,12 @@
       }
     },
     {
-      "a": "nunes",
+      "a": "dante",
       "b": "bhm",
-      "file": "assets/audio/voice/rivalries/nunes__bhm.mp3",
+      "file": "assets/audio/voice/rivalries/dante__bhm.mp3",
       "text": "BHM, fogo contra raio: a fênix não apaga.",
       "resposta": {
-        "file": "assets/audio/voice/rivalries/nunes__bhm__resposta.mp3",
+        "file": "assets/audio/voice/rivalries/dante__bhm__resposta.mp3",
         "text": "Fogo não segura trovão."
       }
     },
@@ -3261,11 +3261,11 @@
     },
     {
       "a": "mis",
-      "b": "nunes",
-      "file": "assets/audio/voice/rivalries/mis__nunes.mp3",
-      "text": "Nunes, posso estudar o seu fogo?",
+      "b": "dante",
+      "file": "assets/audio/voice/rivalries/mis__dante.mp3",
+      "text": "Dante, posso estudar o seu fogo?",
       "resposta": {
-        "file": "assets/audio/voice/rivalries/mis__nunes__resposta.mp3",
+        "file": "assets/audio/voice/rivalries/mis__dante__resposta.mp3",
         "text": "Estuda de longe. Ele queima."
       }
     },
@@ -3301,21 +3301,21 @@
     },
     {
       "a": "nimbo",
-      "b": "emilio",
-      "file": "assets/audio/voice/rivalries/nimbo__emilio.mp3",
-      "text": "Emilio, seu coração brilha demais.",
+      "b": "icaro",
+      "file": "assets/audio/voice/rivalries/nimbo__icaro.mp3",
+      "text": "Ícaro, seu coração brilha demais.",
       "resposta": {
-        "file": "assets/audio/voice/rivalries/nimbo__emilio__resposta.mp3",
+        "file": "assets/audio/voice/rivalries/nimbo__icaro__resposta.mp3",
         "text": "E o seu Ruído grita demais."
       }
     },
     {
-      "a": "emilio",
+      "a": "icaro",
       "b": "felipinho",
-      "file": "assets/audio/voice/rivalries/emilio__felipinho.mp3",
+      "file": "assets/audio/voice/rivalries/icaro__felipinho.mp3",
       "text": "Felipinho, energia solar contra a sua onda!",
       "resposta": {
-        "file": "assets/audio/voice/rivalries/emilio__felipinho__resposta.mp3",
+        "file": "assets/audio/voice/rivalries/icaro__felipinho__resposta.mp3",
         "text": "Doido, água apaga sol fácil."
       }
     },
@@ -3577,11 +3577,11 @@
       "s": "m",
       "t": -0.5
     },
-    "emilio": {
+    "icaro": {
       "s": "m",
       "t": 2
     },
-    "nunes": {
+    "dante": {
       "s": "m",
       "t": -1
     },
@@ -3601,7 +3601,7 @@
       "s": "m",
       "t": -1
     },
-    "henrico": {
+    "kaue": {
       "s": "m",
       "t": -0.5
     },
@@ -3983,21 +3983,21 @@
       "assets/audio/voice/shadow/nimbo-4.mp3",
       "assets/audio/voice/shadow/nimbo-5.mp3"
     ],
-    "emilio": [
-      "assets/audio/voice/shadow/emilio-0.mp3",
-      "assets/audio/voice/shadow/emilio-1.mp3",
-      "assets/audio/voice/shadow/emilio-2.mp3",
-      "assets/audio/voice/shadow/emilio-3.mp3",
-      "assets/audio/voice/shadow/emilio-4.mp3",
-      "assets/audio/voice/shadow/emilio-5.mp3"
+    "icaro": [
+      "assets/audio/voice/shadow/icaro-0.mp3",
+      "assets/audio/voice/shadow/icaro-1.mp3",
+      "assets/audio/voice/shadow/icaro-2.mp3",
+      "assets/audio/voice/shadow/icaro-3.mp3",
+      "assets/audio/voice/shadow/icaro-4.mp3",
+      "assets/audio/voice/shadow/icaro-5.mp3"
     ],
-    "nunes": [
-      "assets/audio/voice/shadow/nunes-0.mp3",
-      "assets/audio/voice/shadow/nunes-1.mp3",
-      "assets/audio/voice/shadow/nunes-2.mp3",
-      "assets/audio/voice/shadow/nunes-3.mp3",
-      "assets/audio/voice/shadow/nunes-4.mp3",
-      "assets/audio/voice/shadow/nunes-5.mp3"
+    "dante": [
+      "assets/audio/voice/shadow/dante-0.mp3",
+      "assets/audio/voice/shadow/dante-1.mp3",
+      "assets/audio/voice/shadow/dante-2.mp3",
+      "assets/audio/voice/shadow/dante-3.mp3",
+      "assets/audio/voice/shadow/dante-4.mp3",
+      "assets/audio/voice/shadow/dante-5.mp3"
     ],
     "ponteiro": [
       "assets/audio/voice/shadow/ponteiro-0.mp3",
@@ -4031,13 +4031,13 @@
       "assets/audio/voice/shadow/maximilian-4.mp3",
       "assets/audio/voice/shadow/maximilian-5.mp3"
     ],
-    "henrico": [
-      "assets/audio/voice/shadow/henrico-0.mp3",
-      "assets/audio/voice/shadow/henrico-1.mp3",
-      "assets/audio/voice/shadow/henrico-2.mp3",
-      "assets/audio/voice/shadow/henrico-3.mp3",
-      "assets/audio/voice/shadow/henrico-4.mp3",
-      "assets/audio/voice/shadow/henrico-5.mp3"
+    "kaue": [
+      "assets/audio/voice/shadow/kaue-0.mp3",
+      "assets/audio/voice/shadow/kaue-1.mp3",
+      "assets/audio/voice/shadow/kaue-2.mp3",
+      "assets/audio/voice/shadow/kaue-3.mp3",
+      "assets/audio/voice/shadow/kaue-4.mp3",
+      "assets/audio/voice/shadow/kaue-5.mp3"
     ],
     "jess": [
       "assets/audio/voice/shadow/jess-0.mp3",

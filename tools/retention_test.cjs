@@ -79,9 +79,9 @@ check('combo 10+ concede medalha', comboCount === true, 'count=' + g3.combo.coun
 Profile.data.stats.survivalBy = {};
 Profile.recordSurvivalBy('du', 7);
 Profile.recordSurvivalBy('du', 12);
-Profile.recordSurvivalBy('henrico', 3);
+Profile.recordSurvivalBy('kaue', 3);
 check('recorde survival por lutador (max)', Profile.data.stats.survivalBy.du === 12, 'du=' + Profile.data.stats.survivalBy.du);
-check('recorde por lutador multiplo', Profile.data.stats.survivalBy.henrico === 3);
+check('recorde por lutador multiplo', Profile.data.stats.survivalBy.kaue === 3);
 Profile.recordWinBy('du', 'fogo');
 Profile.recordWinBy('du', 'fogo');
 check('vitorias por lutador acumulam', Profile.data.winBy.du === 2);

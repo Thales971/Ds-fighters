@@ -26,7 +26,7 @@ const files = ['assets/sprites/layout.js', 'js/engine/sprites.js', 'js/data/pets
 for (const f of files) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: f }); } catch (e) { console.log('ERRO CARGA', f, e.message.slice(0, 60)); } }
 
 /* + os lutadores novos (cabeca medida pelo tronco: elefante, cajado, bolinhas) */
-const SAMPLE = ['du', 'jess', 'stack', 'henrico', 'lobao', 'kira', 'hacker', 'merc', 'grika', 'xeon', 'cyber-psicopata', 'lyra', 'larper', 'jester', 'domador'];
+const SAMPLE = ['du', 'jess', 'stack', 'kaue', 'lobao', 'kira', 'hacker', 'merc', 'grika', 'xeon', 'cyber-psicopata', 'lyra', 'larper', 'jester', 'domador'];
 (async () => {
   await vm.runInContext(`(async () => {
     for (const id of ${JSON.stringify(SAMPLE)}) SpriteGen.images[id] = await loadImage('assets/sprites/' + id + '.png');

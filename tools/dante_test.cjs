@@ -1,4 +1,4 @@
-// NUNES: kit completo — zonas persistentes, status (queima+lentidão), passiva
+// DANTE: kit completo — zonas persistentes, status (queima+lentidão), passiva
 // Fagulha Viva e a ultimate Renascer das Cinzas (revive no clone).
 const fs = require('fs');
 const vm = require('vm');
@@ -22,7 +22,7 @@ vm.runInContext(`
 const fake2d = () => ({ canvas: null, save() {}, restore() {}, clearRect() {}, fillRect() {}, drawImage() {}, translate() {}, scale() {}, rotate() {}, beginPath() {}, ellipse() {}, fill() {}, fillText() {}, measureText: () => ({ width: 10 }), createLinearGradient: () => ({ addColorStop() {} }), createRadialGradient: () => ({ addColorStop() {} }), set imageSmoothingEnabled(v) {} });
 const mk = (mode) => {
   const g = new Game({ width: 960, height: 540, getContext: () => fake2d(), toBuffer: () => Buffer.alloc(10), classList: { remove() {}, add() {}, toggle() {} } });
-  g.start({ mode: mode || 'versus', teams: [['nunes'], ['du']], stage: '06-sakura-dojo', cpu: [false, false], roundsToWin: 2, timer: 99 });
+  g.start({ mode: mode || 'versus', teams: [['dante'], ['du']], stage: '06-sakura-dojo', cpu: [false, false], roundsToWin: 2, timer: 99 });
   for (let t = 0; t < 700 && g.roundState !== 'fight'; t++) g.tick();
   return g;
 };
@@ -174,5 +174,5 @@ for (let t = 0; t < 60 && f.alive; t++) g.tick();
 check('sem Fênix cai normal', f.alive === false || f.hp > 0);
 
 console.log('---');
-console.log(fails === 0 ? 'NUNES: TUDO OK' : 'NUNES: ' + fails + ' FALHAS');
+console.log(fails === 0 ? 'DANTE: TUDO OK' : 'DANTE: ' + fails + ' FALHAS');
 `, ctx);

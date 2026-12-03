@@ -256,13 +256,13 @@
    "text": "Nimbo",
    "fala": "Nimbo!"
   },
-  "emilio": {
-   "text": "Emilio",
-   "fala": "Emílio!"
+  "icaro": {
+   "text": "Ícaro",
+   "fala": "Ícaro!"
   },
-  "nunes": {
-   "text": "Nunes",
-   "fala": "Nunes!"
+  "dante": {
+   "text": "Dante",
+   "fala": "Dante!"
   },
   "ponteiro": {
    "text": "Ponteiro",
@@ -280,9 +280,9 @@
    "text": "Maximilian",
    "fala": "Maximílian!"
   },
-  "henrico": {
-   "text": "Henrico",
-   "fala": "Henríco!"
+  "kaue": {
+   "text": "Kauê",
+   "fala": "Cauê!"
   },
   "jess": {
    "text": "Jess",
@@ -1656,7 +1656,7 @@
     "fala": "O Ruído, se calou."
    }
   },
-  "emilio": {
+  "icaro": {
    "intro": {
     "text": "Esquenta, coração."
    },
@@ -1687,7 +1687,7 @@
     "fala": "Vou treinar mais."
    }
   },
-  "nunes": {
+  "dante": {
    "intro": {
     "text": "O fogo não me queima. Você não é o fogo."
    },
@@ -1848,7 +1848,7 @@
     "fala": "Meia-noite, chegou pra mim."
    }
   },
-  "henrico": {
+  "kaue": {
    "intro": {
     "text": "A quadra é minha casa."
    },
@@ -2414,7 +2414,7 @@
  },
  "rivalries": [
   {
-   "a": "emilio",
+   "a": "icaro",
    "b": "odette",
    "text": "Odette, a prancheta não ganha de quem overclocka o SESI.",
    "fala": "Odéte, a prancheta não ganha de quem ôverclóca o SESI.",
@@ -2424,7 +2424,7 @@
    }
   },
   {
-   "a": "emilio",
+   "a": "icaro",
    "b": "ponteiro",
    "text": "Ponteiro, o relógio não salva quem chega atrasado.",
    "resposta": {
@@ -2432,7 +2432,7 @@
    }
   },
   {
-   "a": "nunes",
+   "a": "dante",
    "b": "ponteiro",
    "text": "Ponteiro, a fênix não espera a hora certa.",
    "resposta": {
@@ -2506,7 +2506,7 @@
    }
   },
   {
-   "a": "henrico",
+   "a": "kaue",
    "b": "lia",
    "text": "Lia, a quadra tem um dono e o dono sou eu.",
    "fala": "Lía, a quadra tem um dono, e o dono sou eu.",
@@ -2515,15 +2515,15 @@
    }
   },
   {
-   "a": "henrico",
-   "b": "nunes",
-   "text": "Nunes, dois campeões. Um só cinturão.",
+   "a": "kaue",
+   "b": "dante",
+   "text": "Dante, dois campeões. Um só cinturão.",
    "resposta": {
     "text": "Cinturão derrete no meu fogo, campeão."
    }
   },
   {
-   "a": "henrico",
+   "a": "kaue",
    "b": "bhm",
    "text": "BHM, raio não derruba quem treina de madrugada.",
    "fala": "Bê agá eme, raio não derruba quem treina de madrugada.",
@@ -2568,7 +2568,7 @@
    }
   },
   {
-   "a": "nunes",
+   "a": "dante",
    "b": "bhm",
    "text": "BHM, fogo contra raio: a fênix não apaga.",
    "fala": "Bê agá eme, fogo contra raio: a fênix não apaga.",
@@ -2900,8 +2900,8 @@
   },
   {
    "a": "mis",
-   "b": "nunes",
-   "text": "Nunes, posso estudar o seu fogo?",
+   "b": "dante",
+   "text": "Dante, posso estudar o seu fogo?",
    "resposta": {
     "text": "Estuda de longe. Ele queima."
    }
@@ -2936,15 +2936,15 @@
   },
   {
    "a": "nimbo",
-   "b": "emilio",
-   "text": "Emilio, seu coração brilha demais.",
-   "fala": "Emílio, seu coração brilha demais.",
+   "b": "icaro",
+   "text": "Ícaro, seu coração brilha demais.",
+   "fala": "Ícaro, seu coração brilha demais.",
    "resposta": {
     "text": "E o seu Ruído grita demais."
    }
   },
   {
-   "a": "emilio",
+   "a": "icaro",
    "b": "felipinho",
    "text": "Felipinho, energia solar contra a sua onda!",
    "resposta": {

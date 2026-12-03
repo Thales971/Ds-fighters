@@ -44,7 +44,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       const ov = AudioSys.voice.bind(AudioSys);
       AudioSys.voice = (k) => { window.__narr.push([k, DSGame.time]); return ov(k); };
       UI.screen = 'fight';
-      DSGame.start({ mode: 'versus', teams: [['henrico'], ['kira']], stage: 'treino-dojo', cpu: [true, true], difficulty: 3, roundsToWin: 2, timer: 99 });
+      DSGame.start({ mode: 'versus', teams: [['kaue'], ['kira']], stage: 'treino-dojo', cpu: [true, true], difficulty: 3, roundsToWin: 2, timer: 99 });
     });
     await sleep(25000);
     const r = await p.evaluate(() => ({ falas: window.__narr, fila: DSGame._narr && DSGame._narr.ditos }));

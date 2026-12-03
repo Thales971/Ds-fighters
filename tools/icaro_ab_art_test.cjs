@@ -1,4 +1,4 @@
-// Testa a transformação do Emilio: ult ativa status 'trans', spriteKey troca,
+// Testa a transformação do Ícaro: ult ativa status 'trans', spriteKey troca,
 // buffs de dano/velocidade aplicam e expiram.
 const fs = require('fs');
 const path = require('path');
@@ -77,13 +77,13 @@ setTimeout(() => {
   const vmc = dom.getInternalVMContext();
   const g = w.DSGame || vm.runInContext('DSGame', vmc);
   const UI = vm.runInContext('UI', vmc);
-  const outDir = path.join(ROOT, '.vibe', 'emilio');
+  const outDir = path.join(ROOT, '.vibe', 'icaro');
   fs.mkdirSync(outDir, { recursive: true });
 
   UI.show('fight');
   const wrap = w.document.getElementById('stage-wrap');
   if (wrap) wrap.classList.add('on');
-  g.start({ mode: 'training', teams: [['emilio'], ['boneco-treino']], stage: 'treino-dojo', cpu: [false, false], dummy: 'stand', roundsToWin: 2, timer: Infinity, weather: 'clear' });
+  g.start({ mode: 'training', teams: [['icaro'], ['boneco-treino']], stage: 'treino-dojo', cpu: [false, false], dummy: 'stand', roundsToWin: 2, timer: Infinity, weather: 'clear' });
   for (let k = 0; k < 700 && g.roundState !== 'fight'; k++) g.tick();
 
   const [f, o] = g.activePair();
@@ -104,14 +104,14 @@ setTimeout(() => {
   for (let k = 0; k < 900; k++) g.tick();
   console.log('apos expirar -> has trans:', f.has('trans'), '| spriteKey:', f.spriteKey(), !f.has('trans') ? '(OK)' : '(FALHOU: nao expirou)');
 
-  // habilidades transformadas usam o atlas emilio-trans
+  // habilidades transformadas usam o atlas icaro-trans
   f.ultimate = 100; f.state = 'idle'; f.cast = null; f.stolen = null;
   f.tryCast(4);
   for (let k = 0; k < 40; k++) g.tick();
   f.cd = [0,0,0,0,0,0,0,0,0,0]; f.charge = [100,100]; f.ultimate = 100;
   f.state = 'idle'; f.cast = null;
   f.tryCast(0);
-  console.log('H1 transformado -> visualSheet:', f.cast && f.cast.p.visualSheet, f.cast && f.cast.p.visualSheet === 'emilio-trans' ? '(OK: arte da raposa)' : '(FALHOU)');
+  console.log('H1 transformado -> visualSheet:', f.cast && f.cast.p.visualSheet, f.cast && f.cast.p.visualSheet === 'icaro-trans' ? '(OK: arte da raposa)' : '(FALHOU)');
   for (let k = 0; k < 900; k++) g.tick();
   f.has('trans') && console.log('aviso: trans ainda ativa apos 900 ticks');
 

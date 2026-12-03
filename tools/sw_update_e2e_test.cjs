@@ -57,7 +57,7 @@ check('sw.js aceita SKIP_WAITING por mensagem e main.js insiste enquanto ha vers
     await p.waitForFunction(() => UI.screen === 'menu', null, { timeout: 8000 });
 
     /* em LUTA: sai versao nova -> nao pode recarregar no meio da luta */
-    await p.evaluate(() => DSGame.start({ mode: 'versus', teams: [['henrico'], ['kira']], stage: 'treino-dojo', cpu: [true, true], roundsToWin: 1, timer: 99 }));
+    await p.evaluate(() => DSGame.start({ mode: 'versus', teams: [['kaue'], ['kira']], stage: 'treino-dojo', cpu: [true, true], roundsToWin: 1, timer: 99 }));
     await p.evaluate(() => { UI.screen = 'fight'; });
     build = 'bbbbbbbb';
     await p.evaluate(() => { window.__swTrocou = false; navigator.serviceWorker.addEventListener('controllerchange', () => { window.__swTrocou = true; }); });

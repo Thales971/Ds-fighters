@@ -127,7 +127,7 @@ class Projectile {
   }
   explode(game) {
     this.dead = true;
-    /* NUNES: o impacto pode deixar uma zona de fogo persistente (p.zone). */
+    /* DANTE: o impacto pode deixar uma zona de fogo persistente (p.zone). */
     const z = Object.assign({ fid: this.fid, key: this.key, row: this.row, x: this.x, w: 140, time: 150, dmg: 0.1, poison: this.p.poison, slow: 20 }, this.p.zone || {});
     game.zones.push(new Zone(this.owner, z));
     game.spawnAbilityImpact(this.owner, this.p, this.x, -20);
@@ -321,7 +321,7 @@ class Wall {
   update(game) {
     this.age++;
     if (this.age > this.time) this.dead = true;
-    /* NUNES — Muralha de Chamas: queima e desacelera quem atravessa. */
+    /* DANTE — Muralha de Chamas: queima e desacelera quem atravessa. */
     if (this.burn && game) {
       for (const f of game.fighters()) {
         if (!f.alive || (this.owner && f.team === this.owner.team)) continue;

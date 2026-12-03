@@ -63,7 +63,7 @@ A grade não desenha rosto no canvas. `tools/build_roster_portraits.py` recorta 
 
 Ajuste fino (Nina, Dolynho, Ponteiro, Kotlin) fica no dicionário `OVERRIDES` do script. Rode de novo em vez de editar o PNG ou o JS à mão. Lutador travado continua sem imagem: só o `?`.
 
-Formas que não são ficha (`qwen-astra`, `dev-senior-nano`, `emilio-trans`) têm folha própria e **não** entram na grade. O jogo troca a folha no meio da luta (`Fighter` olha o status `astra` / transformação).
+Formas que não são ficha (`qwen-astra`, `dev-senior-nano`, `icaro-trans`) têm folha própria e **não** entram na grade. O jogo troca a folha no meio da luta (`Fighter` olha o status `astra` / transformação).
 
 ## Arena
 
@@ -134,7 +134,7 @@ Dívida que isso deixa:
 - **Balanceamento em cascata.** O power “de catálogo” mente. Vários lutadores pensados como normais estão hoje na faixa 1.50 depois do v13, perto dos secretos. O IALES foi a 2.60. Quem for equilibrar de verdade precisa de um único arquivo, não de um oitavo `Object.assign`.
 - **Escala de arte misturada.** O elenco clássico cabe na célula. Várias folhas refinadas ocupam ~198 px e dependem de `poseScale` para não virar gigante ao agachar ou vencer. Gemini, Meta e Dolynho pareciam outro tamanho na grade antiga porque a grade misturava `face-*.png` (rosto) com a folha inteira (corpo). O atlas de bustos acaba com isso na seleção; a luta ainda usa a folha crua + `poseScale`.
 - **Três cache-busters** (`v36-balance13`, `v33-weather`, `stable-loop-mistral-v1`) e um selo público que durante muito tempo dizia “Edição V12”.
-- **Allowlist duplicada.** `online-server/room-core.js` é cópia de `js/net/room-core.js` (`npm run sync` na pasta do servidor). A cópia do servidor **não** lista `emilio`, `nunes` nem `ponteiro`. O P2P usa o arquivo do cliente e aceita os três. O servidor dedicado, se alguém subir essa cópia velha, recusa.
+- **Allowlist duplicada.** `online-server/room-core.js` é cópia de `js/net/room-core.js` (`npm run sync` na pasta do servidor). A cópia do servidor **não** lista `icaro`, `dante` nem `ponteiro`. O P2P usa o arquivo do cliente e aceita os três. O servidor dedicado, se alguém subir essa cópia velha, recusa.
 - **`secret` e `SECRET_IDS` já divergiram** (foi o caso da Winx: selo SECRETO com o personagem jogável). Os dois têm que ser mexidos juntos.
 - **Ferramentas históricas** (`tools/v7_browser_check.py`, `selection_ui_check.py`, `gen_fighters.py`) ainda citam Kimi, DeepSeek, Zoya, Rin e Noir, que saíram do elenco. Não são o caminho para um lutador novo.
 - Fotos de referência e o `arte-fonte/art-pack/` (pacote documentado, não carregado pelo `index.html`) convivem com o jogo. Não são lixo só porque a luta não pede o arquivo.
@@ -180,8 +180,7 @@ Dívida que isso deixa:
 Fotos que o dono guardou para personagem que ainda não é ficha, mesmo sem nenhum `src` apontando para elas:
 
 - `assets/music/maximilian personagem/` — Maximilian (futuro).
-- `arte-fonte/emilio-personagem/` e os JPG soltos `assets/maps/emilio normal.jpg`, `assets/maps/emilio transformaçao.jpg` — referência do Emilio, que já entrou.
-- `arte-fonte/nunes-personagem/` e `assets/maps/Nunes.jpg` — referência do Nunes, que já entrou.
+- `arte-fonte/icaro-personagem/` — referência da forma raposa do Ícaro, que já entrou.
 - `assets/pets/mistral-cat.png` e `assets/pets/MISTRAL-FONTE.md` — fonte do mascote.
 - `arte-fonte/art-pack/` — pacote de arte à parte, com `LEIA-ME.md` e `manifest.json`. O jogo não carrega `art-pack.js`; o pacote se referencia sozinho.
 - `assets/stages/source/*.gif` — fontes dos clássicos animados. A luta usa o PNG de `sheets.js`.

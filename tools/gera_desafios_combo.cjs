@@ -5,7 +5,7 @@
    motor de verdade, contra o boneco. Fica a sequencia MAIS LONGA que fecha num
    combo so -- entao todo desafio e possivel e ensina os poderes daquele lutador.
      node tools/gera_desafios_combo.cjs            (todos)
-     node tools/gera_desafios_combo.cjs emilio kira (so esses, pra conferir)  */
+     node tools/gera_desafios_combo.cjs icaro kira (so esses, pra conferir)  */
 'use strict';
 const fs = require('fs');
 const path = require('path');

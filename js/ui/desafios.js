@@ -30,7 +30,7 @@
     /* so lutador que todo mundo tem: fora secretos, os de login e o boneco */
     const fora = typeof Profile !== 'undefined' ? [].concat(Profile.SECRET_IDS || [], Profile.LOGIN_IDS || []) : [];
     const normais = typeof FIGHTERS !== 'undefined' ? FIGHTERS.filter((f) => !f.secret && !fora.includes(f.id) && f.id !== 'boneco-treino' && !f.hidden && !/-nano$|-trans$/.test(f.id)).map((f) => f.id).sort() : [];
-    const lutador = normais.length ? normais[Math.floor(r() * normais.length)] : 'emilio';
+    const lutador = normais.length ? normais[Math.floor(r() * normais.length)] : 'icaro';
     return escolha.map((id) => ({ id, lutador }));
   };
   const estado = () => {

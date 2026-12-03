@@ -56,7 +56,7 @@ const testMode = (mode, extra) => {
 console.log(testMode('versus'));
 console.log(testMode('training', { dummy: 'stand', autoHeal: true, infiniteMeter: true, infiniteLife: true }));
 console.log(testMode('arcade', { cpu: [false, true] }));
-console.log(testMode('tag', { teams: [['du','nunes'], ['stack','mis']] }));
+console.log(testMode('tag', { teams: [['du','dante'], ['stack','mis']] }));
 console.log(testMode('survival', { cpu: [false, true] }));
 console.log(testMode('morte-subita', { roundsToWin: 1 }));
 console.log(testMode('online', { netRole: 'host', mySlot: 0 }));

@@ -77,7 +77,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     /* ---- lutas contam: versus sim, treino nao ---- */
     const luta = async (modo, socar) => p.evaluate(async ({ modo, socar }) => {
       DSGame.stop(); UI.screen = 'fight';
-      DSGame.start({ mode: modo, teams: [['emilio'], ['kira']], stage: 'treino-dojo', cpu: [false, true], difficulty: 0, roundsToWin: 1, timer: 99 });
+      DSGame.start({ mode: modo, teams: [['icaro'], ['kira']], stage: 'treino-dojo', cpu: [false, true], difficulty: 0, roundsToWin: 1, timer: 99 });
       for (let k = 0; k < 300 && DSGame.roundState !== 'fight'; k++) await new Promise((r) => setTimeout(r, 20));
       const visto = [];
       const orig = Desafios.confere;
@@ -93,7 +93,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       return visto;
     }, { modo, socar });
     const vs = await luta('versus', true);
-    check('versus: fim da luta confere os desafios (venceu, lutador, usou soco)', vs.length === 1 && vs[0].venceu === true && vs[0].lutador === 'emilio' && vs[0].usouBasico === true, JSON.stringify(vs));
+    check('versus: fim da luta confere os desafios (venceu, lutador, usou soco)', vs.length === 1 && vs[0].venceu === true && vs[0].lutador === 'icaro' && vs[0].usouBasico === true, JSON.stringify(vs));
     const vs2 = await luta('versus', false);
     check('versus sem soco/chute: usouBasico falso (vale o "so poderes")', vs2.length === 1 && vs2[0].usouBasico === false, JSON.stringify(vs2));
     const tr = await luta('training', true);
@@ -127,7 +127,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.evaluate(() => { DSGame.applyPerf = () => {}; UI._nudgeShown = 99; UI.pressStart(); });
     const pegouPremios = await p.evaluate(() => Profile.setting('accGanhos'));
     check('premios sobrevivem ao recarregar', JSON.stringify(pegouPremios) === '["bone-dourado","coroa-cristal"]', JSON.stringify(pegouPremios));
-    for (const id of ['emilio', 'kira', 'lzinn']) {
+    for (const id of ['icaro', 'kira', 'lzinn']) {
       const r = await p.evaluate(async (id) => {
         DSGame.stop(); UI.screen = 'fight';
         DSGame.start({ mode: 'training', teams: [[id], ['boneco-treino']], stage: 'treino-dojo', cpu: [false, true], dummy: 'stand', difficulty: 0, roundsToWin: 99, timer: 99 });
@@ -164,7 +164,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     }
     const fora = await p.evaluate(async () => {
       DSGame.stop(); UI.screen = 'fight';
-      DSGame.start({ mode: 'versus', teams: [['emilio'], ['kira']], stage: 'treino-dojo', cpu: [false, true], difficulty: 0, roundsToWin: 1, timer: 99 });
+      DSGame.start({ mode: 'versus', teams: [['icaro'], ['kira']], stage: 'treino-dojo', cpu: [false, true], difficulty: 0, roundsToWin: 1, timer: 99 });
       for (let k = 0; k < 300 && DSGame.roundState !== 'fight'; k++) await new Promise((r) => setTimeout(r, 20));
       DSGame.tick();
       const el = document.getElementById('desafio-combo');

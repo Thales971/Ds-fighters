@@ -42,19 +42,19 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       AudioSys.playVoiceFile = (u) => { const t0 = performance.now(); const row = [u.split('/').pop(), Math.round(t0), null, !!AudioSys._lineSrc]; window.__linhas.push(row);
         const r = ov(u); const espera = () => { const l = AudioSys._lineSrc; if (l && !l.__vigiada) { l.__vigiada = true; const oe = l.src.onended; l.src.onended = function () { row[2] = Math.round(performance.now()); if (oe) oe.apply(this, arguments); }; } else if (!l) setTimeout(espera, 20); }; setTimeout(espera, 20); return r; };
       UI.screen = 'fight';
-      DSGame.start({ mode: 'versus', teams: [['emilio'], ['kira']], stage: 'treino-dojo', cpu: [true, true], difficulty: 1, roundsToWin: 1, timer: 99 });
+      DSGame.start({ mode: 'versus', teams: [['icaro'], ['kira']], stage: 'treino-dojo', cpu: [true, true], difficulty: 1, roundsToWin: 1, timer: 99 });
     });
     await p.waitForFunction(() => DSGame.roundState === 'fight', null, { timeout: 20000 });
     await p.waitForFunction(() => window.__linhas.length >= 2 && window.__linhas[1][2], null, { timeout: 20000 }).catch(() => {});
     const entrada = await p.evaluate(() => window.__linhas.slice(0, 2));
-    check('Emilio fala a entrada e a Kira responde com voz', entrada.length === 2 && /^emilio-intro/.test(entrada[0][0]) && /^kira-intro/.test(entrada[1][0]), JSON.stringify(entrada));
+    check('Ícaro fala a entrada e a Kira responde com voz', entrada.length === 2 && /^icaro-intro/.test(entrada[0][0]) && /^kira-intro/.test(entrada[1][0]), JSON.stringify(entrada));
     check('a resposta so comeca depois que a primeira termina (nao corta)', entrada.length === 2 && entrada[0][2] && entrada[1][1] >= entrada[0][2] - 30 && !entrada[1][3], JSON.stringify(entrada));
     /* fim da luta: KO decide (1 round) -> vitoria e depois derrota */
     await p.evaluate(() => { window.__linhas = []; const g = DSGame, a = g.activeOf(0), v = g.activeOf(1); v.status = {}; v.hp = 1; v.takeHit(99, { attacker: a, height: 'unblockable', kx: 1, dirSign: 1, stun: 5, noScale: true }); });
     await p.waitForFunction(() => window.__linhas.length >= 2, null, { timeout: 15000 }).catch(() => {});
     const fim = await p.evaluate(() => window.__linhas.map((x) => x.slice()));
-    const iw = fim.findIndex((x) => /^emilio-win/.test(x[0])), il = fim.findIndex((x) => /^kira-lose/.test(x[0]));
-    check('KO que decide: vitoria do Emilio e depois a derrota da Kira', iw >= 0 && il > iw, JSON.stringify(fim));
+    const iw = fim.findIndex((x) => /^icaro-win/.test(x[0])), il = fim.findIndex((x) => /^kira-lose/.test(x[0]));
+    check('KO que decide: vitoria do Ícaro e depois a derrota da Kira', iw >= 0 && il > iw, JSON.stringify(fim));
     check('a derrota nao corta a vitoria', iw >= 0 && il > iw && !fim[il][3], JSON.stringify(fim));
     check('nenhum erro de pagina', errs.length === 0, errs.slice(0, 3).join(' | '));
   } catch (e) {

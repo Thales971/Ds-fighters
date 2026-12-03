@@ -7,11 +7,11 @@ const ART_SHEETS = {
   // habilidades: 4 col x 5 lin, 128px
   ...Object.fromEntries(['du', 'felipinho', 'stack', 'gitmaster', 'bughunter', 'frontend', 'backend', 'devops', 'qa', 'scrum', 'fullstack', 'kotlin', 'hacker', 'java', 'merc', 'bhm', 'xeon', 'urbano', 'qwen', 'dolynho', 'thl', 'lobao']
     .map((id) => ['abil:' + id, { src: 'assets/abilities/' + id + '.png', size: 128, cols: 4 }])),
-  ...Object.fromEntries(['winx-exe', 'nina-vector', 'dandara-query', 'gemini', 'meta', 'mis', 'dev-senior', 'dev-veterano', 'hana', 'cyber-psicopata', 'grika', 'guarda-digital', 'engenheira-prompt', 'odette', 'john-vibe', 'nimbo', 'emilio', 'emilio-trans', 'nunes', 'ponteiro']
+  ...Object.fromEntries(['winx-exe', 'nina-vector', 'dandara-query', 'gemini', 'meta', 'mis', 'dev-senior', 'dev-veterano', 'hana', 'cyber-psicopata', 'grika', 'guarda-digital', 'engenheira-prompt', 'odette', 'john-vibe', 'nimbo', 'icaro', 'icaro-trans', 'dante', 'ponteiro']
     .map((id) => ['abil:' + id, { src: 'assets/abilities/' + id + '.png', size: 128, cols: 4, rows: 5 }])),
-  ...Object.fromEntries(['henrico']
+  ...Object.fromEntries(['kaue']
     .map((id) => ['abil:' + id, { src: 'assets/abilities/' + id + '.png', size: 128, cols: 4, rows: 5 }])),
-  'fx2:henrico': { src: 'assets/abilities/henrico.png', size: 128, cols: 4, rows: 5 },
+  'fx2:kaue': { src: 'assets/abilities/kaue.png', size: 128, cols: 4, rows: 5 },
   'abil:jess': { src: 'assets/abilities/jess.png', size: 128, cols: 4, rows: 5 },
   'fx2:jess': { src: 'assets/abilities/jess.png', size: 128, cols: 4, rows: 5 },
   'abil:dev-virado': { src: 'assets/abilities/dev-virado.png', size: 128, cols: 4, rows: 5 },
@@ -29,7 +29,7 @@ const ART_SHEETS = {
   // pacote retrô nativ18-balance: rebalanceamento geral + cromo buff
   ...Object.fromEntries(['impact', 'fire', 'water', 'lightning', 'chaos', 'arcane', 'birds', 'ai-symbols', 'platforms']
     .map((id) => ['fx2:' + id, { src: 'assets/fx2/' + id + '.png', size: 64, cols: 4 }])),
-  ...Object.fromEntries(['winx-exe', 'nina-vector', 'dandara-query', 'gemini', 'meta', 'mis', 'dev-senior', 'dev-veterano', 'hana', 'cyber-psicopata', 'grika', 'guarda-digital', 'engenheira-prompt', 'odette', 'john-vibe', 'nimbo', 'emilio', 'emilio-trans', 'nunes', 'ponteiro']
+  ...Object.fromEntries(['winx-exe', 'nina-vector', 'dandara-query', 'gemini', 'meta', 'mis', 'dev-senior', 'dev-veterano', 'hana', 'cyber-psicopata', 'grika', 'guarda-digital', 'engenheira-prompt', 'odette', 'john-vibe', 'nimbo', 'icaro', 'icaro-trans', 'dante', 'ponteiro']
     .map((id) => ['fx2:' + id, { src: 'assets/abilities/' + id + '.png', size: 128, cols: 4, rows: 5 }])),
   ...Object.fromEntries(['lia', 'nexo', 'maximilian']
     .map((id) => ['fx2:' + id + '-fx', { src: 'assets/fx/' + id + '.png', size: 128, cols: 4, rows: 5 }])),

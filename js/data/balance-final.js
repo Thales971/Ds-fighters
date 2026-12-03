@@ -14,10 +14,10 @@
    ============================================================ */
 /* nov/2026: buff medido por simulacao (tools/balance_sim.cjs --vs normal, 3 sementes)
    Rafael x1.10, Hana x1.10, Titan x1.05, Dandara x1.04, Lobao x1.05, Kira x1.05, Yumi/Ada/Kael/Tracy x1.03; depois ET x1.12 (+ carro na ultimate),
-   Omni x1.08, Kairo x1.03 (x1.08 passou de 60%), Mira x1.05, Henrico x1.04, Cromo x1.02 (forca e vida):
+   Omni x1.08, Kairo x1.03 (x1.08 passou de 60%), Mira x1.05, Kauê x1.04, Cromo x1.02 (forca e vida):
    antes 37-43% de vitoria, depois ~48-53%. */
-/* dez/2026 (pedido do dono, simulacao no elenco inteiro): Nunes x1.23, Milena x1.14,
-   Emilio x1.09, Meta x1.08, Vigilante x1.08 (eram 34-40%, ficaram 50-54%); Lyra x1.07,
+/* dez/2026 (pedido do dono, simulacao no elenco inteiro): Dante x1.23, Milena x1.14,
+   Ícaro x1.09, Meta x1.08, Vigilante x1.08 (eram 34-40%, ficaram 50-54%); Lyra x1.07,
    Rafael x1.07, ET x1.05, Omni x1.05, Dev Senior x1.03, Jess x1.02, Kairo x1.02
    (todos 50-59%). Felipinho x1.12 + dano do kit (kits-final.js): 64% -> 81% contra
    os normais, empatado com Dolynho e Maximilian entre os secretos. */
@@ -67,12 +67,12 @@ const BALANCE_FINAL = {
   'odette': { power: 0.826, hp: 154, speed: 1.22, weight: 1.06, meterRate: 1.42 }, /* ODETTE */
   'john-vibe': { power: 2.228, hp: 154, speed: 1.1, weight: 1.05, meterRate: 1.2 }, /* JOHN THE VIBE CODER */
   'nimbo': { power: 0.774, hp: 154, speed: 1.16, weight: 0.96, meterRate: 1.28 }, /* NIMBO */
-  'emilio': { power: 0.389, hp: 131, speed: 1.16, weight: 1, meterRate: 1.34 }, /* EMILIO */
-  'nunes': { power: 0.532, hp: 124, speed: 1.16, weight: 1.04, meterRate: 1.38 }, /* NUNES */
+  'icaro': { power: 0.389, hp: 131, speed: 1.16, weight: 1, meterRate: 1.34 }, /* ÍCARO */
+  'dante': { power: 0.532, hp: 124, speed: 1.16, weight: 1.04, meterRate: 1.38 }, /* DANTE */
   'ponteiro': { power: 2.045, hp: 154, speed: 0.98, weight: 1, meterRate: 1.6 }, /* PONTEIRO */
   'lia': { power: 4.822, hp: 140, speed: 1.22, weight: 0.92, meterRate: 1.28 }, /* LIA */
   'nexo': { power: 4.342, hp: 154, speed: 1.06, weight: 1.04, meterRate: 1.12 }, /* NEXO */
-  'henrico': { power: 0.655, hp: 150, speed: 1.28, weight: 1.08, meterRate: 1.5 }, /* HENRICO */
+  'kaue': { power: 0.655, hp: 150, speed: 1.28, weight: 1.08, meterRate: 1.5 }, /* KAUÊ */
   'jess': { power: 4.677, hp: 140, speed: 1.3, weight: 0.85, meterRate: 1.36 }, /* JESS */
   'dev-virado': { power: 2.962, hp: 140, speed: 1.55, weight: 0.82, meterRate: 1.15 }, /* DEV VIRADO */
   'milena': { power: 4.15, hp: 154, speed: 1.08, weight: 1, meterRate: 1.15 }, /* MILENA */
@@ -99,8 +99,8 @@ const BALANCE_FINAL_SECRETOS = {
 /* AJUSTE FINAL (dez/2026): com vida e soco/chute por corpo, a FORCA das habilidades de
    cada um foi reajustada no simulador (12 rodadas, elenco inteiro, ~12 mil lutas cada) ate
    todos ficarem perto de 50% (Lzinn/Urbano/BHM/Captcha um pouco acima, de proposito).
-   Quem tem kit muito forte (Emilio, Engenheira, Dev Senior...) ficou com ate -20% de
-   vida do tipo de corpo. A ult do Emilio foi de 13,7s / dano x1,5 pra 8s / x1,3. */
+   Quem tem kit muito forte (Ícaro, Engenheira, Dev Senior...) ficou com ate -20% de
+   vida do tipo de corpo. A ult do Ícaro foi de 13,7s / dano x1,5 pra 8s / x1,3. */
 /* TIPO DE CORPO (dez/2026, pedido do dono: "balanceia a vida e o dano de soco e
    chute de todos"). Pelo peso: leve <= 0.95, pesado >= 1.10, o resto medio.
    - VIDA no jogo (hp da tabela x3): leve 420, medio 462, pesado 500 (o hp de

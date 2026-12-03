@@ -163,11 +163,11 @@ check('golpe forte ACENDE a torcida', gH.stage.crowdHype > 0, 'hype=' + gH.stage
 // ==== 7. JESS integrada ====
 check('sprite da Jess existe', SPRITE_LAYOUT.files.jess === 'assets/sprites/jess.png' && fs.existsSync('assets/sprites/jess.png'));
 check('atlas da Jess no fx', !!ART_SHEETS['abil:jess'] && !!ART_SHEETS['fx2:jess']);
-const gJ = mk('jess', 'henrico', 'parque-lago');
+const gJ = mk('jess', 'kaue', 'parque-lago');
 gJ.cfg.cpu[0] = true; gJ.cfg.cpu[1] = true;
 let ticks = 0;
 for (let t = 0; t < 3600; t++) { gJ.tick(); ticks++; if (['win', 'ko', 'over'].includes(gJ.roundState)) break; }
-check('partida completa Jess vs Henrico sem crash', ticks > 0);
+check('partida completa Jess vs Kauê sem crash', ticks > 0);
 
 console.log('---');
 console.log(fails === 0 ? 'JESS/PITOCO/FAUNA/TORCIDA: TUDO OK (' + n + ' checks)' : 'JESS/PITOCO/FAUNA/TORCIDA: ' + fails + ' FALHAS de ' + n);

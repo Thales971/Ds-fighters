@@ -488,11 +488,11 @@ NIMBO_POSES = {
     'win':     ([(1, 3, 1, False)] * 4, 195, BASE),
 }
 
-# Emilio (forma normal): folha1 (si=0: soco x4 | andar x4 | agachar/agachar-soco/
+# Ícaro (forma normal): folha1 (si=0: soco x4 | andar x4 | agachar/agachar-soco/
 # agachar-chute/pulo/soco-ar | chute/chute-ar/cast/hit/block) folha2 (si=1: idle/
 # agachar/pulo/casts | hit/KO/vitoria) folha3 (si=2: idle). TODOS virados pra
 # DIREITA nativamente, sem flip.
-EMILIO_POSES = {
+ICARO_POSES = {
     'idle':    ([(0, 0, 0, False), (2, 0, 2, False), (0, 0, 0, False), (2, 1, 2, False)], 195, BASE),
     'walk':    ([(0, 1, 0, False), (0, 0, 1, False), (2, 0, 0, False), (2, 3, 0, False)], 190, BASE),
     'jump':    ([(0, 2, 0, False), (3, 1, 1, False), (0, 2, 0, False), (3, 1, 1, False)], 165, AIR),
@@ -510,10 +510,10 @@ EMILIO_POSES = {
     'win':     ([(0, 1, 4, False), (1, 0, 4, False), (0, 1, 4, False), (1, 1, 4, False)], 195, BASE),
 }
 
-# Emilio TRANSFORMADO (raposa verde/azul): folha unica com as 15 poses na ordem
+# Ícaro TRANSFORMADO (raposa verde/azul): folha unica com as 15 poses na ordem
 # exata do contrato (idle/andar/pulo/soco/chute/agachar/agachar-soco/agachar-chute/
 # soco-ar/chute-ar/cast/hit/block/KO/vitoria). Virado pra DIREITA, sem flip.
-EMILIO_TRANS_POSES = {
+ICARO_TRANS_POSES = {
     'idle':    ([(0, 0, False), (0, 4, False), (0, 0, False), (0, 4, False)], 195, BASE),
     'walk':    ([(1, 0, False)] * 4, 190, BASE),
     'jump':    ([(2, 0, False)] * 4, 165, AIR),
@@ -531,14 +531,14 @@ EMILIO_TRANS_POSES = {
     'win':     ([(2, 3, False), (3, 4, False), (2, 3, False), (3, 4, False)], 195, BASE),
 }
 
-# NUNES, a Fenix de Nexo City (4 folhas, todas viradas pra DIREITA):
+# DANTE, a Fenix de Nexo City (4 folhas, todas viradas pra DIREITA):
 # folha1 (si=0: idle/soco/cast/block | andar/soco/soco/chute | agachar/agachar-soco/
 # soco-ar/chute-ar | hit/KO/vitoria/taunt | pulo)
 # folha2 (si=1: socos/casts/idles variados | hit/KO/agachar/vitoria | idle/hit/agachar/taunt)
 # folha3 (si=2: socos | socos/idle | casts | hit/KO | agachar/agachar-soco)
 # folha4 (si=3: idle/soco/andar/cast | agachar/agachar-soco/soco/soco-ar | chute/
 # agachar-chute/andar/KO | pulo/hit/agachar/vitoria | block/taunt)
-NUNES_POSES = {
+DANTE_POSES = {
     'idle':    ([(0, 0, 0, False), (1, 3, 0, False), (0, 0, 0, False), (1, 3, 0, False)], 195, BASE),
     'walk':    ([(3, 2, 0, False), (0, 0, 0, False), (3, 2, 0, False), (1, 3, 0, False)], 190, BASE),
     'jump':    ([(0, 0, 2, False)] * 4, 165, AIR),
@@ -579,20 +579,20 @@ PONTEIRO_POSES = {
     'win':     ([(0, 0, 4, False), (0, 1, 4, False), (0, 0, 4, False), (0, 1, 4, False)], 200, BASE),
 }
 
-# HENRICO, o Campeao da Quadra — 7 folhas: 5 de sprite + 2 de habilidades
+# KAUÊ, o Campeao da Quadra — 7 folhas: 5 de sprite + 2 de habilidades
 # usadas como POSES (o dono mandou: habilidades so da folha 3, as folhas
 # 1 e 2 de habilidades entram nas poses). A vitoria da folha 1 (3,4) tem
 # confete de fundo que o recorte engole — evitar.
 # folhas: 0=sprite1 1=sprite2 2=sprite3 3=sprite5 4=sprite6(4x4!) 5=hab1 6=hab2
-HENRICO_POSES = {
+KAUE_POSES = {
     # nov/2026: grade explicita (row_bands_per/col_bands_per) nas folhas 2 e 3 — a
     # deteccao automatica fundia figuras vizinhas (boneco duplicado/minusculo,
     # parado gigante, KO em pe de 80px). Tudo de shorts preto (a folha de
     # habilidades 2 tem shorts branco e nao entra mais nas poses).
-    # folha2 (henrico-sprite-3, 4x5): r0 drible / drible / corrida c/ bola / arremesso
+    # folha2 (kaue-sprite-3, 4x5): r0 drible / drible / corrida c/ bola / arremesso
     #   r1 base / bracos cruzados / corrida / apontando | r2 soco / soco / punho / chute alto
     #   r3 rasteira / flexao / KO deitado / dor | r4 flexao / biceps / paz / punho
-    # folha3 (henrico-sprite-5, 4x5): r0 segura bola / gira bola / drible baixo / drible
+    # folha3 (kaue-sprite-5, 4x5): r0 segura bola / gira bola / drible baixo / drible
     #   r1 bola no alto / bola explodindo / arremesso / arrancada c/ poeira
     #   r2 apontando / ajoelhado c/ bola / bracos abertos / anel de fogo
     #   r3 caindo c/ estrelas / deitado tonto / sentado / cabeca baixa
@@ -1153,19 +1153,19 @@ FIGHTERS = {
         # coluna 1 = o que a UI lê; cópias nas colunas 0/2/3 viram frames de anim)
         'ab_map': {0: 0, 1: 6, 2: 5, 3: 4, 4: 7},
     },
-    'henrico': {
-        'sheets': ['henrico-sprite-1.jpg', 'henrico-sprite-2.jpg', 'henrico-sprite-3.jpg', 'henrico-sprite-5.jpg', 'henrico-sprite-6.jpg', 'henrico-abilities-1.jpg', 'henrico-abilities-2.jpg'],
-        'abilities': 'henrico-abilities-3.jpg',
-        'poses': HENRICO_POSES,
+    'kaue': {
+        'sheets': ['kaue-sprite-1.jpg', 'kaue-sprite-2.jpg', 'kaue-sprite-3.jpg', 'kaue-sprite-5.jpg', 'kaue-sprite-6.jpg', 'kaue-abilities-1.jpg', 'kaue-abilities-2.jpg'],
+        'abilities': 'kaue-abilities-3.jpg',
+        'poses': KAUE_POSES,
         'ui_cell': (4, 1, 0, False),
         'row_bands_per': {2: [(i * 179, (i + 1) * 179) for i in range(5)], 3: [(0, 185), (185, 390), (390, 570), (570, 712), (712, 896)]},
         'col_bands_per': {2: [(i * 296, (i + 1) * 296) for i in range(4)], 3: [(i * 296, (i + 1) * 296) for i in range(4)]},
     },
 
-    'henrico': {
-        'sheets': ['henrico-sprite-1.jpg', 'henrico-sprite-2.jpg', 'henrico-sprite-3.jpg', 'henrico-sprite-5.jpg', 'henrico-sprite-6.jpg', 'henrico-abilities-1.jpg', 'henrico-abilities-2.jpg'],
-        'abilities': 'henrico-abilities-3.jpg',
-        'poses': HENRICO_POSES,
+    'kaue': {
+        'sheets': ['kaue-sprite-1.jpg', 'kaue-sprite-2.jpg', 'kaue-sprite-3.jpg', 'kaue-sprite-5.jpg', 'kaue-sprite-6.jpg', 'kaue-abilities-1.jpg', 'kaue-abilities-2.jpg'],
+        'abilities': 'kaue-abilities-3.jpg',
+        'poses': KAUE_POSES,
         'ui_cell': (4, 1, 0, False),
         'row_bands_per': {2: [(i * 179, (i + 1) * 179) for i in range(5)], 3: [(0, 185), (185, 390), (390, 570), (570, 712), (712, 896)]},
         'col_bands_per': {2: [(i * 296, (i + 1) * 296) for i in range(4)], 3: [(i * 296, (i + 1) * 296) for i in range(4)]},
@@ -1179,28 +1179,28 @@ FIGHTERS = {
         'ui_cell': (0, 0, 0, False),
     },
 
-    'nunes': {
-        'sheets': ['nunes-sprite-1.jpg', 'nunes-sprite-2.jpg', 'nunes-sprite-3.jpg', 'nunes-sprite-4.jpg'],
-        'abilities': 'nunes-abilities-1.jpg',
-        'poses': NUNES_POSES,
+    'dante': {
+        'sheets': ['dante-sprite-1.jpg', 'dante-sprite-2.jpg', 'dante-sprite-3.jpg', 'dante-sprite-4.jpg'],
+        'abilities': 'dante-abilities-1.jpg',
+        'poses': DANTE_POSES,
         'ui_cell': (0, 0, 0, False),
         'row_bands': [(0, 299), (299, 597), (597, 896)],
         'col_bands': [(0, 296), (296, 592), (592, 888), (888, 1184)],
-        # a folha de HABILIDADES do Nunes e 4x6 (24 celulas): linha 3 = dash,
+        # a folha de HABILIDADES do Dante e 4x6 (24 celulas): linha 3 = dash,
         # linha 4 = fenix - o atlas pega as 5 primeiras linhas (H1-H5)
         'ab_rows': [(0, 150), (150, 299), (299, 448), (448, 597), (597, 746), (746, 896)],
         'ab_cols': [(0, 296), (296, 592), (592, 888), (888, 1184)],
     },
-    'emilio': {
-        'sheets': ['emilio-sprite-1.jpg', 'emilio-sprite-2.jpg', 'emilio-sprite-3.jpg', 'emilio-sprite-4.jpg'],
-        'abilities': 'emilio-abilities.jpg',
-        'poses': EMILIO_POSES,
+    'icaro': {
+        'sheets': ['icaro-sprite-1.jpg', 'icaro-sprite-2.jpg', 'icaro-sprite-3.jpg', 'icaro-sprite-4.jpg'],
+        'abilities': 'icaro-abilities.jpg',
+        'poses': ICARO_POSES,
         'ui_cell': (0, 0, 0, False),
     },
-    'emilio-trans': {
-        'sheets': ['emilio-trans-1.jpg'],
-        'abilities': 'emilio-abilities-trans.jpg',
-        'poses': EMILIO_TRANS_POSES,
+    'icaro-trans': {
+        'sheets': ['icaro-trans-1.jpg'],
+        'abilities': 'icaro-abilities-trans.jpg',
+        'poses': ICARO_TRANS_POSES,
         'ui_cell': (0, 0, False),
     },
     'nimbo': {

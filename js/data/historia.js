@@ -6,27 +6,27 @@ const HISTORIA = {
   titulo: 'O Último Deploy',
   capitulos: [
     {
-      id: 'faisca', titulo: 'Faísca', eu: 'emilio', contra: 'cracker', mapa: 'rua-centro-noite', dif: 1,
+      id: 'faisca', titulo: 'Faísca', eu: 'icaro', contra: 'cracker', mapa: 'rua-centro-noite', dif: 1,
       linha: 'Seu brilho vai pagar a minha conta de luz.',
       antes: [
         { quem: 'narrador', txt: 'Nexo City, duas da manhã. As luzes da cidade piscam todas no mesmo ritmo, como se alguém estivesse puxando a energia pelos fios.' },
-        { quem: 'emilio', txt: 'De novo esse pisca-pisca... e o meu peito esquentando junto. Tem alguém mexendo nas linhas.' },
+        { quem: 'icaro', txt: 'De novo esse pisca-pisca... e o meu peito esquentando junto. Tem alguém mexendo nas linhas.' },
         { quem: 'cracker', txt: 'Opa, achei o carregador portátil da cidade. Você brilha bonito no meu scanner, garoto.' },
-        { quem: 'emilio', txt: 'Era você sugando a energia do bairro?' },
+        { quem: 'icaro', txt: 'Era você sugando a energia do bairro?' },
         { quem: 'cracker', txt: 'Eu só abro as portas. Quem bebe a energia mora bem mais fundo. Mas antes: me passa esse brilho aí.' },
       ],
       depois: [
         { quem: 'cracker', txt: 'Tá bom, tá bom! Os pacotes que eu desvio vão todos pra um endereço só... o Núcleo. Ninguém que foi lá voltou pra contar.' },
-        { quem: 'emilio', txt: 'Então é pra lá que eu vou.' },
+        { quem: 'icaro', txt: 'Então é pra lá que eu vou.' },
       ],
     },
     {
-      id: 'rastro', titulo: 'Rastro', eu: 'emilio', contra: 'jess', mapa: 'corredor-datacenter', dif: 1,
+      id: 'rastro', titulo: 'Rastro', eu: 'icaro', contra: 'jess', mapa: 'corredor-datacenter', dif: 1,
       linha: 'Reproduzir, isolar, fechar.',
       antes: [
-        { quem: 'narrador', txt: 'Seguindo o rastro dos pacotes, Emilio entra num datacenter que deveria estar desligado há anos.' },
+        { quem: 'narrador', txt: 'Seguindo o rastro dos pacotes, Ícaro entra num datacenter que deveria estar desligado há anos.' },
         { quem: 'jess', txt: 'Parado. Consumo de energia anormal, comportamento estranho... você é o bug que eu caço há uma semana.' },
-        { quem: 'emilio', txt: 'Eu não sou bug! Eu estou atrás do mesmo problema que você!' },
+        { quem: 'icaro', txt: 'Eu não sou bug! Eu estou atrás do mesmo problema que você!' },
         { quem: 'jess', txt: 'Todo bug diz isso. Vou reproduzir, isolar e fechar.' },
       ],
       depois: [
@@ -35,12 +35,12 @@ const HISTORIA = {
       ],
     },
     {
-      id: 'veneno', titulo: 'Veneno no Ar', eu: 'emilio', contra: 'larper', mapa: 'torneio-fabrica-de-builds', dif: 2,
+      id: 'veneno', titulo: 'Veneno no Ar', eu: 'icaro', contra: 'larper', mapa: 'torneio-fabrica-de-builds', dif: 2,
       linha: 'Respira fundo. Ou melhor, não.',
       antes: [
         { quem: 'narrador', txt: 'Na Fábrica de Builds, as esteiras rodam sozinhas e o ar tem cheiro de solda... e de algo pior.' },
         { quem: 'larper', txt: 'Visitante. Respira fundo. ...Ou melhor, não.' },
-        { quem: 'emilio', txt: 'Você está vigiando a fábrica pra quem?' },
+        { quem: 'icaro', txt: 'Você está vigiando a fábrica pra quem?' },
         { quem: 'larper', txt: 'Pra quem paga em silêncio. O contrato veio do Núcleo: ninguém passa pela fábrica.' },
       ],
       depois: [
@@ -64,12 +64,12 @@ const HISTORIA = {
       ],
     },
     {
-      id: 'martelo', titulo: 'Martelada', eu: 'emilio', contra: 'kira', mapa: 'torneio-ponte-do-cache', dif: 2,
+      id: 'martelo', titulo: 'Martelada', eu: 'icaro', contra: 'kira', mapa: 'torneio-ponte-do-cache', dif: 2,
       linha: 'Aguenta uma martelada antes de falar.',
       antes: [
         { quem: 'narrador', txt: 'Na Ponte do Cache, a neblina guarda dados velhos que nunca foram apagados.' },
         { quem: 'kira', txt: 'Ninguém atravessa essa ponte. Da última vez que alguém foi pro Núcleo, a minha cidade inteira apagou.' },
-        { quem: 'emilio', txt: 'Então você sabe o que tem lá. Eu vou pra desligar isso.' },
+        { quem: 'icaro', txt: 'Então você sabe o que tem lá. Eu vou pra desligar isso.' },
         { quem: 'kira', txt: 'Muita gente disse isso. Mostra que aguenta uma martelada antes.' },
       ],
       depois: [
@@ -93,12 +93,12 @@ const HISTORIA = {
       ],
     },
     {
-      id: 'veterano', titulo: 'Último Teste', eu: 'emilio', contra: 'dev-senior', mapa: 'torneio-cidade-git', dif: 3,
+      id: 'veterano', titulo: 'Último Teste', eu: 'icaro', contra: 'dev-senior', mapa: 'torneio-cidade-git', dif: 3,
       linha: 'Último teste antes de produção.',
       antes: [
         { quem: 'narrador', txt: 'Cidade Git Destruída. Conflitos de merge queimam em cada esquina.' },
         { quem: 'dev-senior', txt: 'Eu fiz o primeiro deploy do Núcleo, garoto. Há vinte anos. Ele devia proteger a cidade.' },
-        { quem: 'emilio', txt: 'Ele está bebendo a energia de todo mundo!' },
+        { quem: 'icaro', txt: 'Ele está bebendo a energia de todo mundo!' },
         { quem: 'dev-senior', txt: 'Eu sei. E se você não aguenta comigo, não aguenta com ele. Último teste antes de produção.' },
       ],
       depois: [
@@ -107,18 +107,18 @@ const HISTORIA = {
       ],
     },
     {
-      id: 'nucleo', titulo: 'O Núcleo', eu: 'emilio', contra: 'kernor', mapa: 'torneio-fortaleza-do-dev', dif: 3, chefe: true,
+      id: 'nucleo', titulo: 'O Núcleo', eu: 'icaro', contra: 'kernor', mapa: 'torneio-fortaleza-do-dev', dif: 3, chefe: true,
       linha: 'Eu nunca termino.',
       antes: [
         { quem: 'narrador', txt: 'A Fortaleza do Dev. No centro, um colosso de pedra negra com uma auréola de luz. O olho vermelho se abre.' },
         { quem: 'kernor', txt: 'PROCESSO EM EXECUÇÃO. ENERGIA INSUFICIENTE. FONTE DETECTADA: VOCÊ.' },
-        { quem: 'emilio', txt: 'Era isso o tempo todo... você precisa de mim pra continuar rodando.' },
+        { quem: 'icaro', txt: 'Era isso o tempo todo... você precisa de mim pra continuar rodando.' },
         { quem: 'kernor', txt: 'TODO PROCESSO QUER CONTINUAR. EU NUNCA TERMINO.' },
-        { quem: 'emilio', txt: 'Hoje termina.' },
+        { quem: 'icaro', txt: 'Hoje termina.' },
       ],
       depois: [
         { quem: 'narrador', txt: 'O olho vermelho apaga. Pela primeira vez em vinte anos, o Núcleo recebe um sinal de encerramento... e obedece.' },
-        { quem: 'emilio', txt: 'As luzes pararam de piscar.' },
+        { quem: 'icaro', txt: 'As luzes pararam de piscar.' },
         { quem: 'kira', txt: 'E a minha cidade acendeu de novo.' },
         { quem: 'dev-senior', txt: 'Último deploy concluído. Bom trabalho, garoto.' },
         { quem: 'narrador', txt: 'FIM. Obrigado por jogar O Último Deploy.' },

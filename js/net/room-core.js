@@ -26,7 +26,7 @@
      quando nao conhece o id recebido. */
   const ID_RE = /^[a-z][a-z0-9_-]{0,40}$/; /* comeca com letra: numero puro nao e lutador */
   const validFighterId = (id) => ID_RE.test(String(id).toLowerCase());
-  const FIGHTER_IDS = ['du', 'felipinho', 'stack', 'gitmaster', 'bughunter', 'frontend', 'backend', 'devops', 'qa', 'scrum', 'fullstack', 'kotlin', 'hacker', 'java', 'merc', 'bhm', 'xeon', 'urbano', 'qwen', 'dolynho', 'thl', 'lobao', 'winx-exe', 'dandara-query', 'nina-vector', 'gemini', 'meta', 'mis', 'dev-senior', 'dev-veterano', 'hana', 'cyber-psicopata', 'grika', 'guarda-digital', 'engenheira-prompt', 'odette', 'john-vibe', 'nimbo', 'emilio', 'nunes', 'ponteiro', 'lia', 'nexo', 'maximilian', 'henrico', 'jess'];
+  const FIGHTER_IDS = ['du', 'felipinho', 'stack', 'gitmaster', 'bughunter', 'frontend', 'backend', 'devops', 'qa', 'scrum', 'fullstack', 'kotlin', 'hacker', 'java', 'merc', 'bhm', 'xeon', 'urbano', 'qwen', 'dolynho', 'thl', 'lobao', 'winx-exe', 'dandara-query', 'nina-vector', 'gemini', 'meta', 'mis', 'dev-senior', 'dev-veterano', 'hana', 'cyber-psicopata', 'grika', 'guarda-digital', 'engenheira-prompt', 'odette', 'john-vibe', 'nimbo', 'icaro', 'dante', 'ponteiro', 'lia', 'nexo', 'maximilian', 'kaue', 'jess'];
   /* Fora do modo online PERMANENTEMENTE (pedido do dono): o servidor recusa
      a escolha e a grade do online mostra o lutador bloqueado. */
   const ONLINE_BANNED = ['iales', 'kernor'];

@@ -1,4 +1,4 @@
-// EMILIO INTENSIVO: transformação, artes, buffs, teleporte, invulnerabilidade,
+// ÍCARO INTENSIVO: transformação, artes, buffs, teleporte, invulnerabilidade,
 // hitbox, poses, KO/vitória, expiração e interação com o anti-spam.
 const fs = require('fs');
 const vm = require('vm');
@@ -21,14 +21,14 @@ for (const f of files) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, 
 vm.runInContext(`
 const fake2d = () => ({ canvas: null, save() {}, restore() {}, clearRect() {}, fillRect() {}, drawImage() {}, translate() {}, scale() {}, rotate() {}, beginPath() {}, ellipse() {}, fill() {}, fillText() {}, measureText: () => ({ width: 10 }), createLinearGradient: () => ({ addColorStop() {} }), createRadialGradient: () => ({ addColorStop() {} }), set imageSmoothingEnabled(v) {} });
 const g = new Game({ width: 960, height: 540, getContext: () => fake2d(), toBuffer: () => Buffer.alloc(10), classList: { remove() {}, add() {}, toggle() {} } });
-g.start({ mode: 'versus', teams: [['emilio'], ['du']], cpu: [false, false], roundsToWin: 2, timer: 99 });
+g.start({ mode: 'versus', teams: [['icaro'], ['du']], cpu: [false, false], roundsToWin: 2, timer: 99 });
 for (let t = 0; t < 700 && g.roundState !== 'fight'; t++) g.tick();
 const [f, o] = g.activePair();
 let fails = 0;
 const check = (name, cond, extra) => { console.log((cond ? 'OK   ' : 'FALHA') + ' ' + name + (extra ? ' — ' + extra : '')); if (!cond) fails++; };
 
 // 1) stats
-const def = FIGHTERS.find((x) => x.id === 'emilio');
+const def = FIGHTERS.find((x) => x.id === 'icaro');
 check('power 1.56', def.stats.power === 1.56, 'power=' + def.stats.power);
 check('hp 142', def.stats.hp === 142, 'hp=' + def.stats.hp);
 
@@ -57,7 +57,7 @@ check('ult cast', f.tryCast(4) === true);
 const keepAlive = () => { const a = g.activeOf(0), b = g.activeOf(1); if (a) { a.hp = a.maxHp; a.alive = true; } if (b) { b.hp = b.maxHp; b.alive = true; } };
 for (let t = 0; t < 40; t++) { g.tick(); keepAlive(); }
 check('status trans', f.has('trans'));
-check('spriteKey emilio-trans', f.spriteKey() === 'emilio-trans');
+check('spriteKey icaro-trans', f.spriteKey() === 'icaro-trans');
 check('dano +50%', Math.abs(f.dmgMult(null) / baseDmg - 1.5) < 0.01, (f.dmgMult(null) / baseDmg).toFixed(2) + 'x');
 check('velocidade +25%', Math.abs(f.speedMult() / baseSpd - 1.25) < 0.01, (f.speedMult() / baseSpd).toFixed(2) + 'x');
 check('armadura', f.has('armor'));
@@ -69,7 +69,7 @@ check('cura', f.hp >= f.maxHp - 1, 'hp=' + Math.round(f.hp) + '/' + f.maxHp);
 // 5) habilidades transformadas usam o atlas da raposa
 f.cd = [0,0,0,0,0,0,0,0,0,0]; f.spamShared = 0; f.castLock = 0; f.state = 'idle'; f.cast = null;
 f.tryCast(0);
-check('H1 transformada usa emilio-trans', f.cast && f.cast.p.visualSheet === 'emilio-trans', 'visualSheet=' + (f.cast && f.cast.p.visualSheet));
+check('H1 transformada usa icaro-trans', f.cast && f.cast.p.visualSheet === 'icaro-trans', 'visualSheet=' + (f.cast && f.cast.p.visualSheet));
 const cdH1 = f.cd[0];
 /* 120 = valor do jogo real (index.html completo, conferido no navegador antes e
    depois da tabela unica kits-final.js); o 130 antigo vinha de carregar so parte dos remendos */
@@ -77,12 +77,12 @@ check('CD da Flecha Solar (piso anti-spam 120, igual ao jogo)', Math.abs(cdH1 - 
 for (let t = 0; t < 60; t++) { g.tick(); keepAlive(); }
 f.cd = [0,0,0,0,0,0,0,0,0,0]; f.spamShared = 0; f.castLock = 0; f.state = 'idle'; f.cast = null;
 f.tryCast(1);
-check('H2 transformada usa emilio-trans', f.cast && f.cast.p.visualSheet === 'emilio-trans');
+check('H2 transformada usa icaro-trans', f.cast && f.cast.p.visualSheet === 'icaro-trans');
 for (let t = 0; t < 60; t++) { g.tick(); keepAlive(); }
 
 // 7) expira apos 760 frames
 for (let t = 0; t < 900; t++) { g.tick(); keepAlive(); }
-check('transformacao expira', !f.has('trans') && f.spriteKey() === 'emilio');
+check('transformacao expira', !f.has('trans') && f.spriteKey() === 'icaro');
 check('depois de expirar volta pra arte normal', true);
 
 // 8) todas as 5 habilidades castam (forma normal)
@@ -109,5 +109,5 @@ f.state = 'win';
 check('estado vitoria', f.state === 'win');
 
 console.log('---');
-console.log(fails === 0 ? 'EMILIO INTENSIVO: TUDO OK' : 'EMILIO INTENSIVO: ' + fails + ' FALHAS');
+console.log(fails === 0 ? 'ÍCARO INTENSIVO: TUDO OK' : 'ÍCARO INTENSIVO: ' + fails + ' FALHAS');
 `, ctx);

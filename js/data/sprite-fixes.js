@@ -81,9 +81,9 @@
       frames: { ckick: 1 },
       poseScale: { crouch: 1.1, cpunch: 1.1, ckick: 0.68, block: 1.1, punch: 1.15, jpunch: 1.15, special: 1.15 },
     },
-    /* HENRICO: folha regerada com grade explicita; as escalas antigas
+    /* KAUÊ: folha regerada com grade explicita; as escalas antigas
        (0.7-0.8) compensavam poses gigantes que nao existem mais */
-    henrico: {
+    kaue: {
       poseScale: { block: 0.95, crouch: 1.05, cpunch: 1.0, ckick: 0.95, hit: 0.95, special: 0.95, win: 0.95 },
     },
     /* ===== revisao do resto do elenco (nov/2026) =====
@@ -106,9 +106,9 @@
     domador: { rows: { ko: R.hit }, koFall: true },
     kuno: { rows: { ko: R.hit }, koFall: true },
     miko: { rows: { ko: R.hit, win: R.idle }, koFall: true },
-    emilio: { rows: { ko: R.hit }, koFall: true },
+    icaro: { rows: { ko: R.hit }, koFall: true },
     gemini: { rows: { ko: R.hit }, koFall: true },
-    nunes: { rows: { ko: R.hit }, koFall: true, frameMap: { jpunch: [1, 3], hit: [0, 2] }, poseScale: { crouch: 1.35, cpunch: 1.35, ckick: 1.3 } },
+    dante: { rows: { ko: R.hit }, koFall: true, frameMap: { jpunch: [1, 3], hit: [0, 2] }, poseScale: { crouch: 1.35, cpunch: 1.35, ckick: 1.3 } },
     meta: { frameMap: { hit: [0, 1] } },
     'dev-senior': { frameMap: { hit: [0, 1] } },
     mis: { frameMap: { hit: [0, 1, 2], ko: [1, 3] } },
@@ -141,11 +141,11 @@
     'urbano': { ko: 0.72 },
     'winx-exe': { ko: 0.82 },
     'winx-exe': { crouch: 1.45 }, grika: { crouch: 1.45 }, odette: { crouch: 1.45 },
-    'john-vibe': { crouch: 1.45 }, nimbo: { crouch: 1.45 }, emilio: { crouch: 1.45 },
+    'john-vibe': { crouch: 1.45 }, nimbo: { crouch: 1.45 }, icaro: { crouch: 1.45 },
     du: { block: 1.45 }, iales: { block: 1.5 }, xeon: { block: 1.75 },
     'dev-virado': { '*': 1.18 }, milena: { '*': 1.18 },
   };
-  const AFTER = { emilio: { frameMap: { crouch: [0, 2] } }, 'nina-vector': { rows: { ko: 11 }, koFall: true } };
+  const AFTER = { icaro: { frameMap: { crouch: [0, 2] } }, 'nina-vector': { rows: { ko: 11 }, koFall: true } };
   for (const id of Object.keys(AFTER)) {
     const own = SPRITE_LAYOUT.perFighter[id] = SPRITE_LAYOUT.perFighter[id] || {};
     const f = AFTER[id];
@@ -166,7 +166,7 @@
   /* folhas regeradas (tools/integrate_fighter.py) nesta revisao: baixar de novo */
   SPRITE_LAYOUT.ver = SPRITE_LAYOUT.ver || {};
   for (const id of ['rafael', 'hana', 'kira']) SPRITE_LAYOUT.ver[id] = 'v98-sprites';
-  SPRITE_LAYOUT.ver.henrico = 'v99-henrico';
+  SPRITE_LAYOUT.ver.kaue = 'v99-kaue';
   for (const id of Object.keys(FIX)) {
     const f = FIX[id];
     const own = SPRITE_LAYOUT.perFighter[id] = SPRITE_LAYOUT.perFighter[id] || {};

@@ -70,8 +70,8 @@ for (const mode of ['versus', 'arcade', 'survival', 'training']) {
   const one = run(mode, 'ponteiro', 'o.a0 = true;');
   check(mode + ': a mesma habilidade espera a recarga', one.same0 >= 90, JSON.stringify(one));
 }
-const rot = run('versus', 'emilio', 'o.a0 = true; o.a1 = true;');
-check('emilio (chain): H1 e H2 não saem colados', rot.any >= 70, JSON.stringify(rot));
+const rot = run('versus', 'icaro', 'o.a0 = true; o.a1 = true;');
+check('icaro (chain): H1 e H2 não saem colados', rot.any >= 70, JSON.stringify(rot));
 const ult = run('training', 'ponteiro', 'o.a4 = true;');
 check('ultimate no treino com medidor infinito espera a recarga', ult.same4 >= 120, JSON.stringify(ult));
 const charge = run('training', 'ponteiro', 'o.a2 = true;');

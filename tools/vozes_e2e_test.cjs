@@ -95,14 +95,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     /* luta contra a sombra */
     await p.evaluate(() => { Profile.grantAchievement('eu-mesmo'); UI.toMenu(); UI.menuGo('shadow'); });
     await p.waitForFunction(() => UI.screen === 'select', null, { timeout: 5000 });
-    await p.evaluate(() => { window.__falas = []; UI.flow.cursor[0] = FIGHTERS.findIndex((d) => d.id === 'emilio'); UI.selConfirm(0); });
+    await p.evaluate(() => { window.__falas = []; UI.flow.cursor[0] = FIGHTERS.findIndex((d) => d.id === 'icaro'); UI.selConfirm(0); });
     await p.waitForFunction(() => DSGame.running && DSGame.shadow && DSGame.roundState === 'fight', null, { timeout: 20000 });
     await sleep(800);
     const sombra = await p.evaluate(() => ({ loops: Object.keys(AudioSys.loops), dark: AudioSys.voiceDark, falas: window.__falas.filter((u) => /shadow\//.test(u)) }));
     check('sombra: zumbido e sussurros tocando', sombra.loops.includes('shadow_drone') && sombra.loops.includes('shadow_whisper'), sombra.loops.join(','));
     check('sombra: narrador mais grave', sombra.dark === true);
     const fala = await p.evaluate(() => { window.__falas = []; const g = DSGame; g.say(g.activeOf(1), 'x', null); return window.__falas.slice(); });
-    check('a sombra fala com a voz do lutador (versao maligna)', fala.length === 1 && /shadow\/emilio-\d\.mp3$/.test(fala[0]), fala.join(', '));
+    check('a sombra fala com a voz do lutador (versao maligna)', fala.length === 1 && /shadow\/icaro-\d\.mp3$/.test(fala[0]), fala.join(', '));
     await p.evaluate(() => { DSGame.stop(); UI.toMenu(); });
     const claro = await p.evaluate(() => AudioSys.voiceDark);
     check('fora da sombra o narrador volta ao normal', claro === false);

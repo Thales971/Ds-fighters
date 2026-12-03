@@ -1,4 +1,4 @@
-// Testa a transformação do Emilio: ult ativa status 'trans', spriteKey troca,
+// Testa a transformação do Ícaro: ult ativa status 'trans', spriteKey troca,
 // buffs de dano/velocidade aplicam e expiram.
 const fs = require('fs');
 const path = require('path');
@@ -77,17 +77,17 @@ setTimeout(() => {
   const vmc = dom.getInternalVMContext();
   const g = w.DSGame || vm.runInContext('DSGame', vmc);
   const UI = vm.runInContext('UI', vmc);
-  const outDir = path.join(ROOT, '.vibe', 'emilio');
+  const outDir = path.join(ROOT, '.vibe', 'icaro');
   fs.mkdirSync(outDir, { recursive: true });
 
   UI.show('fight');
   const wrap = w.document.getElementById('stage-wrap');
   if (wrap) wrap.classList.add('on');
-  g.start({ mode: 'training', teams: [['nunes'], ['boneco-treino']], stage: 'treino-dojo', cpu: [false, false], dummy: 'stand', roundsToWin: 2, timer: Infinity, weather: 'clear' });
+  g.start({ mode: 'training', teams: [['dante'], ['boneco-treino']], stage: 'treino-dojo', cpu: [false, false], dummy: 'stand', roundsToWin: 2, timer: Infinity, weather: 'clear' });
   for (let k = 0; k < 700 && g.roundState !== 'fight'; k++) g.tick();
 
   const [f, o] = g.activePair();
-  const snap = (name) => { g.render && g.render(); fs.writeFileSync(path.join(outDir, 'nunes-' + name + '.png'), gameCanvas.toBuffer('image/png')); console.log('snap', name); };
+  const snap = (name) => { g.render && g.render(); fs.writeFileSync(path.join(outDir, 'dante-' + name + '.png'), gameCanvas.toBuffer('image/png')); console.log('snap', name); };
   // arena em chamas: granada + bola + muralha + dash + ult
   f.x = 300; o.x = 640;
   f.ultimate = 100; f.charge = [100, 100];

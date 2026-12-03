@@ -45,13 +45,13 @@ const ROSTER_PORTRAITS = {
     "odette",
     "john-vibe",
     "nimbo",
-    "emilio",
-    "nunes",
+    "icaro",
+    "dante",
     "ponteiro",
     "lia",
     "nexo",
     "maximilian",
-    "henrico",
+    "kaue",
     "jess",
     "dev-virado",
     "milena",
@@ -343,18 +343,18 @@ const ROSTER_PORTRAITS = {
       "source": "assets/sprites/nimbo.png",
       "frame": "idle-0"
     },
-    "emilio": {
+    "icaro": {
       "x": 104,
       "y": 42,
       "side": 136,
-      "source": "assets/sprites/emilio.png",
+      "source": "assets/sprites/icaro.png",
       "frame": "idle-0"
     },
-    "nunes": {
+    "dante": {
       "x": 92,
       "y": 42,
       "side": 136,
-      "source": "assets/sprites/nunes.png",
+      "source": "assets/sprites/dante.png",
       "frame": "idle-0"
     },
     "ponteiro": {
@@ -385,11 +385,11 @@ const ROSTER_PORTRAITS = {
       "source": "assets/sprites/maximilian.png",
       "frame": "idle-0"
     },
-    "henrico": {
+    "kaue": {
       "x": 104,
       "y": 39,
       "side": 136,
-      "source": "assets/sprites/henrico.png",
+      "source": "assets/sprites/kaue.png",
       "frame": "idle-0"
     },
     "jess": {

@@ -82,11 +82,11 @@ const SPRITE_LAYOUT = {
     "odette": "assets/sprites/odette.png",
     "john-vibe": "assets/sprites/john-vibe.png",
     "nimbo": "assets/sprites/nimbo.png",
-    "emilio": "assets/sprites/emilio.png",
-    "emilio-trans": "assets/sprites/emilio-trans.png",
-    "nunes": "assets/sprites/nunes.png",
+    "icaro": "assets/sprites/icaro.png",
+    "icaro-trans": "assets/sprites/icaro-trans.png",
+    "dante": "assets/sprites/dante.png",
     "ponteiro": "assets/sprites/ponteiro.png",
-    "henrico": "assets/sprites/henrico.png",
+    "kaue": "assets/sprites/kaue.png",
     "jess": "assets/sprites/jess.png"
   }
 };

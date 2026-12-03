@@ -64,9 +64,41 @@ const Profile = {
     return skins;
   },
 
+  /* LUTADORES RENOMEADOS (dez/2026, pedido do dono): o perfil salvo com o id
+     antigo (vitorias, dominio, favoritos, recordes...) passa pro id novo.
+     Os ids antigos ficam so como hash FNV-1a, nunca em texto. */
+  RENOMEADOS: { '22d0641a': 'icaro', '175225a1': 'icaro-trans', '188632de': 'dante', 'eb2eeb67': 'kaue' },
+  _hashId(s) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h.toString(16).padStart(8, '0');
+  },
+  idAtual(id) {
+    if (typeof id !== 'string' || id.length > 16) return id;
+    return this.RENOMEADOS[this._hashId(id)] || id;
+  },
+  /* troca ids antigos em chaves e valores (listas e objetos, em qualquer
+     profundidade); o nome do jogador nunca e tocado */
+  _migraIds(v, nivel) {
+    if ((nivel || 0) > 6) return v;
+    if (typeof v === 'string') return this.idAtual(v);
+    if (Array.isArray(v)) return [...new Set(v.map((x) => this._migraIds(x, (nivel || 0) + 1)))];
+    if (!v || typeof v !== 'object') return v;
+    const out = {};
+    Object.keys(v).forEach((k) => {
+      const nk = this.idAtual(k);
+      const val = (nivel || 0) === 0 && k === 'name' ? v[k] : this._migraIds(v[k], (nivel || 0) + 1);
+      if (!Object.prototype.hasOwnProperty.call(out, nk)) { out[nk] = val; return; }
+      /* id antigo e novo juntos (raro): numeros somam; senao vale o do id novo */
+      if (typeof out[nk] === 'number' && typeof val === 'number') out[nk] += val;
+      else if (nk === k) out[nk] = val;
+    });
+    return out;
+  },
+
   _normalize(raw) {
     const base = this.defaults();
-    const source = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    const source = raw && typeof raw === 'object' && !Array.isArray(raw) ? this._migraIds(raw) : {};
     let unlocked = [...new Set((Array.isArray(source.unlocked) ? source.unlocked : [])
       .filter((id) => typeof id === 'string' && id.length > 0))].slice(-64);
     const pets = (Array.isArray(source.pets) ? source.pets : [])
@@ -105,7 +137,7 @@ const Profile = {
 
   _deviceSettings() {
     const stored = this._read(this.DEVICE_SETTINGS_KEY);
-    if (stored && typeof stored === 'object' && !Array.isArray(stored)) return stored;
+    if (stored && typeof stored === 'object' && !Array.isArray(stored)) return this._migraIds(stored, 1);
     const current = this.data && this.data.settings;
     return this._settings(current, this.defaults().settings);
   },

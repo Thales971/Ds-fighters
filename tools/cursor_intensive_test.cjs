@@ -125,7 +125,7 @@ check('sorteio de arena pega o elenco todo (' + STAGES.length + ' palcos)', samp
 
 // ==== 7. PARTIDA COMPLETA num palco de evento + um do Brasil ====
 let completas = 0;
-for (const [a, b, st] of [['du', 'stack', 'carnaval-sambodromo'], ['henrico', 'jess', 'bonito'], ['jess', 'nunes', 'halloween-mansao']]) {
+for (const [a, b, st] of [['du', 'stack', 'carnaval-sambodromo'], ['kaue', 'jess', 'bonito'], ['jess', 'dante', 'halloween-mansao']]) {
   try {
     const g = new Game({ width: 960, height: 540, getContext: () => fake2d(), toBuffer: () => Buffer.alloc(10), classList: { remove() {}, add() {}, toggle: {} } });
     g.start({ mode: 'versus', teams: [[a], [b]], stage: st, cpu: [true, true], roundsToWin: 1, timer: 99 });

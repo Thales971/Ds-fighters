@@ -11,7 +11,7 @@ const ROOT = path.resolve(__dirname, '..');
 let fails = 0, n = 0;
 const check = (name, c, x) => { n++; console.log((c ? 'OK   ' : 'FALHA') + ' ' + name + (x ? ' — ' + x : '')); if (!c) fails++; };
 
-const ANTIGOS = ['fighters.js', 'fighters-v10.js', 'fighters-v11.js', 'fighters-dolynho.js', '@powers', 'fighters-v12.js', 'fighters-v13.js', 'fighters-v14.js', 'fighters-v15.js', 'fighters-v16.js', 'fighters-v17.js', 'fighters-v18.js', 'fighters-v19.js', 'fighters-v20.js', 'fighters-pack.js', 'fighters-henrico.js', 'fighters-jess.js', 'fighters-dev-virado.js', 'fighters-milena.js', 'fighters-kira.js', 'fighters-cracker.js', 'fighters-rafael.js', 'fighters-cyber-v2.js', 'fighters-lyra.js', 'fighters-larper.js', 'fighters-jester.js', 'fighters-domador.js', 'fighters-miko.js', 'fighters-kuno.js', 'fighters-stella.js', 'fighters-kernor.js', 'fighters-captcha.js', 'fighters-lzinn.js'];
+const ANTIGOS = ['fighters.js', 'fighters-v10.js', 'fighters-v11.js', 'fighters-dolynho.js', '@powers', 'fighters-v12.js', 'fighters-v13.js', 'fighters-v14.js', 'fighters-v15.js', 'fighters-v16.js', 'fighters-v17.js', 'fighters-v18.js', 'fighters-v19.js', 'fighters-v20.js', 'fighters-pack.js', 'fighters-kaue.js', 'fighters-jess.js', 'fighters-dev-virado.js', 'fighters-milena.js', 'fighters-kira.js', 'fighters-cracker.js', 'fighters-rafael.js', 'fighters-cyber-v2.js', 'fighters-lyra.js', 'fighters-larper.js', 'fighters-jester.js', 'fighters-domador.js', 'fighters-miko.js', 'fighters-kuno.js', 'fighters-stella.js', 'fighters-kernor.js', 'fighters-captcha.js', 'fighters-lzinn.js'];
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const scripts = [...html.matchAll(/<script src="([^"?]+)/g)].map((m) => m[1]).filter((f) => /^(assets\/sprites|js\/data|js\/engine)\//.test(f)).filter((f) => !/engine\/(audio|input)\.js$/.test(f));
 check('index.html carrega so fighters.js (base) + roster.js, nenhum fighters-*.js solto', scripts.includes('js/data/roster.js') && scripts.includes('js/data/fighters.js') && !scripts.some((f) => /js\/data\/fighters-[\w-]*\.js$/.test(f)), scripts.filter((f) => /fighters|roster/.test(f)).join(','));
@@ -20,7 +20,24 @@ check('os 31 arquivos antigos sairam do repositorio', ANTIGOS.filter((f) => f[0]
 /* lista antiga: troca roster.js pelos arquivos antigos (lidos do git na versao de antes) */
 const { execSync } = require('child_process');
 const REF = process.env.ROSTER_REF || 'eea7484';
-const antigo = (f) => execSync(`git show ${REF}:js/data/${f}`, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 });
+/* lutadores renomeados depois da referencia (dez/2026): os nomes antigos
+   ficam so como hash (o mesmo mapa do profile.js); a versao antiga e lida com
+   o nome trocado pelo novo, pra comparar so o que a unificacao mudou */
+const RENOM = { '22d0641a': ['icaro', 'Ícaro', 'ÍCARO', 'Icaro', 'ICARO'], '188632de': ['dante', 'Dante', 'DANTE', 'Dante', 'DANTE'], 'eb2eeb67': ['kaue', 'Kauê', 'KAUÊ', 'Kaue', 'KAUE'] };
+const fnv = (s) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
+const renomeia = (txt) => txt.replace(/(^|[^A-Za-z0-9_])?([A-Za-z]+)(?=([^A-Za-z]|$))/g, (all, pre, w, post) => {
+  const r = RENOM[fnv(w.toLowerCase())];
+  if (!r) return all;
+  const solto = pre !== '_' && post !== '_';
+  const nv = w === w.toLowerCase() ? r[0] : w === w.toUpperCase() ? (solto ? r[2] : r[4]) : (solto ? r[1] : r[3]);
+  return (pre || '') + nv;
+});
+let arvore = null;
+const arquivoAntigo = (f) => {
+  arvore = arvore || execSync(`git ls-tree --name-only ${REF} js/data/`, { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);
+  return arvore.find((a) => renomeia(a) === 'js/data/' + f) || 'js/data/' + f;
+};
+const antigo = (f) => renomeia(execSync(`git show ${REF}:${arquivoAntigo(f)}`, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 }));
 
 function carrega(lista, ler) {
   let seed = 7;

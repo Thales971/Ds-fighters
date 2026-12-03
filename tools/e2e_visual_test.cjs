@@ -34,7 +34,7 @@ const res = await vm.runInContext(`
   return {
     jess: await load('jess', 'assets/sprites/jess.png'),
     du: await load('du', 'assets/sprites/du.png'),
-    henrico: await load('henrico', 'assets/sprites/henrico.png'),
+    kaue: await load('kaue', 'assets/sprites/kaue.png'),
     stack: await load('stack', 'assets/sprites/stack.png'), /* cena da fauna: du x stack */
     atlasJess: await loadArt('abil:jess', 'assets/abilities/jess.png') && await loadArt('fx2:jess', 'assets/abilities/jess.png'),
     atlasDu: await loadArt('abil:du', 'assets/abilities/du.png') && await loadArt('fx2:du', 'assets/abilities/du.png'),
@@ -44,7 +44,7 @@ const res = await vm.runInContext(`
 })()`, ctx);
 check('sprite jess carrega', res.jess === true);
 check('sprite du carrega', res.du === true);
-check('sprite henrico carrega', res.henrico === true);
+check('sprite kaue carrega', res.kaue === true);
 check('atlas jess carrega', res.atlasJess === true);
 check('atlas du carrega', res.atlasDu === true);
 check('bichos carrega', res.bichos === true);

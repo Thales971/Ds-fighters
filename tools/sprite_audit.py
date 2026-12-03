@@ -37,7 +37,7 @@ POSES = ['idle', 'walk', 'jump', 'crouch', 'punch', 'kick', 'cpunch', 'ckick',
 
 SUSPECTS = ['gemini', 'meta', 'mis',
             'dev-senior', 'dev-senior-nano', 'nina-vector',
-            'dandara-query', 'winx-exe', 'emilio', 'emilio-trans', 'nunes', 'ponteiro', 'henrico']
+            'dandara-query', 'winx-exe', 'icaro', 'icaro-trans', 'dante', 'ponteiro', 'kaue']
 
 
 SPRITE_LAYOUT_FRAMES = {}
@@ -119,7 +119,7 @@ def room_ids():
     return set(re.findall(r"'([a-z0-9-]+)'", m.group(1))) if m else set()
 
 
-FORMS_ONLY = {'dev-senior-nano', 'qwen-astra', 'emilio-trans', 'boneco-treino'}  # formas e nao-lutadores  # sprites de transformacao, nao lutadores proprios
+FORMS_ONLY = {'dev-senior-nano', 'qwen-astra', 'icaro-trans', 'boneco-treino'}  # formas e nao-lutadores  # sprites de transformacao, nao lutadores proprios
 
 def audit(fid, problems):
     if fid in FORMS_ONLY:
