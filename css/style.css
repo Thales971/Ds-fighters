@@ -999,3 +999,26 @@ body.reduced .menu-parade, body.reduced .menu-motes, body.perf-xlow .menu-parade
 #scr-menu .mm.mm-shadow small { color: #b9a3e0; }
 .card-empty.shadow-card { border-color: #7a3cff; background: linear-gradient(180deg, rgba(40,0,70,.6), rgba(0,0,0,.4)); }
 .card-empty.shadow-card b { color: #d8c4ff; text-shadow: 0 0 8px rgba(150,80,255,.8); }
+
+/* ---------- CONTROLES (js/ui/controles.js) ---------- */
+.ctrl-lista { display: grid; gap: 4px; margin: 8px 0 12px; max-height: 52vh; overflow-y: auto; }
+.ctrl-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: center; }
+.ctrl-cab span { font-size: 8px; color: #ffd27d; text-align: center; }
+.ctrl-acao { font-size: 9px; color: #fff; text-align: left; }
+.ctrl-tecla { min-height: 34px; padding: 6px 8px; font-size: 9px; }
+.ctrl-tecla.ouvindo { background: #ffd27d; color: #1a1300; animation: ctrlPisca 0.8s steps(2) infinite; }
+@keyframes ctrlPisca { 50% { opacity: 0.55; } }
+#btn-controles { margin: 6px auto 4px; display: block; }
+#cmd-hist { position: absolute; left: 10px; top: 120px; z-index: 12; pointer-events: none; display: grid; gap: 2px; font: 700 13px/1.2 system-ui, sans-serif; }
+#cmd-hist .cmd { display: flex; align-items: center; gap: 4px; background: rgba(8, 6, 20, 0.72); padding: 2px 6px; border-left: 3px solid #7dff9a; min-width: 70px; }
+#cmd-hist .cmd-f { color: #8a93a8; font-size: 10px; min-width: 18px; text-align: right; }
+#cmd-hist .cmd-d { color: #fff; font-size: 15px; min-width: 16px; text-align: center; }
+#cmd-hist .cmd-b { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; font-size: 10px; color: #111; background: #ffd27d; }
+#cmd-hist .cmd-S { background: #ff8a5c; } #cmd-hist .cmd-C { background: #5cc8ff; } #cmd-hist .cmd-T { background: #c9a7ff; }
+#frame-data { position: absolute; right: 10px; top: 120px; z-index: 12; pointer-events: none; min-width: 190px; background: rgba(8, 6, 20, 0.86); border: 2px solid #ffd27d; padding: 8px 10px; font: 600 12px/1.5 system-ui, sans-serif; color: #e8e8f0; }
+#frame-data .fd-nome { color: #ffd27d; font-weight: 800; margin-bottom: 4px; }
+#frame-data .fd-nome i { color: #8a93a8; font-weight: 500; }
+#frame-data .fd-linha { display: flex; justify-content: space-between; gap: 12px; }
+#frame-data .fd-bom { color: #7dff9a; } #frame-data .fd-ruim { color: #ff6b6b; }
+#cmd-hist[hidden], #frame-data[hidden] { display: none; }
+@media (max-width: 700px) { #cmd-hist { top: 96px; font-size: 11px; } #frame-data { top: 96px; min-width: 150px; font-size: 11px; } }
