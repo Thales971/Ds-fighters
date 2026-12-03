@@ -146,6 +146,44 @@ def miado(f0s, dur, seed):
     return ff(out.astype(np.float32), 'highpass=f=250,aecho=0.8:0.25:30:0.1')
 
 
+def coracao():
+    """batimento (60 bpm, 1 s exato = loop sem emenda): tum (forte) + tum (fraco)"""
+    n = SR
+    y = np.zeros(n, np.float32)
+    rng = np.random.default_rng(7)
+    def tum(ini, f0, amp, dur=0.16):
+        k = int(SR * dur); t = np.arange(k) / SR
+        f = f0 * (1 + 0.6 * np.exp(-t * 40))  # leve queda de tom, como pele de tambor
+        corpo = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 26)
+        ruido = rng.normal(0, 1, k) * np.exp(-t * 90) * 0.25
+        a = int(SR * ini); y[a:a + k] += (corpo + ruido).astype(np.float32) * amp
+    tum(0.02, 52, 1.0)
+    tum(0.30, 62, 0.62)
+    return ff(y, 'lowpass=f=420,bass=g=4:f=60')
+
+
+def tensao():
+    """cama de tensao, 8 s em loop sem emenda (tudo periodico em 8 s), sem nota musical:
+       pulso grave a cada 1 s, tique de relogio a cada 0,5 s e ruido que sobe e desce"""
+    n = SR * 8
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(11)
+    y = np.zeros(n, np.float32)
+    k = int(SR * 0.22); tk = np.arange(k) / SR
+    pulso = (np.sin(2 * np.pi * 42 * tk) * np.exp(-tk * 18)).astype(np.float32)
+    for i in range(8):
+        a = int(SR * i); y[a:a + k] += pulso * (1.0 if i % 2 == 0 else 0.7)
+    kt = int(SR * 0.012); tique = rng.normal(0, 1, kt).astype(np.float32) * np.exp(-np.arange(kt) / SR * 600).astype(np.float32)
+    for i in range(16):
+        a = int(SR * (i * 0.5 + 0.25)); y[a:a + kt] += tique * 0.18
+    ruido = rng.normal(0, 1, n).astype(np.float32)
+    ruido = ff(ruido, 'bandpass=f=520:w=1.2:t=q')
+    ruido = ruido[:n] if len(ruido) >= n else np.pad(ruido, (0, n - len(ruido)))
+    envelope = (0.5 - 0.5 * np.cos(2 * np.pi * t / 8)).astype(np.float32)  # sobe e desce em 8 s
+    y += ruido * envelope * 0.35
+    return ff(y, 'highpass=f=30')
+
+
 def main():
     o = lambda n: OCU / f'{n}.ogg'
     # ---- golpes: o impacto (acerto) e o assobio (golpe no ar) agora sao sons diferentes
@@ -191,9 +229,17 @@ def main():
                          ('f', ['VOXFem_Female01Hurt_OS_01', 'VOXFem_Female02Hurt_OS_01', 'VOXFem_Female01Hurt_OS_03', 'VOXFem_Female02Hurt_OS_02'])):
         for i, src in enumerate(fontes):
             grava(f'hurt_{sexo}{i + 1}', fades(nivel(apara(ler(o(src))), -19), sai=0.08))
+    # ---- trilha dinamica (js/engine/trilha.js): camadas por cima da musica
+    grava('heartbeat', nivel(coracao(), -16), kbps=64)
+    grava('tension_loop', nivel(tensao(), -24), kbps=64)
     grava('ko_m', fades(nivel(apara(ler(o('VOXMale_Male01Death_OS_01'))), -18), sai=0.2))
     grava('ko_f', fades(nivel(apara(ler(o('VOXFem_Female01Death_OS_01'))), -18), sai=0.2))
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    if '--trilha' in sys.argv:
+        grava('heartbeat', nivel(coracao(), -16), kbps=64)
+        grava('tension_loop', nivel(tensao(), -24), kbps=64)
+    else:
+        main()
