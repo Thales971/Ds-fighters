@@ -252,11 +252,13 @@ const AudioSys = {
   /* adianta o download das falas da luta (intro, especial, ultimate, vitoria) */
   preloadVoices(urls) {
     if (!this.ctx || !urls) return;
-    urls.filter(Boolean).slice(0, 24).forEach((u) => this.loadVoice(u));
+    urls.filter(Boolean).slice(0, 40).forEach((u) => this.loadVoice(u));
   },
   /* corta a fala que estiver tocando (uma fala por vez) */
+  _lineWait: false,
   stopLine() {
     this._lineTok += 1;
+    this._lineWait = false;
     const l = this._lineSrc;
     if (l) {
       this._lineSrc = null;
@@ -277,8 +279,10 @@ const AudioSys = {
     this.stopLine();
     if (!this.ctx || !this.buses.voice || typeof fetch !== 'function') return this._playVoiceElement(url);
     const tok = this._lineTok;
+    this._lineWait = true; /* baixando: quem espera a vez (falas.js) ja considera ocupado */
     this.loadVoice(url).then((buf) => {
       if (tok !== this._lineTok) return; /* outra fala entrou antes de baixar */
+      this._lineWait = false;
       if (!buf) { this._playVoiceElement(url); return; }
       const src = this.ctx.createBufferSource();
       src.buffer = buf;

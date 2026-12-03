@@ -293,6 +293,7 @@ def main(args):
     so_narrador = '--so-narrador' in args
     so_sombra = '--so-sombra' in args
     so_manifesto = '--so-manifesto' in args
+    so_tipos = next((a.split('=', 1)[1].split(',') for a in args if a.startswith('--tipos=')), None)
     so_anunc = next((a.split('=', 1)[1].split(',') for a in args if a.startswith('--anunc=')), None)
     if so_anunc:
         so_manifesto = True  # gera so essas chaves do narrador e regrava o manifesto
@@ -300,7 +301,7 @@ def main(args):
         so_narrador = False
     book = {'_como_trocar': 'Gerado por tools/build_voices_v2.py a partir de tools/voice_lines.json. Para trocar uma fala, edite o texto la e rode o script (ou substitua o mp3 pelo mesmo nome).',
             'announcer': {}, 'names': {}, 'fighters': {}, 'rivalries': []}
-    todos = not so and not so_sombra and not so_manifesto
+    todos = not so and not so_sombra and not so_manifesto and not so_tipos
     for k, row in linhas['announcer'].items():
         dest = VOICE_DIR / f'{k}.mp3'
         if todos or so_narrador or (so_anunc and k in so_anunc):
@@ -318,7 +319,7 @@ def main(args):
         book['fighters'][fid] = {}
         for kind, row in kinds.items():
             dest = VOICE_DIR / 'fighters' / f'{fid}-{kind}.mp3'
-            if (todos and not so_narrador) or fid in so:
+            if (so_tipos and kind in so_tipos and (not so or fid in so)) or (not so_tipos and ((todos and not so_narrador) or fid in so)):
                 gera(perfil, fala(row), dest)
                 print('ok', rel(dest), flush=True)
             book['fighters'][fid][kind] = {'file': rel(dest), 'text': row['text']}

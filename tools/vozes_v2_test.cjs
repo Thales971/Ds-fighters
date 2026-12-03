@@ -41,7 +41,10 @@ const voz = path.join(ROOT, 'assets/audio/voice');
 let total = 0, maior = 0, qual = '';
 const anda = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => { const p = path.join(d, e.name); if (e.isDirectory()) anda(p); else if (p.endsWith('.mp3')) { const s = fs.statSync(p).size; total += s; if (s > maior) { maior = s; qual = e.name; } } });
 anda(voz);
-check('nenhuma fala passa de 80 KB; todas juntas < 12 MB', maior < 80 * 1024 && total < 12 * 1024 * 1024, Math.round(maior / 1024) + ' KB (' + qual + '), total ' + (total / 1048576).toFixed(1) + ' MB');
+/* as falas so baixam pros lutadores da luta: o que pesa e o pacote de cada lutador */
+const porLutador = ids.map((id) => Object.values(VB.fighters[id]).reduce((sum, r) => sum + (existe(r.file) || 0), 0));
+const maiorLutador = Math.max(...porLutador);
+check('nenhuma fala passa de 80 KB; cada lutador < 400 KB; tudo < 20 MB', maior < 80 * 1024 && maiorLutador < 400 * 1024 && total < 20 * 1024 * 1024, Math.round(maior / 1024) + ' KB (' + qual + '), lutador ' + Math.round(maiorLutador / 1024) + ' KB, total ' + (total / 1048576).toFixed(1) + ' MB');
 
 // efeitos sonoros novos
 const audio = fs.readFileSync(path.join(ROOT, 'js/engine/audio.js'), 'utf8');

@@ -365,6 +365,23 @@
    "special": {
     "text": "MACHADO $_POST!",
     "fala": "Machado dólar póst!"
+   },
+   "intro2": {
+    "text": "Sente o calor do magma, garoto?"
+   },
+   "intro3": {
+    "text": "Meu machado não aceita pull request.",
+    "fala": "Meu machado não aceita púl ri-quést."
+   },
+   "taunt": {
+    "text": "Levanta. Ainda não compilou tudo."
+   },
+   "lowhp": {
+    "text": "Isso não é um erro. É um aviso."
+   },
+   "lose": {
+    "text": "Impossível... meu código era impecável...",
+    "fala": "Impossível, meu código era impecável."
    }
   },
   "iales": {
@@ -381,6 +398,24 @@
    "special": {
     "text": "PROMPT ENVIADO!",
     "fala": "Prômpt enviado!"
+   },
+   "intro2": {
+    "text": "Mais um poder pra minha coleção."
+   },
+   "intro3": {
+    "text": "Seus golpes já estão no meu dataset.",
+    "fala": "Seus golpes já estão no meu dêita-sét."
+   },
+   "taunt": {
+    "text": "Previsível. Como eu calculei."
+   },
+   "lowhp": {
+    "text": "Recalculando... rota de vitória.",
+    "fala": "Recalculando, rota de vitória."
+   },
+   "lose": {
+    "text": "Erro... no modelo...",
+    "fala": "Erro, no modelo."
    }
   },
   "felipinho": {
@@ -398,6 +433,23 @@
    "special": {
     "text": "ONDA RE-RENDER!",
     "fala": "Onda rí-rênder!"
+   },
+   "intro2": {
+    "text": "Bora, doido, que a onda tá chegando!"
+   },
+   "intro3": {
+    "text": "Vou te desmontar igual componente."
+   },
+   "taunt": {
+    "text": "Re-render feito, mano!",
+    "fala": "Rí-rênder feito, mano!"
+   },
+   "lowhp": {
+    "text": "Tô me afogando aqui, doido!"
+   },
+   "lose": {
+    "text": "Caí no loop infinito...",
+    "fala": "Caí no loop infinito."
    }
   },
   "stack": {
@@ -414,6 +466,23 @@
    "special": {
     "text": "CHIP 1155!",
     "fala": "Chípi, onze cinquenta e cinco!"
+   },
+   "intro2": {
+    "text": "Mais uma lata pra consertar."
+   },
+   "intro3": {
+    "text": "Cheguei acelerando, liga o motor."
+   },
+   "taunt": {
+    "text": "Tá precisando de manutenção, hein?"
+   },
+   "lowhp": {
+    "text": "Essa lata tá esquentando demais.",
+    "fala": "Essa lata tá esquentando demais."
+   },
+   "lose": {
+    "text": "Queimou a placa...",
+    "fala": "Queimou a placa."
    }
   },
   "gitmaster": {
@@ -431,6 +500,25 @@
    "special": {
     "text": "GIT DASH!",
     "fala": "Guíti déchi!"
+   },
+   "intro2": {
+    "text": "Meu commit é silencioso.",
+    "fala": "Meu comít é silencioso."
+   },
+   "intro3": {
+    "text": "Já fiz o checkout da sua derrota.",
+    "fala": "Já fiz o tchéquiáut da sua derrota."
+   },
+   "taunt": {
+    "text": "Rastro nenhum. Como sempre."
+   },
+   "lowhp": {
+    "text": "Preciso de um rollback...",
+    "fala": "Preciso de um rôlbéque..."
+   },
+   "lose": {
+    "text": "Conflito de merge... perdi.",
+    "fala": "Conflito de mérdji... perdi."
    }
   },
   "bughunter": {
@@ -449,6 +537,25 @@
    "special": {
     "text": "BUG REPORT!",
     "fala": "Bâgui ripórti!"
+   },
+   "intro2": {
+    "text": "A lupa já está quente."
+   },
+   "intro3": {
+    "text": "Todo bug deixa rastro.",
+    "fala": "Todo bâgui deixa rastro."
+   },
+   "taunt": {
+    "text": "Mais um bug encontrado.",
+    "fala": "Mais um bâgui encontrado."
+   },
+   "lowhp": {
+    "text": "Esse bug é resistente...",
+    "fala": "Esse bâgui é resistente..."
+   },
+   "lose": {
+    "text": "O bug... escapou...",
+    "fala": "O bâgui... escapou..."
    }
   },
   "frontend": {
@@ -466,6 +573,23 @@
    },
    "special": {
     "text": "GRADIENTE ANIMADO!"
+   },
+   "intro2": {
+    "text": "Deixa eu ajustar seu layout."
+   },
+   "intro3": {
+    "text": "Gradiente pronto, câmera ligada!"
+   },
+   "taunt": {
+    "text": "Ficou lindo, né? Arrasei!"
+   },
+   "lowhp": {
+    "text": "Meu CSS tá quebrando!",
+    "fala": "Meu cê ésse ésse tá quebrando!"
+   },
+   "lose": {
+    "text": "Nem o gradiente salvou...",
+    "fala": "Nem o gradiente salvou."
    }
   },
   "backend": {
@@ -484,6 +608,23 @@
    "special": {
     "text": "500 INTERNAL SERVER ERROR!",
     "fala": "Quinhentos! Ínternal sérver érror!"
+   },
+   "intro2": {
+    "text": "O servidor está online."
+   },
+   "intro3": {
+    "text": "Requisição recebida. Resposta: soco."
+   },
+   "taunt": {
+    "text": "Carga aguentada. Próximo."
+   },
+   "lowhp": {
+    "text": "Servidor sobrecarregado...",
+    "fala": "Servidor sobrecarregado."
+   },
+   "lose": {
+    "text": "Erro quinhentos... fui eu...",
+    "fala": "Erro quinhentos... fui eu..."
    }
   },
   "devops": {
@@ -502,6 +643,25 @@
    "special": {
     "text": "PIPELINE DE SOCOS!",
     "fala": "Páipláin de socos!"
+   },
+   "intro2": {
+    "text": "Pipeline pronto pro deploy.",
+    "fala": "Páipláin pronto pro deplói."
+   },
+   "intro3": {
+    "text": "Automatizei até a sua derrota."
+   },
+   "taunt": {
+    "text": "Mais um deploy sem erro.",
+    "fala": "Mais um deplói sem erro."
+   },
+   "lowhp": {
+    "text": "O pipeline tá vermelho!",
+    "fala": "O páipláin tá vermelho!"
+   },
+   "lose": {
+    "text": "Build quebrado. Rollback...",
+    "fala": "Bíldi quebrado. Rôlbéqui."
    }
   },
   "qa": {
@@ -516,6 +676,23 @@
    },
    "special": {
     "text": "TESTE FALHOU!"
+   },
+   "intro2": {
+    "text": "Caso de teste número um: você."
+   },
+   "intro3": {
+    "text": "Nenhum bug passa por mim."
+   },
+   "taunt": {
+    "text": "Teste reprovado. O seu."
+   },
+   "lowhp": {
+    "text": "Teste instável aqui...",
+    "fala": "Teste instável aqui."
+   },
+   "lose": {
+    "text": "Reprovado... no meu próprio teste...",
+    "fala": "Reprovado, no meu próprio teste."
    }
   },
   "scrum": {
@@ -534,6 +711,24 @@
    "special": {
     "text": "DAILY STANDUP!",
     "fala": "Dêili istêndâpi!"
+   },
+   "intro2": {
+    "text": "Daily rápido. Vamos começar.",
+    "fala": "Dêili rápido. Vamos começar."
+   },
+   "intro3": {
+    "text": "Sprint de socos iniciada.",
+    "fala": "Isprínt de socos iniciada."
+   },
+   "taunt": {
+    "text": "Entregue antes do prazo."
+   },
+   "lowhp": {
+    "text": "Temos um impedimento sério!"
+   },
+   "lose": {
+    "text": "Sprint perdida... retrospectiva amanhã...",
+    "fala": "Isprínt perdida... retrospectiva amanhã..."
    }
   },
   "fullstack": {
@@ -551,6 +746,24 @@
    "special": {
     "text": "DEPLOY SIMULTÂNEO!",
     "fala": "Deplói simultâneo!"
+   },
+   "intro2": {
+    "text": "Front, back e soco. Tudo meu.",
+    "fala": "Frônt, béque e soco. Tudo meu."
+   },
+   "intro3": {
+    "text": "Eu faço a stack inteira.",
+    "fala": "Eu faço a isték inteira."
+   },
+   "taunt": {
+    "text": "Mais uma entrega completa."
+   },
+   "lowhp": {
+    "text": "Tá faltando dev nessa equipe!"
+   },
+   "lose": {
+    "text": "O monolito desmoronou...",
+    "fala": "O monolito desmoronou."
    }
   },
   "kotlin": {
@@ -567,6 +780,23 @@
    },
    "special": {
     "text": "CORTE LAMBDA!"
+   },
+   "intro2": {
+    "text": "Rápida e segura, sempre."
+   },
+   "intro3": {
+    "text": "Lambda na sua cara.",
+    "fala": "Lâmbda na sua cara."
+   },
+   "taunt": {
+    "text": "Rápido demais pra você."
+   },
+   "lowhp": {
+    "text": "Opa, quase deu nulo aqui!"
+   },
+   "lose": {
+    "text": "Exceção... não tratada...",
+    "fala": "Exceção, não tratada."
    }
   },
   "hacker": {
@@ -584,6 +814,25 @@
    "special": {
     "text": "BACKDOOR!",
     "fala": "Béqui-dór!"
+   },
+   "intro2": {
+    "text": "O sistema já é meu."
+   },
+   "intro3": {
+    "text": "Backdoor aberto.",
+    "fala": "Béqui-dór aberto."
+   },
+   "taunt": {
+    "text": "Acesso total.",
+    "fala": "Acesso total."
+   },
+   "lowhp": {
+    "text": "Detectaram a intrusão...",
+    "fala": "Detectaram a intrusão."
+   },
+   "lose": {
+    "text": "Conexão... encerrada...",
+    "fala": "Conexão, encerrada."
    }
   },
   "java": {
@@ -601,6 +850,23 @@
    },
    "special": {
     "text": "GRÃO EXPRESSO!"
+   },
+   "intro2": {
+    "text": "Vinte e cinco anos de experiência."
+   },
+   "intro3": {
+    "text": "O café está forte hoje."
+   },
+   "taunt": {
+    "text": "Compilado e executado."
+   },
+   "lowhp": {
+    "text": "A memória está acabando...",
+    "fala": "A memória está acabando."
+   },
+   "lose": {
+    "text": "Exceção na thread principal...",
+    "fala": "Exceção na thread principal."
    }
   },
   "merc": {
@@ -615,6 +881,23 @@
    },
    "special": {
     "text": "PASSO FANTASMA!"
+   },
+   "intro2": {
+    "text": "Pagamento adiantado. Vamos."
+   },
+   "intro3": {
+    "text": "Implante ligado. Tempo desacelerando."
+   },
+   "taunt": {
+    "text": "Alvo marcado."
+   },
+   "lowhp": {
+    "text": "Implante falhando...",
+    "fala": "Implante falhando."
+   },
+   "lose": {
+    "text": "Contrato... cancelado...",
+    "fala": "Contrato, cancelado."
    }
   },
   "bhm": {
@@ -629,6 +912,24 @@
    },
    "special": {
     "text": "TORPEDO TROVÃO!"
+   },
+   "intro2": {
+    "text": "As sombras tão comigo."
+   },
+   "intro3": {
+    "text": "Sente o trovão chegando?"
+   },
+   "taunt": {
+    "text": "Relampejou e sumiu.",
+    "fala": "Relampejou e sumiu."
+   },
+   "lowhp": {
+    "text": "Os raios tão fracos...",
+    "fala": "Os raios tão fracos."
+   },
+   "lose": {
+    "text": "Apagou... a tempestade...",
+    "fala": "Apagou, a tempestade."
    }
   },
   "gemini": {
@@ -644,6 +945,24 @@
    },
    "special": {
     "text": "RESSONÂNCIA!"
+   },
+   "intro2": {
+    "text": "Duas vozes. Um alvo.",
+    "fala": "Duas vozes. Um alvo."
+   },
+   "intro3": {
+    "text": "Ciano e violeta, em sintonia."
+   },
+   "taunt": {
+    "text": "Ressonância perfeita."
+   },
+   "lowhp": {
+    "text": "As frequências estão se separando...",
+    "fala": "As frequências estão se separando."
+   },
+   "lose": {
+    "text": "Fora de sintonia...",
+    "fala": "Fora de sintonia."
    }
   },
   "meta": {
@@ -658,6 +977,23 @@
    },
    "special": {
     "text": "REAÇÃO ESTELAR!"
+   },
+   "intro2": {
+    "text": "A comunidade está assistindo!"
+   },
+   "intro3": {
+    "text": "Vamos brilhar juntos!"
+   },
+   "taunt": {
+    "text": "Curtiu? A comunidade curtiu!",
+    "fala": "Curtiu? A comunidade curtiu!"
+   },
+   "lowhp": {
+    "text": "Preciso do apoio de vocês!"
+   },
+   "lose": {
+    "text": "A conexão caiu...",
+    "fala": "A conexão caiu."
    }
   },
   "mis": {
@@ -673,6 +1009,23 @@
    },
    "special": {
     "text": "BRASA MISTRAL!"
+   },
+   "intro2": {
+    "text": "Hipótese: eu venço."
+   },
+   "intro3": {
+    "text": "A chama dourada está acesa."
+   },
+   "taunt": {
+    "text": "Experimento bem-sucedido."
+   },
+   "lowhp": {
+    "text": "Variável inesperada...",
+    "fala": "Variável inesperada."
+   },
+   "lose": {
+    "text": "Minha hipótese foi refutada...",
+    "fala": "Minha hipótese foi refutada."
    }
   },
   "dev-senior": {
@@ -691,6 +1044,23 @@
    "special": {
     "text": "PIPELINE DE IMPACTO!",
     "fala": "Páipláin de impacto!"
+   },
+   "intro2": {
+    "text": "Já resolvi isso em produção."
+   },
+   "intro3": {
+    "text": "Nanomáquinas prontas."
+   },
+   "taunt": {
+    "text": "Experiência conta."
+   },
+   "lowhp": {
+    "text": "Tô ficando velho pra isso...",
+    "fala": "Tô ficando velho pra isso."
+   },
+   "lose": {
+    "text": "Aposentadoria... chegou cedo...",
+    "fala": "Aposentadoria, chegou cedo."
    }
   },
   "dolynho": {
@@ -707,6 +1077,23 @@
    },
    "special": {
     "text": "GUARANÁ GELADO!"
+   },
+   "intro2": {
+    "text": "Vamos ser amiguinhos?",
+    "fala": "Vamos ser amiguinhos?"
+   },
+   "intro3": {
+    "text": "Trouxe guaraná pra todo mundo!"
+   },
+   "taunt": {
+    "text": "Abraço explosivo, hein!"
+   },
+   "lowhp": {
+    "text": "Ai, ai, ai, tá doendo!"
+   },
+   "lose": {
+    "text": "Amiguinho, não!",
+    "fala": "Amiguinho, não!"
    }
   },
   "urbano": {
@@ -721,6 +1108,25 @@
    },
    "special": {
     "text": "SOCO SÍSMICO!"
+   },
+   "intro2": {
+    "text": "Sente o chão tremendo?"
+   },
+   "intro3": {
+    "text": "Eu vou rachar esse ar.",
+    "fala": "Eu vou rachar esse ar."
+   },
+   "taunt": {
+    "text": "Tremeu, né?",
+    "fala": "Tremeu, né?"
+   },
+   "lowhp": {
+    "text": "As rachaduras tão em mim...",
+    "fala": "As rachaduras tão em mim."
+   },
+   "lose": {
+    "text": "O tremor parou...",
+    "fala": "O tremor parou."
    }
   },
   "xeon": {
@@ -736,6 +1142,24 @@
    },
    "special": {
     "text": "LANÇA DE GELO!"
+   },
+   "intro2": {
+    "text": "Fogo de um lado, gelo do outro."
+   },
+   "intro3": {
+    "text": "Escolhe: queimar ou congelar?"
+   },
+   "taunt": {
+    "text": "Derreteu, querido.",
+    "fala": "Derreteu, querido."
+   },
+   "lowhp": {
+    "text": "Temperatura instável...",
+    "fala": "Temperatura instável."
+   },
+   "lose": {
+    "text": "Congelei... por dentro...",
+    "fala": "Congelei, por dentro."
    }
   },
   "qwen": {
@@ -751,6 +1175,25 @@
    "special": {
     "text": "TOKEN!",
     "fala": "Tôuquen!"
+   },
+   "intro2": {
+    "text": "Contexto carregado. Um milhão de tokens.",
+    "fala": "Contexto carregado. Um milhão de tôquens."
+   },
+   "intro3": {
+    "text": "Já previ seu próximo golpe."
+   },
+   "taunt": {
+    "text": "Resposta correta.",
+    "fala": "Resposta correta."
+   },
+   "lowhp": {
+    "text": "Contexto estourando...",
+    "fala": "Contexto estourando."
+   },
+   "lose": {
+    "text": "Limite de tokens... atingido...",
+    "fala": "Limite de tôquens... atingido..."
    }
   },
   "thl": {
@@ -767,6 +1210,24 @@
    "special": {
     "text": "EXPOSE!",
     "fala": "Ékspôuz!"
+   },
+   "intro2": {
+    "text": "Perímetro sob vigilância."
+   },
+   "intro3": {
+    "text": "Ameaça identificada."
+   },
+   "taunt": {
+    "text": "O alvo está exposto.",
+    "fala": "O alvo está exposto."
+   },
+   "lowhp": {
+    "text": "Recuar e reagrupar...",
+    "fala": "Recuar e reagrupar."
+   },
+   "lose": {
+    "text": "Missão... comprometida...",
+    "fala": "Missão, comprometida."
    }
   },
   "lobao": {
@@ -784,6 +1245,23 @@
    },
    "special": {
     "text": "AGARRÃO SELVAGEM!"
+   },
+   "intro2": {
+    "text": "O lobo tá com fome!"
+   },
+   "intro3": {
+    "text": "Vem pro agarrão!"
+   },
+   "taunt": {
+    "text": "Auuuu! Esse foi meu!",
+    "fala": "Auuuu! Esse foi meu!"
+   },
+   "lowhp": {
+    "text": "O lobo tá ferido!"
+   },
+   "lose": {
+    "text": "O lobo caiu...",
+    "fala": "O lobo caiu."
    }
   },
   "winx-exe": {
@@ -801,6 +1279,24 @@
    "special": {
     "text": "KERNEL PING!",
     "fala": "Kérnel píng!"
+   },
+   "intro2": {
+    "text": "As janelas estão abertas.",
+    "fala": "As janelas estão abertas."
+   },
+   "intro3": {
+    "text": "Sistema pronto pra combate."
+   },
+   "taunt": {
+    "text": "Processo encerrado com sucesso."
+   },
+   "lowhp": {
+    "text": "Memória insuficiente...",
+    "fala": "Memória insuficiente."
+   },
+   "lose": {
+    "text": "Tela azul...",
+    "fala": "Tela azul."
    }
   },
   "dandara-query": {
@@ -817,6 +1313,23 @@
    "special": {
     "text": "SELECT RÁPIDO!",
     "fala": "Seléct rápido!"
+   },
+   "intro2": {
+    "text": "Os dados não mentem."
+   },
+   "intro3": {
+    "text": "Consulta otimizada."
+   },
+   "taunt": {
+    "text": "Resultado encontrado."
+   },
+   "lowhp": {
+    "text": "Tabela corrompida...",
+    "fala": "Tabela corrompida."
+   },
+   "lose": {
+    "text": "Consulta... sem resultado...",
+    "fala": "Consulta, sem resultado."
    }
   },
   "nina-vector": {
@@ -834,6 +1347,24 @@
    "special": {
     "text": "SERVO JAB!",
     "fala": "Sérvo djéb!"
+   },
+   "intro2": {
+    "text": "Kestrel, comigo.",
+    "fala": "Késtrel, comigo."
+   },
+   "intro3": {
+    "text": "Sincronia em cem por cento."
+   },
+   "taunt": {
+    "text": "Formação perfeita."
+   },
+   "lowhp": {
+    "text": "Kestrel, me cobre!",
+    "fala": "Késtrel, me cobre!"
+   },
+   "lose": {
+    "text": "Vínculo... perdido...",
+    "fala": "Vínculo, perdido."
    }
   },
   "dev-veterano": {
@@ -849,6 +1380,23 @@
    "special": {
     "text": "TIRO ANTI-BUG!",
     "fala": "Tiro anti-bâgui!"
+   },
+   "intro2": {
+    "text": "As pistolas tão carregadas."
+   },
+   "intro3": {
+    "text": "Plantão começou."
+   },
+   "taunt": {
+    "text": "Incidente encerrado."
+   },
+   "lowhp": {
+    "text": "Isso aqui virou crise...",
+    "fala": "Isso aqui virou crise."
+   },
+   "lose": {
+    "text": "Fim do plantão...",
+    "fala": "Fim do plantão."
    }
   },
   "hana": {
@@ -864,6 +1412,24 @@
    },
    "special": {
     "text": "SERRA DE PÉTALAS!"
+   },
+   "intro2": {
+    "text": "O jardim está florindo."
+   },
+   "intro3": {
+    "text": "Cada pétala corta.",
+    "fala": "Cada pétala corta."
+   },
+   "taunt": {
+    "text": "Colhido."
+   },
+   "lowhp": {
+    "text": "As raízes estão secando...",
+    "fala": "As raízes estão secando."
+   },
+   "lose": {
+    "text": "O jardim... murchou...",
+    "fala": "O jardim, murchou."
    }
   },
   "cyber-psicopata": {
@@ -880,6 +1446,22 @@
    },
    "special": {
     "text": "CANHÃO DE PLASMA!"
+   },
+   "intro2": {
+    "text": "Sistemas de combate online."
+   },
+   "intro3": {
+    "text": "Alvo humano detectado."
+   },
+   "taunt": {
+    "text": "Eliminação eficiente."
+   },
+   "lowhp": {
+    "text": "Vem. Eu tenho armadura."
+   },
+   "lose": {
+    "text": "Falha crítica. Reiniciando...",
+    "fala": "Falha crítica. Reiniciando."
    }
   },
   "grika": {
@@ -894,6 +1476,23 @@
    },
    "special": {
     "text": "GARRA DO PESADELO!"
+   },
+   "intro2": {
+    "text": "Durma bem. Se conseguir."
+   },
+   "intro3": {
+    "text": "Os pesadelos estão acordados."
+   },
+   "taunt": {
+    "text": "Doce pesadelo."
+   },
+   "lowhp": {
+    "text": "O sonho está desfazendo...",
+    "fala": "O sonho está desfazendo."
+   },
+   "lose": {
+    "text": "Eu acordei...",
+    "fala": "Eu acordei."
    }
   },
   "guarda-digital": {
@@ -910,6 +1509,22 @@
    "special": {
     "text": "TIRO DE FIREWALL!",
     "fala": "Tiro de fáier-uól!"
+   },
+   "intro2": {
+    "text": "Área sob proteção."
+   },
+   "intro3": {
+    "text": "Firewall ativo."
+   },
+   "taunt": {
+    "text": "Invasão bloqueada."
+   },
+   "lowhp": {
+    "text": "Perímetro violado!"
+   },
+   "lose": {
+    "text": "Defesa... caiu...",
+    "fala": "Defesa, caiu."
    }
   },
   "engenheira-prompt": {
@@ -926,6 +1541,24 @@
    "special": {
     "text": "TOKEN BOMBA!",
     "fala": "Tôuquen bomba!"
+   },
+   "intro2": {
+    "text": "Prompt pronto.",
+    "fala": "Prômpiti pronto."
+   },
+   "intro3": {
+    "text": "Instrução clara, resultado certo."
+   },
+   "taunt": {
+    "text": "Exatamente como eu escrevi."
+   },
+   "lowhp": {
+    "text": "Preciso reescrever isso...",
+    "fala": "Preciso reescrever isso."
+   },
+   "lose": {
+    "text": "Saída... inesperada...",
+    "fala": "Saída, inesperada."
    }
   },
   "odette": {
@@ -941,6 +1574,23 @@
    },
    "special": {
     "text": "BOLSADA!"
+   },
+   "intro2": {
+    "text": "Elegância não se ensina."
+   },
+   "intro3": {
+    "text": "Postura, querida."
+   },
+   "taunt": {
+    "text": "Impecável."
+   },
+   "lowhp": {
+    "text": "Meu blazer amassou...",
+    "fala": "Meu blêizer amassou!"
+   },
+   "lose": {
+    "text": "Que deselegante...",
+    "fala": "Que deselegante."
    }
   },
   "john-vibe": {
@@ -955,6 +1605,22 @@
    },
    "special": {
     "text": "SOCO VIBRACIONAL!"
+   },
+   "intro2": {
+    "text": "Treinei pra esse dia."
+   },
+   "intro3": {
+    "text": "Não tenho dom. Tenho treino."
+   },
+   "taunt": {
+    "text": "Isso foi esforço."
+   },
+   "lowhp": {
+    "text": "Não vou desistir agora!"
+   },
+   "lose": {
+    "text": "Ainda falta treino...",
+    "fala": "Ainda falta treino."
    }
   },
   "nimbo": {
@@ -971,6 +1637,23 @@
    },
    "special": {
     "text": "Rachadura!"
+   },
+   "intro2": {
+    "text": "O Ruído está falando comigo."
+   },
+   "intro3": {
+    "text": "Mais uma rachadura, mais poder."
+   },
+   "taunt": {
+    "text": "O Ruído agradece."
+   },
+   "lowhp": {
+    "text": "Estou rachando demais...",
+    "fala": "Estou rachando demais."
+   },
+   "lose": {
+    "text": "O Ruído... se calou...",
+    "fala": "O Ruído, se calou."
    }
   },
   "emilio": {
@@ -985,6 +1668,23 @@
    },
    "special": {
     "text": "FLECHA SOLAR!"
+   },
+   "intro2": {
+    "text": "Coração solar, ligado!"
+   },
+   "intro3": {
+    "text": "Bora ver do que sou capaz!"
+   },
+   "taunt": {
+    "text": "Mandei bem, né?",
+    "fala": "Mandei bem, né?"
+   },
+   "lowhp": {
+    "text": "Ainda dá pra virar!"
+   },
+   "lose": {
+    "text": "Vou treinar mais...",
+    "fala": "Vou treinar mais."
    }
   },
   "nunes": {
@@ -999,6 +1699,24 @@
    },
    "special": {
     "text": "ACENDE!"
+   },
+   "intro2": {
+    "text": "Já sobrevivi a coisa pior."
+   },
+   "intro3": {
+    "text": "A fênix sempre volta."
+   },
+   "taunt": {
+    "text": "Queimou, né?",
+    "fala": "Queimou, né?"
+   },
+   "lowhp": {
+    "text": "As chamas estão baixando...",
+    "fala": "As chamas estão baixando."
+   },
+   "lose": {
+    "text": "A fênix... vai voltar...",
+    "fala": "A fênix, vai voltar."
    }
   },
   "ponteiro": {
@@ -1013,6 +1731,24 @@
    },
    "special": {
     "text": "PÊNDULO!"
+   },
+   "intro2": {
+    "text": "O relógio está correndo."
+   },
+   "intro3": {
+    "text": "Cada segundo é meu."
+   },
+   "taunt": {
+    "text": "Pontualíssimo.",
+    "fala": "Pontualíssimo."
+   },
+   "lowhp": {
+    "text": "O tempo está escapando...",
+    "fala": "O tempo está escapando."
+   },
+   "lose": {
+    "text": "O relógio... parou...",
+    "fala": "O relógio, parou."
    }
   },
   "lia": {
@@ -1029,6 +1765,24 @@
    "special": {
     "text": "Ollie!",
     "fala": "Óli!"
+   },
+   "intro2": {
+    "text": "Entrega expressa chegando!"
+   },
+   "intro3": {
+    "text": "Sobe no shape e segura.",
+    "fala": "Sobe no chêip e segura."
+   },
+   "taunt": {
+    "text": "Entregue antes do prazo!"
+   },
+   "lowhp": {
+    "text": "Eu caí do shape!",
+    "fala": "Eu caí do chêip!"
+   },
+   "lose": {
+    "text": "Entrega... atrasou...",
+    "fala": "Entrega, atrasou."
    }
   },
   "nexo": {
@@ -1044,6 +1798,23 @@
    "special": {
     "text": "Ping!",
     "fala": "Píng!"
+   },
+   "intro2": {
+    "text": "Sinal forte hoje."
+   },
+   "intro3": {
+    "text": "Antena no máximo."
+   },
+   "taunt": {
+    "text": "Sinal limpo."
+   },
+   "lowhp": {
+    "text": "O sinal tá chiando...",
+    "fala": "O sinal tá chiando."
+   },
+   "lose": {
+    "text": "Fiquei sem sinal...",
+    "fala": "Fiquei sem sinal."
    }
   },
   "maximilian": {
@@ -1058,6 +1829,23 @@
    },
    "special": {
     "text": "Engrenagem!"
+   },
+   "intro2": {
+    "text": "A hora é minha."
+   },
+   "intro3": {
+    "text": "Os ponteiros me obedecem."
+   },
+   "taunt": {
+    "text": "No horário exato."
+   },
+   "lowhp": {
+    "text": "O tempo está acabando...",
+    "fala": "O tempo está acabando."
+   },
+   "lose": {
+    "text": "Meia-noite... chegou pra mim...",
+    "fala": "Meia-noite, chegou pra mim."
    }
   },
   "henrico": {
@@ -1075,6 +1863,22 @@
    "special": {
     "text": "JAB!",
     "fala": "Djéb!"
+   },
+   "intro2": {
+    "text": "Treino de madrugada, luta de dia."
+   },
+   "intro3": {
+    "text": "Luvas calçadas."
+   },
+   "taunt": {
+    "text": "Isso é campeonato."
+   },
+   "lowhp": {
+    "text": "Ainda tô de pé!"
+   },
+   "lose": {
+    "text": "Perdi o cinturão...",
+    "fala": "Perdi o cinturão..."
    }
   },
   "jess": {
@@ -1093,6 +1897,25 @@
    "special": {
     "text": "TO BE!",
     "fala": "Tu bí!"
+   },
+   "intro2": {
+    "text": "Bug reproduzido. Agora corrige.",
+    "fala": "Bâgui reproduzido. Agora corrige."
+   },
+   "intro3": {
+    "text": "Assert verdadeiro: eu venço.",
+    "fala": "Assért verdadeiro: eu venço."
+   },
+   "taunt": {
+    "text": "Fechado como resolvido."
+   },
+   "lowhp": {
+    "text": "Esse bug é crítico!",
+    "fala": "Esse bâgui é crítico!"
+   },
+   "lose": {
+    "text": "Reaberto, de novo...",
+    "fala": "Reaberto, de novo."
    }
   },
   "dev-virado": {
@@ -1110,6 +1933,24 @@
    "special": {
     "text": "Commit!",
     "fala": "Comíti!"
+   },
+   "intro2": {
+    "text": "Três cafés e nenhum sono."
+   },
+   "intro3": {
+    "text": "Na minha máquina funciona."
+   },
+   "taunt": {
+    "text": "Deploy de sexta, sem medo!",
+    "fala": "Diplói de sexta, sem medo!"
+   },
+   "lowhp": {
+    "text": "Preciso de mais café...",
+    "fala": "Preciso de mais café."
+   },
+   "lose": {
+    "text": "Rollback, de novo...",
+    "fala": "Rôlbéqui, de novo."
    }
   },
   "milena": {
@@ -1127,6 +1968,23 @@
    },
    "special": {
     "text": "Alerta!"
+   },
+   "intro2": {
+    "text": "Alerta ativado."
+   },
+   "intro3": {
+    "text": "O erro é você.",
+    "fala": "O erro é você."
+   },
+   "taunt": {
+    "text": "Esse alerta é pra você."
+   },
+   "lowhp": {
+    "text": "Sistema instável!"
+   },
+   "lose": {
+    "text": "Conexão perdida...",
+    "fala": "Conexão perdida."
    }
   },
   "kira": {
@@ -1141,6 +1999,23 @@
    },
    "special": {
     "text": "MARRETADA!"
+   },
+   "intro2": {
+    "text": "Martelo pronto."
+   },
+   "intro3": {
+    "text": "Vem pro alcance do martelo."
+   },
+   "taunt": {
+    "text": "Impacto certeiro."
+   },
+   "lowhp": {
+    "text": "Meu martelo tá pesando...",
+    "fala": "Meu martelo tá pesando."
+   },
+   "lose": {
+    "text": "Meu martelo pesa demais hoje...",
+    "fala": "Meu martelo pesa demais hoje."
    }
   },
   "cracker": {
@@ -1156,6 +2031,25 @@
    },
    "special": {
     "text": "EXECUTANDO!"
+   },
+   "intro2": {
+    "text": "Senha quebrada."
+   },
+   "intro3": {
+    "text": "Vai rodar meu exploit?",
+    "fala": "Vai rodar meu ékisplóiti?"
+   },
+   "taunt": {
+    "text": "Exploit executado.",
+    "fala": "Ékisplóiti executado."
+   },
+   "lowhp": {
+    "text": "Fui rastreado...",
+    "fala": "Fui rastreado."
+   },
+   "lose": {
+    "text": "Conexão recusada...",
+    "fala": "Conexão recusada."
    }
   },
   "rafael": {
@@ -1173,6 +2067,24 @@
    },
    "special": {
     "text": "MONOFIO!"
+   },
+   "intro2": {
+    "text": "Night City não espera.",
+    "fala": "Náit Síti não espera."
+   },
+   "intro3": {
+    "text": "Vem pro alcance do monofio."
+   },
+   "taunt": {
+    "text": "Serviço feito."
+   },
+   "lowhp": {
+    "text": "O sistema tá superaquecendo...",
+    "fala": "O sistema tá superaquecendo."
+   },
+   "lose": {
+    "text": "Sistema superaqueceu...",
+    "fala": "Sistema superaqueceu."
    }
   },
   "lyra": {
@@ -1191,6 +2103,23 @@
    "special": {
     "text": "=> ARROW FUNCTION!",
     "fala": "Érrou fânquichon!"
+   },
+   "intro2": {
+    "text": "O feitiço está compilando."
+   },
+   "intro3": {
+    "text": "typeof você é bug.",
+    "fala": "Taipe óf, você é bâg."
+   },
+   "taunt": {
+    "text": "Retorno: vitória."
+   },
+   "lowhp": {
+    "text": "Erro de sintaxe no feitiço!"
+   },
+   "lose": {
+    "text": "Undefined não é uma função...",
+    "fala": "Undefined não é uma função."
    }
   },
   "larper": {
@@ -1205,6 +2134,24 @@
    },
    "special": {
     "text": "BOLA TÓXICA!"
+   },
+   "intro2": {
+    "text": "Respira fundo."
+   },
+   "intro3": {
+    "text": "Sente o cheiro?",
+    "fala": "Sente o cheiro?"
+   },
+   "taunt": {
+    "text": "Contaminado."
+   },
+   "lowhp": {
+    "text": "O filtro tá entupindo...",
+    "fala": "O filtro tá entupindo."
+   },
+   "lose": {
+    "text": "O filtro entupiu...",
+    "fala": "O filtro entupiu."
    }
   },
   "jester": {
@@ -1219,6 +2166,22 @@
    },
    "special": {
     "text": "TORTA NA CARA!"
+   },
+   "intro2": {
+    "text": "A plateia chegou!"
+   },
+   "intro3": {
+    "text": "Aperta o botão, qualquer um!"
+   },
+   "taunt": {
+    "text": "Hahaha! Caiu na piada!"
+   },
+   "lowhp": {
+    "text": "Isso não tem graça!"
+   },
+   "lose": {
+    "text": "A piada era eu...",
+    "fala": "A piada era eu."
    }
   },
   "domador": {
@@ -1234,6 +2197,22 @@
    },
    "special": {
     "text": "CHICOTADA!"
+   },
+   "intro2": {
+    "text": "Senhoras e senhores!"
+   },
+   "intro3": {
+    "text": "O elefante está pronto!"
+   },
+   "taunt": {
+    "text": "Aplausos, por favor!"
+   },
+   "lowhp": {
+    "text": "O picadeiro está pegando fogo!"
+   },
+   "lose": {
+    "text": "O elefante fugiu do picadeiro...",
+    "fala": "O elefante fugiu do picadeiro."
    }
   },
   "miko": {
@@ -1248,6 +2227,23 @@
    },
    "special": {
     "text": "OFUDA!"
+   },
+   "intro2": {
+    "text": "As ofudas estão prontas."
+   },
+   "intro3": {
+    "text": "Seu bug já tem selo."
+   },
+   "taunt": {
+    "text": "Selado."
+   },
+   "lowhp": {
+    "text": "A barreira está enfraquecendo...",
+    "fala": "A barreira está enfraquecendo."
+   },
+   "lose": {
+    "text": "O selo rompeu...",
+    "fala": "O selo rompeu."
    }
   },
   "kuno": {
@@ -1262,6 +2258,22 @@
    },
    "special": {
     "text": "KUNAI!"
+   },
+   "intro2": {
+    "text": "Sombra nenhuma me escapa."
+   },
+   "intro3": {
+    "text": "Atrás de você."
+   },
+   "taunt": {
+    "text": "Missão cumprida."
+   },
+   "lowhp": {
+    "text": "Fui descoberta!"
+   },
+   "lose": {
+    "text": "Fui... descoberta...",
+    "fala": "Fui, descoberta."
    }
   },
   "stella": {
@@ -1279,6 +2291,23 @@
    "special": {
     "text": "LUA DO CSS!",
     "fala": "Lua do cê ésse ésse!"
+   },
+   "intro2": {
+    "text": "Vamos dar um brilho nisso!"
+   },
+   "intro3": {
+    "text": "Seu z-index é baixo demais.",
+    "fala": "Seu zê-índex é baixo demais."
+   },
+   "taunt": {
+    "text": "Pixel perfeito!"
+   },
+   "lowhp": {
+    "text": "O layout tá quebrando!"
+   },
+   "lose": {
+    "text": "O layout... quebrou...",
+    "fala": "O layout, quebrou."
    }
   },
   "kernor": {
@@ -1295,6 +2324,23 @@
    },
    "special": {
     "text": "OLHO DO NÚCLEO!"
+   },
+   "intro2": {
+    "text": "O núcleo despertou."
+   },
+   "intro3": {
+    "text": "Aprenda o padrão. Ou caia."
+   },
+   "taunt": {
+    "text": "Processo previsto."
+   },
+   "lowhp": {
+    "text": "Núcleo instável.",
+    "fala": "Núcleo instável."
+   },
+   "lose": {
+    "text": "Impossível... um SIGKILL...",
+    "fala": "Impossível... um sigui-quíl..."
    }
   },
   "captcha-guard": {
@@ -1310,6 +2356,23 @@
    },
    "special": {
     "text": "VERIFICANDO!"
+   },
+   "intro2": {
+    "text": "Verificação obrigatória."
+   },
+   "intro3": {
+    "text": "Clique nos semáforos.",
+    "fala": "Clique nos semáforos."
+   },
+   "taunt": {
+    "text": "Robô detectado e bloqueado."
+   },
+   "lowhp": {
+    "text": "Falha na verificação!"
+   },
+   "lose": {
+    "text": "Falha na verificação...",
+    "fala": "Falha na verificação."
    }
   },
   "lzinn": {
@@ -1327,6 +2390,25 @@
    },
    "special": {
     "text": "FICHA DA SORTE!"
+   },
+   "intro2": {
+    "text": "Chat, olha isso aqui!",
+    "fala": "Chét, olha isso aqui!"
+   },
+   "intro3": {
+    "text": "Bora fazer conteúdo!"
+   },
+   "taunt": {
+    "text": "Corta e posta, chat!",
+    "fala": "Corta e posta, chét!"
+   },
+   "lowhp": {
+    "text": "Isso não vai pra live!",
+    "fala": "Isso não vai pra láive!"
+   },
+   "lose": {
+    "text": "Corta essa parte da live...",
+    "fala": "Corta essa parte da láive..."
    }
   }
  },
