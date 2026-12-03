@@ -83,6 +83,16 @@ const R = vm.runInContext(`(() => {
   const g2 = mk('versus'); __falas.length = 0; const x = g2.activeOf(0), y = g2.activeOf(1); x.x = 400; y.x = 470;
   y.stunGauge = 120; y.takeHit(5, { attacker: x, height: 'unblockable', kx: 1, dirSign: 1, stun: 5, noScale: true }); for (let t = 0; t < 4; t++) g2.tick();
   out.tonto = __falas.slice();
+  /* aparelho lento: o "LUTE!" ainda toca quando sai o 1o golpe e o combo chega a 5 logo depois.
+     A fala do primeiro sangue (uma vez so) nao pode ser trocada pelo combo nem vencer na espera */
+  const g3 = mk('versus'); __falas.length = 0; const p1 = g3.activeOf(0), p2 = g3.activeOf(1); p1.x = 400; p2.x = 470;
+  AudioSys.voiceActive = 1;
+  const bate3 = () => { p2.status = {}; p2.hp = Math.max(1, p2.hp); g3.registerHit(p1, p2, 2, false, 4, false); };
+  bate3(); for (let t = 0; t < 40; t++) g3.tick();
+  for (let k = 0; k < 4; k++) bate3();
+  for (let t = 0; t < 80; t++) g3.tick();
+  AudioSys.voiceActive = 0; for (let t = 0; t < 3; t++) g3.tick();
+  out.lento = __falas.slice();
   return out;
 })()`, ctx);
 check('primeiro golpe da luta: "Primeiro sangue!"', R.primeiro.includes('primeiro_sangue'), R.primeiro.join(','));
@@ -97,6 +107,7 @@ check('"Que virada!" uma vez por round', R.virada === 1, R.virada + 'x');
 check('novo round zera "por um fio" e "virada"', R.reset);
 check('demo (tela de titulo): narrador calado', R.demo.length === 0, R.demo.join(','));
 check('treino: so conta combo (sem "por um fio")', R.treino.includes('combo5') && !R.treino.includes('por_um_fio') && !R.treino.includes('primeiro_sangue'), R.treino.join(','));
+check('aparelho lento: "Primeiro sangue!" sai mesmo com o "LUTE!" demorando e um combo de 5 logo em seguida', R.lento[0] === 'primeiro_sangue', R.lento.join(',') || 'nada falado')
 check('tonteira: narrador diz "Ficou tonto!" (nao "Combo perfeito!")', R.tonto.includes('tonto') && !R.tonto.includes('combo'), R.tonto.join(','));
 const book = vm.runInContext('VOICE_BOOK', ctx);
 const chaves = ['primeiro_sangue', 'virada', 'por_um_fio', 'combo5', 'combo8', 'combo10', 'combo15', 'tonto'];
