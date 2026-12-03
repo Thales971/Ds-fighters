@@ -174,6 +174,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.evaluate(() => { DSGame.stop(); UI.show('desafios'); });
     const cont = await p.evaluate(() => document.getElementById('desafios-combo').textContent);
     check('tela DESAFIOS conta os combos feitos (3 de 62)', /3 de 62/.test(cont), cont);
+    await p.click('#scr-desafios [data-back]');
+    await p.waitForFunction(() => UI.screen === 'menu', null, { timeout: 4000 }).catch(() => {});
+    check('VOLTAR da tela DESAFIOS leva ao menu', await p.evaluate(() => UI.screen === 'menu'), await p.evaluate(() => UI.screen));
     check('nenhum erro de pagina', errs.length === 0, errs.slice(0, 3).join(' | '));
   } catch (e) {
     check('execucao sem excecao', false, String(e).slice(0, 300));

@@ -87,6 +87,12 @@
         cb.textContent = 'Desafios de combo no treino: ' + Object.keys(feitos).length + ' de ' + total + ' lutadores. Entre no TREINO com qualquer lutador pra ver o dele.';
       }
     };
+    /* VOLTAR / Esc na tela DESAFIOS volta pro menu */
+    const oBack = UI.back;
+    UI.back = function () {
+      if (this.screen === 'desafios' && !(this.stack && this.stack.length)) { if (typeof AudioSys !== 'undefined' && AudioSys.back) AudioSys.back(); return this.toMenu(); }
+      return oBack.apply(this, arguments);
+    };
     /* acessorios: premio ainda trancado aparece com cadeado */
     const oAcc = UI.enter_acc;
     if (oAcc) UI.enter_acc = function () {
