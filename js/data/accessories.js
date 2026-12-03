@@ -45,6 +45,22 @@ const ACC_LIST = [
     desc: 'Headset com LED magenta. Música alta no meio da luta.',
     src: 'assets/acc/fone.png',
   },
+
+  /* PREMIOS DOS DESAFIOS DIARIOS (js/ui/desafios.js): trancados ate ganhar;
+     cada dia com os 3 desafios completos libera o proximo desta lista.
+     Arte: versoes recoloridas (tools/build_acessorios_desafio.py). */
+  { id: 'bone-dourado', icon: '🧢', name: 'Boné Dourado', slot: 'cabeca', fit: 'top', wMul: 1.32, seat: 0.36, xOff: 0.16, premio: true,
+    desc: 'Prêmio dos desafios do dia. Brilha na quadra.', src: 'assets/acc/bone-dourado.png' },
+  { id: 'coroa-cristal', icon: '👑', name: 'Coroa de Cristal', slot: 'cabeca', fit: 'top', wMul: 0.92, seat: 0.16, xOff: 0, premio: true,
+    desc: 'Prêmio dos desafios do dia. Gelo puro na cabeça.', src: 'assets/acc/coroa-cristal.png' },
+  { id: 'oculos-neon', icon: '🕶️', name: 'Óculos Neon', slot: 'olhos', fit: 'eyes', wMul: 0.95, at: 0.47, xOff: 0.08, premio: true,
+    desc: 'Prêmio dos desafios do dia. Reflexo rosa neon.', src: 'assets/acc/oculos-neon.png' },
+  { id: 'faixa-dourada', icon: '🥷', name: 'Faixa Dourada', slot: 'testa', fit: 'forehead', wMul: 1.3, at: 0.26, xOff: -0.16, premio: true,
+    desc: 'Prêmio dos desafios do dia. Faixa de mestre.', src: 'assets/acc/faixa-dourada.png' },
+  { id: 'fone-neon', icon: '🎧', name: 'Fone Neon', slot: 'orelhas', fit: 'ears', wMul: 1.32, at: 0.68, xOff: 0, premio: true,
+    desc: 'Prêmio dos desafios do dia. Verde de setup gamer.', src: 'assets/acc/fone-neon.png' },
+  { id: 'gorro-roxo', icon: '🎅', name: 'Gorro Roxo', slot: 'cabeca', fit: 'top', wMul: 1.3, seat: 0.42, xOff: 0, premio: true,
+    desc: 'Prêmio dos desafios do dia. O gorro da noite.', src: 'assets/acc/gorro-roxo.png' },
 ];
 /* ordem de desenho: o que fica mais "pra dentro" primeiro, chapéu por último */
 const ACC_DRAW_ORDER = ['ears', 'eyes', 'forehead', 'top'];
@@ -58,7 +74,15 @@ for (const a of ACC_LIST) {
 }
 /* Nenhum acessório entra sozinho. O jogador liga na tela ACESSÓRIOS. */
 const ACC_DEFAULTS = {};
+/* premio dos desafios: so vale depois de ganho (Profile.setting('accGanhos')) */
+function accGanho(id) {
+  const acc = ACC_LIST.find((a) => a.id === id);
+  if (!acc || !acc.premio) return true;
+  const g = (typeof Profile !== 'undefined' && Profile.setting && Profile.setting('accGanhos')) || [];
+  return Array.isArray(g) && g.includes(id);
+}
 function accOn(id) {
+  if (!accGanho(id)) return false;
   const s = (typeof Profile !== 'undefined' && Profile.setting('acc')) || null;
   const v = (s && s[id] !== undefined) ? s[id] : ACC_DEFAULTS[id];
   return !!v;
