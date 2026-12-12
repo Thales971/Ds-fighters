@@ -1952,6 +1952,54 @@ const UI = {
         reader.readAsText(file);
       });
     }
+    this.bindJukebox();
+  },
+  favTracks() {
+    const raw = Profile.setting('musicFav');
+    return Array.isArray(raw) ? raw.slice() : [];
+  },
+  toggleFav(id) {
+    const cur = this.favTracks();
+    const i = cur.indexOf(id);
+    if (i >= 0) cur.splice(i, 1);
+    else cur.push(id);
+    Profile.setting('musicFav', cur);
+    return cur;
+  },
+  bindJukebox() {
+    const btn = document.getElementById('btn-jukebox');
+    const box = document.getElementById('jukebox');
+    if (!btn || !box || btn.dataset.wired) return;
+    btn.dataset.wired = '1';
+    if (typeof Score === 'undefined') { btn.hidden = true; return; }
+    const styles = [
+      ['metal', 'Rock e metal'], ['rock', 'Rock de luta'], ['chip', 'Arcade'], ['synth', 'Synthwave'],
+      ['sombrio', 'História'], ['menu', 'Menu'], ['vitoria', 'Vitória'], ['derrota', 'Derrota'],
+      ['chefe-kernor', 'Chefe Kernor'], ['chefe-nucleo', 'Vilão da história'], ['fav', 'Favoritas'],
+    ];
+    const draw = () => {
+      const style = (box.querySelector('select') || {}).value || 'metal';
+      const fav = this.favTracks();
+      const list = style === 'fav' ? Score.tracks.filter((t) => fav.includes(t.id)) : Score.byStyle(style);
+      const rows = list.map((t) => `<div class="jk-row"><button type="button" data-play="${t.id}">OUVIR</button><button type="button" data-fav="${t.id}" class="${fav.includes(t.id) ? 'jk-on' : ''}">★</button><span class="jk-name">${t.name}<br>${t.bpm} BPM · ${t.key} ${t.mode}</span></div>`).join('');
+      const keep = box.querySelector('select');
+      const value = keep ? keep.value : 'metal';
+      box.innerHTML = `<select aria-label="Estilo">${styles.map(([id, label]) => `<option value="${id}"${id === value ? ' selected' : ''}>${label}</option>`).join('')}</select>${rows || '<p class="sub small">Nenhuma faixa favorita ainda.</p>'}`;
+    };
+    btn.addEventListener('click', () => {
+      box.hidden = !box.hidden;
+      if (!box.hidden) draw();
+    });
+    box.addEventListener('change', (event) => { if (event.target.tagName === 'SELECT') draw(); });
+    box.addEventListener('click', (event) => {
+      const play = event.target.closest('[data-play]');
+      const star = event.target.closest('[data-fav]');
+      if (star) { this.toggleFav(star.getAttribute('data-fav')); draw(); return; }
+      if (!play || typeof AudioSys === 'undefined' || !AudioSys.previewScore) return;
+      AudioSys.ensure();
+      AudioSys.previewScore(play.getAttribute('data-play'));
+    });
+    draw();
   },
   updateTouch() {
     const t = Profile.setting('touch');
