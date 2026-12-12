@@ -4,7 +4,7 @@ Jogo de luta 2D arcade no navegador — pixel art, JS/HTML/CSS puro, **sem engin
 
 ▶️ **Jogar agora:** <https://ds-fighters.vercel.app>
 
-A tela de título conta os lutadores e as arenas direto de `FIGHTERS` e `STAGE_LIST` (a lista de dados tem 63 lutadores, com o boneco de treino, e os mapas dos arquivos de palco mais os 6 do torneio). Não use um número fixo daqui: ele envelhece.
+A tela de título conta os lutadores e as arenas direto de `FIGHTERS` e `STAGE_LIST`. Nesta versão ela mostra **62 lutadores** e **116 arenas**. Não copie um número antigo para outro documento: a tela é a conta certa.
 
 ## ✨ O que tem no jogo
 
