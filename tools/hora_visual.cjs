@@ -19,11 +19,12 @@ function quebra(ctx, texto, largura) {
   return linhas.slice(0, 4);
 }
 
-async function cena(ctx, fundo, sprite, quem, fala) {
+async function cena(ctx, fundo, sprite, quem, fala, meio) {
   ctx.imageSmoothingEnabled = false;
   ctx.fillStyle = '#07060a';
   ctx.fillRect(0, 0, 960, 540);
   if (fundo) ctx.drawImage(fundo, 0, 0, 960, 540);
+  if (meio) ctx.drawImage(meio, 0, 0, 960, 540);
   ctx.fillStyle = 'rgba(0,0,0,0.28)';
   ctx.fillRect(0, 0, 960, 540);
   if (sprite) ctx.drawImage(sprite, 0, 0, 320, 220, 48, 88, 300, 206);
@@ -50,6 +51,7 @@ async function main() {
   vm.runInContext(fs.readFileSync(path.join(root, 'js/story/roteiro.js'), 'utf8'), c);
   const R = vm.runInContext('HORA_ROTEIRO', c);
   const oficina = await loadImage(path.join(root, 'assets/maps/v21/oficina-senai-far.png'));
+  const oficinaMid = await loadImage(path.join(root, 'assets/maps/v21/oficina-senai-mid.png'));
   const poeira = await loadImage(path.join(root, 'assets/story/cenas/cena_poeira.jpg'));
   const terminal = await loadImage(path.join(root, 'assets/story/cenas/cena_terminal.jpg'));
   const final = await loadImage(path.join(root, 'assets/story/cenas/cena_final.jpg'));
@@ -62,7 +64,7 @@ async function main() {
   const cv = createCanvas(960, 540);
   const g = cv.getContext('2d');
   const f3 = R.fases.find((x) => x.id === 3);
-  await cena(g, oficina, senior, f3.depois[0].quem, f3.depois[0].fala);
+  await cena(g, oficina, senior, f3.depois[0].quem, f3.depois[0].fala, oficinaMid);
   fs.writeFileSync(path.join(OUT, 'hora-cena.png'), cv.toBuffer('image/png'));
 
   const tmp = createCanvas(320, 260);
@@ -74,7 +76,7 @@ async function main() {
     for (let x = 0; x < 320; x += 2) {
       const i = (y * 320 + x) * 4;
       if (data[i + 3] < 40) continue;
-      graos.push({ x: 340 + x, y: 80 + y, r: data[i], gg: data[i + 1], b: data[i + 2] });
+      graos.push({ x: 340 + x * (280 / 320), y: 200 + y * (228 / 260), r: data[i], gg: data[i + 1], b: data[i + 2] });
     }
   }
   for (const [nome, avanco] of [['hora-po-1.png', 0], ['hora-po-2.png', 0.45], ['hora-po-3.png', 1]]) {
@@ -82,14 +84,15 @@ async function main() {
     g.fillStyle = '#120c10';
     g.fillRect(0, 0, 960, 540);
     g.drawImage(oficina, 0, 0, 960, 540);
-    g.fillStyle = 'rgba(20,0,30,0.45)';
+    g.drawImage(oficinaMid, 0, 0, 960, 540);
+    g.fillStyle = 'rgba(20,0,30,0.35)';
     g.fillRect(0, 0, 960, 540);
-    if (avanco <= 0) g.drawImage(senior, 0, 0, 320, 260, 340, 80, 280, 228);
+    if (avanco <= 0) g.drawImage(senior, 0, 0, 320, 260, 340, 200, 280, 228);
     else {
       graos.forEach((p, n) => {
         const a = Math.max(0, 1 - avanco * 0.85);
         const dx = avanco * (40 + (n % 17));
-        const dy = -avanco * (10 + (n % 11));
+        const dy = -avanco * (18 + (n % 11));
         g.fillStyle = 'rgba(' + p.r + ',' + p.gg + ',' + p.b + ',' + a + ')';
         g.fillRect(p.x + dx, p.y + dy, 2, 2);
       });

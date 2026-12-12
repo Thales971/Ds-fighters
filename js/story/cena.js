@@ -96,10 +96,13 @@ const HoraCena = {
       if (fechou || !box.isConnected) return;
       const ln = linha();
       if (ln && ln.tipo === 'po') { passo(); return; }
-      const bg = this.img(this.fundo(mapa, faseId));
+      const srcFundo = this.fundo(mapa, faseId);
+      const bg = this.img(srcFundo);
+      const meio = srcFundo.indexOf('-far.png') > 0 ? this.img(srcFundo.replace('-far.png', '-mid.png')) : null;
       ctx.fillStyle = '#07060a';
       ctx.fillRect(0, 0, 960, 540);
       if (bg && bg.complete && bg.naturalWidth) ctx.drawImage(bg, 0, 0, 960, 540);
+      if (meio && meio.complete && meio.naturalWidth) ctx.drawImage(meio, 0, 0, 960, 540);
       ctx.fillStyle = 'rgba(0,0,0,0.28)';
       ctx.fillRect(0, 0, 960, 540);
       if (ln && ln.quem && ln.quem !== 'TELA' && ln.quem !== 'NARRADOR') {
@@ -155,6 +158,7 @@ const HoraCena = {
     document.body.appendChild(cv);
     const ctx = cv.getContext('2d');
     const bg = this.img('assets/maps/v21/oficina-senai-far.png');
+    const mid = this.img('assets/maps/v21/oficina-senai-mid.png');
     const sp = this.img('assets/sprites/dev-senior.png');
     const graos = [];
     const pronto = () => sp.complete && sp.naturalWidth;
@@ -170,7 +174,7 @@ const HoraCena = {
           if (a < 40) continue;
           const i = (y * 320 + x) * 4;
           graos.push({
-            x: 340 + x, y: 80 + y,
+            x: 340 + x * (280 / 320), y: 200 + y * (228 / 260),
             vx: 0.35 + Math.random() * 0.8, vy: -0.15 - Math.random() * 0.55,
             r: d[i], g: d[i + 1], b: d[i + 2], a: 1,
           });
@@ -184,13 +188,14 @@ const HoraCena = {
       ctx.fillStyle = '#120c08';
       ctx.fillRect(0, 0, 960, 540);
       if (bg.complete && bg.naturalWidth) ctx.drawImage(bg, 0, 0, 960, 540);
+      if (mid.complete && mid.naturalWidth) ctx.drawImage(mid, 0, 0, 960, 540);
       if (!armou && pronto()) { armar(); armou = true; }
       if (suave) {
         ctx.globalAlpha = Math.max(0, 1 - quadro / 90);
-        if (pronto()) ctx.drawImage(sp, 0, 0, 320, 260, 340, 80, 280, 228);
+        if (pronto()) ctx.drawImage(sp, 0, 0, 320, 260, 340, 200, 280, 228);
         ctx.globalAlpha = 1;
-      } else if (quadro < 28 && pronto()) {
-        ctx.drawImage(sp, 0, 0, 320, 260, 340, 80, 280, 228);
+      } else       if (quadro < 28 && pronto()) {
+        ctx.drawImage(sp, 0, 0, 320, 260, 340, 200, 280, 228);
       } else {
         graos.forEach((p) => {
           p.x += p.vx; p.y += p.vy; p.a *= 0.992;
