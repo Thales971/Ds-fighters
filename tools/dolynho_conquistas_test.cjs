@@ -1,6 +1,6 @@
 // DOLYNHO SECRETO + ABA DE CONQUISTAS MELHORADA + PITOCO SILHUETA:
 // 1) wiring: script tag, SECRET_IDS, redeem do dolynho, anti-leak (dolly),
-//    28 conquistas, hooks de grant, renderConquistas novo, css, silhueta pet;
+//    32 conquistas, hooks de grant, renderConquistas novo, css, silhueta pet;
 // 2) profile real: redeem DOLLY, recordStage->estagios-10, pitoco-1;
 // 3) engine real: dolynho na grade (secret, stats no nivel de Du/Felipinho),
 //    POWERS com 5 poderes e ult buffada, assets existem, LUTA REAL renderiza
@@ -25,7 +25,7 @@ const readme = fs.readFileSync('README.md', 'utf8');
 // ================= 1. WIRING =================
 check('index.html: Dolynho (fighters.js) carregado ANTES do kits-final.js', html.indexOf('js/data/fighters.js') > 0 && html.indexOf('js/data/fighters.js') < html.indexOf('js/data/kits-final.js'));
 check('profile.js: SECRET_IDS tem 5 secretos incl. dolynho + branch de resgate proprio', /SECRET_IDS: \[[^\]]*'dolynho'/.test(profSrc) && profSrc.indexOf("c === 'dolly'") >= 0 && profSrc.indexOf("['dolynho']") >= 0);
-check('achievements.js: 28 conquistas, ids unicos, todas com name+desc', /const ACHIEVEMENTS = \[/.test(achSrc));
+check('achievements.js: lista de conquistas declarada', /const ACHIEVEMENTS = \[/.test(achSrc));
 {
   const ids = [...achSrc.matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
   check('32 conquistas com ids unicos e completos (torneio + login + sombra + historia)', ids.length === 32 && new Set(ids).size === 32, ids.length + ' ids');
@@ -35,10 +35,10 @@ check('achievements.js: 28 conquistas, ids unicos, todas com name+desc', /const 
 check('hooks de grant: game.js (combo-30, vitoria-10/50, recordStage), fighter.js (ultimate-1, bloqueio-25), ui.js (arcade-3, survival-5, foto-1, acessorio-1, favoritos-5, pet-1)', gameSrc.indexOf("grantAchievement('combo-30')") >= 0 && gameSrc.indexOf("grantAchievement('vitoria-10')") >= 0 && gameSrc.indexOf('recordStage(this.cfg.stage)') >= 0 && ftrSrc.indexOf("grantAchievement('ultimate-1')") >= 0 && ftrSrc.indexOf("grantAchievement('bloqueio-25')") >= 0 && ['arcade-3', 'survival-5', 'foto-1', 'acessorio-1', 'favoritos-5', 'pet-1'].every((id) => uiSrc.indexOf("grantAchievement('" + id + "')") >= 0));
 check('profile.js: recordStage conta palcos e da estagios-10; unlockPitoco da pitoco-1', profSrc.indexOf('recordStage(stageId)') >= 0 && profSrc.indexOf("grantAchievement('estagios-10')") >= 0 && profSrc.indexOf("grantAchievement('pitoco-1')") >= 0);
 check('renderConquistas novo: barra de progresso + cartoes .medal + .cq-rec', uiSrc.indexOf('cq-bar') >= 0 && uiSrc.indexOf('class="medal ') >= 0 && uiSrc.indexOf('cq-rec') >= 0 && uiSrc.indexOf('cq-pct') >= 0);
-check('menu side mostra Medalhas x/28', uiSrc.indexOf('<span>Medalhas</span>') >= 0);
+check('menu side mostra Medalhas com o total real', uiSrc.indexOf('<span>Medalhas</span>') >= 0 && uiSrc.indexOf('ACHIEVEMENTS.length') >= 0);
 check('css: .cq-head/.cq-bar/.cq-pct/.medals/.medal.on/.medal .mi/.cq-rec/.rec/.tops/.pet-spr.sil', ['.cq-head', '.cq-bar', '.cq-pct', '.medals', '.medal.on', '.medal .mi', '.cq-rec', '.rec', '.tops', '.pet-spr.sil'].every((c) => css.indexOf(c) >= 0));
 check('renderPets: pitoco travado renderiza silhueta .pet-spr.sil com ?', uiSrc.indexOf('pet-spr sil') >= 0 && /pet-spr sil" title="\?\?\?">\?</.test(uiSrc));
-check('README atualizado: 53 na grade + 5 secretos', readme.indexOf('53 lutadores na grade') >= 0 && readme.indexOf('5 personagens secretos') >= 0);
+check('README nao trava um numero velho de lutadores', readme.indexOf('53 lutadores') < 0 && readme.indexOf('FIGHTERS') >= 0);
 // anti-leak da palavra nova
 {
   const hasWord = (s, w) => { const t = ' ' + s.toLowerCase().replace(/[^a-z\u00e0-\u00fa ]/g, ' ') + ' '; return t.indexOf(' ' + w + ' ') >= 0; };

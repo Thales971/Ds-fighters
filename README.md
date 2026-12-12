@@ -4,8 +4,7 @@ Jogo de luta 2D arcade no navegador — pixel art, JS/HTML/CSS puro, **sem engin
 
 ▶️ **Jogar agora:** <https://ds-fighters.vercel.app>
 
-**53 lutadores na grade** (+ boneco de treino oculto e 5 personagens secretos por código) · **94 arenas** · **16 climas**.
-A tela de título lê esses números direto dos dados (`FIGHTERS` / `STAGE_LIST`), então eles nunca ficam desatualizados.
+A tela de título conta os lutadores e as arenas direto de `FIGHTERS` e `STAGE_LIST` (a lista de dados tem 63 lutadores, com o boneco de treino, e os mapas dos arquivos de palco mais os 6 do torneio). Não use um número fixo daqui: ele envelhece.
 
 ## ✨ O que tem no jogo
 
@@ -64,7 +63,7 @@ Cada suite imprime `TUDO OK (N checks)`. Algumas suites legadas exigem `jsdom` (
 
 ## 🤫 Códigos secretos
 
- Existem códigos que desbloqueiam lutadores e mascotes secretos. Eles **não estão escritos em nenhum arquivo público** — nem neste README, nem em comentários de código, nem na mensagem de erro quando você digita errado. Descubra jogando ou pergunte ao dono. 😉
+ Existem códigos que desbloqueiam lutadores e mascotes secretos. Este README não lista os códigos. Eles estão na lógica de resgate do jogo, então quem lê o código-fonte consegue achá-los. O risco de direitos das músicas comerciais da playlist fica registrado no relatório de banda: as faixas escolhidas pelo dono continuam no repositório.
 
 ## 🌐 Online, torneio e login
 

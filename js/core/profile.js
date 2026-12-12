@@ -209,6 +209,19 @@ const Profile = {
     return profileOk;
   },
 
+  /* Arquivo local pra quem nao entra na conta. Nao manda nada pra rede. */
+  exportJson() {
+    return JSON.stringify({ v: 1, savedAt: new Date().toISOString(), data: this.data }, null, 2);
+  },
+  importJson(text) {
+    let j;
+    try { j = JSON.parse(text); } catch (e) { return false; }
+    const data = j && j.data && typeof j.data === 'object' ? j.data : null;
+    if (!data || typeof data.settings !== 'object') return false;
+    this.data = this._normalize(data);
+    return this.save();
+  },
+
   _localCloudUpdatedAt() {
     try {
       const meta = JSON.parse(localStorage.getItem('dsfighters.cloud.meta.v1') || 'null') || {};

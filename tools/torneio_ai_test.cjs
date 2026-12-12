@@ -89,7 +89,7 @@ const out = vm.runInContext(`(() => {
     ['lyra', 3, 'extremo'],
     ['kernor', 3, 'kernor'],
   ];
-  const reps = 4;
+  const reps = 20;
   const rows = [];
   for (const [opp, diff, name] of rungs) {
     for (const style of ['mash', 'solid']) {

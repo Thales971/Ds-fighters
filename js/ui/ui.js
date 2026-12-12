@@ -1912,6 +1912,36 @@ const UI = {
         if (n) this.toast(n + ' músicas suas no lugar da playlist do jogo');
       });
     }
+    const exp = document.getElementById('btn-export-profile');
+    const imp = document.getElementById('btn-import-profile');
+    const impFile = document.getElementById('import-profile');
+    if (exp && !exp.dataset.wired) {
+      exp.dataset.wired = '1';
+      exp.addEventListener('click', () => {
+        if (typeof Profile === 'undefined' || !Profile.exportJson) return;
+        const blob = new Blob([Profile.exportJson()], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'ds-fighters-perfil.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        this.toast('Perfil baixado neste aparelho');
+      });
+    }
+    if (imp && impFile && !imp.dataset.wired) {
+      imp.dataset.wired = '1';
+      imp.addEventListener('click', () => impFile.click());
+      impFile.addEventListener('change', () => {
+        const file = impFile.files && impFile.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const ok = Profile.importJson(String(reader.result || ''));
+          this.toast(ok ? 'Perfil importado. Recarregue a página.' : 'Arquivo de perfil inválido');
+        };
+        reader.readAsText(file);
+      });
+    }
   },
   updateTouch() {
     const t = Profile.setting('touch');
