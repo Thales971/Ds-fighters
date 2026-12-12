@@ -431,6 +431,8 @@
   };
 
   Cloud._redirectUrl = function () {
+    const pub = global.DS_PUBLIC_ORIGIN;
+    if (pub) return String(pub).replace(/\/$/, '') + '/';
     const location = global.location || {};
     return String(location.origin || '') + String(location.pathname || '/');
   };

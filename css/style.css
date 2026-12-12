@@ -768,6 +768,26 @@ body.perf-xlow .select-live, body.perf-xlow .sel-stage-tag, body.perf-xlow .titl
 .install-btn:hover, .install-btn:focus { background: var(--cyan); color: #120a24; }
 .install-btn[hidden] { display: none; }
 body.mobile .install-btn { top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); min-height: 40px; font-size: 9px; }
+#btn-pc-download { left: 16px; right: auto; text-decoration: none; }
+html.desktop-app #btn-pc-download,
+body.mobile #btn-pc-download { display: none !important; }
+.opts label.desktop-only, p.desktop-only { display: none; }
+html.desktop-app .opts label.desktop-only { display: flex; }
+html.desktop-app p.desktop-only { display: block; }
+#win-chrome { position: fixed; top: 6px; right: 8px; z-index: 10000; display: flex; gap: 4px; -webkit-app-region: no-drag; }
+#win-chrome[hidden] { display: none !important; }
+#win-chrome button { min-width: 28px; height: 22px; padding: 0 6px; border: 2px solid #3fd0ff; background: #120a24; color: #ffd27d; cursor: pointer; font: 10px 'Press Start 2P', monospace; }
+html.desktop-app.borderless #app::before { content: ''; position: absolute; top: 0; left: 0; right: 86px; height: 14px; -webkit-app-region: drag; z-index: 80; }
+html.desktop-app.borderless body[data-screen="fight"] #app::before,
+html.desktop-app.borderless body[data-screen="vs"] #win-chrome,
+html.desktop-app.borderless body[data-screen="fight"] #win-chrome { display: none; }
+#pc-update { position: absolute; inset: 0; z-index: 120; display: grid; place-items: center; background: rgba(5, 2, 14, .78); }
+#pc-update[hidden] { display: none !important; }
+#pc-update .pc-card { width: min(520px, calc(100% - 48px)); padding: 18px 16px 14px; background: rgba(16, 8, 34, .96); border: 3px solid #3fd0ff; box-shadow: 0 0 0 3px #10203a, 0 0 28px rgba(63, 208, 255, .35); text-align: center; }
+#pc-update .pc-ver { margin: 0 0 8px; font-size: 8px; color: #3fd0ff; }
+#pc-update h2 { margin: 0 0 10px; font-size: 11px; line-height: 1.7; color: #ffd27d; }
+#pc-update p { margin: 0 0 14px; font-size: 8px; line-height: 1.7; color: #d9cff5; }
+#pc-update .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
 /* treino guiado -> primeira luta */
 .first-fight { z-index: 60; width: min(420px, calc(100vw - 32px)); text-align: center; }

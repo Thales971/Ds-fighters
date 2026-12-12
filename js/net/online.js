@@ -192,6 +192,8 @@ const Net = {
     if (!this.room) return '';
     let h = '#sala=' + this.room.code;
     if (this.transport === 'ws') h += '&srv=' + encodeURIComponent(this.url);
+    const pub = window.DS_PUBLIC_ORIGIN;
+    if (pub) return String(pub).replace(/\/$/, '') + '/' + h;
     return location.origin + location.pathname + h;
   },
   /** Abre a tela online já com o código se a página veio de um link de convite. */

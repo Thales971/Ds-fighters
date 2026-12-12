@@ -209,6 +209,9 @@ const UI = {
     else if (!push) this.stack = [];
     document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.dataset.screen === name));
     this.screen = name;
+    try {
+      if (typeof window !== 'undefined' && window.dsDesktop && typeof window.dsDesktop.notifyScreen === 'function') window.dsDesktop.notifyScreen(name);
+    } catch (e) { /* no site nao existe a ponte do .exe */ }
     if (name !== 'fight' && this.photoMode) this.exitPhoto(false);
     if (name !== 'select') this.stopSelectBg();
     this.screenEl = document.querySelector(`.screen[data-screen="${name}"]`);
