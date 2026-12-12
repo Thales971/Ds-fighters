@@ -307,8 +307,9 @@ class Game {
       let eu = f.team === 0 ? (1.58 - (fase - 1) * 0.016) : 1;
       if (this.cfg.bossFight && f.team === 0) eu = Math.max(eu, 2.6);
       if (fase >= 30 && f.team === 0 && !this.cfg.bossFight) eu = Math.max(eu, 1.62);
-      const folga = { 7: 1.16, 8: 1.2, 10: 1.16, 19: 1.18, 24: 1.22 };
-      if (f.team === 0 && folga[fase]) eu *= folga[fase];
+      const folga = { 7: 1.34, 8: 1.32, 10: 1.72, 19: 1.5, 24: 1.55 };
+      const grau = this.cfg.difficulty == null ? 1 : this.cfg.difficulty;
+      if (f.team === 0 && folga[fase] && grau <= 1) eu *= folga[fase];
       f.tourneyDmg = (f.tourneyDmg || 1) * fator * eu;
     });
   }
