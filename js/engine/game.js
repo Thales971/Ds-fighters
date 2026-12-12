@@ -128,7 +128,14 @@ class Game {
     this.refreshSpriteSheets();
     this.beginRound();
     this.applyCpuLevel();
-    if (this.mode !== 'demo') AudioSys.playMusic((this.cfg && this.cfg.music) || 'battle'); else AudioSys.stopLoops && AudioSys.stopLoops();
+    if (this.mode !== 'demo') {
+      if (typeof AudioSys !== 'undefined') {
+        AudioSys.stageHint = this.stageDef || null;
+        AudioSys.modeHint = this.mode;
+        AudioSys.historiaId = this.cfg && this.cfg.historia;
+      }
+      AudioSys.playMusic((this.cfg && this.cfg.music) || 'battle');
+    } else AudioSys.stopLoops && AudioSys.stopLoops();
   }
   /* Só avisa folha que falhou de verdade. Imagem ainda baixando não é erro. */
   refreshSpriteSheets() {
@@ -1136,6 +1143,7 @@ class Game {
       Profile.record('maxCombo', Math.max(...this.teams[humanTeam].members.map((m) => m.stats.maxCombo)));
       const vsHuman = this.mode === 'versus' && !this.cfg.cpu[1];
       this.audio.voice(winner < 0 ? 'draw' : (vsHuman || winner === humanTeam) ? 'youwin' : 'youlose');
+      if (winner >= 0 && this.audio.sting) this.audio.sting((vsHuman || winner === humanTeam) ? 'vitoria' : 'derrota');
     }
     const result = {
       winner,
