@@ -84,6 +84,8 @@ class Game {
     this.applyQuality(); /* qualidade dos graficos: low / medium / high */
     this.stageDef = this.pickStage(this.cfg.stage);
     this.cfg.stage = this.stageDef.id;
+    const ids = (this.cfg.teams || []).reduce((acc, t) => acc.concat(t || []), []);
+    if (typeof Loadout !== 'undefined') Loadout.begin({ ids: ids, stage: this.stageDef });
     this.stage = new StageRenderer(this.stageDef, W, H, GROUND_Y);
     this.stage.game = this; /* stage.react acessa game.audio (cheer da torcida) e game.W */
     this.stage.liveFauna = (typeof LiveFauna !== 'undefined' && this.stageDef && this.stageDef.fauna && this.stageDef.fauna.length) ? new LiveFauna(this, this.stageDef) : null;
@@ -147,8 +149,9 @@ class Game {
     this._sheetsPending = pending;
   }
   pickStage(id) {
-    if (!id || id === 'random') return STAGE_LIST[((this.rnd ? this.rnd() : Math.random()) * STAGE_LIST.length) | 0];
-    return STAGE_LIST.find((s) => s.id === id) || STAGE_LIST[0];
+    const pool = (typeof Loadout !== 'undefined' && Loadout.pool) ? Loadout.pool() : STAGE_LIST;
+    if (!id || id === 'random') return pool[((this.rnd ? this.rnd() : Math.random()) * pool.length) | 0];
+    return STAGE_LIST.find((s) => s.id === id) || pool[0] || STAGE_LIST[0];
   }
   beginRound() {
     this.resetWorld();

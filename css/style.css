@@ -952,6 +952,7 @@ body.reduced .hud-combo.hot b { animation: none; }
 /* ---------- MENU VIVO ---------- */
 .menu-parade { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; overflow: hidden; pointer-events: none; z-index: 1; opacity: .85; -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .menu-parade .pz { position: absolute; bottom: 4px; left: 0; width: 134px; height: 109px; background-size: 537px auto; background-repeat: no-repeat; background-position: 0 calc(var(--row, 1) * -109px); image-rendering: pixelated; filter: drop-shadow(0 4px 0 rgba(0,0,0,.45)); animation: pzWalk .6s steps(4) infinite, pzCross var(--t, 24s) linear var(--d, 0s) infinite; }
+.menu-parade .pz.pz-face { width: 84px; height: 84px; animation: pzCross var(--t, 24s) linear var(--d, 0s) infinite; background-repeat: no-repeat; image-rendering: pixelated; background-size: calc(var(--pcols, 7) * 100%) calc(var(--prows, 9) * 100%); background-position: calc(var(--pcol, 0) / (var(--pcols, 7) - 1) * 100%) calc(var(--prow, 0) / (var(--prows, 9) - 1) * 100%); }
 @keyframes pzWalk { from { background-position-x: 0; } to { background-position-x: -537px; } }
 @keyframes pzCross { from { transform: translateX(-160px); } to { transform: translateX(980px); } }
 .menu-motes { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }

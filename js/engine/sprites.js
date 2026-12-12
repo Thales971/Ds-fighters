@@ -50,15 +50,12 @@ const SpriteGen = {
     if (typeof assetUrl === 'function' && typeof ASSET_HASH !== 'undefined' && ASSET_HASH[p]) return assetUrl(p);
     return p + '?v=' + ((SPRITE_LAYOUT.ver || {})[id] || 'spritefix-4x15d');
   },
-  load() {
-    const files = SPRITE_LAYOUT.files || {};
-    // União layout + elenco: se o layout em cache for velho e não listar os
-    // lutadores novos, as folhas deles ainda são pedidas pelo caminho padrão.
-    const ids = new Set(Object.keys(files));
-    if (typeof FIGHTERS !== 'undefined' && Array.isArray(FIGHTERS)) {
-      FIGHTERS.forEach((f) => { if (f && f.id) ids.add(f.id); });
-    }
+  /* So as folhas pedidas. Sem lista, nao baixa o elenco inteiro. */
+  load(ids) {
+    if (!ids || !ids.length) return;
     ids.forEach((id) => {
+      if (!id || this.images[id] || (this._asked && this._asked[id])) return;
+      (this._asked = this._asked || {})[id] = true;
       const img = new Image();
       img.onload = () => { delete this.failed[id]; this.images[id] = img; this.reconcile(img, id); };
       img.onerror = () => { this.failed[id] = true; this.images[id] = null; };
@@ -328,6 +325,11 @@ const SpriteGen = {
     if (dir < 0) ctx.scale(-1, 1);
 
     const img = this.images[id];
+    /* Folha ainda baixando: nao desenha bonequinho no lugar da arte. */
+    if (!img && this._asked && this._asked[id] && !(this.failed && this.failed[id])) {
+      ctx.restore();
+      return;
+    }
     if (img) {
       if (white) {
         const c = this._flash || (this._flash = document.createElement('canvas'));
@@ -383,5 +385,3 @@ const SpriteGen = {
     ctx.restore();
   },
 };
-
-SpriteGen.load();

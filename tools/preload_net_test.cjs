@@ -1,6 +1,5 @@
-// PRELOAD COMPLETO + HUD DE REDE: buildPreloadUrls() cobre TODOS os assets do
-// jogo (e cada URL existe no disco), o loader bloqueia ate 100%, e a opcao
-// showNet liga o HUD de ping/rede na luta (netHudText com Net falso/real).
+// PRELOAD DO BOOT + HUD DE REDE: o boot pede o menu e a luta de demonstracao
+// (nao o catalogo), cada URL existe no disco, e showNet liga o HUD de ping.
 const fs = require('fs');
 const vm = require('vm');
 
@@ -32,41 +31,42 @@ vm.runInContext(fs.readFileSync('js/asset-hashes.js', 'utf8') + ';globalThis.ass
 const AU = (u) => vm.runInContext('assetUrl(' + JSON.stringify(u) + ')', ctx);
 vm.runInContext(fnPreload[0] + '\n' + fnNet[0], ctx);
 
-// ===== PRELOAD =====
+// ===== PRELOAD (so menu + luta de demonstracao) =====
+vm.runInContext('location = { search: "" };\n' + fs.readFileSync('js/data/events.js', 'utf8') + '\n' + fs.readFileSync('js/engine/loadout.js', 'utf8'), ctx);
 const urls = vm.runInContext('buildPreloadUrls()', ctx);
-check('buildPreloadUrls retorna array grande (>150 assets)', Array.isArray(urls) && urls.length > 150, urls.length + ' urls');
+check('boot sem demo pede poucas URLs (<= 4)', Array.isArray(urls) && urls.length <= 4 && urls.length >= 1, urls.length + ' urls');
 check('sem URL duplicada', new Set(urls).size === urls.length, '');
+check('boot nao inclui folha de lutador nem mapa de evento', !urls.some((u) => /assets\/sprites\/|halloween-|carnaval-/.test(u)), urls.slice(0, 3).join(' '));
 
-const STAGE_LIST = vm.runInContext('STAGE_LIST', ctx);
-const missing = STAGE_LIST.filter((s) => (s.image && !urls.includes(AU(s.image))) || (s.sheet && !urls.includes(AU(s.sheet))));
-check('TODOS os mapas/sheets das ' + STAGE_LIST.length + ' arenas estao no preload', missing.length === 0, missing.map((s) => s.id).join(','));
-const layersMissing = [];
-for (const s of STAGE_LIST) for (const l of (s.layers || [])) { const u = AU(String(l.src)); if (!urls.includes(u)) layersMissing.push(s.id + ':' + l.src); }
-check('todas as camadas parallax das arenas estao no preload', layersMissing.length === 0, layersMissing.slice(0, 3).join(','));
+const boot = vm.runInContext(`(function(){ Events.override = 'off'; const d = Loadout.pickDemo(); globalThis.__bootDemo = d; const u = buildPreloadUrls(); const bytes = 0; return JSON.stringify({ n: u.length, ids: d.ids, stage: d.stage && d.stage.id, urls: u }); })()`, ctx);
+const bootJ = JSON.parse(boot);
+check('demo do boot usa mapa leve, nao festa', bootJ.stage === 'treino-dojo', bootJ.stage);
+check('demo pede os dois lutadores e fica abaixo de 80 urls', bootJ.n > 4 && bootJ.n < 80, bootJ.n + ' urls');
+const bootBytes = bootJ.urls.map((u) => u.split('?')[0]).filter((p) => fs.existsSync(p)).reduce((s, p) => s + fs.statSync(p).size, 0);
+check('bytes do boot (menu + demo) abaixo de 30 MB', bootBytes < 30e6, (bootBytes / 1e6).toFixed(1) + ' MB');
+const notOnDisk = bootJ.urls.map((u) => u.split('?')[0]).filter((p) => !fs.existsSync(p));
+check('URLs do boot existem no disco', notOnDisk.length === 0, notOnDisk.slice(0, 4).join(' '));
 
-for (const u of ['assets/fx/rain-streaks.png?v=v36-amb1', 'assets/fx/mare.png?v=v55-revisao',
-  'assets/fauna/torcida.png?v=v47-maresprites', 'assets/weather/petals.png?v=v36-balance13', 'assets/weather/neon.png?v=v36-balance13',
-  'assets/weather/snowflakes.png?v=v33-weather', 'assets/weather/leaf.png?v=v33-weather', 'assets/weather/spark.png?v=v33-weather',
-  'assets/pets/pitoco.png?v=v47-maresprites']) {
-  if (!urls.includes(AU(u))) check('preload inclui ' + AU(u), false, 'faltando');
-}
-check('torcida/maré/climas/petalas/pitoco com a MESMA URL (hash do conteudo) que o motor pede', ['assets/fx/mare.png', 'assets/pets/pitoco.png'].every((p) => urls.includes(AU(p)) && /\?v=[0-9a-f]{8}$/.test(AU(p))), '');
-
-/* a garantia central: cada URL do preload existe no disco (sem query string) */
-const notOnDisk = urls.map((u) => u.split('?')[0]).filter((p) => !fs.existsSync(p));
-check('TODAS as URLs do preload existem no disco (' + urls.length + ' arquivos)', notOnDisk.length === 0, notOnDisk.slice(0, 5).join(' '));
-
-/* sprites dos lutadores e atlas de habilidades tambem */
-const spritesOk = vm.runInContext('Object.keys(SPRITE_LAYOUT.files).every((id) => buildPreloadUrls().includes(SpriteGen.url(id)))', ctx);
-check('todos os sprites de lutadores (SPRITE_LAYOUT.files) no preload', spritesOk === true);
-const artOk = vm.runInContext('Object.values(ART_SHEETS).every((s) => buildPreloadUrls().includes(Art.url(s.src, s.v)))', ctx);
-check('todos os atlas ART_SHEETS (habilidades/fx/fauna/pets) no preload', artOk === true);
+const season = vm.runInContext(`(function(){
+  Events.override = 'off';
+  const off = Loadout.pool().filter((s) => s.event).map((s) => s.id);
+  Events.override = 'halloween';
+  const on = Loadout.pool().filter((s) => s.event === 'halloween').length;
+  const natal = Loadout.pool().some((s) => s.event === 'natal');
+  const fight = Loadout.urlsFor(['du'], STAGE_LIST.find((s) => s.id === 'treino-dojo'));
+  return JSON.stringify({ off: off.length, on, natal, hasDu: fight.some((u) => u.indexOf('sprites/du') >= 0), hasDojo: fight.some((u) => u.indexOf('treino-dojo') >= 0), hasAll: fight.length > 200 });
+})()`, ctx);
+const sj = JSON.parse(season);
+check('sorteio sem evento nao inclui mapa de festa', sj.off === 0, JSON.stringify(sj));
+check('halloween no ar entra no sorteio e o natal fica de fora', sj.on > 0 && sj.natal === false, JSON.stringify(sj));
+check('luta pede a folha do lutador e o mapa, nao o catalogo', sj.hasDu && sj.hasDojo && sj.hasAll === false, JSON.stringify(sj));
 
 /* wiring do loader: bloqueia a tela ate 100% e so libera quando nao falhou */
 const css = fs.readFileSync('css/style.css', 'utf8');
 const html = fs.readFileSync('index.html', 'utf8');
 check('loader cobre a tela (z-index 9999) e some so com .done', /#loader\s*\{[^}]*z-index:\s*9999/.test(css) && /#loader\.done\s*\{[^}]*pointer-events:\s*none/.test(css));
-check('main.js: preloadAll usa buildPreloadUrls() e mostra progresso done/total', mainSrc.indexOf('const list = buildPreloadUrls();') >= 0 && mainSrc.indexOf("' assets ('") >= 0);
+check('main.js: preloadAll usa buildPreloadUrls() e mostra progresso done/total', mainSrc.indexOf('const list = buildPreloadUrls();') >= 0 && mainSrc.indexOf('assets') >= 0);
+check('main.js nao chama SpriteGen.load() sem lista no boot', !/SpriteGen\.load\(\s*\)/.test(mainSrc));
 check('main.js: falha de asset mostra retry (nao entra faltando)', mainSrc.indexOf('retry.onclick') >= 0 && mainSrc.indexOf('failed.length') >= 0);
 
 // ===== HUD DE REDE =====

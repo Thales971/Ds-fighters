@@ -19,7 +19,7 @@ const ccFor = (p) => { const r = rules.filter((x) => match(x.source, p)); return
 check('nenhuma regra manda no-store pra todo o site', !rules.some((r) => r.source === '/(.*)' && /no-store/.test(r.cc)), JSON.stringify(rules.map((r) => r.source)));
 for (const p of ['/assets/sprites/du.png', '/assets/music/rock/x.mp3', '/assets/maps/v21/represa-far.png']) {
   const cc = ccFor(p); const age = +(cc.match(/max-age=(\d+)/) || [0, 0])[1];
-  check('cache no navegador para ' + p, age >= 86400 && !/no-store/.test(cc), cc || 'sem regra');
+  check('cache no navegador para ' + p, age >= 31536000 && /immutable/.test(cc) && !/no-store/.test(cc), cc || 'sem regra');
 }
 for (const p of ['/', '/index.html', '/js/main.js', '/css/style.css']) {
   const cc = ccFor(p);
