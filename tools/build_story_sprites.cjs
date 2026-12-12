@@ -60,7 +60,22 @@ function place(ctx, cell, ox, oy, scaleY) {
   const hh = b.h * sc;
   const x = FW / 2 - w / 2 + (ox || 0);
   const y = FEET - hh + (oy || 0);
+  ctx.imageSmoothingEnabled = false;
   ctx.drawImage(cell, b.x, b.y, b.w, b.h, x, y, w, hh);
+}
+
+/* Deitada, inteira dentro da célula. A rotação antiga cortava metade do corpo. */
+function placeKo(ctx, cell) {
+  const b = bbox(cell);
+  const sc = Math.min(300 / b.h, 150 / b.w);
+  const vw = b.h * sc;
+  const vh = b.w * sc;
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.translate((FW - vw) / 2 + vw / 2, FEET - vh / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.drawImage(cell, b.x, b.y, b.w, b.h, -(b.w * sc) / 2, -(b.h * sc) / 2, b.w * sc, b.h * sc);
+  ctx.restore();
 }
 
 const T_POSES = [
@@ -100,78 +115,135 @@ async function sheetT(src) {
   return sheet;
 }
 
+/* O fundo preto sai por enchimento a partir da borda. Um corte por
+   escuridão comia o casaco, e o redimensionamento com suavização
+   deixava o corpo meio transparente. */
+function floodKey(img) {
+  const c = createCanvas(img.width, img.height);
+  const g = c.getContext('2d');
+  g.drawImage(img, 0, 0);
+  const imgd = g.getImageData(0, 0, c.width, c.height);
+  const d = imgd.data;
+  const W = c.width;
+  const H = c.height;
+  const isBg = (i) => {
+    const r = d[i], gg = d[i + 1], b = d[i + 2];
+    const mx = Math.max(r, gg, b);
+    const mn = Math.min(r, gg, b);
+    return d[i + 3] !== 0 && mx < 30 && (mx - mn) < 14;
+  };
+  const seen = new Uint8Array(W * H);
+  const q = [];
+  const push = (x, y) => {
+    if (x < 0 || y < 0 || x >= W || y >= H) return;
+    const p = y * W + x;
+    if (seen[p] || !isBg(p * 4)) return;
+    seen[p] = 1;
+    q.push(p);
+  };
+  for (let x = 0; x < W; x++) { push(x, 0); push(x, H - 1); }
+  for (let y = 0; y < H; y++) { push(0, y); push(W - 1, y); }
+  while (q.length) {
+    const p = q.pop();
+    const x = p % W;
+    const y = (p / W) | 0;
+    d[p * 4 + 3] = 0;
+    push(x + 1, y); push(x - 1, y); push(x, y + 1); push(x, y - 1);
+  }
+  g.putImageData(imgd, 0, 0);
+  return c;
+}
+
+/* A máscara branca e os cacos azuis do peito viram a camisa de baixo.
+   O relógio da cabeça fica. */
+function tiraMascaraDoPeito(c) {
+  const g = c.getContext('2d');
+  const imgd = g.getImageData(0, 0, c.width, c.height);
+  const d = imgd.data;
+  const W = c.width;
+  const H = c.height;
+  const x0 = 340;
+  const x1 = 490;
+  const y0 = 280;
+  const y1 = 430;
+  const camisa = (x, y) => {
+    const yy = Math.min(H - 1, y + 150);
+    const i = (yy * W + x) * 4;
+    if (d[i + 3] > 200 && d[i] < 210) return [d[i], d[i + 1], d[i + 2]];
+    return [168, 164, 160];
+  };
+  const emblema = (i) => {
+    if (d[i + 3] === 0) return false;
+    const r = d[i], gg = d[i + 1], b = d[i + 2];
+    const clara = r > 185 && gg > 170 && b > 150;
+    const caco = b > r + 8 && b > 70 && r < 190;
+    return clara || caco;
+  };
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      const i = (y * W + x) * 4;
+      if (!emblema(i)) continue;
+      const [r, gg, b] = camisa(x, y);
+      d[i] = r; d[i + 1] = gg; d[i + 2] = b; d[i + 3] = 255;
+    }
+  }
+  /* As linhas escuras do sorriso ficam no meio do que era o rosto. */
+  for (let y = 320; y <= 390; y++) {
+    for (let x = 385; x <= 445; x++) {
+      const i = (y * W + x) * 4;
+      if (d[i + 3] === 0) continue;
+      const r = d[i], gg = d[i + 1], b = d[i + 2];
+      if (r < 90 && gg < 80 && b < 90) {
+        const [cr, cg, cb] = camisa(x, y);
+        d[i] = cr; d[i + 1] = cg; d[i + 2] = cb;
+      }
+    }
+  }
+  g.putImageData(imgd, 0, 0);
+}
+
+function solida(sheet) {
+  const g = sheet.getContext('2d');
+  const img = g.getImageData(0, 0, sheet.width, sheet.height);
+  const d = img.data;
+  for (let i = 3; i < d.length; i += 4) d[i] = d[i] > 16 ? 255 : 0;
+  g.putImageData(img, 0, 0);
+}
+
 async function sheetBoss(src) {
   const img = await loadImage(src);
-  const keyed = key(img, (r, g, b) => r < 28 && g < 28 && b < 36);
+  const keyed = floodKey(img);
+  tiraMascaraDoPeito(keyed);
   const sheet = createCanvas(COLS * FW, ROWS * FH);
   const ctx = sheet.getContext('2d');
+  /* idle, walk, jump, crouch, punch, kick, cpunch, ckick, jpunch, jkick, special, hit, block, ko, win */
   const poses = [
-    [0, -2, 1], [6, 0, 1], [-8, -16, 1], [0, 8, 0.82],
-    [12, 0, 1], [-10, 0, 1], [8, 4, 0.82], [0, 6, 0.82],
-    [10, -16, 1], [-8, -16, 1], [0, -4, 1.04], [4, 2, 1],
-    [0, 0, 0.96], [0, 20, 0.7], [0, -6, 1.05],
+    [0, 0, 1], [4, 0, 1], [0, -18, 1], [0, 0, 0.78],
+    [8, 0, 1], [-8, 0, 1], [0, 0, 0.78], [0, 0, 0.78],
+    [6, -18, 1], [-6, -18, 1], [0, 0, 1], [0, 0, 0.92],
+    [0, 0, 0.96], [0, 0, 1], [0, 0, 1],
   ];
   for (let row = 0; row < ROWS; row++) {
     const [ox, oy, sy] = poses[row];
     for (let col = 0; col < COLS; col++) {
       ctx.save();
       ctx.translate(col * FW, row * FH);
-      ctx.beginPath(); ctx.rect(0, 0, FW, FH); ctx.clip();
-      const wob = (col % 2) ? 2 : -2;
-      if (row === 13) ctx.translate(FW / 2, FH / 2), ctx.rotate(0.9), ctx.translate(-FW / 2, -FH / 2);
-      place(ctx, keyed, ox + wob, oy, sy);
+      ctx.beginPath();
+      ctx.rect(0, 0, FW, FH);
+      ctx.clip();
+      if (row === 13) placeKo(ctx, keyed);
+      else place(ctx, keyed, ox + ((col % 2) ? 3 : -3), oy, sy);
       ctx.restore();
     }
   }
+  solida(sheet);
   return sheet;
-}
-
-/* O peito não pode repetir a máscara sorridente. O relógio da cabeça fica. */
-function tiraMascaraDoPeito(sheet) {
-  const g = sheet.getContext('2d');
-  const W = sheet.width;
-  const H = sheet.height;
-  const img = g.getImageData(0, 0, W, H);
-  const d = img.data;
-  for (let row = 0; row < ROWS; row++) {
-    for (let col = 0; col < COLS; col++) {
-      const ox = col * FW;
-      const oy = row * FH;
-      let x0 = FW, y0 = FH, x1 = 0, y1 = 0;
-      for (let y = 0; y < FH; y++) {
-        for (let x = 0; x < FW; x++) {
-          const a = d[((oy + y) * W + (ox + x)) * 4 + 3];
-          if (a > 40) {
-            if (x < x0) x0 = x; if (x > x1) x1 = x;
-            if (y < y0) y0 = y; if (y > y1) y1 = y;
-          }
-        }
-      }
-      if (y1 <= y0) continue;
-      const top = y0 + (y1 - y0) * 0.2;
-      const bot = y0 + (y1 - y0) * 0.52;
-      const cx = (x0 + x1) / 2;
-      const meio = (x1 - x0) * 0.16;
-      for (let y = 0; y < FH; y++) {
-        if (y < top || y > bot) continue;
-        for (let x = 0; x < FW; x++) {
-          if (Math.abs(x - cx) > meio) continue;
-          const i = ((oy + y) * W + (ox + x)) * 4;
-          if (d[i + 3] > 40 && d[i] > 145 && d[i + 1] > 120) {
-            d[i] = 32; d[i + 1] = 28; d[i + 2] = 34;
-          }
-        }
-      }
-    }
-  }
-  g.putImageData(img, 0, 0);
 }
 
 async function main() {
   const root = path.resolve(__dirname, '..');
   const t = await sheetT(path.join(root, 'arte-fonte/historia/img/t_sprites.jpg'));
   const h = await sheetBoss(path.join(root, 'arte-fonte/historia/img/vilao_hora_morta.jpg'));
-  tiraMascaraDoPeito(h);
   const dir = path.join(root, 'assets/sprites');
   fs.writeFileSync(path.join(dir, 't.png'), t.toBuffer('image/png'));
   fs.writeFileSync(path.join(dir, 'hora-morta.png'), h.toBuffer('image/png'));

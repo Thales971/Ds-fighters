@@ -101,8 +101,9 @@ async function main() {
 
   g.imageSmoothingEnabled = false;
   g.drawImage(vazio, 0, 0, 960, 540);
-  g.drawImage(t, 0, 40, 320, 220, 180, 250, 220, 150);
-  g.drawImage(hora, 0, 0, 320, 230, 560, 220, 240, 172);
+  /* Célula inteira, sem suavizar, pés na linha do chão, longe do poste. */
+  g.drawImage(t, 0, 0, 320, 260, 250 - 160, 458 - 246, 320, 260);
+  g.drawImage(hora, 0, 0, 320, 260, 500 - 160, 458 - 246, 320, 260);
   g.fillStyle = 'rgba(0,0,0,0.55)';
   g.fillRect(402, 16, 156, 58);
   g.strokeStyle = '#6fe0ff';
