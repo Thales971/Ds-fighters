@@ -11,14 +11,31 @@ const HoraCena = {
   linhas(id, lado) {
     const R = typeof HORA_ROTEIRO !== 'undefined' ? HORA_ROTEIRO : null;
     if (!R) return [];
-    if (lado === 'ficar') return R.ficar || [];
-    if (lado === 'mascara') return (R.mascara || []).concat(R.epilogo || []);
-    if (lado === 'pos') return (R.pos || []).concat([{ quem: 'TELA', fala: R.posCartao || '' }]);
+    if (lado === 'ficar') {
+      return (R.ficar || []).concat([
+        { quem: 'TELA', fala: '5:59' },
+        { quem: 'TELA', fala: 'Ônibus 414' },
+      ]);
+    }
+    if (lado === 'mascara') {
+      const voz = (R.epilogo || []).filter((l) => l.quem === 'Dev Sênior');
+      const amigos = (R.epilogo || []).filter((l) => l.quem !== 'Dev Sênior');
+      return (R.mascara || []).concat([
+        { quem: 'TELA', fala: '3:34' },
+        { quem: 'TELA', fala: 'Ônibus 001' },
+      ], voz, amigos);
+    }
+    if (lado === 'pos') {
+      return [
+        { quem: 'TELA', fala: '4:44' },
+        { quem: 'TELA', fala: R.posCartao || 'Toda pessoa tem uma hora que não passa.' },
+      ];
+    }
     const f = (R.fases || []).find((x) => x.id === id);
     if (!f) return [];
     const base = f[lado] || [];
     if (id === 1 && lado === 'antes') return (R.abertura || []).concat(base);
-    if (id === 30 && lado === 'depois') return base.concat(R.epilogo || [], R.pos || [], [{ quem: 'TELA', fala: R.posCartao || '' }]);
+    if (id === 30 && lado === 'depois') return base.concat(this.linhas(0, 'pos'));
     return base;
   },
 
@@ -212,7 +229,6 @@ const HoraCena = {
   galeria() {
     const R = typeof HORA_ROTEIRO !== 'undefined' ? HORA_ROTEIRO : { coletaveis: [] };
     const p = typeof HoraModo !== 'undefined' ? HoraModo.ler() : { feitos: [] };
-    const feitos = p.feitos || [];
     let box = document.getElementById('hora-galeria');
     if (box) box.remove();
     box = document.createElement('div');
@@ -226,9 +242,16 @@ const HoraCena = {
     const ctx = cv.getContext('2d');
     let sel = 0;
     const itens = R.coletaveis || [];
-    const aberto = (c) => feitos.indexOf(c.fase) >= 0 || ((p.coletados || []).indexOf(c.id) >= 0);
+    const aberto = (c) => (p.coletados || []).indexOf(c.id) >= 0;
+    const fundo = this.img('assets/maps/v21/oficina-senai-far.png');
+    const meio = this.img('assets/maps/v21/oficina-senai-mid.png');
     const desenha = () => {
+      ctx.imageSmoothingEnabled = false;
       ctx.fillStyle = '#100c14';
+      ctx.fillRect(0, 0, 960, 540);
+      if (fundo.complete && fundo.naturalWidth) ctx.drawImage(fundo, 0, 0, 960, 540);
+      if (meio.complete && meio.naturalWidth) ctx.drawImage(meio, 0, 0, 960, 540);
+      ctx.fillStyle = 'rgba(8,6,12,0.45)';
       ctx.fillRect(0, 0, 960, 540);
       ctx.fillStyle = '#f4f0e6';
       ctx.font = 'bold 22px sans-serif';
@@ -237,25 +260,24 @@ const HoraCena = {
       itens.forEach((c, i) => {
         const col = i % 8;
         const row = Math.floor(i / 8);
-        const x = 24 + col * 114;
-        const y = 56 + row * 78;
-        ctx.fillStyle = i === sel ? '#6fe0ff' : '#241c30';
-        ctx.fillRect(x, y, 104, 68);
-        ctx.fillStyle = aberto(c) ? '#121018' : '#6a6478';
-        ctx.font = 'bold 16px sans-serif';
-        ctx.fillText(c.id, x + 10, y + 28);
-        ctx.font = '12px sans-serif';
-        ctx.fillText(aberto(c) ? c.tipo : '???', x + 10, y + 48);
+        this.icone(ctx, c, 24 + col * 116, 52 + row * 78, i === sel, aberto(c));
       });
       const c = itens[sel];
-      ctx.fillStyle = '#16121c';
-      ctx.fillRect(24, 300, 912, 200);
+      ctx.fillStyle = 'rgba(8,6,12,0.88)';
+      ctx.fillRect(24, 360, 912, 156);
       ctx.strokeStyle = '#6fe0ff';
-      ctx.strokeRect(24, 300, 912, 200);
+      ctx.lineWidth = 2;
+      ctx.strokeRect(24, 360, 912, 156);
+      const quem = c && aberto(c) ? c.tipo : '???';
+      ctx.fillStyle = '#6fe0ff';
+      ctx.fillRect(24, 324, Math.min(280, 24 + quem.length * 16), 36);
+      ctx.fillStyle = '#121018';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText(quem, 36, 349);
       ctx.fillStyle = '#f4f0e6';
-      ctx.font = '18px sans-serif';
-      const texto = c && aberto(c) ? (c.tipo + ' ' + c.id + ' — ' + c.texto) : 'Ainda não encontrado.';
-      quebra(ctx, texto, 860).forEach((t, k) => ctx.fillText(t, 40, 340 + k * 26));
+      ctx.font = '22px sans-serif';
+      const texto = c && aberto(c) ? (c.id + ' — ' + c.texto) : 'Ainda não encontrado. A caça está no mapa, na fase.';
+      quebra(ctx, texto, 860).forEach((t, k) => ctx.fillText(t, 40, 408 + k * 30));
     };
     const onKey = (e) => {
       if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); window.removeEventListener('keydown', onKey); box.remove(); return; }
@@ -281,6 +303,116 @@ const HoraCena = {
       requestAnimationFrame(ler);
     };
     ler();
+  },
+
+  icone(ctx, c, x, y, sel, aberto) {
+    ctx.fillStyle = sel ? '#6fe0ff' : 'rgba(8,6,12,0.78)';
+    ctx.fillRect(x, y, 104, 70);
+    ctx.strokeStyle = sel ? '#f4f0e6' : '#3a3348';
+    ctx.strokeRect(x, y, 104, 70);
+    const ox = x + 30;
+    const oy = y + 12;
+    ctx.globalAlpha = aberto ? 1 : 0.35;
+    if (c.tipo === 'Bilhete') {
+      ctx.fillStyle = '#f2d56b';
+      ctx.fillRect(ox, oy, 40, 46);
+      ctx.fillStyle = '#8a7040';
+      ctx.fillRect(ox + 6, oy + 10, 28, 2);
+      ctx.fillRect(ox + 6, oy + 18, 22, 2);
+      ctx.fillRect(ox + 6, oy + 26, 26, 2);
+    } else if (c.tipo === 'Foto') {
+      ctx.fillStyle = '#f4f0e6';
+      ctx.fillRect(ox, oy, 42, 48);
+      ctx.fillStyle = '#3a6ea5';
+      ctx.fillRect(ox + 4, oy + 4, 34, 26);
+      ctx.fillStyle = '#121018';
+      ctx.fillRect(ox + 14, oy + 34, 14, 8);
+    } else if (c.tipo === 'Recado') {
+      ctx.fillStyle = '#1a1c24';
+      ctx.fillRect(ox - 4, oy + 10, 50, 28);
+      ctx.fillStyle = '#6fe0ff';
+      for (let i = 0; i < 7; i++) ctx.fillRect(ox + i * 6, oy + 28 - (i % 3) * 6, 3, 8 + (i % 3) * 5);
+    } else {
+      ctx.fillStyle = '#8c3a3a';
+      ctx.fillRect(ox, oy, 42, 48);
+      ctx.fillStyle = '#f4f0e6';
+      ctx.fillRect(ox + 8, oy + 4, 30, 40);
+      ctx.fillStyle = '#8c3a3a';
+      ctx.fillRect(ox + 12, oy + 12, 20, 2);
+      ctx.fillRect(ox + 12, oy + 20, 16, 2);
+    }
+    ctx.globalAlpha = 1;
+    if (!aberto) {
+      ctx.fillStyle = '#f4f0e6';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('?', x + 78, y + 28);
+    }
+  },
+
+  revanchas() {
+    const lista = typeof HORA_REVANCHE !== 'undefined' ? HORA_REVANCHE : [];
+    const p = typeof HoraModo !== 'undefined' ? HoraModo.ler() : { coletados: [] };
+    let box = document.getElementById('hora-revancha-box');
+    if (box) box.remove();
+    box = document.createElement('div');
+    box.id = 'hora-revancha-box';
+    box.style.cssText = 'position:fixed;inset:0;z-index:44;background:#07060a;';
+    const cv = document.createElement('canvas');
+    cv.width = 960; cv.height = 540;
+    cv.style.cssText = 'width:100%;height:100%;image-rendering:pixelated;';
+    box.appendChild(cv);
+    document.body.appendChild(box);
+    const ctx = cv.getContext('2d');
+    let sel = 0;
+    const fundo = this.img('assets/maps/v21/telhado-escola-far.png');
+    const feito = (id) => (p.coletados || []).indexOf(id) >= 0;
+    const desenha = () => {
+      ctx.fillStyle = '#100c14';
+      ctx.fillRect(0, 0, 960, 540);
+      if (fundo.complete && fundo.naturalWidth) ctx.drawImage(fundo, 0, 0, 960, 540);
+      ctx.fillStyle = 'rgba(8,6,12,0.5)';
+      ctx.fillRect(0, 0, 960, 540);
+      ctx.fillStyle = '#f4f0e6';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('REVANCHAS', 36, 48);
+      ctx.font = '16px sans-serif';
+      ctx.fillText('A mesma vida. A IA sobe um grau.', 36, 76);
+      lista.forEach((r, i) => {
+        const y = 100 + i * 48;
+        ctx.fillStyle = i === sel ? '#6fe0ff' : 'rgba(8,6,12,0.78)';
+        ctx.fillRect(36, y, 640, 40);
+        ctx.fillStyle = i === sel ? '#121018' : '#f4f0e6';
+        ctx.font = '18px sans-serif';
+        ctx.fillText((feito(r.id) ? '★ ' : '') + r.nome, 52, y + 26);
+      });
+    };
+    const fechar = () => { window.removeEventListener('keydown', onKey); box.remove(); };
+    const onKey = (e) => {
+      if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); fechar(); return; }
+      if (e.key === 'ArrowDown') sel = Math.min(lista.length - 1, sel + 1);
+      if (e.key === 'ArrowUp') sel = Math.max(0, sel - 1);
+      if ((e.key === 'Enter' || e.key === ' ') && lista[sel] && typeof HoraModo !== 'undefined') {
+        e.preventDefault();
+        const item = lista[sel];
+        fechar();
+        HoraModo.revancha(item);
+        return;
+      }
+      desenha();
+    };
+    window.addEventListener('keydown', onKey);
+    cv.addEventListener('click', (ev) => {
+      const r = cv.getBoundingClientRect();
+      const y = (ev.clientY - r.top) * (cv.height / r.height);
+      const i = Math.floor((y - 100) / 48);
+      if (i >= 0 && i < lista.length && typeof HoraModo !== 'undefined') {
+        fechar();
+        HoraModo.revancha(lista[i]);
+      }
+    });
+    desenha();
   },
 };
 

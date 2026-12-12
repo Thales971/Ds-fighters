@@ -47,6 +47,11 @@ const HoraModo = {
       UI.toast('Termine a fase anterior.');
       return;
     }
+    if (p.feitos.indexOf(id) >= 0 && this.missoesDaFase(id).length) {
+      this.fase = f;
+      this.oferecerLado(id, () => { if (typeof StoryMap !== 'undefined') StoryMap.open(); });
+      return;
+    }
     this.fase = f;
     this.lutaI = 0;
     const antes = (typeof HoraCena !== 'undefined' && HoraCena.linhas(f.id, 'antes').length) ? HoraCena.linhas(f.id, 'antes') : f.antes;
@@ -304,13 +309,21 @@ const HoraModo = {
       return;
     }
     if (this._ladoDepois) {
+      const lado = this._lado;
       const salvo = this.ler();
       salvo.coletados = salvo.coletados || [];
-      if (this._lado && !salvo.coletados.includes(this._lado.id)) salvo.coletados.push(this._lado.id);
+      if (lado && !salvo.coletados.includes(lado.id)) salvo.coletados.push(lado.id);
       this.gravar(salvo);
       const fim = this._ladoDepois;
       this._lado = null;
       this._ladoDepois = null;
+      if (lado && lado.tipo === 'caca' && typeof HoraCena !== 'undefined' && typeof HORA_ROTEIRO !== 'undefined') {
+        const item = (HORA_ROTEIRO.coletaveis || []).find((c) => c.id === lado.id);
+        if (item) {
+          HoraCena.play([{ quem: 'TELA', fala: item.texto }], { faseId: lado.fase, depois: fim });
+          return;
+        }
+      }
       fim();
       return;
     }
@@ -343,24 +356,52 @@ const HoraModo = {
     });
   },
 
-  oferecerLado(faseId, depois) {
-    const lista = typeof HORA_LADOS !== 'undefined' ? HORA_LADOS : [];
+  missoesDaFase(faseId) {
     const p = this.ler();
-    const lado = lista.find((x) => x.fase === faseId && !(p.coletados || []).includes(x.id));
-    if (!lado) { depois(); return; }
-    this.caixa(lado.nome + '. Luta extra, fora do caminho.', 'SEGUIR', depois, {
+    const tem = p.coletados || [];
+    const pulou = this._pulados || {};
+    const todas = [];
+    if (typeof HORA_LADOS !== 'undefined') HORA_LADOS.forEach((x) => todas.push(x));
+    if (typeof HORA_AMIGOS !== 'undefined') HORA_AMIGOS.forEach((x) => todas.push(x));
+    if (typeof horaEstrela === 'function') {
+      const estrela = horaEstrela(faseId);
+      if (estrela) todas.push(estrela);
+    }
+    return todas.filter((x) => x.fase === faseId && tem.indexOf(x.id) < 0 && !pulou[x.id]);
+  },
+
+  oferecerLado(faseId, depois) {
+    const lado = this.missoesDaFase(faseId)[0];
+    if (!lado) { this._pulados = {}; depois(); return; }
+    const tipo = lado.tipo === 'amigo' ? 'Missão do amigo. ' : (lado.tipo === 'estrela' ? 'Estrela bônus. ' : 'Caça do item. ');
+    this.caixa(tipo + lado.nome + '. Luta com a vida normal.', 'SEGUIR', () => {
+      this._pulados = this._pulados || {};
+      this._pulados[lado.id] = true;
+      this.oferecerLado(faseId, depois);
+    }, {
       rotulo: 'PEGAR',
-      fn: () => this.pegarLado(lado, depois),
+      fn: () => this.pegarLado(lado, () => this.oferecerLado(faseId, depois)),
     });
   },
 
   pegarLado(lado, depois) {
     const real = this.fase;
+    const difAntes = this.dif;
     this._lado = lado;
-    this._ladoDepois = () => { this.fase = real; depois(); };
+    this._ladoDepois = () => { this.fase = real; this.dif = difAntes; depois(); };
+    if (lado.dif != null) this.dif = lado.dif;
     this.fase = { id: real.id, nome: lado.nome, mapa: real.mapa, lutas: [{ contra: lado.contra, missao: lado.missao }], antes: [], depois: [] };
     this.lutaI = 0;
     this.lutar();
+  },
+
+  revancha(item) {
+    const f = (typeof HORA_FASES !== 'undefined' ? HORA_FASES : []).find((x) => x.id === item.fase);
+    if (!f) return;
+    this.fase = f;
+    this.pegarLado(item, () => {
+      if (typeof StoryMap !== 'undefined') StoryMap.open();
+    });
   },
 
   poeira(depois) {

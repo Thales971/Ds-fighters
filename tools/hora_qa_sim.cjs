@@ -39,7 +39,7 @@ for (const f of files) {
   catch (e) { process.stderr.write('carga ' + f + ': ' + e.message.slice(0, 100) + '\n'); }
 }
 
-const api = vm.runInContext('({ Game, PETS, HORA_FASES, HORA_DIFS, HoraModo, horaMissaoOk, horaMissaoNoDif, horaRitmo })', ctx);
+const api = vm.runInContext('({ Game, PETS, HORA_FASES, HORA_DIFS, HoraModo, horaMissaoOk, horaMissaoNoDif, horaRitmo, HORA_LADOS, HORA_AMIGOS, HORA_REVANCHE, horaEstrela })', ctx);
 const none = api.PETS.find((p) => p.id === 'none') || api.PETS[0];
 const canvas = { width: 960, height: 540, getContext: () => fake2d(), classList: { toggle() {}, add() {}, remove() {} } };
 
@@ -86,6 +86,37 @@ function uma(fase, luta, dif) {
     respiros: rel.respiros || 0, atendeu: Math.floor((rel.atendeu || 0) / 60),
   };
   return { ko: venceu, missao: api.horaMissaoOk(missao, relatorio), seg, vida: venceu ? vida : 0, erro: null };
+}
+
+if (arg('extras', '') === '1') {
+  const grupos = [
+    ['caca', api.HORA_LADOS, 1],
+    ['amigo', api.HORA_AMIGOS, 1],
+    ['estrela', api.HORA_FASES.map((f) => api.horaEstrela(f.id)).filter(Boolean), 1],
+    ['revancha', api.HORA_REVANCHE, 2],
+  ];
+  const resumo = [];
+  const t1 = Date.now();
+  for (const [grupo, lista, difId] of grupos) {
+    const dif = api.HORA_DIFS[difId];
+    let seg = 0, ok = 0, n = 0;
+    for (const item of lista) {
+      M.random = rng(SEED + item.fase * 17);
+      for (let r = 0; r < RUNS; r++) {
+        const u = uma({ id: item.fase, mapa: 'treino-dojo' }, { contra: item.contra, missao: item.missao }, dif);
+        n++;
+        seg += u.seg;
+        if (u.missao) ok++;
+      }
+    }
+    const medio = Math.round(seg / Math.max(1, n));
+    resumo.push({ grupo, lutas: lista.length, seg: medio, missao: Math.round(100 * ok / Math.max(1, n)), totalMin: Math.round(lista.length * medio / 60) });
+    console.log(grupo, 'lutas', lista.length, 'seg', medio, 'missao%', Math.round(100 * ok / Math.max(1, n)), 'min', Math.round(lista.length * medio / 60));
+  }
+  console.log('extras ' + ((Date.now() - t1) / 1000).toFixed(0) + 's');
+  const extraOut = arg('out', '');
+  if (extraOut) fs.writeFileSync(extraOut, JSON.stringify(resumo, null, 1));
+  process.exit(0);
 }
 
 const t0 = Date.now();

@@ -285,17 +285,64 @@ function horaMissaoNoDif(missao, difId) {
   return m;
 }
 
-/* Colecionáveis do roteiro: lutas opcionais, fora do caminho obrigatório. */
+/* Caça de cada colecionável: luta normal (mesma vida da fase), não esponja. */
 const HORA_LADOS = [
-  { id: 'B1', fase: 3, nome: 'Bilhete da oficina', contra: 'dev-senior', missao: { tipo: 'vencer' } },
-  { id: 'B2', fase: 4, nome: 'Post-it do rack', contra: 'dev-veterano', missao: { tipo: 'respirar', n: 1 } },
-  { id: 'R4', fase: 16, nome: 'Página arrancada', contra: 'lyra', missao: { tipo: 'usarPoderes', n: 3 } },
-  { id: 'B5', fase: 16, nome: 'Foto do terminal', contra: 'jess', missao: { tipo: 'vencer' } },
-  { id: 'B8', fase: 19, nome: 'Boné na chuva', contra: 'dev-senior', missao: { tipo: 'vidaMin', n: 30 } },
-  { id: 'B7', fase: 25, nome: 'Luvas emprestadas', contra: 'kaue', missao: { tipo: 'semRecuar' } },
-  { id: 'R6', fase: 26, nome: 'Condição de parada', contra: 'lyra', missao: { tipo: 'combo', n: 3 } },
-  { id: 'F5', fase: 28, nome: 'Relógio parado', contra: 'thl', missao: { tipo: 'vencer' } },
-];
+  ['D1', 1, 'lzinn', 'Diário do ônibus'],
+  ['D2', 2, 'larper', 'Diário da fila'],
+  ['B1', 3, 'dev-senior', 'Bilhete da bancada'],
+  ['B2', 4, 'dev-veterano', 'Post-it do rack'],
+  ['F1', 5, 'thl', 'Foto do primeiro deploy'],
+  ['R1', 6, 'thl', 'Recado cortado'],
+  ['B3', 7, 'kaue', 'Bilhete da arquibancada'],
+  ['F2', 8, 'dante', 'Foto de 2:17'],
+  ['R2', 9, 'lzinn', 'Recado da oficina'],
+  ['B4', 11, 'urbano', 'Bilhete da ponte'],
+  ['F3', 13, 'lyra', 'Foto da biblioteca'],
+  ['R3', 15, 'dev-veterano', 'Recado pela metade'],
+  ['R4', 16, 'lyra', 'Recado do terminal'],
+  ['B5', 16, 'jess', 'Bilhete sem texto'],
+  ['B8', 19, 'dev-senior', 'Bilhete na chuva'],
+  ['F4', 20, 'thl', 'Foto do telhado'],
+  ['R5', 21, 'jess', 'Recado da cidade'],
+  ['B6', 22, 'jess', 'Bilhete do bolso'],
+  ['D3', 24, 'dev-senior', 'Diário da aba travada'],
+  ['B7', 25, 'kaue', 'Bilhete do pátio'],
+  ['R6', 26, 'lyra', 'Recado cortado de novo'],
+  ['F5', 28, 'thl', 'Foto da cadeira'],
+  ['D4', 29, 'hora-morta', 'Diário de amanhã'],
+].map(([id, fase, contra, nome]) => ({ id, fase, nome, contra, missao: { tipo: 'vencer' }, tipo: 'caca' }));
+
+/* Missão de cada amigo, no mapa, com a vida normal do personagem. */
+const HORA_AMIGOS = [
+  { id: 'amigo-dante', fase: 8, nome: 'Dante planta a muda', contra: 'dante' },
+  { id: 'amigo-kaue', fase: 10, nome: 'Kauê e as luvas', contra: 'kaue' },
+  { id: 'amigo-urbano', fase: 12, nome: 'Urbano mostra as mãos', contra: 'urbano' },
+  { id: 'amigo-lyra', fase: 13, nome: 'Lyra fica sem entender', contra: 'lyra' },
+  { id: 'amigo-veterano', fase: 15, nome: 'O plantão do Veterano', contra: 'dev-veterano' },
+  { id: 'amigo-lzin', fase: 17, nome: 'Lzin sem a live', contra: 'lzinn' },
+  { id: 'amigo-vigilante', fase: 20, nome: 'O Vigilante olha pra cima', contra: 'thl' },
+  { id: 'amigo-jess', fase: 23, nome: 'Jess reabre o chamado', contra: 'jess' },
+].map((x) => Object.assign(x, { missao: { tipo: 'vencer' }, tipo: 'amigo' }));
+
+/* Segunda volta, depois do capítulo: IA mais alta, a mesma vida. */
+const HORA_REVANCHE = [
+  { id: 'rev-7', fase: 7, nome: 'Raiva, de novo', contra: 'kaue', dif: 2 },
+  { id: 'rev-8', fase: 8, nome: 'Cinzas, de novo', contra: 'dante', dif: 2 },
+  { id: 'rev-10', fase: 10, nome: 'A quadra, de novo', contra: 'kaue', dif: 2 },
+  { id: 'rev-19', fase: 19, nome: 'A chuva, de novo', contra: 'dev-senior', dif: 2 },
+  { id: 'rev-24', fase: 24, nome: 'O deploy, de novo', contra: 'thl', dif: 2 },
+  { id: 'rev-25', fase: 25, nome: 'Pedir ajuda, de novo', contra: 'urbano', dif: 2 },
+  { id: 'rev-28', fase: 28, nome: 'As sombras, de novo', contra: 'thl', dif: 2 },
+  { id: 'rev-29', fase: 29, nome: 'A Hora Morta, de novo', contra: 'hora-morta', dif: 2 },
+].map((x) => Object.assign(x, { missao: { tipo: 'vencer' }, tipo: 'revancha' }));
+
+function horaEstrela(faseId) {
+  const f = HORA_FASES.find((x) => x.id === faseId);
+  if (!f) return null;
+  const L = f.lutas.find((l) => l.bonus);
+  if (!L) return null;
+  return { id: 'estrela-' + faseId, fase: faseId, nome: 'Estrela — ' + f.nome, contra: L.contra, missao: L.bonus, tipo: 'estrela' };
+}
 
 /* Dano e defesa sobem com a fase. O começo não vira parede; o pesadelo aperta no meio e no fim. */
 function horaRitmo(faseId, difId) {

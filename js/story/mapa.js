@@ -35,6 +35,18 @@ const StoryMap = {
       col._hora = true;
       col.addEventListener('click', () => { if (typeof HoraCena !== 'undefined') HoraCena.galeria(); });
     }
+    const rev = document.getElementById('hora-revancha');
+    if (rev && !rev._hora) {
+      rev._hora = true;
+      rev.addEventListener('click', () => {
+        const p = (typeof HoraModo !== 'undefined') ? HoraModo.ler() : { feitos: [] };
+        if (!p.feitos || p.feitos.indexOf(30) < 0) {
+          if (typeof UI !== 'undefined' && UI.toast) UI.toast('As revanchas abrem depois do capítulo.');
+          return;
+        }
+        if (typeof HoraCena !== 'undefined') HoraCena.revanchas();
+      });
+    }
     if (!cv) return;
     this.cv = cv;
     this.ctx = cv.getContext('2d');
@@ -206,6 +218,15 @@ const StoryMap = {
       ctx.fillStyle = n.chefe ? '#b0142e' : (n.memoria ? '#e6c27a' : '#e8fff8');
       ctx.arc(sx, sy, 8, 0, Math.PI * 2);
       ctx.fill();
+      const save = (typeof HoraModo !== 'undefined') ? HoraModo.ler() : { feitos: [], coletados: [] };
+      const lados = typeof HORA_LADOS !== 'undefined' ? HORA_LADOS : [];
+      const falta = (save.feitos || []).indexOf(n.id) >= 0 && lados.some((c) => c.fase === n.id && (save.coletados || []).indexOf(c.id) < 0);
+      if (falta) {
+        ctx.fillStyle = '#f2d56b';
+        ctx.fillRect(sx - 7, sy - 24, 14, 12);
+        ctx.fillStyle = '#8a7040';
+        ctx.fillRect(sx - 4, sy - 20, 8, 2);
+      }
     });
     if (this.cap2) {
       ctx.fillStyle = 'rgba(0,0,0,0.45)';

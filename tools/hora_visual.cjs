@@ -52,14 +52,13 @@ async function main() {
   const R = vm.runInContext('HORA_ROTEIRO', c);
   const oficina = await loadImage(path.join(root, 'assets/maps/v21/oficina-senai-far.png'));
   const oficinaMid = await loadImage(path.join(root, 'assets/maps/v21/oficina-senai-mid.png'));
-  const poeira = await loadImage(path.join(root, 'assets/story/cenas/cena_poeira.jpg'));
+  const terminalMap = await loadImage(path.join(root, 'assets/maps/v21/terminal-onibus-far.png'));
   const terminal = await loadImage(path.join(root, 'assets/story/cenas/cena_terminal.jpg'));
   const final = await loadImage(path.join(root, 'assets/story/cenas/cena_final.jpg'));
   const vazio = await loadImage(path.join(root, 'assets/story/vazio.jpg'));
   const senior = await loadImage(path.join(root, 'assets/sprites/dev-senior.png'));
   const t = await loadImage(path.join(root, 'assets/sprites/t.png'));
   const hora = await loadImage(path.join(root, 'assets/sprites/hora-morta.png'));
-  const jess = await loadImage(path.join(root, 'assets/sprites/jess.png'));
 
   const cv = createCanvas(960, 540);
   const g = cv.getContext('2d');
@@ -117,10 +116,24 @@ async function main() {
   g.fillText('+24', 480, 66);
   fs.writeFileSync(path.join(OUT, 'hora-vazio.png'), cv.toBuffer('image/png'));
 
-  await cena(g, terminal, t, R.ficar[1] ? R.ficar[1].quem : 'T', R.ficar[1] ? R.ficar[1].fala : R.ficar[0].fala);
+  const ficarTela = (R.ficar || []).concat([{ quem: 'TELA', fala: '5:59' }, { quem: 'TELA', fala: 'Ônibus 414' }]);
+  await cena(g, terminalMap, t, ficarTela[3].quem, ficarTela[3].fala + '  ·  5:59  ·  Ônibus 414');
   fs.writeFileSync(path.join(OUT, 'hora-final-ficar.png'), cv.toBuffer('image/png'));
-  await cena(g, final, jess, 'Jess', 'Reaberto. Dessa vez a gente resolve junto.');
+  const voz = (R.epilogo || []).filter((l) => l.quem === 'Dev Sênior');
+  await cena(g, terminalMap, senior, 'Dev Sênior', '3:34  ·  Ônibus 001.  ' + (voz[0] ? voz[0].fala : ''));
   fs.writeFileSync(path.join(OUT, 'hora-final-mascara.png'), cv.toBuffer('image/png'));
+  await cena(g, terminalMap, senior, 'Dev Sênior', voz[2] ? voz[2].fala : 'Experiência conta.');
+  fs.writeFileSync(path.join(OUT, 'hora-final-voz.png'), cv.toBuffer('image/png'));
+  const peito = createCanvas(360, 280);
+  peito.getContext('2d').drawImage(final, 860, 40, 360, 280, 0, 0, 360, 280);
+  fs.writeFileSync(path.join(OUT, 'hora-peito-final.png'), peito.toBuffer('image/png'));
+  const poeiraCena = await loadImage(path.join(root, 'assets/story/cenas/cena_poeira.jpg'));
+  const peito2 = createCanvas(360, 280);
+  peito2.getContext('2d').drawImage(poeiraCena, 880, 20, 360, 280, 0, 0, 360, 280);
+  fs.writeFileSync(path.join(OUT, 'hora-peito-poeira.png'), peito2.toBuffer('image/png'));
+  const peitoS = createCanvas(320, 260);
+  peitoS.getContext('2d').drawImage(hora, 0, 0, 320, 260, 0, 0, 320, 260);
+  fs.writeFileSync(path.join(OUT, 'hora-peito-sprite.png'), peitoS.toBuffer('image/png'));
 
   g.fillStyle = '#07060a';
   g.fillRect(0, 0, 960, 540);
@@ -130,14 +143,18 @@ async function main() {
   g.fillStyle = '#f4f0e6';
   g.font = 'bold 28px sans-serif';
   g.textAlign = 'center';
-  g.fillText('CAPÍTULO 1 COMPLETO — NOVOS CAPÍTULOS EM BREVE', 480, 230);
+  g.fillText('4:44', 480, 180);
+  g.font = 'bold 22px sans-serif';
+  g.fillText(R.posCartao, 480, 230);
   g.font = '20px sans-serif';
-  g.fillText('Capítulo 2 — em breve', 480, 280);
-  g.fillText('Você atendeu. Outra pessoa ainda não.', 480, 330);
-  g.fillText(R.posCartao, 480, 380);
+  g.fillText('CAPÍTULO 1 COMPLETO — NOVOS CAPÍTULOS EM BREVE', 480, 300);
+  g.fillText('Capítulo 2 — em breve', 480, 340);
   fs.writeFileSync(path.join(OUT, 'hora-cartao.png'), cv.toBuffer('image/png'));
 
-  g.fillStyle = '#100c14';
+  g.imageSmoothingEnabled = false;
+  g.drawImage(oficina, 0, 0, 960, 540);
+  g.drawImage(oficinaMid, 0, 0, 960, 540);
+  g.fillStyle = 'rgba(8,6,12,0.45)';
   g.fillRect(0, 0, 960, 540);
   g.textAlign = 'left';
   g.fillStyle = '#f4f0e6';
@@ -146,25 +163,50 @@ async function main() {
   R.coletaveis.forEach((citem, i) => {
     const col = i % 8;
     const row = Math.floor(i / 8);
-    const x = 24 + col * 114;
-    const y = 56 + row * 78;
+    const x = 24 + col * 116;
+    const y = 52 + row * 78;
     const aberto = i < 6;
-    g.fillStyle = i === 0 ? '#6fe0ff' : '#241c30';
-    g.fillRect(x, y, 104, 68);
-    g.fillStyle = aberto ? '#121018' : '#6a6478';
-    g.font = 'bold 16px sans-serif';
-    g.fillText(citem.id, x + 10, y + 28);
-    g.font = '12px sans-serif';
-    g.fillText(aberto ? citem.tipo : '???', x + 10, y + 48);
+    g.fillStyle = i === 0 ? '#6fe0ff' : 'rgba(8,6,12,0.78)';
+    g.fillRect(x, y, 104, 70);
+    g.strokeStyle = i === 0 ? '#f4f0e6' : '#3a3348';
+    g.strokeRect(x, y, 104, 70);
+    const ox = x + 30;
+    const oy = y + 12;
+    g.globalAlpha = aberto ? 1 : 0.35;
+    if (citem.tipo === 'Bilhete') {
+      g.fillStyle = '#f2d56b';
+      g.fillRect(ox, oy, 40, 46);
+    } else if (citem.tipo === 'Foto') {
+      g.fillStyle = '#f4f0e6';
+      g.fillRect(ox, oy, 42, 48);
+      g.fillStyle = '#3a6ea5';
+      g.fillRect(ox + 4, oy + 4, 34, 26);
+    } else if (citem.tipo === 'Recado') {
+      g.fillStyle = '#1a1c24';
+      g.fillRect(ox - 4, oy + 10, 50, 28);
+      g.fillStyle = '#6fe0ff';
+      for (let k = 0; k < 7; k++) g.fillRect(ox + k * 6, oy + 28 - (k % 3) * 6, 3, 8 + (k % 3) * 5);
+    } else {
+      g.fillStyle = '#8c3a3a';
+      g.fillRect(ox, oy, 42, 48);
+      g.fillStyle = '#f4f0e6';
+      g.fillRect(ox + 8, oy + 4, 30, 40);
+    }
+    g.globalAlpha = 1;
   });
-  g.fillStyle = '#16121c';
-  g.fillRect(24, 300, 912, 200);
+  g.fillStyle = 'rgba(8,6,12,0.88)';
+  g.fillRect(24, 360, 912, 156);
   g.strokeStyle = '#6fe0ff';
-  g.strokeRect(24, 300, 912, 200);
+  g.lineWidth = 2;
+  g.strokeRect(24, 360, 912, 156);
+  g.fillStyle = '#6fe0ff';
+  g.fillRect(24, 324, 140, 36);
+  g.fillStyle = '#121018';
+  g.font = 'bold 20px sans-serif';
+  g.fillText(R.coletaveis[0].tipo, 36, 349);
   g.fillStyle = '#f4f0e6';
-  g.font = '18px sans-serif';
-  const abertoTxt = R.coletaveis[0].tipo + ' ' + R.coletaveis[0].id + ' — ' + R.coletaveis[0].texto;
-  quebra(g, abertoTxt, 860).forEach((t, k) => g.fillText(t, 40, 340 + k * 26));
+  g.font = '22px sans-serif';
+  quebra(g, R.coletaveis[0].id + ' — ' + R.coletaveis[0].texto, 860).forEach((t, k) => g.fillText(t, 40, 408 + k * 30));
   fs.writeFileSync(path.join(OUT, 'hora-colecao.png'), cv.toBuffer('image/png'));
   console.log('visuais', R.coletaveis.length);
 }
