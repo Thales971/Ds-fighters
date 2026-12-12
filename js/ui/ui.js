@@ -563,6 +563,7 @@ const UI = {
       if (!Profile.hasAchievement('eu-mesmo')) { AudioSys.back(); this.toast('Vença a si mesmo no torneio para liberar.'); return; }
       return this.startFlow('shadow');
     }
+    if (go === 'hora' && typeof StoryMap !== 'undefined') return StoryMap.open();
     if (['arcade', 'versus', 'tag', 'training', 'survival'].includes(go)) return this.startFlow(go);
     this.show(go, false);
   },
