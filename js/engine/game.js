@@ -957,6 +957,7 @@ class Game {
       return;
     }
     if (fighting) {
+      if (this.cfg && typeof this.cfg.horaTick === 'function') this.cfg.horaTick(this);
       if (this.timeVoid && typeof this.tickTimeVoid === 'function') this.tickTimeVoid();
       if (this.roundTimer !== Infinity && !(this.timeVoid && this.timeVoid.left > 0)) this.roundTimer--;
       this.tickInferno();

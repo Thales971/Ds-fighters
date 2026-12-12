@@ -1354,7 +1354,7 @@ const UI = {
   },
   showVs(cfg, then) {
     const side = (ti) => cfg.teams[ti].map((id) => {
-      const d = FIGHTERS.find((x) => x.id === id) || FIGHTERS[3]; /* id estranho nunca quebra a tela VS */
+      const d = FIGHTERS.find((x) => x.id === id) || (typeof STORY_CAST !== 'undefined' && STORY_CAST.find((x) => x.id === id)) || FIGHTERS[3];
       const sheetClass = ROSTER_4X8_SPRITES.has(id) ? ' sprite-4x8' : '';
       return `<div class="vs-f"><div class="vs-sprite${sheetClass}" style="background-image:url(${SpriteGen.url(id)})"></div><b style="--c:${d.colors.accent}">${d.name}</b><small>${d.title}</small></div>`;
     }).join('');
@@ -1677,6 +1677,7 @@ const UI = {
     if (this.lastCfg) this.launch(this.lastCfg);
   },
   onMatchEnd(res, game) {
+    if (game && game.mode === 'hora' && typeof HoraModo !== 'undefined') return HoraModo.onMatchEnd(res, game);
     HUD.hide();
     if (game && game.shadowHudOff) game.shadowHudOff();
     if (typeof MatchStats !== 'undefined') MatchStats.record(game, res); /* resultado anonimo pro balanceamento */
