@@ -727,6 +727,20 @@ const UI = {
     if (st && st.done()) { t.step++; AudioSys.select(); this.tutorialBanner(); }
   },
 
+  /* Primeiro lutador que da pra escolher neste modo. skip pula os primeiros livres. */
+  firstOpen(mode, skip) {
+    let seen = 0;
+    const n = skip || 0;
+    for (let i = 0; i < FIGHTERS.length; i++) {
+      const d = FIGHTERS[i];
+      if (!d) continue;
+      const locked = mode === 'training' ? false : (this.modeBanned(d.id, mode) || !Profile.isUnlocked(d.id));
+      if (locked) continue;
+      if (seen === n) return i;
+      seen++;
+    }
+    return 0;
+  },
   /* ---------- fluxo de seleção ---------- */
   startFlow(mode, extra) {
     if (this.game.running) this.game.stop();
@@ -735,7 +749,7 @@ const UI = {
       mode,
       need: mode === 'tag' ? 2 : 1,
       picks: [[], []],
-      cursor: [0, 1],
+      cursor: [this.firstOpen(mode), this.firstOpen(mode, 1)],
       done: [false, false],
       p2Human: false,
       picking: 0,
@@ -754,6 +768,14 @@ const UI = {
       /* treino guiado: o cursor ja comeca num lutador FACIL */
       const i0 = FIGHTERS.findIndex((d) => d.id === LUTADORES_FACEIS[0]);
       if (i0 >= 0) f.cursor[0] = i0;
+    } else if (f) {
+      const aberto = (i) => {
+        const d = FIGHTERS[i];
+        if (!d) return false;
+        return f.mode === 'training' || (!this.modeBanned(d.id, f.mode) && Profile.isUnlocked(d.id));
+      };
+      if (!aberto(f.cursor[0])) f.cursor[0] = this.firstOpen(f.mode);
+      if (!aberto(f.cursor[1])) f.cursor[1] = this.firstOpen(f.mode, 1);
     }
     this.buildSelGrid();
     this.bindSelTools();

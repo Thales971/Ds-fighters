@@ -450,12 +450,6 @@ class Fighter {
     }
     /* escala: dano cai se a vitima ja leva sequencia do MESMO agressor */
     const aggr = o.attacker || null;
-    if (aggr && this.hitstun > 0 && this.lastHitBy === aggr) {
-      this.comboCount = Math.min(6, (this.comboCount || 0) + 1);
-      dmg = dmg * this.comboScale();
-    } else if (this.hitstun <= 0) {
-      this.comboCount = 0;
-    }
     if (aggr) this.lastHitBy = aggr;
     if (!this.alive || this.benched) return false;
     const atk = o.attacker || null;
@@ -502,7 +496,6 @@ class Fighter {
     let d = dmg * (atk ? atk.dmgMult(o.power) : 1) * this.defMult();
     let comboIndex = 0;
     if (atk && game.combo.owner === atk && game.combo.until > game.time) comboIndex = game.combo.count;
-    if (!o.noScale) d *= Math.max(0.35, 1 - comboIndex * 0.075);
     const juggled = !this.onGround && comboIndex >= 9;
     const counter = atk && !o.hazard && this.state === 'attack' && this.attack && this.stateTime < this.attack.startup + this.attack.active;
     if (counter) d *= 1.2;
@@ -542,7 +535,8 @@ class Fighter {
       const chip = d * (o.projectile || o.ability ? 0.16 : 0.05);
       this.hp = game.cfg && game.cfg.infiniteLife ? this.maxHp : Math.max(o.ability ? 0 : 1, this.hp - chip);
       if (atk) atk.stats.dmg += chip;
-      this.blockstun = o.blockstun || 11;
+      /* Bloqueio nao deixa o atacante em vantagem: o atordoamento e mais curto que a recuperacao. */
+      this.blockstun = Math.max(5, (o.blockstun || 11) - 4);
       this.state = 'blockstun';
       this.stateTime = 0;
       this.vx = sign * (o.kx || 3) * 0.45 / this.weight();
@@ -554,6 +548,13 @@ class Fighter {
       if (atk) atk.gain(true, 0.3);
       if (this.hp <= 0) this.defeat(sign);
       return true;
+    }
+    /* Uma escala so (comboScale, piso 0,55). Golpe bloqueado nao entra na conta. */
+    if (aggr && this.hitstun > 0 && this.lastHitBy === aggr && !o.noScale) {
+      this.comboCount = Math.min(6, (this.comboCount || 0) + 1);
+      d *= this.comboScale();
+    } else if (this.hitstun <= 0) {
+      this.comboCount = 0;
     }
     if (this.has('resonance')) {
       d *= 1.15;
@@ -650,6 +651,7 @@ class Fighter {
     this.rush = null;
     this.dashHit = null;
     this.queue = [];
+    ['punch', 'kick'].concat(Array.from({ length: 10 }, (_, i) => 'a' + i)).forEach((k) => { this.buf[k] = 0; });
     this.state = 'hit';
     this.stateTime = 0;
     this.flashWhite = 4;
@@ -1565,7 +1567,7 @@ class Fighter {
   press(input) {
     /* Buffer de 16 quadros (era 12): apertos durante hitstop/recuperacao saem
    no 1o quadro livre — combos mais fluidos e inputs perdidos viram golpes. */
-    ['punch', 'kick'].concat(Array.from({ length: 10 }, (_, i) => 'a' + i)).forEach((k) => { if (input[k]) this.buf[k] = 16; });
+    ['punch', 'kick'].concat(Array.from({ length: 10 }, (_, i) => 'a' + i)).forEach((k) => { if (input[k]) this.buf[k] = 8; });
     this.held = input;
   }
   tryAbilities(except = -1) {
@@ -1584,6 +1586,7 @@ class Fighter {
     this.stateTime = 0;
     this.attack = this.attackSpec(kind);
     this.hasHit = false;
+    this._swing = (this._swing || 0) + 1;
     this.blocking = false;
     this.crouching = kind === 'cpunch' || kind === 'ckick';
     // auto aim do IALES: avança até o alvo
@@ -1600,30 +1603,26 @@ class Fighter {
     for (const t of this.game.opponentsOf(this)) {
       if (!t.alive) continue;
       if (!boxesOverlap(this.hitbox(mv), t.hurtbox())) continue;
-      this.hasHit = true;
-      t.takeHit(mv.dmg, {
+      const landed = t.takeHit(mv.dmg, {
         attacker: this, kx: mv.kx, dirSign: this.dir, height: mv.height, launch: mv.launch, stun: mv.hitstun,
         blockstun: mv.blockstun, hitstop: mv.dmg >= 10 ? 7 : 5, sweep: mv.sweep, heavy: mv.heavy,
       });
+      if (landed && t.state !== 'blockstun' && t.state !== 'block' && t.state !== 'crouchblock') this.hasHit = true;
       this.game.spawnBurst('impact', mv.dmg >= 9 ? 1 : 0, (this.x + t.x) / 2 + this.dir * 10, this.y - (mv.height === 'low' ? 40 : 110), this.dir, 1.6);
     }
   }
   tryThrow(input) {
-    const t = this.enemy();
-    if (!t || !t.alive || !this.onGround || !t.onGround) return false;
+    if (!this.onGround) return false;
     const fwd = this.dir === 1 ? input.right : input.left;
     const back = this.dir === 1 ? input.left : input.right;
     if (!(fwd || back)) return false;
-    if (Math.abs(t.x - this.x) > 84) return false;
-    if (['hit', 'blockstun', 'down', 'ko', 'cast', 'rush', 'thrown'].includes(t.state) || t.has('invuln')) return false;
+    /* Soco+chute com direcao. O agarre so fecha depois do startup; longe, e um erro. */
     this.state = 'throw';
     this.stateTime = 0;
     this.throwBack = !!back;
-    t.state = 'thrown';
-    t.stateTime = 0;
-    t.vx = 0;
-    this.game.audio.play('heavy');
-    this.game.floatText(this.x, this.y - 220, 'AGARRÃO!', '#ffd27d');
+    this._throwHold = false;
+    this._throwWhiff = false;
+    this.game.audio.play('whoosh');
     return true;
   }
 
@@ -1827,12 +1826,13 @@ class Fighter {
     if (this.state === 'down') {
       /* WAKE-UP ATTACK: no fim da queda, soco/chute levanta ATACANDO
          com invencibilidade — o canto deixa de ser sentença. */
-      if (this.stateTime > 18 && this.stateTime <= 35 && (this.buf.punch || this.buf.kick)) {
+      if (this.stateTime > 18 && this.stateTime <= 28 && (this.buf.punch || this.buf.kick) && this.charge[0] >= 20) {
+        this.charge[0] = Math.max(0, this.charge[0] - 20);
         const getup = this.buf.kick ? 'kick' : 'punch';
         this.buf.punch = 0; this.buf.kick = 0;
         this.state = 'idle'; this.stateTime = 0;
         this.startAttack(getup);
-        this.addStatus('invuln', 14); /* i-frames DEPOIS do attack (o startAttack limpa status) */
+        this.addStatus('invuln', 10);
         if (this.game.floatText) this.game.floatText(this.x, this.y - 220, 'WAKE-UP!', '#9adcff');
         Profile.grantAchievement('wake-up');
         return this.endUpdate(input);
@@ -1856,14 +1856,37 @@ class Fighter {
       return this.endUpdate(input);
     }
     if (this.state === 'throw') {
-      if (this.stateTime === 18 && opp && opp.state === 'thrown') {
+      const t = opp;
+      if (this.stateTime === 10 && !this._throwHold && !this._throwWhiff) {
+        const bad = t && (['hit', 'blockstun', 'down', 'ko', 'cast', 'rush', 'thrown'].includes(t.state) || t.has('invuln') || !t.onGround || !t.alive);
+        const close = t && !bad && Math.abs(t.x - this.x) <= 84;
+        const tech = close && t.buf && t.buf.punch > 0 && t.buf.kick > 0;
+        if (tech) {
+          this._throwWhiff = true;
+          t.buf.punch = 0;
+          t.buf.kick = 0;
+          const sgn = Math.sign(t.x - this.x) || this.dir;
+          t.vx = sgn * 5;
+          this.vx = -this.dir * 3;
+          if (this.game.floatText) this.game.floatText((this.x + t.x) / 2, this.y - 210, 'ESCAPOU!', '#9adcff');
+        } else if (close) {
+          this._throwHold = true;
+          t.state = 'thrown';
+          t.stateTime = 0;
+          t.vx = 0;
+          this.game.audio.play('heavy');
+          this.game.floatText(this.x, this.y - 220, 'AGARRÃO!', '#ffd27d');
+        } else this._throwWhiff = true;
+      }
+      if (this._throwHold && this.stateTime === 22 && t && t.state === 'thrown') {
         const side = this.throwBack ? -this.dir : this.dir;
-        opp.state = 'hit';
-        opp.hitstun = 30;
-        opp.takeHit(12, { attacker: this, height: 'unblockable', kx: 9, dirSign: side, launch: -8, stun: 30, noScale: true, heavy: true });
+        t.state = 'hit';
+        t.hitstun = 30;
+        t.takeHit(12, { attacker: this, height: 'unblockable', kx: 9, dirSign: side, launch: -8, stun: 30, noScale: true, heavy: true });
         if (this.throwBack) this.dir = -this.dir;
       }
-      if (this.stateTime > 28) { this.state = 'idle'; this.stateTime = 0; }
+      const fim = this._throwWhiff ? 24 : 34;
+      if (this.stateTime > fim) { this.state = 'idle'; this.stateTime = 0; this._throwHold = false; this._throwWhiff = false; }
       this.physics();
       return this.endUpdate(input);
     }
@@ -1916,7 +1939,7 @@ class Fighter {
     if (!mv) { this.state = 'idle'; return; }
     const total = mv.startup + mv.active + mv.recovery;
     if (this.stateTime >= mv.startup && this.stateTime < mv.startup + mv.active) this.checkMelee(mv);
-    // janela de cancelamento: do 1º quadro ativo até o fim da recuperação, se conectou (hit ou defesa)
+    // cancel so no acerto limpo. Golpe bloqueado nao abre a janela.
     if (this.hasHit && this.stateTime >= mv.startup) {
       if (this.tryAbilities()) { this.chain = 0; return; }
       // cancelamento em pulo (air combo) a partir de chute em pé ou soco agachado
@@ -1981,6 +2004,7 @@ class Fighter {
     this.crouching = false;
     this.airAction = false;
     this.airChain = 0;
+    this._jumpId = (this._jumpId || 0) + 1;
     this.game.audio.jump();
   }
   stepShadowPort() {
@@ -2216,7 +2240,6 @@ class Fighter {
       return;
     }
     if (this.buf.punch && this.buf.kick && this.tryThrow(input)) { this.buf.punch = 0; this.buf.kick = 0; return; }
-    if (this.buf.punch && !input.down && this.tryThrow(input) ) { this.buf.punch = 0; return; }
     if (this.buf.punch) { this.buf.punch = 0; this.startAttack(input.down ? 'cpunch' : 'punch'); return; }
     if (this.buf.kick) { this.buf.kick = 0; this.startAttack(input.down ? 'ckick' : 'kick'); return; }
     if (rightEdge && this.now - this.lastRight < 15) { this.lastRight = -999; this.startDash(1); return; }

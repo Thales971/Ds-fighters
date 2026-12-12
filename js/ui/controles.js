@@ -10,7 +10,8 @@
 (() => {
   if (typeof Input === 'undefined') return;
   const ACOES = [['up', 'Cima'], ['down', 'Baixo'], ['left', 'Esquerda'], ['right', 'Direita'], ['punch', 'Soco'], ['kick', 'Chute'], ['tag', 'Troca (tag)'],
-    ['a0', 'Poder 1'], ['a1', 'Poder 2'], ['a2', 'Poder 3'], ['a3', 'Poder 4'], ['a4', 'Poder 5']];
+    ['a0', 'Poder 1'], ['a1', 'Poder 2'], ['a2', 'Poder 3'], ['a3', 'Poder 4'], ['a4', 'Poder 5'],
+    ['a5', 'Poder 6'], ['a6', 'Poder 7'], ['a7', 'Poder 8'], ['a8', 'Poder 9'], ['a9', 'Poder 10']];
   const copia = (m) => Object.fromEntries(Object.entries(m).map(([k, v]) => [k, v.slice()]));
   const PADRAO = { p1: copia(Input.p1), p2: copia(Input.p2) };
 
@@ -57,6 +58,19 @@
     return tirou;
   };
   Input.restauraTeclas = function () { this.aplicaTeclas(null); salva(); };
+  /* J soco, K chute, U I O P os quatro primeiros poderes. O jogador 2 sai do J/K pra nao brigar. */
+  Input.presetArcade = function () {
+    this.p1.punch = ['KeyJ', 'MouseLeft'];
+    this.p1.kick = ['KeyK', 'MouseRight'];
+    this.p1.a0 = ['KeyU'];
+    this.p1.a1 = ['KeyI'];
+    this.p1.a2 = ['KeyO'];
+    this.p1.a3 = ['KeyP'];
+    this.p1.tag = ['KeyL'];
+    if ((this.p2.punch || []).indexOf('KeyJ') >= 0) this.p2.punch = ['KeyN'];
+    if ((this.p2.kick || []).indexOf('KeyK') >= 0) this.p2.kick = ['KeyM'];
+    salva();
+  };
   try { if (typeof Profile !== 'undefined' && Profile.setting) Input.aplicaTeclas(Profile.setting('teclas')); } catch (e) { /* perfil ainda nao carregou */ }
 
   /* ---------- tela de remapeamento ---------- */
@@ -99,6 +113,7 @@
         return;
       }
       if (e.target && e.target.id === 'ctrl-padrao') { Input.restauraTeclas(); UI.enter_controles(); const av = document.getElementById('ctrl-aviso'); if (av) av.textContent = 'Teclas padrão restauradas.'; }
+      if (e.target && e.target.id === 'ctrl-arcade') { Input.presetArcade(); UI.enter_controles(); const av = document.getElementById('ctrl-aviso'); if (av) av.textContent = 'Arcade: J soco, K chute, U I O P poderes. O jogador 2 usa N e M.'; }
     });
     window.addEventListener('keydown', (e) => {
       if (!ouvindo || UI.screen !== 'controles') return;
