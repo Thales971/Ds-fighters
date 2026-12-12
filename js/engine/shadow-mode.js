@@ -38,6 +38,13 @@
   const rnd = (g) => (g.rnd ? g.rnd() : Math.random());
 
   Game.SHADOW = { SHADOW_HP, PLAYER_HP, LIVES, STUN, FRAG_EVERY, FRAG_DMG, STUN_TAKEN, SHADOW_DMG, SHADOW_FILTER, ATTACK_FILTER };
+  /* Modo história: cfg.shadowStory troca nome, memória, vidas, frases e o
+     jeito de lutar de cada sombra (A Ansiedade, A Fuga...). Sem ele, tudo
+     fica como no torneio. */
+  const ST = (g) => (g && g.cfg && g.cfg.shadowStory) || null;
+  const memOf = (g) => { const s = ST(g); return s && s.mem ? s.mem : SHADOW_HP; };
+  const livesOf = (g) => { const s = ST(g); return s && s.vidas ? s.vidas : LIVES; };
+  const fragEvery = (g) => { const s = ST(g); return s && s.fragEvery ? s.fragEvery : FRAG_EVERY; };
 
   /* ---------- montagem (chamada no start, antes do beginRound) ---------- */
   G.applyShadowFight = function () {
@@ -46,14 +53,18 @@
     const sh = this.teams[1] && this.teams[1].members[0];
     if (!me || !sh) return;
     sh.shadowSelf = true;
-    sh.def = Object.assign({}, sh.def, { name: 'SOMBRA DE ' + String(me.def.name || '').toUpperCase(), title: 'O seu maior inimigo', boss: false });
-    sh.maxHp = SHADOW_HP; sh.hp = SHADOW_HP; sh.redHp = SHADOW_HP;
+    const st = ST(this);
+    sh.def = Object.assign({}, sh.def, { name: st && st.nome ? st.nome : 'SOMBRA DE ' + String(me.def.name || '').toUpperCase(), title: st && st.titulo ? st.titulo : 'O seu maior inimigo', boss: false });
+    const memMax = memOf(this);
+    sh.maxHp = memMax; sh.hp = st && st.memAtual ? Math.min(memMax, st.memAtual) : memMax; sh.redHp = sh.hp;
     sh.pet = PETS[0];
-    sh.bossDmg = SHADOW_DMG; /* bossDmg: o applyCpuLevel nao poe o multiplicador do torneio por cima */
+    sh.bossDmg = SHADOW_DMG * (st && st.dano ? st.dano / SHADOW_DMG : 1); /* bossDmg: o applyCpuLevel nao poe o multiplicador do torneio por cima */
     sh.skinHue = SHADOW_FILTER; /* SpriteGen.blit aceita filtro pronto em string */
-    me.maxHp = PLAYER_HP; me.hp = PLAYER_HP; me.redHp = PLAYER_HP;
-    me.shadowLives = LIVES;
-    this.shadow = { mem: SHADOW_HP, frags: [], next: 240, whisper: null, whisperT: 600, eyes: [], flash: 0, glitch: 0, lastStunAt: -9999, collected: 0, fallen: 0, punishes: 0 };
+    const vidaMax = st && st.vidaJogador ? st.vidaJogador : PLAYER_HP;
+    me.maxHp = vidaMax; me.hp = st && st.vidaAtual ? Math.min(vidaMax, st.vidaAtual) : vidaMax; me.redHp = me.hp;
+    me.shadowLives = st && st.vidasAtuais ? Math.min(livesOf(this), st.vidasAtuais) : livesOf(this);
+    if (st && st.rapida) sh.tourneySpd = (sh.tourneySpd || 1) * st.rapida;
+    this.shadow = { mem: sh.hp, frags: [], next: 240, whisper: null, whisperT: 600, eyes: [], flash: 0, glitch: 0, lastStunAt: -9999, collected: 0, fallen: 0, punishes: 0 };
   };
   /* o clima nasce no beginRound: depois dele, névoa escura fixa */
   const oBegin = G.beginRound;
@@ -109,7 +120,8 @@
       this.cast = null; this.rush = null; this.attack = null;
       this.status = {};
       this.addStatus('invuln', 150);
-      if (g.announce) g.announce('VIDA PERDIDA', '#b98cff', 'Restam ' + this.shadowLives + ' de ' + LIVES);
+      if (g.announce) g.announce('VIDA PERDIDA', '#b98cff', 'Restam ' + this.shadowLives + ' de ' + livesOf(g));
+      if (g.cfg.onShadowLife) g.cfg.onShadowLife(g, this);
       if (g.shadow) g.shadow.flash = 24;
       if (g.shake) g.shake(16);
       return;
@@ -124,7 +136,8 @@
     if (!(this.cfg && this.cfg.shadowFight && f && f.shadowSelf)) return oInput.call(this, ti);
     if (f.shadowStunned()) return EMPTY_INPUT;
     const opp = this.activeOf(1 - ti);
-    const base = (typeof AI !== 'undefined') ? AI.think(f, opp, 3) : Object.assign({}, EMPTY_INPUT);
+    const stA = ST(this);
+    const base = (typeof AI !== 'undefined') ? AI.think(f, opp, stA && stA.ai != null ? stA.ai : 3) : Object.assign({}, EMPTY_INPUT);
     return shadowBrain(this, f, opp, Object.assign({}, base));
   };
   function shadowBrain(g, me, opp, inp) {
@@ -133,6 +146,23 @@
     const dist = Math.abs(dx);
     const toward = dx > 0 ? 'right' : 'left';
     const away = dx > 0 ? 'left' : 'right';
+    const jeito = (ST(g) && ST(g).jeito) || '';
+    /* A Fuga não ataca: só corre. Para quando um fragmento cai (atordoada). */
+    if (jeito === 'fuga') {
+      for (const k of ['punch', 'kick', 'up']) inp[k] = false;
+      for (let i = 0; i < 10; i++) inp['a' + i] = false;
+      const W = g.W || 960;
+      const encurralada = (me.x < 90 && away === 'left') || (me.x > W - 90 && away === 'right');
+      if (dist < 340) { inp[encurralada ? toward : away] = true; inp[encurralada ? away : toward] = false; if (encurralada && dist < 120 && g.time % 40 < 3) inp.up = true; }
+      return inp;
+    }
+    /* A Raiva não guarda nada: só avança. */
+    if (jeito === 'raiva') {
+      inp[toward] = dist > 60; inp[away] = false;
+      const t = g.time % 16;
+      inp.punch = dist < 120 && t < 6; inp.kick = dist < 130 && t >= 8 && t < 12;
+      return inp;
+    }
     const oppAtk = opp.attack && opp.state === 'attack';
     const oppStartup = oppAtk && opp.stateTime < (opp.attack.startup || 6) + (opp.attack.active || 3);
     const oppRecovery = (oppAtk && !oppStartup) || (opp.state === 'cast' && opp.stateTime > 12) || opp.landT > 0 || opp.state === 'blockstun';
@@ -180,7 +210,7 @@
     /* nasce fragmento */
     S.next--;
     if (S.next <= 0 && S.frags.length < 3) {
-      S.next = FRAG_EVERY + Math.floor(rnd(this) * 160);
+      S.next = fragEvery(this) + Math.floor(rnd(this) * 160);
       const W = this.W || 960;
       S.frags.push({ x: 120 + rnd(this) * (W - 240), y: -440, vy: 0.85 + rnd(this) * 0.25, rot: rnd(this) * 6, vr: (rnd(this) - 0.5) * 0.03, ph: rnd(this) * 6, shape: Math.floor(rnd(this) * 3), age: 0 });
     }
@@ -197,6 +227,7 @@
         sh.redHp = Math.max(sh.redHp, sh.hp);
         sh.hp = S.mem;
         if (this.floatText) this.floatText(sh.x, sh.y - 220, '-' + FRAG_DMG + ' MEMÓRIA', '#d8e8ff');
+        if (this.cfg.onShadowFrag) this.cfg.onShadowFrag(this, fr);
         if (this.registerHit) this.registerHit(me, sh, FRAG_DMG, false, 6);
         this.shardBurst(fr.x, fr.y, 14);
         S.flash = 6;
@@ -214,14 +245,15 @@
           sh.status.paralyze = sh.now + STUN;
           sh.vx = 0; sh.state = 'hit'; sh.stateTime = 0; sh.attack = null; sh.cast = null;
           S.lastStunAt = this.time;
-          if (this.announce) this.announce('A MEMÓRIA CAIU', '#d8e8ff', 'Ele está paralisado por 10 segundos!');
+          if (this.announce) this.announce('A MEMÓRIA CAIU', '#d8e8ff', ST(this) ? 'A sombra parou por 10 segundos!' : 'Ele está paralisado por 10 segundos!');
         }
       }
     }
     S.frags = S.frags.filter((fr) => !fr.done);
     /* clima: sussurros, olhos, glitch */
     S.whisperT--;
-    if (S.whisperT <= 0) { S.whisperT = 700 + Math.floor(rnd(this) * 600); S.whisper = { text: WHISPERS[Math.floor(rnd(this) * WHISPERS.length) % WHISPERS.length], t: 0, x: 200 + rnd(this) * 560, y: 190 + rnd(this) * 180 }; }
+    const frases = (ST(this) && ST(this).frases && ST(this).frases.length) ? ST(this).frases : WHISPERS;
+    if (S.whisperT <= 0) { S.whisperT = 700 + Math.floor(rnd(this) * 600); S.whisper = { text: frases[Math.floor(rnd(this) * frases.length) % frases.length], t: 0, x: 200 + rnd(this) * 560, y: 190 + rnd(this) * 180 }; }
     if (S.whisper) { S.whisper.t++; if (S.whisper.t > 90) S.whisper = null; }
     if (rnd(this) < 0.004 && S.eyes.length < 4) S.eyes.push({ x: rnd(this) < 0.5 ? 30 + rnd(this) * 140 : 790 + rnd(this) * 140, y: 90 + rnd(this) * 240, t: 0, life: 150 + Math.floor(rnd(this) * 150) });
     for (const e of S.eyes) e.t++;
@@ -245,7 +277,7 @@
   G.timeUp = function () {
     if (this.cfg && this.cfg.shadowFight) {
       const sh = this.shadowEnemy();
-      if (this.announce) this.announce('VOCÊ SOBREVIVEU', '#d8e8ff', '10 minutos contra si mesmo');
+      if (this.announce) this.announce('VOCÊ SOBREVIVEU', '#d8e8ff', ST(this) ? 'O tempo passou. Você ficou.' : '10 minutos contra si mesmo');
       if (sh && sh.alive) { sh._shadowStun = 0; sh.status.paralyze = 0; S0(this).mem = 0; sh.hp = 0; oDefeat.call(sh, 1); }
       return;
     }
@@ -271,10 +303,10 @@
     const me = this.shadowPlayer(), sh = this.shadowEnemy();
     const lives = me ? (me.shadowLives || 0) : 0;
     const set = (sel, v) => { const n = el.querySelector(sel); if (n && n._v !== v) { n._v = v; n.textContent = v; } };
-    set('.sh-lives', '♥'.repeat(Math.max(0, lives)) + '♡'.repeat(Math.max(0, LIVES - lives)));
+    set('.sh-lives', '♥'.repeat(Math.max(0, lives)) + '♡'.repeat(Math.max(0, livesOf(this) - lives)));
     const secs = Math.max(0, Math.ceil(this.roundTimer || 0));
     set('.sh-time', Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0'));
-    set('.sh-mem', 'MEMÓRIA ' + Math.max(0, Math.ceil(sh ? sh.hp : 0)) + '/' + SHADOW_HP);
+    set('.sh-mem', 'MEMÓRIA ' + Math.max(0, Math.ceil(sh ? sh.hp : 0)) + '/' + memOf(this));
     set('.sh-stun', sh && sh._shadowStun > 0 ? 'PARALISADO ' + Math.ceil(sh._shadowStun / 60) + 's — BATA AGORA!' : '');
   };
   G.shadowHudOff = function () { const el = typeof document !== 'undefined' && document.getElementById && document.getElementById('shadow-hud'); if (el) el.hidden = true; };
@@ -284,6 +316,8 @@
   const oSay = G.say;
   G.say = function (f, text, file) {
     if (this.shadow && f && f.shadowSelf) {
+      const st = ST(this);
+      if (st && st.fala) return oSay.call(this, f, st.fala, null);
       const k = (this.shadow.lineK = (this.shadow.lineK || 0) + 1);
       /* a sombra fala com a voz do proprio lutador, com efeito maligno
          (assets/audio/voice/shadow/<id>-<n>.mp3, tools/build_voices_v2.py) */

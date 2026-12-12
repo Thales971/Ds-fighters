@@ -116,7 +116,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     check('premio ganho liga normalmente', ganho.on === true);
     const amanha = await p.evaluate(() => {
       const s = Profile.setting('desafios'); s.dia = '2000-01-01'; Profile.setting('desafios', s);
-      const r = Desafios.confere({ venceu: true, lutador: 'x', maxCombo: 99, ults: 9, roundPerfeito: true, segundos: 10, comboTreino: true, usouBasico: false });
+      const lut = Desafios.doDia(Desafios.hoje())[0].lutador; /* o desafio de lutador muda com a data */
+      const r = Desafios.confere({ venceu: true, lutador: lut, maxCombo: 99, ults: 9, roundPerfeito: true, segundos: 10, comboTreino: true, usouBasico: false });
       return { feitos: Profile.setting('desafios').feitos.length, dia: Profile.setting('desafios').dia, premio: r.premio && r.premio.id };
     });
     check('dia novo: zera e o proximo premio e a Coroa de Cristal', amanha.premio === 'coroa-cristal' && amanha.dia === dia.hoje, JSON.stringify(amanha));

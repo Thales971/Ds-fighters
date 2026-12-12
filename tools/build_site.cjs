@@ -9,7 +9,7 @@ const ROOT = path.resolve(__dirname, '..');
 /* carimbo de versao por conteudo antes de copiar (tools/stamp.cjs) */
 require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'stamp.cjs')], { stdio: 'inherit' });
 const OUT = path.resolve(ROOT, process.argv[2] || '_site');
-const FILES = ['index.html', 'manifest.webmanifest', 'sw.js'];
+const FILES = ['index.html', 'manifest.webmanifest', 'sw.js', 'desktop/bridge.js']; /* a ponte decide o botão Baixar para PC também no site */
 const DIRS = ['css', 'js', 'assets'];
 const SKIP = []; /* a arte-fonte mora em arte-fonte/ (fora de assets/): nada pra pular aqui */
 /* MUSICA: so publica o audio que o jogo usa (playlist.json + caminhos citados

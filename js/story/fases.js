@@ -1,267 +1,187 @@
-/* Capítulo 1 — 30 fases. Texto em PT-BR, tirado do roteiro.
-   Não substitui o modo "O Último Deploy". */
-const HORA_FASES = [
-  fase(1, 'Segunda-feira', 'terminal-onibus', 1, [
-    ['NARRADOR', 'Cinco e cinquenta e nove. Sempre.'],
-    ['T', 'Mesmo ônibus. Mesma poça. Mesmo cara olhando o celular.'],
-    ['Lzin', 'Mascarado às seis da manhã? Luta pra live, bora!'],
-    ['Jess', 'T, você tá com cara de quem não dormiu. De novo.'],
-  ], [
-    luta('lzinn', { tipo: 'vencer' }, { tipo: 'usarPoderes', n: 5 }),
-    luta('cracker', { tipo: 'combo', n: 3 }, { tipo: 'vidaMin', n: 70 }),
-  ], [
-    ['Jess', 'Fechado como resolvido.'],
-    ['T', 'Ela disse isso ontem. Na mesma hora. Com a mesma voz.'],
-  ]),
-  fase(2, 'A Fila', 'cafe-madrugada', 1, [
-    ['Captcha Guard', 'Prove que você é humano.'],
-    ['T', 'Fala. É só falar um café. Todo mundo tá olhando.'],
-  ], [
-    luta('captcha-guard', { tipo: 'semRecuar' }, { tipo: 'tempoMax', n: 75 }),
-    luta('larper', { tipo: 'respirar', n: 2 }, { tipo: 'semPular' }),
-  ], [
-    ['Jess', 'Ei. Você travou na fila de novo. Tá tudo bem travar.'],
-    ['T', 'Pra você é fácil.'],
-    ['Jess', 'Não é. Eu só finjo melhor.'],
-  ]),
-  fase(3, 'A Oficina', 'oficina-senai', 1, [
-    ['Dev Sênior', 'Já vi esse bug antes.'],
-    ['Dev Sênior', 'Você tá apertando o golpe antes de respirar, garoto.'],
-    ['T', 'Por que eu sinto saudade de alguém que tá bem aqui?'],
-  ], [
-    luta('dev-veterano', { tipo: 'usarPoderes', n: 4 }),
-    luta('dev-senior', { tipo: 'sobreviver', n: 60 }),
-  ], [
-    ['Dev Sênior', 'Experiência conta.'],
-    ['Dev Sênior', 'Se um dia eu sumir, não é bug seu, tá?'],
-  ]),
-  fase(4, 'Plantão', 'corredor-datacenter', 2, [
-    ['Dev Veterano', 'Plantão começou.'],
-    ['T', 'Ele diz isso todo dia. No mesmo segundo.'],
-    ['Dev Veterano', 'Casa é onde o telefone toca. Aqui só toca alarme. Alarme eu sei resolver.'],
-  ], [
-    luta('cracker', { tipo: 'vencer' }),
-    luta('dev-veterano', { tipo: 'respirar', n: 2 }),
-  ], [
-    ['Dev Veterano', 'Ele vivia dizendo pra eu ir pra casa. Deixava bilhete no rack.'],
-    ['Dev Veterano', 'Incêndio apagado não é motivo pra ficar aqui pra sempre.'],
-  ]),
-  fase(5, 'O Homem no Telhado', 'telhado-escola', 2, [
-    ['Vigilante', 'Você é que não olhou pra cima.'],
-    ['T', 'Quem é você?'],
-  ], [
-    luta('cracker', { tipo: 'vencer' }),
-    luta('thl', { tipo: 'vidaMin', n: 40 }),
-  ], [
-    ['T', 'Ele luta como eu. Só que mais cansado.'],
-  ]),
-  fase(6, 'A Ansiedade', 'telhado-escola', 2, [
-    ['NARRADOR', 'O peito fecha. O dia não anda.'],
-    ['T', 'Respira. Respira.'],
-  ], [luta('thl', { tipo: 'respirar', n: 1 }, { tipo: 'vidaMin', n: 55 })], [
-    ['T', 'A vinheta abre quando eu paro.'],
-  ]),
-  fase(7, 'A Raiva', 'quadra-areia', 2, [
-    ['Kauê', 'Desde aquele dia.'],
-    ['T', 'Eu não queria ter socado você.'],
-  ], [luta('kaue', { tipo: 'semUlt' }), luta('dante', { tipo: 'vencer' })], [
-    ['Kauê', 'Eu ainda guardo as luvas.'],
-  ]),
-  fase(8, 'Cinzas', 'rua-centro-noite', 2, [
-    ['Dante', 'Duas e dezessete. Pra quem não voltou.'],
-    ['T', 'Essa hora não é minha. Mas dói igual.'],
-  ], [luta('dante', { tipo: 'vencer' }), luta('kaue', { tipo: 'vidaMin', n: 30 })], [
-    ['Dante', 'Eu planto uma muda onde a casa queimou.'],
-  ]),
-  fase(9, 'Ao Vivo', 'estudio-pixel', 2, [
-    ['Lzin', 'Chat, olha isso aqui!'],
-    ['T', 'Desliga. Por favor.'],
-  ], [luta('lzinn', { tipo: 'semParar', n: 3 }), luta('jess', { tipo: 'vencer' })], [
-    ['Lzin', 'Tá. Sem câmera. Só dessa vez.'],
-  ]),
-  fase(10, 'A Quadra e a Fênix', 'quadra-areia', 2, [
-    ['Kauê', 'Eu já tinha perdoado. Faltava você pedir.'],
-    ['Dante', 'A fênix não nasce do grito. Nasce da cinza.'],
-  ], [
-    luta('kaue', { tipo: 'vencer' }),
-    luta('dante', { tipo: 'vidaMin', n: 40 }),
-  ], [['T', 'Desculpa. De verdade.']]),
-  fase(11, 'Rachadura', 'ponte-rio', 2, [
-    ['NARRADOR', 'A ponte rebobina. A água não corre.'],
-    ['Urbano', 'Todo mundo acha que o chão treme por minha causa.'],
-  ], [luta('urbano', { tipo: 'vencer' }), luta('lyra', { tipo: 'vencer' })], [
-    ['T', 'A dor que se repete vira arma. Não cela.'],
-  ]),
-  fase(12, 'Mãos Que Tremem', 'ponte-rio', 2, [
-    ['Urbano', 'Tremer não é cair.'],
-    ['T', 'Mostra as mãos.'],
-  ], [luta('urbano', { tipo: 'semDefender' })], [
-    ['Urbano', 'Às vezes sou eu que tremo por causa do chão.'],
-  ]),
-  fase(13, 'Biblioteca de Ontem', 'biblioteca-noturna', 3, [
-    ['Lyra', 'Leia até entender. Depois, viva sem entender.'],
-    ['T', 'Tem uma página arrancada.'],
-  ], [luta('lyra', { tipo: 'usarPoderes', n: 3 }), luta('jess', { tipo: 'vencer' })], [
-    ['Lyra', 'A página diz: o telefone tocou às 3:33. Era ele.'],
-  ]),
-  fase(14, 'Lembrança: O Primeiro Deploy', 'oficina-senai', 2, [
-    ['Dev Sênior', 'Primeiro deploy do T. Quebrou tudo. Orgulho.'],
-    ['T', 'Eu ri sem a máscara. Faz tempo.'],
-  ], [luta('dev-senior', { tipo: 'sobreviver', n: 45 }), luta('dev-veterano', { tipo: 'vencer' })], [
-    ['NARRADOR', 'A pele sem máscara é só visual. O medo continua.'],
-  ]),
-  fase(15, 'A Cadeira Vazia', 'oficina-senai', 3, [
-    ['Dev Veterano', 'Faz três meses que ele não vem.'],
-    ['T', 'Ele estava aqui hoje de manhã.'],
-  ], [luta('dev-veterano', { tipo: 'vencer' }), luta('jess', { tipo: 'respirar', n: 1 })], [
-    ['Dev Veterano', 'Ele ligou pra mim também. Eu atendi. Não mudou nada.'],
-  ]),
-  fase(16, 'O Esquecimento', 'terminal-onibus', 3, [
-    ['NARRADOR', 'As barras somem. O último poder fica cinza.'],
-    ['T', 'Eu esqueci o que eu ia fazer.'],
-    ['Jess', 'Memória é igual bug intermitente: só aparece quando você para de forçar.'],
-  ], [
-    luta('jess', { tipo: 'vencer' }),
-    luta('lyra', { tipo: 'usarPoderes', n: 4 }),
-  ], [
-    ['T', 'Memória é igual log: a gente apaga primeiro o que mais dói.'],
-  ]),
-  fase(17, 'Lzin Offline', 'estudio-pixel', 3, [
-    ['Lzin', 'Se eu desligar, fico sozinho de madrugada.'],
-    ['T', 'Então fica comigo. Sem live.'],
-    ['Lzin', 'Quando eu desligo, o quarto fica muito grande.'],
-  ], [
-    luta('cracker', { tipo: 'semUlt' }),
-    luta('lzinn', { tipo: 'sobreviver', n: 70 }),
-  ], [
-    ['Lzin', 'Fica mais um pouco? Só até clarear.'],
-    ['T', 'Fico.'],
-  ]),
-  fase(18, 'O Ônibus Que Não Vem', 'terminal-onibus', 3, [
-    ['T', 'Mesmo ônibus. Mesma poça. Ele não para.'],
-    ['NARRADOR', 'O letreiro marca 412. De novo.'],
-    ['T', 'Eu não quero provar nada. Eu só quero que o ônibus dele chegue.'],
-  ], [
-    luta('captcha-guard', { tipo: 'sobreviver', n: 75 }),
-    luta('cracker', { tipo: 'semDefender' }),
-  ], [
-    ['NARRADOR', 'Tem esperas que são só jeitos de não ir embora.'],
-    ['T', 'O 412 não é linha. É a conta dos dias.'],
-  ]),
-  fase(19, 'Lembrança: A Noite da Chuva', 'terminal-onibus', 2, [
-    ['Dev Sênior', 'Pânico passa. Parece que não, mas passa. Eu espero com você.'],
-    ['T', 'Fica.'],
-  ], [luta('dev-senior', { tipo: 'vidaMin', n: 20 }), luta('thl', { tipo: 'vencer' })], [
-    ['NARRADOR', 'A mensagem de voz ainda não foi ouvida.'],
-  ]),
-  fase(20, 'Sem Máscara', 'telhado-escola', 3, [
-    ['Vigilante', 'Sou você daqui a muitos dias. Cheguei até a Hora Morta. E perdi. Toda vez.'],
-    ['T', 'Então para de vir sozinho.'],
-  ], [luta('thl', { tipo: 'vencer' }, { tipo: 'semUlt' }), luta('jess', { tipo: 'vencer' })], [
-    ['Vigilante', 'Eu sempre vim sozinho.'],
-  ]),
-  fase(21, 'A Cidade Vazia', 'rua-centro-noite', 4, [
-    ['Hora Morta', 'Fica. Ninguém sai daqui.'],
-    ['T', 'Onde foram os outros?'],
-  ], [
-    luta('jess', { tipo: 'vencer' }),
-    luta('hora-morta', { tipo: 'sobreviver', n: 45 }, null, true),
-  ], [
-    ['NARRADOR', 'Os sinos eram dela o tempo todo.'],
-  ]),
-  fase(22, 'Ligações', 'quarto-t', 3, [
-    ['Dev Sênior', 'Liga. Mesmo que seja pra falar nada.'],
-    ['T', 'Eu seguro o botão. O coração acelera. Eu não solto.'],
-  ], [luta('jess', { tipo: 'respirar', n: 1 }), luta('lyra', { tipo: 'vencer' })], [
-    ['Jess', 'Atendi. Pode falar nada.'],
-  ]),
-  fase(23, 'Jess Não Fecha', 'sala-deploy', 3, [
-    ['Jess', 'Tem um bug que eu não consigo reproduzir. Eu finjo que fechei.'],
-    ['T', 'Reabre. A gente resolve junto.'],
-  ], [luta('jess', { tipo: 'vencer' }), luta('lzinn', { tipo: 'vencer' })], [
-    ['Jess', 'Reaberto. Dessa vez a gente resolve junto.'],
-  ]),
-  fase(24, 'O Último Deploy', 'oficina-senai', 3, [
-    ['Dev Sênior', 'Não é bug seu.'],
-    ['NARRADOR', 'A oficina está quente, do jeito de sempre. O café esfriou na mesa. O boné cinza está na cadeira.'],
-    ['NARRADOR', 'A Hora Morta levanta a mão. O Dev Sênior sorri, cansado, e vira pó. Sem sangue. Só ausência.'],
-    ['T', 'Eu não atendi. Eu cheguei tarde. E mesmo assim ele disse que não era bug meu.'],
-  ], [
-    luta('dev-senior', { tipo: 'vencer' }, null, false, true),
-    luta('thl', { tipo: 'vencer' }),
-  ], [
-    ['T', 'Ela levou ele. E levou a lembrança junto.'],
-  ]),
-  fase(25, 'Pedir Ajuda', 'sesi-patio', 3, [
-    ['T', 'Eu não vou sozinho. Dessa vez não.'],
-    ['T', 'Ele me ligou às três e trinta e três. Eu vi o nome. E eu travei.'],
-    ['Lyra', 'Não precisa ter nome.'],
-    ['Jess', 'A gente não sabe consertar isso. Mas sabe ficar.'],
-    ['Lzin', 'E ninguém grava.'],
-    ['Kauê', 'Faltava você pedir.'],
-    ['Urbano', 'Tremer não é cair.'],
-  ], [
-    luta('kaue', { tipo: 'vencer' }),
-    luta('dante', { tipo: 'vencer' }),
-    luta('urbano', { tipo: 'vencer' }),
-  ], [
-    ['Dante', 'Medo de saber é medo de ficar sozinho com a resposta. Você não vai ficar.'],
-    ['Jess', 'A gente não sabe consertar isso. Mas sabe ficar.'],
-    ['T', 'Obrigado por ficar.'],
-  ]),
-  fase(26, 'A Condição de Parada', 'biblioteca-noturna', 3, [
-    ['Lyra', 'Um loop para quando alguém atende.'],
-    ['T', 'Então a condição sou eu.'],
-  ], [luta('lyra', { tipo: 'combo', n: 4 }), luta('thl', { tipo: 'semRecuar' })], [
-    ['Lyra', 'Eu não sei. E tô aqui mesmo assim.'],
-  ]),
-  fase(27, 'As Horas dos Outros', 'represa', 3, [
-    ['Lyra', 'Eu achei que a Hora Morta fosse só sua. Olha a água.'],
-    ['T', 'Duas e dezessete é a do Dante.'],
-    ['Lyra', 'Eu leio pra não sentir. Se eu entendo, não dói.'],
-  ], [
-    luta('thl', { tipo: 'vencer' }),
-    luta('lyra', { tipo: 'vencer' }),
-  ], [
-    ['Lyra', 'Agora eu não entendo. E tô aqui mesmo assim.'],
-  ]),
-  fase(28, 'Todas as Sombras', 'telhado-escola', 4, [
-    ['T', 'Não é bug seu. Eu digo isso pras minhas sombras.'],
-    ['NARRADOR', 'Ansiedade, raiva, esquecimento, silêncio, solidão. Uma de cada vez.'],
-  ], [
-    luta('thl', { tipo: 'vencer' }),
-    luta('kaue', { tipo: 'vencer' }),
-    luta('jess', { tipo: 'vidaMin', n: 25 }),
-    luta('lyra', { tipo: 'vencer' }),
-    luta('dante', { tipo: 'vencer' }),
-    luta('urbano', { tipo: 'vidaMin', n: 20 }),
-  ], [['T', 'Não é bug de vocês. Vocês andam atrás, não na frente.']]),
-  fase(29, 'A Hora Morta', 'quarto-t', 4, [
-    ['Hora Morta', 'Quadringentésima décima terceira vez. Bem-vindo de volta.'],
-    ['Hora Morta', 'Eu sou o minuto em que você não atendeu. Fica.'],
-    ['T', 'Se eu ficar, eu perco ele de novo todo dia.'],
-    ['T', 'Eu atendo.'],
-    ['NARRADOR', 'Não basta zerar a vida. É preciso atender o telefone no meio da luta.'],
-  ], [luta('hora-morta', { tipo: 'atender', n: 3 }, null, true)], [
-    ['NARRADOR', 'A vida chega a zero. A tela fica preta.'],
-  ]),
-  fase(30, '3:34', 'terminal-onibus', 1, [
-    ['T', 'Outro ônibus. A mesma poça. Tudo bem.'],
-    ['Jess', 'Reaberto. Dessa vez junto.'],
-    ['Dev Sênior', 'Experiência conta.'],
-    ['NARRADOR', 'A mensagem inteira toca. O relógio ganha ponteiros.'],
-  ], [luta('lzinn', { tipo: 'vencer' }, { tipo: 'vidaMin', n: 50 })], [
-    ['NARRADOR', 'CAPÍTULO 1 COMPLETO — NOVOS CAPÍTULOS EM BREVE'],
-  ]),
-];
+/* Capítulo 1 — 30 fases, 61 lutas, como em arte-fonte/historia/roteiro_final.md.
+   Cada luta: contra (id ou lista: um depois do outro, sem recuperar vida),
+   sombra (o T contra uma sombra dele, no modo sombrio), eu (com quem se joga),
+   missao e bonus (um objeto ou uma lista: todos precisam fechar), ai (o "dif"
+   do roteiro), efeitos (o que a luta muda no jogo), npc (quem proteger).
+   As falas ficam em roteiro.js; o mapa de cada fase em palcos.js. */
+const M = {
+  vencer: () => ({ tipo: 'vencer' }),
+  vidaMin: (n) => ({ tipo: 'vidaMin', n }),
+  tempoMax: (n) => ({ tipo: 'tempoMax', n }),
+  sobreviver: (n) => ({ tipo: 'sobreviver', n }),
+  semDefender: () => ({ tipo: 'semDefender' }),
+  semRecuar: () => ({ tipo: 'semRecuar' }),
+  semParar: (n) => ({ tipo: 'semParar', n }),
+  semPular: () => ({ tipo: 'semPular' }),
+  soEspeciais: () => ({ tipo: 'soEspeciais' }),
+  semEspeciais: () => ({ tipo: 'semEspeciais' }),
+  semUlt: () => ({ tipo: 'semUlt' }),
+  terminarComUlt: () => ({ tipo: 'terminarComUlt' }),
+  combo: (n) => ({ tipo: 'combo', n }),
+  usarPoderes: (n, semRepetir) => ({ tipo: 'usarPoderes', n, semRepetir: !!semRepetir }),
+  respirar: (n) => ({ tipo: 'respirar', n }),
+  fragmentos: (n) => ({ tipo: 'fragmentos', n }),
+  protegerNPC: () => ({ tipo: 'protegerNPC' }),
+  sequencia: () => ({ tipo: 'sequencia' }),
+  hudOculto: () => ({ tipo: 'hudOculto' }),
+  perfeito: (round) => ({ tipo: 'perfeito', round: round || 0 }),
+  semPerderVida: () => ({ tipo: 'semPerderVida' }),
+  acertar: (n) => ({ tipo: 'acertar', n }),
+  contra: (n) => ({ tipo: 'contra', n }),
+  acertarUlt: (n) => ({ tipo: 'acertarUlt', n }),
+  atender: (n) => ({ tipo: 'atender', n }),
+  semRespirar: () => ({ tipo: 'semRespirar' }),
+  semNocaute: (n) => ({ tipo: 'semNocaute', n }),
+  livre: () => ({ tipo: 'livre' }),
+};
 
-function fase(id, nome, mapa, dif, antes, lutas, depois) {
-  return { id, nome, mapa, dif, antes: linhas(antes), lutas, depois: linhas(depois) };
+/* As nove sombras do T. memória = vida da sombra (fragmento tira 55). */
+const HORA_SOMBRAS = {
+  ansiedade: { nome: 'A ANSIEDADE', fala: 'Eu já sei o seu próximo golpe.', jeito: 'ansiedade', rapida: 1.22, mem: 520 },
+  raiva: { nome: 'A RAIVA', jeito: 'raiva', mem: 520 },
+  culpa: { nome: 'A CULPA', fala: 'Você ainda acha que é o original?', mem: 560 },
+  silencio: { nome: 'O SILÊNCIO', fala: '...', jeito: 'silencio', mem: 520 },
+  fuga: { nome: 'A FUGA', fala: 'Fica. Ninguém sai daqui.', jeito: 'fuga', mem: 440 },
+  orgulho: { nome: 'O ORGULHO', fala: 'Você treinou. Eu lembrei.', mem: 520 },
+  esquecimento: { nome: 'O ESQUECIMENTO', jeito: 'esquece', mem: 540 },
+  espelho: { nome: 'O ESPELHO', fala: 'Não existe golpe que eu não conheça.', mem: 600 },
+  solidao: { nome: 'A SOLIDÃO', jeito: 'solidao', mem: 560 },
+};
+
+function luta(o) {
+  return Object.assign({ eu: 't', ai: null, efeitos: [], bonus: null, missao: M.vencer() }, o);
 }
-function luta(contra, missao, bonus, chefe, po) {
-  return { contra, missao, bonus: bonus || null, chefe: !!chefe, po: !!po };
+function fase(id, nome, ato, mapa, lutas, extra) {
+  return Object.assign({ id, nome, ato, mapa, lutas }, extra || {});
 }
-function linhas(arr) { return arr.map(([quem, fala]) => ({ quem, fala })); }
+
+const HORA_FASES = [
+  /* ATO I — A ROTINA (5:59) */
+  fase(1, 'Segunda-feira', 1, 'terminal-559', [
+    luta({ contra: 'lzinn', ai: 1, missao: M.vencer(), bonus: M.usarPoderes(5) }),
+    luta({ contra: 'cracker', missao: M.combo(3), bonus: M.vidaMin(70) }),
+  ]),
+  fase(2, 'A Fila', 1, 'cafe-fila', [
+    luta({ contra: 'captcha-guard', missao: M.semRecuar(), bonus: M.tempoMax(75) }),
+    luta({ contra: 'larper', missao: M.respirar(2), bonus: M.semPular() }),
+  ]),
+  fase(3, 'A Oficina', 1, 'oficina-7h', [
+    luta({ contra: 'dev-veterano', missao: M.usarPoderes(4), bonus: M.perfeito(1) }),
+    luta({ contra: 'dev-senior', ai: 1, missao: M.sobreviver(60), bonus: M.vencer() }),
+  ]),
+  fase(4, 'Plantão', 1, 'datacenter-2h', [
+    luta({ contra: 'hacker', missao: M.protegerNPC(), bonus: M.tempoMax(70), npc: { id: 'servidor', nome: 'SERVIDOR CENTRAL', vida: 260 } }),
+    luta({ contra: 'dev-veterano', missao: M.respirar(2), bonus: M.combo(6) }),
+  ]),
+  fase(5, 'O Homem no Telhado', 1, 'telhado-noite', [
+    luta({ contra: 'hacker', missao: M.semDefender(), bonus: M.tempoMax(60) }),
+    luta({ contra: 'thl', ai: 2, missao: M.vidaMin(40), bonus: M.combo(6) }),
+  ]),
+  fase(6, 'A Ansiedade', 1, 'quarto-333', [
+    luta({ sombra: 'ansiedade', tempo: 150, missao: [M.sobreviver(150), M.respirar(3)], bonus: M.fragmentos(3), efeitos: ['vinheta'] }),
+  ]),
+
+  /* ATO II — AS RACHADURAS */
+  fase(7, 'A Raiva', 2, 'ginasio-2h', [
+    luta({ contra: 'kaue', missao: M.semEspeciais(), bonus: M.combo(5) }),
+    luta({ sombra: 'raiva', missao: [M.semUlt(), M.vencer()], bonus: M.fragmentos(4) }),
+  ]),
+  fase(8, 'Cinzas', 2, 'casa-queimada', [
+    luta({ contra: 'cyber-psicopata', missao: M.protegerNPC(), bonus: M.vidaMin(50), npc: { id: 'dante', nome: 'DANTE', vida: 240 } }),
+    luta({ sombra: 'culpa', missao: M.fragmentos(5), bonus: M.semPerderVida() }),
+  ]),
+  fase(9, 'Ao Vivo', 2, 'estudio-live', [
+    luta({ contra: 'lzinn', missao: M.combo(8), bonus: M.tempoMax(70) }),
+    luta({ sombra: 'silencio', missao: M.semParar(4), bonus: M.respirar(2), efeitos: ['silencio'] }),
+  ]),
+  fase(10, 'A Quadra e a Fênix', 2, 'quadra-entardecer', [
+    luta({ contra: 'kaue', missao: M.semRecuar(), bonus: M.vidaMin(60) }),
+    luta({ contra: 'dante', missao: M.semUlt(), bonus: M.combo(7) }),
+  ]),
+  fase(11, 'Rachadura', 2, 'ponte-333', [
+    luta({ contra: 'urbano', missao: M.tempoMax(60), bonus: M.semPular(), efeitos: ['rebobina'] }),
+    luta({ contra: 'larper', missao: [M.respirar(2), M.vencer()], bonus: M.vidaMin(60), efeitos: ['neblina'] }),
+  ]),
+  fase(12, 'Mãos Que Tremem', 2, 'antena-tempestade', [
+    luta({ contra: 'cyber-psicopata', missao: M.soEspeciais(), bonus: M.semPular() }),
+    luta({ sombra: 'ansiedade', missao: [M.protegerNPC(), M.respirar(2)], bonus: M.fragmentos(3), npc: { id: 'urbano', nome: 'URBANO', vida: 260, acalma: 0.1 } }),
+  ]),
+  fase(13, 'Biblioteca de Ontem', 2, 'biblioteca-paginas', [
+    luta({ contra: 'hacker', missao: M.soEspeciais(), bonus: M.usarPoderes(5) }),
+    luta({ sombra: 'fuga', tempo: 210, missao: M.tempoMax(180), bonus: M.semRecuar() }),
+  ]),
+  fase(14, 'Lembrança: O Primeiro Deploy', 2, 'oficina-passado', [
+    luta({ eu: 't-jovem', contra: 'dev-senior', missao: M.acertar(1), bonus: M.acertar(3), efeitos: ['soDefende'] }),
+    luta({ eu: 'dev-senior', contra: 'cracker', missao: M.protegerNPC(), bonus: M.terminarComUlt(), npc: { id: 't-jovem', nome: 'T JOVEM', vida: 1, canto: true } }),
+  ], { memoria: true }),
+  fase(15, 'A Cadeira Vazia', 2, 'oficina-4h', [
+    luta({ sombra: 'orgulho', missao: M.sequencia(), bonus: M.semPerderVida(), efeitos: ['assist'] }),
+    luta({ sombra: 'ansiedade', seq: true, missao: M.sequencia(), bonus: M.semPerderVida(), efeitos: ['assist', 'vinheta'], versao: 2 }),
+  ]),
+
+  /* ATO III — O BURACO NA MEMÓRIA */
+  fase(16, 'O Esquecimento', 3, 'terminal-sem-texto', [
+    luta({ contra: 'jess', missao: M.hudOculto(), bonus: M.vidaMin(50), efeitos: ['hudOculto'] }),
+    luta({ sombra: 'esquecimento', missao: M.usarPoderes(4), bonus: M.fragmentos(5), efeitos: ['esquece'] }),
+  ]),
+  fase(17, 'Lzin Offline', 3, 'skate-3h', [
+    luta({ contra: 'cracker', missao: M.semEspeciais(), bonus: M.tempoMax(60) }),
+    luta({ contra: 'lzinn', tempo: 90, missao: [M.sobreviver(90), M.semNocaute(50)], bonus: M.combo(8), efeitos: ['semNocaute'] }),
+  ]),
+  fase(18, 'O Ônibus Que Não Vem', 3, 'ponto-333', [
+    luta({ contra: 'captcha-guard', tempo: 90, missao: M.sobreviver(90), bonus: M.perfeito() }),
+    luta({ contra: 'cracker', missao: M.semDefender(), bonus: M.combo(7) }),
+  ]),
+  fase(19, 'Lembrança: A Noite da Chuva', 3, 'ponto-chuva-passado', [
+    luta({ eu: 'dev-senior', contra: ['larper', 'captcha-guard'], missao: M.protegerNPC(), bonus: M.semDefender(), npc: { id: 't-jovem', nome: 'T JOVEM', vida: 220 } }),
+    luta({ eu: 't-jovem', sombra: 'ansiedade', versao: 'pequena', missao: M.respirar(3), bonus: M.fragmentos(2), efeitos: ['conta'] }),
+  ], { memoria: true }),
+  fase(20, 'Sem Máscara', 3, 'telhado-invertido', [
+    luta({ contra: 'thl', ai: 3, missao: M.semDefender(), bonus: M.tempoMax(90) }),
+    luta({ eu: 't-sem-mascara', sombra: 'espelho', missao: M.fragmentos(6), bonus: M.semPerderVida() }),
+  ]),
+  fase(21, 'A Cidade Vazia', 3, 'cidade-vazia', [
+    luta({ sombra: 'solidao', tempo: 180, missao: M.sobreviver(180), bonus: M.fragmentos(3), efeitos: ['escuro'] }),
+    luta({ contra: 'hora-morta', tempo: 45, missao: M.sobreviver(45), bonus: M.vencer(), efeitos: ['podePerder'] }),
+  ]),
+  fase(22, 'Ligações', 3, 'quarto-dia', [
+    luta({ contra: ['cracker', 'hacker'], missao: M.protegerNPC(), bonus: M.semUlt(), npc: { id: 'jess', nome: 'JESS', vida: 300, aliada: true } }),
+  ]),
+  fase(23, 'Jess Não Fecha', 3, 'deploy-4h', [
+    luta({ contra: 'hacker', missao: M.usarPoderes(4, true), bonus: M.perfeito() }),
+    luta({ contra: 'jess', missao: M.semDefender(), bonus: M.vidaMin(50) }),
+  ]),
+  fase(24, 'O Último Deploy', 3, 'oficina-passado', [
+    luta({ eu: 'dev-senior', contra: 'dev-veterano', missao: M.vencer(), bonus: M.terminarComUlt() }),
+    luta({ sombra: 'esquecimento', versao: 2, mapa: 'oficina-4h', missao: M.combo(10), bonus: M.semDefender(), efeitos: ['esquece', 'tarjas'] }),
+  ], { memoria: true }),
+
+  /* ATO IV — 3:33 */
+  fase(25, 'Pedir Ajuda', 4, 'sesi-manha', [
+    luta({ contra: 'kaue', missao: M.semRecuar(), bonus: M.perfeito(), presente: 'luvas' }),
+    luta({ contra: 'dante', missao: M.vidaMin(50), bonus: M.perfeito(), presente: 'brasa' }),
+    luta({ contra: 'urbano', missao: M.tempoMax(75), bonus: M.perfeito(), presente: 'chao' }),
+  ], { bonusDaFase: 'todas' }),
+  fase(26, 'A Condição de Parada', 4, 'biblioteca-ordem', [
+    luta({ sombra: 'fuga', versao: 2, missao: M.semRecuar(), bonus: M.respirar(3) }),
+    luta({ sombra: 'silencio', versao: 2, seq: true, missao: M.semRecuar(), bonus: M.respirar(3), efeitos: ['silencio'] }),
+  ], { bonusDaFase: 'todas', respirarLimpo: true }),
+  fase(27, 'As Horas dos Outros', 4, 'represa-relogios', [
+    luta({ contra: 'thl', missao: M.contra(3), bonus: M.semDefender() }),
+    luta({ sombra: 'espelho', versao: 2, missao: M.acertarUlt(1), bonus: M.semPerderVida() }),
+  ]),
+  fase(28, 'Todas as Sombras', 4, 'fim-do-mundo',
+    ['ansiedade', 'raiva', 'culpa', 'silencio', 'esquecimento', 'solidao'].map((s, k) => luta({
+      sombra: s, mem: 350, maratona: true, seq: k > 0, missao: M.sequencia(), bonus: M.fragmentos(10),
+      efeitos: s === 'silencio' ? ['silencio'] : (s === 'solidao' ? ['escuro'] : (s === 'esquecimento' ? ['esquece'] : [])),
+    })), { bonusDaFase: 'ultima' }),
+  fase(29, 'A Hora Morta', 4, 'quarto-infinito', [
+    luta({ contra: 'hora-morta', chefe: true, tempo: 180, missao: [M.vencer(), M.atender(5)], bonus: [M.vidaMin(30), M.semRespirar()], efeitos: ['chefe'] }),
+  ]),
+  fase(30, '3:34', 4, 'terminal-nascer', [
+    luta({ contra: 'lzinn', missao: M.livre(), efeitos: ['naoPerde'] }),
+  ], { epilogo: true }),
+];
 
 const HORA_DIFS = [
   { id: 0, nome: 'Fácil', ai: 0, taken: 0.72, vida: -20, tempo: 30, combo: -1 },
@@ -272,27 +192,124 @@ const HORA_DIFS = [
 
 function horaMissaoNoDif(missao, difId) {
   if (!missao) return missao;
+  if (Array.isArray(missao)) return missao.map((m) => horaMissaoNoDif(m, difId));
   const d = HORA_DIFS[difId] || HORA_DIFS[1];
   const m = Object.assign({}, missao);
   if (m.tipo === 'vidaMin') m.n = Math.max(10, Math.min(95, (m.n || 50) + d.vida));
   if (m.tipo === 'tempoMax') m.n = Math.max(20, (m.n || 60) + d.tempo);
   if (m.tipo === 'combo') m.n = Math.max(2, (m.n || 3) + d.combo);
-  if (m.tipo === 'sobreviver' && difId === 0) m.n = Math.max(20, (m.n || 40) - 15);
-  if (m.tipo === 'atender' && difId === 0) m.n = Math.max(1, (m.n || 3) - 1);
-    if (m.tipo === 'atender' && difId === 3) m.n = (m.n || 3) + 1;
-    if (m.tipo === 'sobreviver' && difId >= 2) m.n = (m.n || 40) + (difId === 3 ? 12 : 6);
-    if (m.tipo === 'vidaMin' && difId === 3) m.n = Math.min(80, m.n + 6);
   return m;
 }
 
-/* Caça de cada colecionável: luta normal (mesma vida da fase), não esponja. */
+/* Dano e defesa sobem com a fase. O começo não vira parede. */
+function horaRitmo(faseId, difId) {
+  const d = Math.max(0, Math.min(3, difId | 0));
+  const f = Math.max(1, Math.min(30, faseId | 0));
+  const taken = [0.66, 0.78, 0.84, 0.98][d] + (f - 1) * [0.001, 0.006, 0.007, 0.009][d];
+  const dmg = [0.64, 0.86, 0.98, 1.16][d] + (f - 1) * [0.002, 0.006, 0.008, 0.01][d];
+  return { taken: Math.round(taken * 100) / 100, dmg: Math.round(dmg * 100) / 100 };
+}
+
+const HORA_AVISO = 'Este capítulo fala sobre ansiedade, luto e memória. Se algo pesar, pausa, respira e conversa com alguém de confiança. Se precisar conversar agora: CVV — 188 (ligação gratuita, 24h) ou cvv.org.br.';
+const HORA_FIM = 'CAPÍTULO 1 COMPLETO — NOVOS CAPÍTULOS EM BREVE';
+const HORA_CAP2 = 'Capítulo 2 — em breve';
+const HORA_PRESENTES = {
+  luvas: { nome: 'Luvas do Kauê', desc: '+5% dano na final' },
+  brasa: { nome: 'Brasa', desc: '1 revive com 25% na final' },
+  chao: { nome: 'Chão Firme', desc: 'sem knockback no 1º golpe de cada fase do chefe' },
+};
+
+/* Texto curto de cada missão, para a tela de objetivo e o HUD da luta. */
+/* L (opcional): a luta, para dar nome a quem proteger */
+function horaMissaoTexto(m, L) {
+  if (!m) return '';
+  if (Array.isArray(m)) return m.map((x) => horaMissaoTexto(x, L)).filter(Boolean).join(' + ');
+  if (m.tipo === 'protegerNPC' && L && L.npc && L.npc.nome) {
+    const nome = L.npc.nome.charAt(0) + L.npc.nome.slice(1).toLowerCase();
+    return (L.npc.aliada ? 'Vencer com ' : 'Proteger ') + ({ servidor: 'o servidor', 't-jovem': 'o T jovem' }[L.npc.id] || nome);
+  }
+  const n = m.n;
+  switch (m.tipo) {
+    case 'vencer': return 'Vencer';
+    case 'vidaMin': return 'Vencer com ' + n + '% de vida';
+    case 'tempoMax': return 'Vencer em até ' + n + ' s';
+    case 'sobreviver': return 'Aguentar ' + n + ' s';
+    case 'semDefender': return 'Vencer sem defender';
+    case 'semRecuar': return 'Não recuar mais de 1 s seguido';
+    case 'semParar': return 'Nunca ficar ' + n + ' s parado';
+    case 'semPular': return 'Vencer sem pular';
+    case 'soEspeciais': return 'Só dano de poderes';
+    case 'semEspeciais': return 'Só soco e chute';
+    case 'semUlt': return 'Vencer sem a ultimate';
+    case 'terminarComUlt': return 'Terminar com a ultimate';
+    case 'combo': return 'Combo de ' + n + ' golpes';
+    case 'usarPoderes': return 'Usar ' + n + ' poderes diferentes' + (m.semRepetir ? ' sem repetir seguido' : '');
+    case 'respirar': return 'RESPIRAR ×' + n + ' (defesa parada 2 s)';
+    case 'fragmentos': return 'Pegar ' + n + ' fragmentos';
+    case 'protegerNPC': return 'Proteger quem está parado';
+    case 'sequencia': return 'Sequência sem recuperar vida';
+    case 'hudOculto': return 'Vencer sem ver as barras';
+    case 'perfeito': return m.round ? 'Round ' + m.round + ' sem tomar dano' : 'Um round sem tomar dano';
+    case 'semPerderVida': return 'Não perder nenhuma vida';
+    case 'acertar': return 'Acertar ' + n + (n === 1 ? ' golpe' : ' golpes');
+    case 'contra': return 'Contra-ataque do Um Segundo à Frente ×' + n;
+    case 'acertarUlt': return 'Acertar a ultimate ' + n + ' vez';
+    case 'atender': return 'Segurar ATENDER ' + n + ' s';
+    case 'semRespirar': return 'Sem usar RESPIRAR';
+    case 'semNocaute': return 'Não passar de ' + n + '% de dano nele';
+    case 'livre': return 'Sem missão';
+    default: return '';
+  }
+}
+
+/* Missão: verdadeiro se o relatório da luta cumpre a condição. */
+function horaMissaoOk(missao, rel) {
+  if (!missao) return true;
+  if (Array.isArray(missao)) return missao.every((m) => horaMissaoOk(m, rel));
+  const r = rel || {};
+  const v = !!r.venceu;
+  switch (missao.tipo) {
+    case 'vencer': return v;
+    case 'vidaMin': return v && r.vida >= missao.n;
+    case 'tempoMax': return v && r.segundos <= missao.n;
+    case 'sobreviver': return v || (!r.caiu && (r.segundos || 0) >= missao.n);
+    case 'semDefender': return v && !r.defendeu;
+    case 'semRecuar': return v && !r.recuou;
+    case 'semParar': return v && (r.paradoMax || 0) < (missao.n || 3) * 60;
+    case 'semPular': return v && !r.pulou;
+    case 'soEspeciais': return v && !r.danoBasico;
+    case 'semEspeciais': return v && !r.danoPoder;
+    case 'semUlt': return v && !r.usouUlt;
+    case 'terminarComUlt': return v && !!r.fimComUlt;
+    case 'combo': return v && (r.combo || 0) >= missao.n;
+    case 'usarPoderes': return v && (r.poderes || 0) >= missao.n && (!missao.semRepetir || !r.repetiu);
+    case 'respirar': return (v || r.sobreviveu) && (r.respiros || 0) >= (missao.n || 1);
+    case 'fragmentos': return (v || r.sobreviveu) && (r.fragmentos || 0) >= missao.n;
+    case 'protegerNPC': return v && !r.npcCaiu;
+    case 'sequencia': return v;
+    case 'hudOculto': return v;
+    case 'perfeito': return v && !!r.perfeito && (!missao.round || r.perfeitoRound === missao.round || (r.roundsPerfeitos || []).includes(missao.round));
+    case 'semPerderVida': return v && !r.perdeuVida;
+    case 'acertar': return (r.acertos || 0) >= missao.n;
+    case 'contra': return v && (r.contras || 0) >= missao.n;
+    case 'acertarUlt': return v && (r.ultsAcertadas || 0) >= missao.n;
+    case 'atender': return v && (r.atendeu || 0) >= (missao.n || 1);
+    case 'semRespirar': return v && !(r.respiros > 0);
+    case 'semNocaute': return !r.caiu && (r.danoNele || 0) <= missao.n;
+    case 'livre': return true;
+    default: return false;
+  }
+}
+
+/* Caça do colecionável no mapa: se o bônus da fase não saiu, uma luta extra
+   (só vencer) entrega o item. Os ids e as fases são os do roteiro. */
 const HORA_LADOS = [
   ['D1', 1, 'lzinn', 'Diário do ônibus'],
   ['D2', 2, 'larper', 'Diário da fila'],
   ['B1', 3, 'dev-senior', 'Bilhete da bancada'],
   ['B2', 4, 'dev-veterano', 'Post-it do rack'],
   ['F1', 5, 'thl', 'Foto do primeiro deploy'],
-  ['R1', 6, 'thl', 'Recado cortado'],
+  ['R1', 6, 'cracker', 'Recado cortado'],
   ['B3', 7, 'kaue', 'Bilhete da arquibancada'],
   ['F2', 8, 'dante', 'Foto de 2:17'],
   ['R2', 9, 'lzinn', 'Recado da oficina'],
@@ -301,82 +318,37 @@ const HORA_LADOS = [
   ['R3', 15, 'dev-veterano', 'Recado pela metade'],
   ['R4', 16, 'lyra', 'Recado do terminal'],
   ['B5', 16, 'jess', 'Bilhete sem texto'],
-  ['B8', 19, 'dev-senior', 'Bilhete na chuva'],
+  ['B8', 19, 'larper', 'Bilhete na chuva'],
   ['F4', 20, 'thl', 'Foto do telhado'],
   ['R5', 21, 'jess', 'Recado da cidade'],
   ['B6', 22, 'jess', 'Bilhete do bolso'],
-  ['D3', 24, 'dev-senior', 'Diário da aba travada'],
+  ['D3', 24, 'dev-veterano', 'Diário da aba travada'],
   ['B7', 25, 'kaue', 'Bilhete do pátio'],
   ['R6', 26, 'lyra', 'Recado cortado de novo'],
   ['F5', 28, 'thl', 'Foto da cadeira'],
-  ['D4', 29, 'hora-morta', 'Diário de amanhã'],
+  ['D4', 29, 'hacker', 'Diário de amanhã'],
 ].map(([id, fase, contra, nome]) => ({ id, fase, nome, contra, missao: { tipo: 'vencer' }, tipo: 'caca' }));
 
-/* Missão de cada amigo, no mapa, com a vida normal do personagem. */
+/* Missão de cada amigo (mini-arcos do roteiro), com a vida normal. */
 const HORA_AMIGOS = [
-  { id: 'amigo-dante', fase: 8, nome: 'Dante planta a muda', contra: 'dante' },
+  { id: 'amigo-veterano', fase: 4, nome: 'O plantão do Veterano', contra: 'dev-veterano' },
+  { id: 'amigo-dante', fase: 8, nome: 'Dante e a casa queimada', contra: 'dante' },
   { id: 'amigo-kaue', fase: 10, nome: 'Kauê e as luvas', contra: 'kaue' },
   { id: 'amigo-urbano', fase: 12, nome: 'Urbano mostra as mãos', contra: 'urbano' },
-  { id: 'amigo-lyra', fase: 13, nome: 'Lyra fica sem entender', contra: 'lyra' },
-  { id: 'amigo-veterano', fase: 15, nome: 'O plantão do Veterano', contra: 'dev-veterano' },
   { id: 'amigo-lzin', fase: 17, nome: 'Lzin sem a live', contra: 'lzinn' },
-  { id: 'amigo-vigilante', fase: 20, nome: 'O Vigilante olha pra cima', contra: 'thl' },
+  { id: 'amigo-vigilante', fase: 20, nome: 'O Vigilante sempre veio sozinho', contra: 'thl' },
   { id: 'amigo-jess', fase: 23, nome: 'Jess reabre o chamado', contra: 'jess' },
+  { id: 'amigo-lyra', fase: 27, nome: 'Lyra admite "não sei"', contra: 'lyra' },
 ].map((x) => Object.assign(x, { missao: { tipo: 'vencer' }, tipo: 'amigo' }));
 
-/* Segunda volta, depois do capítulo: IA mais alta, a mesma vida. */
+/* Revanchas, abertas fase a fase: IA um grau acima, a mesma vida. */
 const HORA_REVANCHE = [
-  { id: 'rev-7', fase: 7, nome: 'Raiva, de novo', contra: 'kaue', dif: 2 },
-  { id: 'rev-8', fase: 8, nome: 'Cinzas, de novo', contra: 'dante', dif: 2 },
-  { id: 'rev-10', fase: 10, nome: 'A quadra, de novo', contra: 'kaue', dif: 2 },
-  { id: 'rev-19', fase: 19, nome: 'A chuva, de novo', contra: 'dev-senior', dif: 2 },
-  { id: 'rev-24', fase: 24, nome: 'O deploy, de novo', contra: 'thl', dif: 2 },
-  { id: 'rev-25', fase: 25, nome: 'Pedir ajuda, de novo', contra: 'urbano', dif: 2 },
-  { id: 'rev-28', fase: 28, nome: 'As sombras, de novo', contra: 'thl', dif: 2 },
+  { id: 'rev-5', fase: 5, nome: 'O Homem no Telhado, de novo', contra: 'thl', dif: 2 },
+  { id: 'rev-7', fase: 7, nome: 'A Raiva, de novo', contra: 'kaue', dif: 2 },
+  { id: 'rev-10', fase: 10, nome: 'A Fênix, de novo', contra: 'dante', dif: 2 },
+  { id: 'rev-12', fase: 12, nome: 'Mãos Que Tremem, de novo', contra: 'urbano', dif: 2 },
+  { id: 'rev-23', fase: 23, nome: 'Jess Não Fecha, de novo', contra: 'jess', dif: 2 },
+  { id: 'rev-24', fase: 24, nome: 'O Último Deploy, de novo', contra: 'dev-veterano', dif: 2 },
+  { id: 'rev-27', fase: 27, nome: 'O último treino, de novo', contra: 'thl', dif: 3 },
   { id: 'rev-29', fase: 29, nome: 'A Hora Morta, de novo', contra: 'hora-morta', dif: 2 },
 ].map((x) => Object.assign(x, { missao: { tipo: 'vencer' }, tipo: 'revancha' }));
-
-function horaEstrela(faseId) {
-  const f = HORA_FASES.find((x) => x.id === faseId);
-  if (!f) return null;
-  const L = f.lutas.find((l) => l.bonus);
-  if (!L) return null;
-  return { id: 'estrela-' + faseId, fase: faseId, nome: 'Estrela — ' + f.nome, contra: L.contra, missao: L.bonus, tipo: 'estrela' };
-}
-
-/* Dano e defesa sobem com a fase. O começo não vira parede; o pesadelo aperta no meio e no fim. */
-function horaRitmo(faseId, difId) {
-  const d = Math.max(0, Math.min(3, difId | 0));
-  const f = Math.max(1, Math.min(30, faseId | 0));
-  let taken = [0.66, 0.78, 0.84, 0.98][d] + (f - 1) * [0.001, 0.006, 0.007, 0.009][d];
-  let dmg = [0.64, 0.86, 0.98, 1.16][d] + (f - 1) * [0.002, 0.006, 0.008, 0.01][d];
-  if (d === 3 && (f === 6 || f === 18)) { taken += 0.1; dmg += 0.1; }
-  if (d === 2 && f >= 24) taken = Math.min(taken, 0.98);
-  return { taken: Math.round(taken * 100) / 100, dmg: Math.round(dmg * 100) / 100 };
-}
-
-const HORA_AVISO = 'Este capítulo fala sobre ansiedade, luto e memória. Se algo pesar, pausa, respira e conversa com alguém de confiança. Se precisar conversar agora: CVV — 188 (ligação gratuita, 24h) ou cvv.org.br.';
-const HORA_FIM = 'CAPÍTULO 1 COMPLETO — NOVOS CAPÍTULOS EM BREVE';
-const HORA_CAP2 = 'Capítulo 2 — em breve';
-
-/* Missão: devolve verdadeiro se o relatório da luta cumpre a condição. */
-function horaMissaoOk(missao, rel) {
-  if (!missao) return true;
-  const r = rel || {};
-  switch (missao.tipo) {
-    case 'vencer': return !!r.venceu;
-    case 'vidaMin': return !!r.venceu && r.vida >= missao.n;
-    case 'tempoMax': return !!r.venceu && r.segundos <= missao.n;
-    case 'sobreviver': return !!r.venceu || (r.segundos || 0) >= missao.n;
-    case 'semDefender': return !!r.venceu && !r.defendeu;
-    case 'semRecuar': return !!r.venceu && (r.recuo || 0) < 200;
-    case 'semParar': return !!r.venceu && (r.parado || 0) < (missao.n || 3) * 60;
-    case 'semPular': return !!r.venceu && !r.pulou;
-    case 'semUlt': return !!r.venceu && !r.usouUlt;
-    case 'combo': return !!r.venceu && (r.combo || 0) >= missao.n;
-    case 'usarPoderes': return !!r.venceu && (r.poderes || 0) >= missao.n;
-    case 'respirar': return !!r.venceu && (r.respiros || 0) >= (missao.n || 1);
-    case 'atender': return !!r.venceu && (r.atendeu || 0) >= (missao.n || 1);
-    default: return false;
-  }
-}

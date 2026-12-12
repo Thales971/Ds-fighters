@@ -21,7 +21,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DS Fighters" />
   <link rel="icon" type="image/png" href="assets/share/favicon.png?v=1ec932d5" />
-  <link rel="stylesheet" href="css/style.css?v=f42851c3" />
+  <link rel="stylesheet" href="css/style.css?v=dccd41e9" />
   <link rel="stylesheet" href="css/account.css?v=51d3dc8d" />
   <link rel="stylesheet" href="css/mobile.css?v=b920591a" />
 </head>
@@ -385,12 +385,18 @@
     </section>
 
     <section class="screen" id="scr-hora-mapa" data-screen="hora-mapa">
-      <canvas id="hora-mapa-cv" width="960" height="540" tabindex="0" aria-label="Mapa do capítulo. Setas ou controle para andar. Enter ou botão A para entrar."></canvas>
-      <p id="hora-mapa-nome" class="hora-mapa-nome">Capítulo 1 — A Hora Morta</p>
-      <button class="nav btn hora-mapa-voltar" data-back type="button">VOLTAR</button>
-      <button class="nav btn" id="hora-colecao" type="button">COLECIONÁVEIS</button>
-      <button class="nav btn" id="hora-revancha" type="button">REVANCHAS</button>
-      <button class="nav btn" id="hora-creditos" type="button">CRÉDITOS DA TRILHA</button>
+      <div class="hora-mapa-top">
+        <button class="nav btn hora-mapa-voltar" data-back type="button">◂ VOLTAR</button>
+        <p id="hora-cap" class="hora-cap">Capítulo 1 — A Hora Morta</p>
+        <button class="nav btn hora-mini" id="hora-aviso" type="button" aria-label="Sobre este capítulo">ⓘ</button>
+      </div>
+      <canvas id="hora-mapa-cv" width="960" height="540" tabindex="0" aria-label="Mapa do capítulo. Setas ou controle andam de fase em fase. Enter, botão A ou toque entram."></canvas>
+      <p id="hora-mapa-nome" class="hora-mapa-nome" aria-live="polite">Capítulo 1 — A Hora Morta</p>
+      <div class="hora-mapa-bot">
+        <button class="nav btn" id="hora-colecao" type="button">COLECIONÁVEIS</button>
+        <button class="nav btn" id="hora-revancha" type="button">REVANCHAS</button>
+        <button class="nav btn" id="hora-creditos" type="button">CRÉDITOS DA TRILHA</button>
+      </div>
     </section>
 
     <section class="screen" id="scr-historia" data-screen="historia">
@@ -595,7 +601,7 @@
     <div class="turn-phone"><b>GIRE O CELULAR</b><p>A luta é na horizontal. A arena fica no meio e os botões nos cantos.</p></div>
   </div>
 
-  <script src="js/asset-hashes.js?v=20d842df"></script>
+  <script src="js/asset-hashes.js?v=b04a8b8f"></script>
   <script src="assets/sprites/layout.js?v=d3c76a53"></script>
   <script>
     /* Blindagem contra layout.js velho em cache: os arquivos de dados
@@ -622,7 +628,7 @@
   </script>
   <script src="assets/stages/sheets.js?v=32937ba4"></script>
   <script src="assets/maps/anim.js?v=1ba9a59d"></script>
-  <script src="js/data/achievements.js?v=09765d53"></script>
+  <script src="js/data/achievements.js?v=44792762"></script>
   <script src="js/core/profile.js?v=aa2b0461"></script>
   <script src="js/config/firebase-config.js?v=c312e2aa"></script>
   <script src="js/core/cloud.js?v=35706385"></script>
@@ -654,10 +660,10 @@
   <script src="js/data/stages-events.js?v=437bf603"></script>
   <script src="js/data/stages-brasil.js?v=2ff975df"></script>
   <script src="js/engine/sprites.js?v=753f33b2"></script>
-  <script src="js/engine/fx.js?v=9021b244"></script>
+  <script src="js/engine/fx.js?v=4f6da1f6"></script>
   <script src="js/data/voice-book.js?v=5288509c"></script>
   <script src="js/engine/score.js?v=e03b279d"></script>
-  <script src="js/engine/audio.js?v=c299ff76"></script>
+  <script src="js/engine/audio.js?v=986329df"></script>
   <script src="js/engine/input.js?v=8d80d4e1"></script>
   <script src="js/ui/viewport.js?v=cf841ea8"></script>
   <script src="js/engine/projectile.js?v=74d33b17"></script>
@@ -667,15 +673,15 @@
   <script src="js/engine/weather.js?v=d5a67b3a"></script>
   <script src="js/engine/mechanics.js?v=6e4fd64e"></script>
   <script src="js/engine/torneio.js?v=76d410cb"></script>
-  <script src="js/engine/stage.js?v=a90d64f1"></script>
+  <script src="js/engine/stage.js?v=f1bc350e"></script>
   <script src="js/engine/stage-extras.js?v=4211e33a"></script>
   <script src="js/engine/stage-vibe.js?v=2e7b5e6d"></script>
   <script src="js/engine/stage-urban.js?v=bbd82462"></script>
   <script src="js/engine/ai.js?v=50db958b"></script>
-  <script src="js/engine/game.js?v=6b486841"></script>
+  <script src="js/engine/game.js?v=d72c1964"></script>
   <script src="js/engine/impact-fx.js?v=f0c026f2"></script>
   <script src="js/engine/weather-react.js?v=bd55179a"></script>
-  <script src="js/engine/shadow-mode.js?v=2ef718ad"></script>
+  <script src="js/engine/shadow-mode.js?v=9e1bae1e"></script>
   <script src="js/engine/narrador.js?v=8a31bf4a"></script>
   <script src="js/engine/falas.js?v=7307d3f0"></script>
   <script src="js/engine/trilha.js?v=17d33625"></script>
@@ -692,12 +698,15 @@
   <script src="js/story/elenco.js?v=6b336c5d"></script>
   <script src="js/story/vazio.js?v=088f4a73"></script>
   <script src="js/data/iniciantes.js?v=a109612c"></script>
-  <script src="js/ui/ui.js?v=b0c9776b"></script>
-  <script src="js/story/mapa.js?v=46432258"></script>
-  <script src="js/story/fases.js?v=85a2bb33"></script>
-  <script src="js/story/roteiro.js?v=8d48d99e"></script>
-  <script src="js/story/cena.js?v=afbd1790"></script>
-  <script src="js/story/modo.js?v=93f97dca"></script>
+  <script src="js/ui/ui.js?v=01844b3b"></script>
+  <script src="js/story/mapa.js?v=e5c2c6b3"></script>
+  <script src="js/story/fases.js?v=0f5011ba"></script>
+  <script src="js/story/roteiro.js?v=31f25123"></script>
+  <script src="js/story/palcos.js?v=93ada21f"></script>
+  <script src="js/story/luta.js?v=ee1f5686"></script>
+  <script src="js/story/caixa.js?v=115617d0"></script>
+  <script src="js/story/cena.js?v=14323351"></script>
+  <script src="js/story/modo.js?v=51a6fb4e"></script>
   <script src="js/story/trilha.js?v=11d2cd4f"></script>
   <script src="js/ui/controles.js?v=d07e8e9e"></script>
   <script src="js/ui/desafios.js?v=42b0dd57"></script>

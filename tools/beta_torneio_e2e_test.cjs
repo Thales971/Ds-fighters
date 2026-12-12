@@ -67,6 +67,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       out.tNoTorneio = UI.flow.picks[0].length === 1;
       Profile.data.unlocked = Profile.data.unlocked.filter((x) => x !== 'kernor');
       out.duBlocked = Object.values(out.secrets).every(Boolean) && Object.keys(out.secrets).length >= 6;
+      UI.flow.picks[0] = []; UI.flow.done = [false, false]; /* o T escolhido acima não conta pro Iales */
       UI.flow.cursor[0] = idx('iales'); UI.selConfirm(0);
       out.ialesArcadeBlocked = UI.flow.picks[0].length === 0;
       out.ialesVersusOk = !UI.modeBanned('iales', 'versus');

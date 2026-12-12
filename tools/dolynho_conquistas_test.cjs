@@ -1,6 +1,6 @@
 // DOLYNHO SECRETO + ABA DE CONQUISTAS MELHORADA + PITOCO SILHUETA:
 // 1) wiring: script tag, SECRET_IDS, redeem do dolynho, anti-leak (dolly),
-//    32 conquistas, hooks de grant, renderConquistas novo, css, silhueta pet;
+//    33 conquistas, hooks de grant, renderConquistas novo, css, silhueta pet;
 // 2) profile real: redeem DOLLY, recordStage->estagios-10, pitoco-1;
 // 3) engine real: dolynho na grade (secret, stats no nivel de Du/Felipinho),
 //    POWERS com 5 poderes e ult buffada, assets existem, LUTA REAL renderiza
@@ -28,9 +28,9 @@ check('profile.js: SECRET_IDS tem 5 secretos incl. dolynho + branch de resgate p
 check('achievements.js: lista de conquistas declarada', /const ACHIEVEMENTS = \[/.test(achSrc));
 {
   const ids = [...achSrc.matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
-  check('32 conquistas com ids unicos e completos (torneio + login + sombra + historia)', ids.length === 32 && new Set(ids).size === 32, ids.length + ' ids');
+  check('33 conquistas com ids unicos e completos (torneio + login + sombra + historia + capitulo 1)', ids.length === 33 && new Set(ids).size === 33, ids.length + ' ids');
   const entries = achSrc.match(/\{ id: '[^']+',[^}]*\}/g) || [];
-  check('todas as conquistas tem name e desc', entries.length === 32 && entries.every((e) => /name:/.test(e) && /desc:/.test(e)));
+  check('todas as conquistas tem name e desc', entries.length === 33 && entries.every((e) => /name:/.test(e) && /desc:/.test(e)));
 }
 check('hooks de grant: game.js (combo-30, vitoria-10/50, recordStage), fighter.js (ultimate-1, bloqueio-25), ui.js (arcade-3, survival-5, foto-1, acessorio-1, favoritos-5, pet-1)', gameSrc.indexOf("grantAchievement('combo-30')") >= 0 && gameSrc.indexOf("grantAchievement('vitoria-10')") >= 0 && gameSrc.indexOf('recordStage(this.cfg.stage)') >= 0 && ftrSrc.indexOf("grantAchievement('ultimate-1')") >= 0 && ftrSrc.indexOf("grantAchievement('bloqueio-25')") >= 0 && ['arcade-3', 'survival-5', 'foto-1', 'acessorio-1', 'favoritos-5', 'pet-1'].every((id) => uiSrc.indexOf("grantAchievement('" + id + "')") >= 0));
 check('profile.js: recordStage conta palcos e da estagios-10; unlockPitoco da pitoco-1', profSrc.indexOf('recordStage(stageId)') >= 0 && profSrc.indexOf("grantAchievement('estagios-10')") >= 0 && profSrc.indexOf("grantAchievement('pitoco-1')") >= 0);
@@ -238,7 +238,7 @@ for (const f of files) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, 
 
   ui.renderConquistas();
   const cqHtml = ui.__els['conquistas-list'].innerHTML;
-  check('renderConquistas: barra de progresso + 2/32 + cartao .medal.on no primeiro-ko + recordes', cqHtml.indexOf('cq-bar') >= 0 && cqHtml.indexOf('2/32') >= 0 && /medal on/.test(cqHtml) && cqHtml.indexOf('RECORDES') >= 0 && cqHtml.indexOf('DU MAGMA') >= 0, cqHtml.slice(0, 120));
+  check('renderConquistas: barra de progresso + 2/33 + cartao .medal.on no primeiro-ko + recordes', cqHtml.indexOf('cq-bar') >= 0 && cqHtml.indexOf('2/33') >= 0 && /medal on/.test(cqHtml) && cqHtml.indexOf('RECORDES') >= 0 && cqHtml.indexOf('DU MAGMA') >= 0, cqHtml.slice(0, 120));
   check('renderConquistas: medalhas novas listadas (Fotógrafo, Turista, O Cão Mais Fiel...)', cqHtml.indexOf('Turista') >= 0 && cqHtml.length > 3000, 'len=' + cqHtml.length);
 
   ui.renderPets();

@@ -1364,10 +1364,11 @@ const UI = {
     if (vs1 && vs1.classList) vs1.classList.toggle('vs-shadow', !!cfg.shadowFight);
     if (cfg.shadowFight && vs1) {
       const id = cfg.teams[1][0];
-      vs1.innerHTML = `<div class="vs-f"><div class="vs-sprite${ROSTER_4X8_SPRITES.has(id) ? ' sprite-4x8' : ''}" style="background-image:url(${SpriteGen.url(id)})"></div><b style="--c:#b98cff">VOCÊ MESMO</b><small>O seu maior inimigo</small></div>`;
+      const st = cfg.shadowStory || null;
+      vs1.innerHTML = `<div class="vs-f"><div class="vs-sprite${ROSTER_4X8_SPRITES.has(id) ? ' sprite-4x8' : ''}" style="background-image:url(${SpriteGen.url(id)})"></div><b style="--c:#b98cff">${st ? st.nome : 'VOCÊ MESMO'}</b><small>${st ? (st.titulo || 'Sombra do T') : 'O seu maior inimigo'}</small></div>`;
     }
     const s = STAGE_LIST.find((x) => x.id === cfg.stage);
-    this.$('vs-stage').textContent = s ? s.name : 'ARENA ALEATÓRIA';
+    this.$('vs-stage').textContent = cfg.stageName || (s ? s.name : 'ARENA ALEATÓRIA');
     const lineEl = this.$('vs-line');
     if (lineEl) lineEl.textContent = cfg.rivalLine || '';
     this.show('vs');
@@ -1668,6 +1669,7 @@ const UI = {
     this.show('fight');
   },
   quitFight() {
+    if (this.game.mode === 'hora' && typeof HoraModo !== 'undefined') { this.game.stop(); return HoraModo.desistir(); }
     if (this.game.mode === 'online') Net.leave();
     this.game.stop();
     this.toMenu();

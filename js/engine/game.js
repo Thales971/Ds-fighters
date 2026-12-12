@@ -90,6 +90,7 @@ class Game {
     this.stage.game = this; /* stage.react acessa game.audio (cheer da torcida) e game.W */
     this.stage.liveFauna = (typeof LiveFauna !== 'undefined' && this.stageDef && this.stageDef.fauna && this.stageDef.fauna.length) ? new LiveFauna(this, this.stageDef) : null;
     this.stage.reducedFlag = this.reduced;
+    if (this.cfg && typeof this.cfg.onStage === 'function') this.cfg.onStage(this); /* modo história: troca as camadas do palco */
     this.round = 1;
     this.teamWins = [0, 0];
     this.matchOver = false;
@@ -129,6 +130,8 @@ class Game {
     this.beginRound();
     this.applyCpuLevel();
     this.applyStoryPace();
+    /* modo história: lutadores, round e ritmo prontos — agora a luta pode se ajustar */
+    if (this.cfg && typeof this.cfg.onReady === 'function') this.cfg.onReady(this);
     if (this.mode !== 'demo') {
       if (typeof AudioSys !== 'undefined') {
         AudioSys.stageHint = this.stageDef || null;
@@ -158,6 +161,8 @@ class Game {
     this._sheetsPending = pending;
   }
   pickStage(id) {
+    /* modo história: palco variante já montado (palcos.js) */
+    if (this.cfg && this.cfg.stageDef && (!id || id === this.cfg.stageDef.id)) return this.cfg.stageDef;
     const pool = (typeof Loadout !== 'undefined' && Loadout.pool) ? Loadout.pool() : STAGE_LIST;
     if (!id || id === 'random') return pool[((this.rnd ? this.rnd() : Math.random()) * pool.length) | 0];
     return STAGE_LIST.find((s) => s.id === id) || pool[0] || STAGE_LIST[0];
@@ -287,30 +292,25 @@ class Game {
        não toma dano extra. A fase 2 ainda aumenta o golpe. */
     p.bossDmg = 0.42;
     p.bossTaken = 2.05;
-    if (this.mode === 'hora' && this.cfg.horaTaken) {
+    if (this.mode === 'hora' && this.cfg.horaBoss) {
+      /* Capítulo 1: ritmo próprio da luta final (story/luta.js) */
+      p.bossDmg = this.cfg.horaBoss.dano;
+      p.bossTaken = this.cfg.horaBoss.toma;
+    } else if (this.mode === 'hora' && this.cfg.horaTaken) {
       p.bossDmg *= this.cfg.horaTaken;
       p.bossTaken /= this.cfg.horaTaken;
     }
     p.enrage = 0;
   }
-  /* Capítulo 1: os rounds duram. O versus não usa isto. tempoMax continua curto. */
+  /* Capítulo 1: o ritmo de cada luta vem pronto em cfg.horaPace (story/luta.js):
+     eu = dano do jogador, eles = dano do rival. Chefe e sombra usam bossDmg. */
   applyStoryPace() {
     if (this.mode !== 'hora') return;
-    const tipo = this.cfg.horaMissao && this.cfg.horaMissao.tipo;
-    let fator = 0.2;
-    if (tipo === 'tempoMax') fator = 1;
-    if (tipo === 'sobreviver') fator = 0.18;
-    fator *= (this.cfg.horaDmg || 1);
+    const p = this.cfg.horaPace || {};
     this.allFighters().forEach((f) => {
       if (f.bossDmg) return;
-      const fase = this.cfg.horaFase || 1;
-      let eu = f.team === 0 ? (1.58 - (fase - 1) * 0.016) : 1;
-      if (this.cfg.bossFight && f.team === 0) eu = Math.max(eu, 2.6);
-      if (fase >= 30 && f.team === 0 && !this.cfg.bossFight) eu = Math.max(eu, 1.62);
-      const folga = { 7: 1.34, 8: 1.32, 10: 1.72, 19: 1.5, 24: 1.55 };
-      const grau = this.cfg.difficulty == null ? 1 : this.cfg.difficulty;
-      if (f.team === 0 && folga[fase] && grau <= 1) eu *= folga[fase];
-      f.tourneyDmg = (f.tourneyDmg || 1) * fator * eu;
+      const m = f.team === 0 ? (p.eu == null ? 1 : p.eu) : (p.eles == null ? 1 : p.eles);
+      f.tourneyDmg = (f.tourneyDmg || 1) * m;
     });
   }
   startAmbience() {
@@ -892,7 +892,8 @@ class Game {
   /* O bot do capítulo cumpre a missão do mesmo jeito que um jogador: sem
      defender, ele não segura para trás; quatro poderes, ele alterna os botões. */
   storyMissionInput(ti, f, opp, input) {
-    const m = this.mode === 'hora' && ti === 0 && this.cfg.horaMissao;
+    const m0 = this.mode === 'hora' && ti === 0 && this.cfg.horaMissao;
+    const m = Array.isArray(m0) ? (m0.find((x) => x.tipo !== 'vencer' && x.tipo !== 'sobreviver') || m0[0]) : m0;
     if (!m || !f || !opp) return input;
     const costas = () => { if (opp.x > f.x) input.left = true; else input.right = true; };
     const soltaCostas = () => { if (opp.x > f.x) input.left = false; else input.right = false; };
@@ -998,7 +999,10 @@ class Game {
         let sub = this.stageDef.name + ' · ' + wi.icon + ' ' + wi.name;
         if (this.round === 3 && this.inferno) sub += ' · MORTE SÚBITA';
         this.announce('ROUND ' + this.round, '#ffd27d', sub);
-        const finalRound = this.round >= (this.cfg.roundsToWin || 2);
+        const need = this.cfg.roundsToWin || 2;
+    /* Capítulo 1: luta de um round só não é "round final" o tempo todo —
+       senão chove (drama) dentro da oficina e do quarto a luta inteira */
+    const finalRound = this.round >= need && !(this.mode === 'hora' && need === 1);
         this.audio.voice(finalRound ? 'final' : ('round' + Math.min(3, this.round)));
         if (this.round === 1) this.openingLines();
       }
@@ -1176,7 +1180,7 @@ class Game {
         { const wT = (Profile.data.stats && Profile.data.stats.wins) || 0;
           if (wT >= 10) Profile.grantAchievement('vitoria-10');
           if (wT >= 50) Profile.grantAchievement('vitoria-50'); }
-        if (this.cfg && this.cfg.stage && Profile.recordStage) Profile.recordStage(this.cfg.stage);
+        if (this.cfg && this.cfg.stage && this.mode !== 'hora' && Profile.recordStage) Profile.recordStage(this.cfg.stage);
         Profile.grantAchievement('primeiro-ko');
         /* PERFEITO: round sem tomar dano */
         const vencedores = this.teams[humanTeam].members;
@@ -1588,7 +1592,10 @@ class Game {
       zoom = 1.18 - Math.min(0.12, age / 220);
     }
     const low = this.fighters().some((f) => f.alive && f.hp > 0 && f.hp / f.maxHp <= 0.3);
-    const finalRound = this.round >= (this.cfg.roundsToWin || 2);
+    const need = this.cfg.roundsToWin || 2;
+    /* Capítulo 1: luta de um round só não é "round final" o tempo todo —
+       senão chove (drama) dentro da oficina e do quarto a luta inteira */
+    const finalRound = this.round >= need && !(this.mode === 'hora' && need === 1);
     const drama = !!(low || finalRound) && this.roundState !== 'intro';
     if (this.stage) this.stage.drama = drama ? 1 : 0;
     if (this._drama !== drama) {
@@ -1741,6 +1748,7 @@ class Game {
     if (this.drawWeatherFront) this.drawWeatherFront(ctx); /* folhas levantadas no dash */
     this.mech.drawFront(ctx);
     this.drawCracks(ctx);
+    if (this.cfg && typeof this.cfg.horaDrawWorld === 'function') this.cfg.horaDrawWorld(ctx, this); /* modo história: NPC, amigo parado, celular (sobre os lutadores) */
     /* foreground do palco (grama alta na frente dos lutadores) fica sobre os
        lutadores mas abaixo da chuva/clima */
     if (this.stage.drawUrbanFront) this.stage.drawUrbanFront(ctx); /* mapa de rua: lixo voando na frente */
@@ -1750,6 +1758,7 @@ class Game {
     this.stage.drawAmbient(ctx);
     if (this.stage.drawVibeFront) this.stage.drawVibeFront(ctx);   /* vibe do mapa: particulas do tema na frente */
     if (this.stage.drawEventFront) this.stage.drawEventFront(ctx); /* especiais do evento (frente) + chuva do K.O. */
+    if (this.cfg && typeof this.cfg.horaDrawScreen === 'function') this.cfg.horaDrawScreen(ctx, this); /* modo história: vinheta, escuro, RESPIRAR */
     /* MORTE SÚBITA: a tela fica avermelada enquanto o fogo avança. */
     if (this._bossDim > 0) {
       ctx.fillStyle = 'rgba(0,0,0,' + Math.min(0.62, this._bossDim / 100).toFixed(3) + ')';
