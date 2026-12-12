@@ -20,7 +20,7 @@ const ui = fs.readFileSync('js/ui/ui.js', 'utf8');
 check('o menu abre o mapa sem trocar o fluxo da história antiga', ui.includes("go === 'hora'") && ui.includes("go === 'historia'") === false);
 const src = fs.readFileSync('js/story/mapa.js', 'utf8');
 check('entrar na ilha avisa que o capítulo 2 vem depois', src.includes('Novos capítulos em breve'));
-check('climas dos quatro atos', src.includes('Manhã cinza') && src.includes('Vazio carmesim') && src.includes('Noite vazia') && src.includes('Fim de tarde'));
+check('os quatro atos no rótulo do mapa', src.includes('A Rotina') && src.includes('As Rachaduras') && src.includes('O Buraco na Memória') && src.includes('Ato IV · 3:33'));
 
 (async () => {
   const ch = await loadImage('assets/story/t-chibi.png');

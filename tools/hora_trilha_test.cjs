@@ -24,7 +24,7 @@ const music = [];
 const walk = (d) => { for (const f of fs.readdirSync(d)) { const p = d + '/' + f; if (fs.statSync(p).isDirectory()) walk(p); else if (/\.(mp3|ogg)$/.test(f)) music.push(p); } };
 walk('assets/music');
 check('assets/music continua com 3 mp3', music.length === 3, music.join(' '));
-const modo = fs.readFileSync('js/story/modo.js', 'utf8');
+const modo = fs.readFileSync('js/story/luta.js', 'utf8');
 check('a luta pede a faixa da história', modo.includes('storyCue') && modo.includes("'chefe'") && modo.includes("'poeira'") && modo.includes("'final'"));
 const html = fs.readFileSync('index.html', 'utf8');
 check('trilha carrega e o botão de créditos existe', html.includes('js/story/trilha.js') && html.includes('hora-creditos'));

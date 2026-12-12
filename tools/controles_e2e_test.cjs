@@ -47,7 +47,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.click('#btn-controles');
     await p.waitForFunction(() => UI.screen === 'controles', null, { timeout: 4000 });
     const linhas = await p.evaluate(() => document.querySelectorAll('#ctrl-lista .ctrl-row:not(.ctrl-cab)').length);
-    check('tela de controles com as 12 acoes (J1 e J2)', linhas === 12, linhas + ' linhas');
+    /* 7 básicas (direções, soco, chute, troca) + 10 slots de poder */
+    check('tela de controles com as 17 acoes (J1 e J2)', linhas === 17, linhas + ' linhas');
     /* soco do J1 -> F */
     await p.click('.ctrl-tecla[data-p="p1"][data-acao="punch"]');
     await p.keyboard.press('KeyF');

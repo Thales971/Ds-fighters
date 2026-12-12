@@ -129,14 +129,15 @@ const AudioSys = {
     this.applyVolumes();
   },
   applyVolumes() {
-    if (this.buses.sfx) this.buses.sfx.gain.value = this.safeVol(this.vol('sfx'));
-    if (this.buses.voice) this.buses.voice.gain.value = this.safeVol(this.vol('voice'));
+    const duck = this._storyMute ? 0.06 : 1; /* O Silêncio (modo história): o som some, só fica o zumbido */
+    if (this.buses.sfx) this.buses.sfx.gain.value = this.safeVol(this.vol('sfx') * duck);
+    if (this.buses.voice) this.buses.voice.gain.value = this.safeVol(this.vol('voice') * duck);
     if (this._line) this._line.volume = this.safeVol(this.vol('voice'));
     this.applyMusicVolumes();
     Object.values(this.loops).forEach((l) => { if (l.g) l.g.gain.value = this.ambientGain(l.base); });
   },
   applyMusicVolumes() {
-    const level = this.musicVolume();
+    const level = this.musicVolume() * (this._storyMute ? 0.05 : 1);
     const cross = this.safeVol(this.musicCross, 0);
     const rate = 1 + 0.08 * this.safeVol(this.intensity, 0);
     const setRate = (el) => {
@@ -410,6 +411,25 @@ const AudioSys = {
     if (nome === 'sino') { this.tone(520, 0.4, 'sine', 0.08, 180); return; }
     if (nome === 'toque') { this.tone(880, 0.12, 'sine', 0.06); this.tone(660, 0.12, 'sine', 0.05, null, 0.14); return; }
     this.tone(440, 0.06, 'square', 0.05);
+  },
+  storyMute(on) {
+    this._storyMute = !!on;
+    this.applyVolumes();
+    try {
+      if (on && this.ctx && !this._hum) {
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.value = 58;
+        g.gain.value = 0.035 * this.safeVol(this.vol('sfx'));
+        o.connect(g).connect(this.ctx.destination);
+        o.start();
+        this._hum = { o, g };
+      } else if (!on && this._hum) {
+        this._hum.o.stop();
+        this._hum = null;
+      }
+    } catch (e) { /* sem áudio */ }
   },
   storyVoz(quem) {
     const ctx = this.ctx;

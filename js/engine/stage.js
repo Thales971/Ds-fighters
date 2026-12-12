@@ -784,7 +784,9 @@ class StageRenderer {
     ctx.fillStyle = 'rgba(6, 8, 22, 0.38)';
     ctx.fillRect(0, 0, this.W, this.H);
     const rain = this.rainSheet;
-    if (rain && rain.complete && rain.naturalWidth) {
+    /* em lugar fechado o drama só escurece: não chove dentro do quarto */
+    const dentro = this._indoor === true || !!(this.def && this.def.indoor);
+    if (rain && !dentro && rain.complete && rain.naturalWidth) {
       const scroll = (this.t * 14) % this.H;
       ctx.globalAlpha = 0.55;
       ctx.drawImage(rain, 0, scroll - this.H, this.W, this.H);

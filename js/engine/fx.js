@@ -9,6 +9,9 @@ const ART_SHEETS = {
     .map((id) => ['abil:' + id, { src: 'assets/abilities/' + id + '.png', size: 128, cols: 4 }])),
   ...Object.fromEntries(['winx-exe', 'nina-vector', 'dandara-query', 'gemini', 'meta', 'mis', 'dev-senior', 'dev-veterano', 'hana', 'cyber-psicopata', 'grika', 'guarda-digital', 'engenheira-prompt', 'odette', 'john-vibe', 'nimbo', 'icaro', 'icaro-trans', 'dante', 'ponteiro']
     .map((id) => ['abil:' + id, { src: 'assets/abilities/' + id + '.png', size: 128, cols: 4, rows: 5 }])),
+  /* T e Hora Morta (Capítulo 1): tools/build_hora_fx.py */
+  ...Object.fromEntries(['t', 'hora-morta']
+    .map((id) => ['abil:' + id, { src: 'assets/abilities/' + id + '.png', size: 128, cols: 4, rows: 5 }])),
   ...Object.fromEntries(['kaue']
     .map((id) => ['abil:' + id, { src: 'assets/abilities/' + id + '.png', size: 128, cols: 4, rows: 5 }])),
   'fx2:kaue': { src: 'assets/abilities/kaue.png', size: 128, cols: 4, rows: 5 },
