@@ -90,7 +90,9 @@ f.stolen = null; f.cd = [0,0,0,0,0,0,0,0,0,0]; f.spamShared = 0; f.charge = [100
 const kit = f.currentKit();
 let allCast = true;
 for (let i = 0; i < 5; i++) {
-  f.state = 'idle'; f.cast = null; f.status = {};
+  /* depois de centenas de ticks o lutador pode estar no ar ou com trava de cast */
+  f.y = 0; f.vy = 0; f.state = 'idle'; f.cast = null; f.castLock = 0; f.status = {};
+  f.cd = [0,0,0,0,0,0,0,0,0,0]; f.spamShared = 0; f.charge = [100,100]; f.ultimate = 100;
   const ok = f.tryCast(i);
   if (!ok) allCast = false;
   for (let t = 0; t < 80; t++) { g.tick(); keepAlive(); }
