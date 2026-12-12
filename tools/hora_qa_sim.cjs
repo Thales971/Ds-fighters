@@ -53,7 +53,7 @@ function uma(fase, luta, dif) {
   g.start({
     mode: 'hora', teams: [['t'], [luta.contra]], stage: fase.mapa || 'treino-dojo', weather: 'clear',
     bossFight: !!luta.chefe, cpu: [true, true], cpuDifficulty: dif.ai, difficulty: dif.ai,
-    horaTaken: ritmo.taken, horaDmg: ritmo.dmg, horaMissao: missao,
+    horaTaken: ritmo.taken, horaDmg: ritmo.dmg, horaFase: fase.id, horaMissao: missao,
     roundsToWin: luta.chefe ? 2 : (curta ? 1 : 2),
     timer: missao && missao.tipo === 'sobreviver' ? missao.n + 12 : (luta.chefe ? 180 : (curta ? 99 : 150)),
     pets: [none, none],

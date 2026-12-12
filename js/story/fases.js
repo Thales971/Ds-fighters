@@ -151,7 +151,7 @@ const HORA_FASES = [
   fase(19, 'Lembrança: A Noite da Chuva', 'terminal-onibus', 2, [
     ['Dev Sênior', 'Pânico passa. Parece que não, mas passa. Eu espero com você.'],
     ['T', 'Fica.'],
-  ], [luta('dev-senior', { tipo: 'vidaMin', n: 35 }), luta('thl', { tipo: 'respirar', n: 1 })], [
+  ], [luta('dev-senior', { tipo: 'vidaMin', n: 20 }), luta('thl', { tipo: 'vencer' })], [
     ['NARRADOR', 'A mensagem de voz ainda não foi ouvida.'],
   ]),
   fase(20, 'Sem Máscara', 'telhado-escola', 3, [
@@ -188,7 +188,7 @@ const HORA_FASES = [
     ['T', 'Eu não atendi. Eu cheguei tarde. E mesmo assim ele disse que não era bug meu.'],
   ], [
     luta('dev-senior', { tipo: 'vencer' }, null, false, true),
-    luta('thl', { tipo: 'combo', n: 4 }),
+    luta('thl', { tipo: 'vencer' }),
   ], [
     ['T', 'Ela levou ele. E levou a lembrança junto.'],
   ]),
@@ -301,10 +301,10 @@ const HORA_LADOS = [
 function horaRitmo(faseId, difId) {
   const d = Math.max(0, Math.min(3, difId | 0));
   const f = Math.max(1, Math.min(30, faseId | 0));
-  let taken = [0.7, 0.88, 0.96, 1.05][d] + (f - 1) * [0, 0.004, 0.008, 0.012][d];
-  let dmg = [0.7, 1, 1.1, 1.28][d] + (f - 1) * [0, 0.004, 0.007, 0.01][d];
-  if (d === 3 && (f === 6 || f === 18)) { taken += 0.12; dmg += 0.14; }
-  if (d === 2 && f <= 8) taken = Math.min(taken, 1);
+  let taken = [0.66, 0.78, 0.84, 0.98][d] + (f - 1) * [0.001, 0.006, 0.007, 0.009][d];
+  let dmg = [0.64, 0.86, 0.98, 1.16][d] + (f - 1) * [0.002, 0.006, 0.008, 0.01][d];
+  if (d === 3 && (f === 6 || f === 18)) { taken += 0.1; dmg += 0.1; }
+  if (d === 2 && f >= 24) taken = Math.min(taken, 0.98);
   return { taken: Math.round(taken * 100) / 100, dmg: Math.round(dmg * 100) / 100 };
 }
 
@@ -322,7 +322,7 @@ function horaMissaoOk(missao, rel) {
     case 'tempoMax': return !!r.venceu && r.segundos <= missao.n;
     case 'sobreviver': return !!r.venceu || (r.segundos || 0) >= missao.n;
     case 'semDefender': return !!r.venceu && !r.defendeu;
-    case 'semRecuar': return !!r.venceu && (r.recuo || 0) < 60;
+    case 'semRecuar': return !!r.venceu && (r.recuo || 0) < 200;
     case 'semParar': return !!r.venceu && (r.parado || 0) < (missao.n || 3) * 60;
     case 'semPular': return !!r.venceu && !r.pulou;
     case 'semUlt': return !!r.venceu && !r.usouUlt;

@@ -49,7 +49,8 @@ const HoraModo = {
     }
     this.fase = f;
     this.lutaI = 0;
-    const seguir = () => this.escolherDif(() => this.cena(f.antes, () => this.lutar()));
+    const antes = (typeof HoraCena !== 'undefined' && HoraCena.linhas(f.id, 'antes').length) ? HoraCena.linhas(f.id, 'antes') : f.antes;
+    const seguir = () => this.escolherDif(() => this.cena(antes, () => this.lutar()));
     if (!p.aviso) this.aviso(seguir);
     else seguir();
   },
@@ -195,6 +196,10 @@ const HoraModo = {
   },
 
   cena(linhas, depois) {
+    if (typeof HoraCena !== 'undefined' && linhas && linhas.length && linhas[0] && linhas[0].fala) {
+      HoraCena.play(linhas, { mapa: this.fase && this.fase.mapa, faseId: this.fase && this.fase.id, depois });
+      return;
+    }
     const lista = linhas || [];
     let i = 0;
     const passo = () => {
@@ -228,6 +233,7 @@ const HoraModo = {
       difficulty: dif.ai,
       horaTaken: ritmo.taken,
       horaDmg: ritmo.dmg,
+      horaFase: f.id,
       horaMissao: missao,
       pets: [(typeof PETS !== 'undefined' ? PETS[0] : null), (typeof PETS !== 'undefined' ? PETS[0] : null)],
       roundsToWin: L.chefe ? 2 : (curta ? 1 : 2),
@@ -309,7 +315,7 @@ const HoraModo = {
       return;
     }
     if (L.po) {
-      this.poeira(() => this.depoisDaLuta());
+      this.depoisDaLuta();
       return;
     }
     if (typeof AudioSys !== 'undefined' && AudioSys.storyFx) AudioSys.storyFx('missao_ok');
@@ -326,7 +332,8 @@ const HoraModo = {
     const p = this.ler();
     if (!p.feitos.includes(f.id)) p.feitos.push(f.id);
     this.gravar(p);
-    this.cena(f.depois, () => {
+    const falas = (typeof HoraCena !== 'undefined' && HoraCena.linhas(f.id, 'depois').length) ? HoraCena.linhas(f.id, 'depois') : f.depois;
+    this.cena(falas, () => {
       const seguir = () => {
         if (f.id === 29) this.finais();
         else if (f.id === 30) this.cartao();
@@ -408,10 +415,14 @@ const HoraModo = {
         this.gravar(p);
         box.remove();
         if (final === 'ficar') {
-          this.caixa('Mais um dia. A máscara racha. A fase 29 pode ser refeita.', 'VOLTAR', () => {
+          const seq = (typeof HoraCena !== 'undefined') ? HoraCena.linhas(0, 'ficar') : [];
+          this.cena(seq.length ? seq : [{ quem: 'T', fala: 'Mesmo ônibus. Mesma poça.' }], () => {
             if (typeof StoryMap !== 'undefined') StoryMap.open();
           });
-        } else this.entrar(30);
+        } else {
+          const seq = (typeof HoraCena !== 'undefined') ? HoraCena.linhas(0, 'mascara') : [];
+          this.cena(seq.length ? seq : [{ quem: 'T', fala: 'Vai. É assim que eu sei que é real.' }], () => this.entrar(30));
+        }
       };
       box.appendChild(b);
     };
@@ -448,7 +459,7 @@ const HoraModo = {
   },
 
   cartao() {
-    this.caixa(HORA_FIM + '\n\n' + HORA_CAP2, 'VOLTAR AO MAPA', () => {
+    this.caixa(HORA_FIM + '\n\n' + HORA_CAP2 + '\n\nVocê atendeu. Outra pessoa ainda não.', 'VOLTAR AO MAPA', () => {
       if (typeof StoryMap !== 'undefined') StoryMap.open();
     });
   },

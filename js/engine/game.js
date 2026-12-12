@@ -303,8 +303,9 @@ class Game {
     fator *= (this.cfg.horaDmg || 1);
     this.allFighters().forEach((f) => {
       if (f.bossDmg) return;
-      let eu = f.team === 0 ? 1.18 : 1;
-      if (this.cfg.bossFight && f.team === 0) eu = Math.max(eu, 3);
+      const fase = this.cfg.horaFase || 1;
+      let eu = f.team === 0 ? (1.58 - (fase - 1) * 0.016) : 1;
+      if (this.cfg.bossFight && f.team === 0) eu = Math.max(eu, 4.4);
       f.tourneyDmg = (f.tourneyDmg || 1) * fator * eu;
     });
   }

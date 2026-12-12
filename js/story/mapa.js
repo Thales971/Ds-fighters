@@ -30,6 +30,11 @@ const StoryMap = {
 
   start() {
     const cv = document.getElementById('hora-mapa-cv');
+    const col = document.getElementById('hora-colecao');
+    if (col && !col._hora) {
+      col._hora = true;
+      col.addEventListener('click', () => { if (typeof HoraCena !== 'undefined') HoraCena.galeria(); });
+    }
     if (!cv) return;
     this.cv = cv;
     this.ctx = cv.getContext('2d');
