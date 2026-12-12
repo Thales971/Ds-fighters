@@ -2,6 +2,13 @@
    Dentro do app, esconde esse botão, avisa da versão nova e cuida da janela. */
 (function () {
   const BUSY = { fight: true, pause: true, vs: true };
+  function inLiveMatch() {
+    const name = screenName();
+    if (BUSY[name]) return true;
+    if (typeof UI === 'undefined') return false;
+    const stack = (UI.stack || []).concat([UI.screen || name]);
+    return stack.some((s) => BUSY[s]);
+  }
 
   function syncPcButton() {
     const btn = document.getElementById('btn-pc-download');
@@ -58,7 +65,10 @@
   const border = document.getElementById('chk-borderless');
   if (border) {
     border.addEventListener('change', () => {
-      if (typeof desk.setBorderless === 'function') desk.setBorderless(border.checked);
+      if (typeof desk.setBorderless !== 'function') return;
+      desk.setBorderless(border.checked).then(() => {
+        if (typeof UI !== 'undefined' && UI.toast) UI.toast('A janela sem borda vale na próxima vez que abrir o jogo');
+      }).catch(() => {});
     });
   }
 
@@ -76,7 +86,7 @@
 
   function showOffer() {
     if (!pending || dismissed) return;
-    if (BUSY[screenName()]) { hideOffer(); return; }
+    if (inLiveMatch()) { hideOffer(); return; }
     if (!overlay) {
       overlay = document.createElement('div');
       overlay.id = 'pc-update';
@@ -84,7 +94,7 @@
       const host = document.getElementById('app') || document.body;
       host.appendChild(overlay);
       overlay.querySelector('#pc-update-now').addEventListener('click', () => {
-        if (BUSY[screenName()]) return;
+        if (inLiveMatch()) return;
         desk.restartToUpdate();
       });
       overlay.querySelector('#pc-update-later').addEventListener('click', () => {
@@ -100,11 +110,20 @@
 
   function consider() {
     if (!pending || dismissed) return;
-    if (BUSY[screenName()]) hideOffer();
+    if (inLiveMatch()) hideOffer();
     else showOffer();
   }
+  function pullPending() {
+    if (dismissed || typeof desk.pendingUpdate !== 'function') return;
+    desk.pendingUpdate().then((info) => {
+      if (!info || dismissed) return;
+      pending = info;
+      consider();
+    }).catch(() => {});
+  }
 
-  new MutationObserver(consider).observe(document.body, { attributes: true, attributeFilter: ['data-screen'] });
+  new MutationObserver(() => { pullPending(); consider(); }).observe(document.body, { attributes: true, attributeFilter: ['data-screen'] });
+  pullPending();
   desk.onUpdateReady((info) => {
     pending = info || {};
     dismissed = false;

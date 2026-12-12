@@ -2,7 +2,8 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('dsDesktop', {
   isApp: true,
-  notifyScreen(name) { ipcRenderer.send('desktop:screen', String(name || '')); },
+  notifyScreen(name, inMatch) { ipcRenderer.send('desktop:screen', { name: String(name || ''), inMatch: !!inMatch }); },
+  pendingUpdate() { return ipcRenderer.invoke('desktop:pending-update'); },
   onUpdateReady(cb) {
     if (typeof cb !== 'function') return;
     ipcRenderer.on('desktop:update-ready', (_event, info) => cb(info || {}));

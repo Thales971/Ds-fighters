@@ -18,15 +18,20 @@ function attachUpdater(autoUpdater, opts) {
   if (!autoUpdater.logger) {
     autoUpdater.logger = { info() {}, warn() {}, error() {}, debug() {} };
   }
-  autoUpdater.on('error', () => { /* sem internet, sem release, ou ainda no fonte */ });
+  autoUpdater.on('error', (err) => {
+    console.error('updater', err && err.message ? err.message : err);
+  });
   autoUpdater.on('update-downloaded', (info) => {
     try { onReady(info || {}); } catch (e) { /* o aviso é opcional; a luta continua */ }
   });
   if (!options.isPackaged) return { status: 'dev', restart() { return false; } };
   try {
     const pending = autoUpdater.checkForUpdates();
-    if (pending && typeof pending.catch === 'function') pending.catch(() => {});
+    if (pending && typeof pending.catch === 'function') {
+      pending.catch((err) => { console.error('updater', err && err.message ? err.message : err); });
+    }
   } catch (e) {
+    console.error('updater', e && e.message ? e.message : e);
     return {
       status: 'offline',
       restart() {

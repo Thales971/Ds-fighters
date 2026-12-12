@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const updater = require('./updater');
+const { toggleFullscreen } = require('./window-keys');
 
 app.setName('DS Fighters');
 app.setAppUserModelId('app.dsfighters.desktop');
@@ -43,8 +44,8 @@ const SHOT_DIR = process.env.DS_DESKTOP_SHOT_DIR || '';
 let mainWindow = null;
 let splash = null;
 let screenName = 'title';
+let inMatch = false;
 let updateReady = null;
-let updateAnnounced = false;
 let updaterHandle = null;
 let booted = false;
 let splashCaptured = !SHOT_DIR;
@@ -125,10 +126,7 @@ function wireGameWindow(win) {
   win.removeMenu();
   win.setMenuBarVisibility(false);
   win.webContents.on('before-input-event', (event, input) => {
-    if (input.type === 'keyDown' && input.key === 'F11') {
-      event.preventDefault();
-      win.setFullScreen(!win.isFullScreen());
-    }
+    if (toggleFullscreen(win, input)) event.preventDefault();
   });
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith('https://') || url.startsWith('http://')) shell.openExternal(url);
@@ -251,12 +249,16 @@ async function runSmoke() {
   }
 }
 
+function canOfferUpdate() {
+  return !!updateReady && !inMatch && updater.offerAllowed(screenName);
+}
+function updatePayload() {
+  return updateReady ? { version: String(updateReady.version || '') } : null;
+}
 function maybeOfferUpdate() {
-  if (!updateReady || updateAnnounced) return;
-  if (!updater.offerAllowed(screenName)) return;
+  if (!canOfferUpdate()) return;
   if (!mainWindow || mainWindow.isDestroyed()) return;
-  updateAnnounced = true;
-  mainWindow.webContents.send('desktop:update-ready', { version: String(updateReady.version || '') });
+  mainWindow.webContents.send('desktop:update-ready', updatePayload());
 }
 
 function setupUpdater() {
@@ -266,20 +268,25 @@ function setupUpdater() {
     isPackaged: app.isPackaged,
     onReady(info) {
       updateReady = info || {};
-      updateAnnounced = false;
       maybeOfferUpdate();
     },
   });
 }
 
 function registerIpc() {
-  ipcMain.on('desktop:screen', (_event, name) => {
-    screenName = String(name || '');
+  ipcMain.on('desktop:screen', (_event, payload) => {
+    if (payload && typeof payload === 'object') {
+      screenName = String(payload.name || '');
+      inMatch = !!payload.inMatch;
+    } else {
+      screenName = String(payload || '');
+    }
     maybeOfferUpdate();
   });
+  ipcMain.handle('desktop:pending-update', () => (canOfferUpdate() ? updatePayload() : null));
   ipcMain.on('desktop:booted', () => { if (!SMOKE) reveal(); });
   ipcMain.handle('desktop:restart-update', () => {
-    if (!updater.offerAllowed(screenName) || !updaterHandle) return false;
+    if (!canOfferUpdate() || !updaterHandle) return false;
     return updaterHandle.restart();
   });
   ipcMain.handle('desktop:is-borderless', () => !!loadPrefs().borderless);
@@ -287,12 +294,8 @@ function registerIpc() {
     const prefs = loadPrefs();
     prefs.borderless = !!on;
     savePrefs(prefs);
-    const bounds = mainWindow && !mainWindow.isDestroyed() ? mainWindow.getBounds() : null;
-    booted = true;
-    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.destroy();
-    createMain(false);
-    if (bounds && mainWindow) mainWindow.setBounds(bounds);
-    return true;
+    /* Trocar a moldura exige outra janela e perderia a luta. Vale na próxima abertura. */
+    return { later: true };
   });
   ipcMain.handle('desktop:fullscreen', () => {
     if (!mainWindow || mainWindow.isDestroyed()) return false;

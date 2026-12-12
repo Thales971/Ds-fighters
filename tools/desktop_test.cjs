@@ -22,6 +22,7 @@ const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
 const workflow = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'desktop.yml'), 'utf8');
 const splash = fs.readFileSync(path.join(ROOT, 'desktop', 'splash.html'), 'utf8');
 const { offerAllowed, attachUpdater } = require(path.join(ROOT, 'desktop', 'updater.js'));
+const { toggleFullscreen } = require(path.join(ROOT, 'desktop', 'window-keys.js'));
 
 check('package aponta para desktop/main.js', pkg.main === 'desktop/main.js');
 check('nome do app é DS Fighters', pkg.build && pkg.build.productName === 'DS Fighters' && pkg.build.nsis && pkg.build.nsis.shortcutName === 'DS Fighters');
@@ -33,8 +34,15 @@ check('ícone do jogo no instalador', pkg.build.win.icon === 'desktop/build/icon
 
 check('GPU ligada e sem desligar aceleração', /ignore-gpu-blocklist/.test(mainJs) && /enable-gpu-rasterization/.test(mainJs) && /enable-accelerated-2d-canvas/.test(mainJs) && /enable-zero-copy/.test(mainJs) && /CanvasOopRasterization/.test(mainJs) && !/disableHardwareAcceleration/.test(mainJs));
 check('sem limite de FPS de fundo', /backgroundThrottling:\s*false/.test(mainJs) && /disable-background-timer-throttling/.test(mainJs) && /setBackgroundThrottling\(false\)/.test(mainJs));
-check('F11 tela cheia', /input\.key === 'F11'/.test(mainJs) && /setFullScreen/.test(mainJs));
-check('janela sem borda opcional', /desktop:borderless/.test(mainJs) && /frame:\s*!borderless/.test(mainJs));
+check('F11 tela cheia', /toggleFullscreen/.test(mainJs) && (() => {
+  let full = false;
+  const win = { isFullScreen: () => full, setFullScreen(v) { full = v; } };
+  const down = { type: 'keyDown', key: 'F11' };
+  if (!toggleFullscreen(win, down) || full !== true) return false;
+  if (!toggleFullscreen(win, down) || full !== false) return false;
+  return toggleFullscreen(win, { type: 'keyup', key: 'F11' }) === false;
+})());
+check('janela sem borda opcional', /desktop:borderless/.test(mainJs) && /frame:\s*!borderless/.test(mainJs) && /later:\s*true/.test(mainJs));
 check('protocolo app serve o disco', /protocol\.handle\('app'/.test(mainJs) && /safePath/.test(mainJs));
 check('splash com o logo', /assets\/ui\/logo\.png/.test(splash) && /CARREGANDO/.test(splash));
 
@@ -55,7 +63,8 @@ check('updater sem rede não estoura', (() => {
   return thrown.status === 'offline' && pending.status === 'checking' && ready === false && dev.status === 'dev';
 })());
 check('fonte do updater engole erro de rede', /autoUpdater\.on\('error'/.test(updaterJs) && /autoDownload = true/.test(updaterJs));
-check('a página avisa a tela atual e não reinicia na luta', /notifyScreen/.test(ui) && /BUSY\[screenName\(\)\]/.test(bridge) && /Nova versão pronta, reiniciar agora\?/.test(bridge));
+check('a página avisa a tela atual e não reinicia na luta', /notifyScreen/.test(ui) && /inLiveMatch/.test(bridge) && /Nova versão pronta, reiniciar agora\?/.test(bridge) && /pending-update/.test(mainJs));
+check('torneio aceita a origem do exe', /app:\/\/dsfighters/.test(fs.readFileSync(path.join(ROOT, 'api', 'tournaments.js'), 'utf8')));
 
 check('botão Baixar para PC aponta para o último release', /id="btn-pc-download"[^>]*href="https:\/\/github.com\/Thales971\/Ds-fighters\/releases\/latest"/.test(html) && />Baixar para PC</.test(html) && /id="btn-pc-download"[^>]*hidden/.test(html));
 check('botão some no celular e no exe', /html\.desktop-app #btn-pc-download/.test(css) && /body\.mobile #btn-pc-download/.test(css) && /btn\.hidden = inApp \|\| mobile/.test(bridge));
@@ -69,9 +78,9 @@ function launchElectron() {
   if (typeof electronPath !== 'string') return { status: 1, out: 'electron nao devolveu o binario' };
   const env = Object.assign({}, process.env, { DS_DESKTOP_SMOKE: '1' });
   delete env.ELECTRON_RUN_AS_NODE;
-  const hasDisplay = !!process.env.DISPLAY;
-  const cmd = hasDisplay ? electronPath : 'xvfb-run';
-  const args = hasDisplay ? ['--no-sandbox', '.'] : ['-a', '--server-args=-screen 0 1280x800x24', electronPath, '--no-sandbox', '.'];
+  const direct = process.platform === 'win32' || !!process.env.DISPLAY;
+  const cmd = direct ? electronPath : 'xvfb-run';
+  const args = direct ? ['--no-sandbox', '.'] : ['-a', '--server-args=-screen 0 1280x800x24', electronPath, '--no-sandbox', '.'];
   const r = spawnSync(cmd, args, { cwd: ROOT, env, encoding: 'utf8', timeout: 90000 });
   return { status: r.status, out: (r.stdout || '') + (r.stderr || ''), error: r.error };
 }

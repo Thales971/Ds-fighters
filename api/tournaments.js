@@ -585,6 +585,9 @@ function parseUrl(req) {
 function checkOrigin(req) {
   const origin = req.headers && req.headers.origin;
   if (!origin) return;
+  /* O .exe chama a API com origem app://dsfighters. O host do pedido continua
+     o da Vercel, então a comparação de host sozinha devolvia 403. */
+  if (origin === 'app://dsfighters' || origin.startsWith('app://dsfighters/')) return;
   const host = String((req.headers && req.headers.host) || '').toLowerCase();
   let originHost = '';
   try { originHost = new URL(origin).host.toLowerCase(); } catch (_) { fail(403, 'origin_denied', 'Origem não autorizada.'); }
