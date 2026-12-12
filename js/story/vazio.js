@@ -27,7 +27,8 @@
       if (this.floatText) this.floatText(owner.x, owner.y - 220, 'ERROU O CORTE', '#eeeae0');
       return;
     }
-    const boss = !!(tgt.def && (tgt.def.boss || tgt.maxHp >= 1500));
+    /* Chefe de verdade tem a barra de 2000. No versus a Hora Morta usa vida normal. */
+    const boss = !!(tgt.maxHp >= 1500);
     const time = boss && p.boss ? p.boss.time : (p.time || 600);
     owner.cd[slot] = relock;
     if (p.startup) owner.addStatus('invuln', p.startup);
@@ -127,7 +128,7 @@
     const foe = this.enemy();
     if (!foe || !foe.foresight || foe.foresight.t <= 0 || foe.foresight.ghost) return;
     foe.foresight.ghost = { x: this.x + this.dir * 48, y: this.y };
-    const boss = !!(this.def && (this.def.boss || this.maxHp >= 1500));
+    const boss = !!(this.maxHp >= 1500);
     this._fsDelay = boss ? foe.foresight.bossDelay : foe.foresight.delay;
     if (this.game && this.game.floatText) this.game.floatText(foe.x, foe.y - 210, 'FANTASMA', '#8a5bff');
   };

@@ -14,6 +14,13 @@ const HoraModo = {
   },
   gravar(p) {
     try { localStorage.setItem(this.KEY, JSON.stringify(p)); } catch (e) { /* modo privado */ }
+    if (p && (p.final || (p.feitos || []).includes(30))) this.liberarT();
+  },
+
+  liberarT() {
+    if (typeof Profile === 'undefined' || !Profile.redeem) return;
+    const r = Profile.redeem('t');
+    if (r && r.ok && typeof UI !== 'undefined' && UI.toast && !r.already) UI.toast('T entrou no versus.');
   },
 
   entrar(id) {

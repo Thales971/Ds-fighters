@@ -1,6 +1,6 @@
-/* Elenco só do Modo História — Capítulo 1.
-   Não entra em FIGHTERS: o roster do arcade/torneio continua com 63.
-   A luta acha estes ids em STORY_CAST (game.js). */
+/* T e Hora Morta. Entram no versus como secretos (código ou, no caso do T,
+   o fim do capítulo). O torneio ignora quem tem secret: true. A luta de
+   chefe sobe a vida da Hora Morta para 2000; no versus ela usa a vida normal. */
 const STORY_CAST = [
   {
     id: 't',
@@ -9,7 +9,7 @@ const STORY_CAST = [
     bio: 'Acorda todo dia às 5:59 no mesmo dia. Esconde o rosto atrás de uma máscara de plástico branca. Às vezes enxerga um segundo à frente; às vezes rouba dez.',
     colors: { skin: '#c99a76', hair: '#141416', shirt: '#eeeae0', pants: '#141416', shoes: '#c8202c', accent: '#8a5bff' },
     traits: { mask: 'hockey-white', hoodUp: true, cap: true },
-    stats: { power: 1.40, speed: 1.12, weight: 1.0, hp: 140, meterRate: 1.35 },
+    stats: { power: 2.7, speed: 1.2, weight: 1.05, hp: 166, meterRate: 1.8 },
     secret: true,
     storyOnly: true,
     quotes: {
@@ -32,7 +32,7 @@ const STORY_CAST = [
     bio: 'O minuto das 3:33 em que T não atendeu. Não quer matar: quer que ele fique.',
     colors: { skin: '#c9b8a2', hair: '#1a1218', shirt: '#2a242c', pants: '#141418', shoes: '#2a2a2e', accent: '#6fe0ff' },
     traits: { clockHead: true, coat: true },
-    stats: { power: 1.15, speed: 0.92, weight: 1.35, hp: 2000, meterRate: 1.1 },
+    stats: { power: 2.7, speed: 1.18, weight: 1.12, hp: 166, meterRate: 1.75 },
     secret: true,
     storyOnly: true,
     boss: true,
@@ -43,8 +43,8 @@ const STORY_CAST = [
       super: ['HORA MORTA.'],
     },
     moves: {
-      punch: { dmg: 8, range: 70, startup: 7, active: 5, recovery: 14 },
-      kick: { dmg: 11, range: 78, startup: 9, active: 5, recovery: 16 },
+      punch: { dmg: 6, range: 70, startup: 7, active: 5, recovery: 14 },
+      kick: { dmg: 9, range: 78, startup: 9, active: 5, recovery: 16 },
     },
     special: { name: 'Badalada', type: 'barrage', cost: 25 },
     super: { name: 'Hora Morta', type: 'kradial' },
@@ -91,5 +91,8 @@ const STORY_KITS = {
   if (typeof SPRITE_LAYOUT !== 'undefined' && SPRITE_LAYOUT.files) {
     SPRITE_LAYOUT.files.t = 'assets/sprites/t.png';
     SPRITE_LAYOUT.files['hora-morta'] = 'assets/sprites/hora-morta.png';
+  }
+  if (typeof FIGHTERS !== 'undefined' && !FIGHTERS.some((f) => f.id === 't')) {
+    STORY_CAST.forEach((f) => FIGHTERS.push(f));
   }
 })();

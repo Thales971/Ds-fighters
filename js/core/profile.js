@@ -11,7 +11,7 @@ const Profile = {
      Os codigos em si ficam so nas comparacoes abaixo — nunca em comentarios,
      README ou mensagens de erro (anti-vazamento, pedido do dono).
      Winx.exe e Qwen sao personagens NORMAIS (sem codigo). */
-  SECRET_IDS: ['du', 'iales', 'felipinho', 'maximilian', 'dolynho', 'kernor'],
+  SECRET_IDS: ['du', 'iales', 'felipinho', 'maximilian', 'dolynho', 'kernor', 't', 'hora-morta'],
   LEGACY_IDS: ['du', 'iales', 'felipinho'],
   /* RECOMPENSA DE LOGIN: so libera com conta (email) conectada. Nao entram em
      codigo nenhum — sair da conta trava de novo. */
@@ -325,6 +325,22 @@ const Profile = {
       this.data.unlocked.push(...fresh);
       this.save();
       return { ok: true, msg: 'Desbloqueado: KERNOR, o chefe final!', ids: fresh };
+    }
+    if (c === 't') {
+      const ids = ['t'];
+      const fresh = ids.filter((id) => !this.data.unlocked.includes(id));
+      if (!fresh.length) return { ok: true, already: true, msg: 'T já está liberado.', ids };
+      this.data.unlocked.push(...fresh);
+      this.save();
+      return { ok: true, msg: 'Desbloqueado: T!', ids: fresh };
+    }
+    if (c === 'hmrt') {
+      const ids = ['hora-morta'];
+      const fresh = ids.filter((id) => !this.data.unlocked.includes(id));
+      if (!fresh.length) return { ok: true, already: true, msg: 'HORA MORTA já está liberada.', ids };
+      this.data.unlocked.push(...fresh);
+      this.save();
+      return { ok: true, msg: 'Desbloqueado: HORA MORTA!', ids: fresh };
     }
     if (c === 'dolly') {
       const ids = ['dolynho'];

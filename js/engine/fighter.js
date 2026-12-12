@@ -464,7 +464,7 @@ class Fighter {
       if (reagiu) {
         this.foresight.used = true;
         this.foresight.t = 0;
-        const boss = atk.def.boss || atk.maxHp >= 1500;
+        const boss = atk.maxHp >= 1500;
         const dmgC = boss ? this.foresight.bossCounter : (this.foresight.counter.dmg || 18);
         this.x = atk.x - (atk.dir || 1) * 56;
         this.dir = atk.x >= this.x ? 1 : -1;
@@ -1242,7 +1242,7 @@ class Fighter {
         break;
       }
       case 'foresight': {
-        const bossFoe = tgt && (tgt.def.boss || tgt.maxHp >= 1500);
+        const bossFoe = tgt && tgt.maxHp >= 1500;
         this.foresight = {
           t: p.time || 180,
           delay: bossFoe && p.boss ? p.boss.delayFoe : (p.delayFoe || 18),
