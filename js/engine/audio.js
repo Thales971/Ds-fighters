@@ -405,7 +405,25 @@ const AudioSys = {
   /* ---------- música ---------- */
   /* MENU: "menuTracks" alterna (Helena primeiro, depois o tema do jogo...).
      Sem a lista, so o tema em loop. */
+  usingOwn() {
+    return !!(this.ownList && this.ownList.length && typeof Profile !== 'undefined' && Profile.setting && Profile.setting('ownMusic'));
+  },
+  /* Arquivos do aparelho. Ficam so nesta visita: o navegador nao envia nada. */
+  setOwnFiles(list) {
+    (this.ownList || []).forEach((t) => { try { if (t.own && typeof URL !== 'undefined') URL.revokeObjectURL(t.file); } catch (e) {} });
+    const out = [];
+    [...(list || [])].forEach((f) => {
+      if (!f) return;
+      const nome = String(f.name || 'faixa');
+      if (f.type && f.type.indexOf('audio') !== 0 && !/\.(mp3|ogg|wav|m4a|flac)$/i.test(nome)) return;
+      out.push({ title: nome.replace(/\.[^.]+$/, ''), file: URL.createObjectURL(f), gain: 1, own: true });
+    });
+    this.ownList = out;
+    if (typeof Profile !== 'undefined' && Profile.setting) Profile.setting('ownMusic', out.length > 0);
+    return out.length;
+  },
   menuList() {
+    if (this.usingOwn()) return this.ownList.slice();
     const l = (this.playlist.menuTracks || []).filter((t) => t && t.file);
     return l.length ? l : (this.playlist.menu ? [this.playlist.menu] : []);
   },
@@ -435,6 +453,11 @@ const AudioSys = {
     if (this._ready && typeof this._ready.then === 'function') this._ready.then(go, go); else go();
   },
   pickBattleTrack(kind) {
+    if (this.usingOwn()) {
+      const i = (this._ownIdx || 0) % this.ownList.length;
+      this._ownIdx = i + 1;
+      return this.ownList[i];
+    }
     const uniqueByFile = (list) => {
       const seen = new Set();
       return (Array.isArray(list) ? list : []).filter((t) => {
@@ -493,7 +516,9 @@ const AudioSys = {
     const track = kind === 'menu' ? this.nextMenuTrack() : this.pickBattleTrack(kind);
     this.musicKind = kind;
     if (!track || !track.file) return;
-    const a = new Audio(track.file);
+    const a = new Audio();
+    a.preload = 'none';
+    a.src = track.file;
     this._guardMusic(a);
     a.loop = kind === 'menu' && this.menuList().length <= 1;
     a.volume = 0;
@@ -625,7 +650,9 @@ const AudioSys = {
     this._hotDone = true; /* uma hot track por faixa — nao fica trocando */
     const next = this.pickBattleTrack();
     if (!next || !next.file || next.file === this.music.src) { this._hotMiss = true; return; }
-    const a = new Audio(next.file);
+    const a = new Audio();
+    a.preload = 'none';
+    a.src = next.file;
     this._guardMusic(a);
     a.loop = false;
     a.volume = 0;

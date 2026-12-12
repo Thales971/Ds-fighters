@@ -331,6 +331,10 @@
         <h2>OPÇÕES</h2>
         <div class="opts">
           <label>Música <input type="range" min="0" max="1" step="0.05" data-set="music" /></label>
+          <label class="chk"><input type="checkbox" data-set="ownMusic" /> Usar minhas músicas</label>
+          <input type="file" id="own-music-files" accept="audio/*,.mp3,.ogg,.wav,.m4a" multiple hidden />
+          <button type="button" class="btn" id="btn-own-music">ESCOLHER MÚSICAS DESTE APARELHO</button>
+          <p class="sub small" id="own-music-note">Nada sai do aparelho. Vale nesta visita, no menu e nas lutas. Desligando, volta a playlist do jogo.</p>
           <label>Efeitos <input type="range" min="0" max="1" step="0.05" data-set="sfx" /></label>
           <label>Vozes <input type="range" min="0" max="1" step="0.05" data-set="voice" /></label>
           <label class="chk"><input type="checkbox" data-set="mute" /> Silenciar tudo</label>
@@ -560,7 +564,7 @@
     <div class="turn-phone"><b>GIRE O CELULAR</b><p>A luta é na horizontal. A arena fica no meio e os botões nos cantos.</p></div>
   </div>
 
-  <script src="js/asset-hashes.js?v=f61a7960"></script>
+  <script src="js/asset-hashes.js?v=cc87cd9f"></script>
   <script src="assets/sprites/layout.js?v=d3c76a53"></script>
   <script>
     /* Blindagem contra layout.js velho em cache: os arquivos de dados
@@ -621,7 +625,7 @@
   <script src="js/engine/sprites.js?v=753f33b2"></script>
   <script src="js/engine/fx.js?v=9021b244"></script>
   <script src="js/data/voice-book.js?v=5288509c"></script>
-  <script src="js/engine/audio.js?v=9df0fa37"></script>
+  <script src="js/engine/audio.js?v=0f542da1"></script>
   <script src="js/engine/input.js?v=8d80d4e1"></script>
   <script src="js/ui/viewport.js?v=d8e65dc3"></script>
   <script src="js/engine/projectile.js?v=74d33b17"></script>
@@ -654,7 +658,7 @@
   <script src="js/data/devvet-v2.js?v=e7544b79"></script>
   <script src="js/data/kits-final.js?v=1bf95561"></script>
   <script src="js/data/iniciantes.js?v=a109612c"></script>
-  <script src="js/ui/ui.js?v=bb9449a3"></script>
+  <script src="js/ui/ui.js?v=2e3a29e2"></script>
   <script src="js/ui/controles.js?v=d07e8e9e"></script>
   <script src="js/ui/desafios.js?v=42b0dd57"></script>
   <script src="js/data/historia.js?v=8704f839"></script>

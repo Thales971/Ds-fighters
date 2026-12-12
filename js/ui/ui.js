@@ -1900,6 +1900,18 @@ const UI = {
       });
     });
     document.body.classList.toggle('reduced', Profile.reducedMotion());
+    const ownBtn = document.getElementById('btn-own-music');
+    const ownInp = document.getElementById('own-music-files');
+    if (ownBtn && ownInp && !ownBtn.dataset.wired) {
+      ownBtn.dataset.wired = '1';
+      ownBtn.addEventListener('click', () => ownInp.click());
+      ownInp.addEventListener('change', () => {
+        const n = (typeof AudioSys !== 'undefined' && AudioSys.setOwnFiles) ? AudioSys.setOwnFiles(ownInp.files) : 0;
+        const note = document.getElementById('own-music-note');
+        if (note) note.textContent = n ? (n + (n === 1 ? ' faixa deste aparelho. ' : ' faixas deste aparelho. ') + 'Nada foi enviado.') : 'Nenhum áudio nessa escolha.';
+        if (n) this.toast(n + ' músicas suas no lugar da playlist do jogo');
+      });
+    }
   },
   updateTouch() {
     const t = Profile.setting('touch');
