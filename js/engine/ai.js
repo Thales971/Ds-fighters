@@ -17,14 +17,14 @@ const AI_LEVELS = [
 /* Ajuste só do torneio, por degrau (1 médio, 2 difícil, 3 extremo).
    O Versus continua nos AI_LEVELS. */
 const TOURNEY_AI = {
-  1: { react: 14, block: 0.5, lowRead: 0.58, antiAir: 0.22, punish: 0.55, combo: 3, ability: 0.06, ult: 0.05, aggro: 0.12, mistake: 0.09, dodge: 0.06, spacing: 124 },
-  2: { react: 8, block: 0.74, lowRead: 0.8, antiAir: 0.48, punish: 0.8, combo: 4, ability: 0.09, ult: 0.08, aggro: 0.18, mistake: 0.03, dodge: 0.12, spacing: 112 },
-  3: { react: 3, block: 0.93, lowRead: 0.97, antiAir: 0.8, punish: 0.95, combo: 7, ability: 0.12, ult: 0.12, aggro: 0.22, mistake: 0, dodge: 0.3, spacing: 100 }, /* EXTREMO = Pesadelo de verdade */
+  1: { react: 16, block: 0.46, lowRead: 0.55, antiAir: 0.2, punish: 0.48, combo: 3, ability: 0.04, ult: 0.03, aggro: 0.1, mistake: 0.1, dodge: 0.05, spacing: 128 },
+  2: { react: 9, block: 0.66, lowRead: 0.74, antiAir: 0.4, punish: 0.66, combo: 4, ability: 0.06, ult: 0.05, aggro: 0.16, mistake: 0.04, dodge: 0.1, spacing: 116 },
+  3: { react: 5, block: 0.84, lowRead: 0.9, antiAir: 0.66, punish: 0.8, combo: 5, ability: 0.08, ult: 0.07, aggro: 0.18, mistake: 0.02, dodge: 0.18, spacing: 110 },
 };
 const TOURNEY_BODY = {
-  1: { dmg: 1, taken: 1.02 },
-  2: { dmg: 1.2, taken: 0.9 },
-  3: { dmg: 1.26, taken: 0.88 },
+  1: { dmg: 0.94, taken: 1.28 },
+  2: { dmg: 1.08, taken: 1.08 },
+  3: { dmg: 1.16, taken: 0.98 },
 };
 
 const AI = {
