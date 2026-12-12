@@ -13,3 +13,6 @@ _site/
 
 # cache da montagem do site (musica publicada em 128 kbps)
 .cache/
+
+# instalador do Electron (o .exe sai no GitHub Releases, nao no git)
+dist-desktop/

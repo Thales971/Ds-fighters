@@ -1,13 +1,17 @@
 {
   "name": "ds-fighters",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Jogo de luta 2D arcade no navegador — pixel art, JS/HTML/CSS puro, sem engine. Publicado em <https://ds-fighters.vercel.app>.",
-  "main": "index.js",
+  "author": "Thales971",
+  "main": "desktop/main.js",
   "directories": {
     "doc": "docs"
   },
   "scripts": {
-    "test": "node tools/run-tests.cjs"
+    "test": "node tools/run-tests.cjs",
+    "desktop": "electron .",
+    "desktop:icon": "node desktop/make-icon.cjs",
+    "desktop:build": "electron-builder --win nsis --x64"
   },
   "repository": {
     "type": "git",
@@ -19,9 +23,68 @@
     "url": "https://github.com/Thales971/Ds-fighters/issues"
   },
   "homepage": "https://github.com/Thales971/Ds-fighters#readme",
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
   "devDependencies": {
     "canvas": "^3.2.3",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
     "jsdom": "^31.0.1",
     "pngjs": "^7.0.0"
+  },
+  "build": {
+    "appId": "app.dsfighters.desktop",
+    "productName": "DS Fighters",
+    "executableName": "DS Fighters",
+    "asar": true,
+    "asarUnpack": [
+      "assets/music/**",
+      "assets/audio/**"
+    ],
+    "directories": {
+      "output": "dist-desktop",
+      "buildResources": "desktop/build"
+    },
+    "files": [
+      "index.html",
+      "manifest.webmanifest",
+      "sw.js",
+      "css/**/*",
+      "js/**/*",
+      "assets/**/*",
+      "desktop/**/*",
+      "package.json",
+      "!dist-desktop/**",
+      "!**/*.map"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "desktop/build/icon.ico",
+      "signAndEditExecutable": true
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DS Fighters",
+      "installerIcon": "desktop/build/icon.ico",
+      "uninstallerIcon": "desktop/build/icon.ico",
+      "installerHeaderIcon": "desktop/build/icon.ico",
+      "artifactName": "DS-Fighters-Setup.${ext}",
+      "language": "1046"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "Thales971",
+      "repo": "Ds-fighters"
+    }
   }
 }
