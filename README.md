@@ -4,6 +4,8 @@ Jogo de luta 2D arcade no navegador — pixel art, JS/HTML/CSS puro, **sem engin
 
 ▶️ **Jogar agora:** <https://ds-fighters.vercel.app>
 
+🖥️ **No PC, pelo instalador:** [Baixar para PC](https://github.com/Thales971/Ds-fighters/releases/latest) (o botão também fica na tela de título, no computador, fora do celular e fora do .exe).
+
 A tela de título conta os lutadores e as arenas direto de `FIGHTERS` e `STAGE_LIST`. Nesta versão ela mostra **62 lutadores** e **116 arenas**. Não copie um número antigo para outro documento: a tela é a conta certa.
 
 ## ✨ O que tem no jogo
@@ -27,6 +29,41 @@ A tela de título conta os lutadores e as arenas direto de `FIGHTERS` e `STAGE_L
 
 Também dá pra jogar no **controle (gamepad, padrão PS4)**. Na seleção: `WASD`/setas movem, `Enter` confirma, `Backspace` volta. No versus local, o jogador 2 entra apertando `J`.
 
+## 🖥️ Versão para PC (.exe)
+
+O jogo fica de três jeitos: celular pelo link, PC pelo link e PC pelo instalador. O .exe leva os mapas, os lutadores e o áudio dentro dele, então a luta local abre rápido e sem gastar a banda da Vercel. Torneio online, ranking e Supabase continuam indo para <https://ds-fighters.vercel.app>.
+
+Para abrir a janela a partir do código:
+
+```bash
+npm install
+npm run desktop
+```
+
+F11 alterna a tela cheia. Em Opções, "Janela sem borda" tira a barra do Windows. A simulação segue a 60 quadros por segundo e o desenho acompanha o monitor (120/144 Hz quando o limite de FPS está em "Sem limite").
+
+### Lançar uma versão nova
+
+A versão que o updater compara é a tag, não um número escrito à mão.
+
+1. Com o código que deve ir para o PC já na `main` (ou na branch que você vai marcar).
+2. Crie e envie a tag:
+
+```bash
+git tag v1.2.0
+git push origin v1.2.0
+```
+
+3. O workflow **PC Windows** (`.github/workflows/desktop.yml`) roda no `windows-latest`, gera o instalador NSIS `DS-Fighters-Setup.exe` e publica o release com o `latest.yml`. Esse arquivo é o que o app consulta ao abrir.
+4. Tag **sem hífen** (`v1.2.0`) é release estável. O botão "Baixar para PC" aponta para `releases/latest`, e o .exe já instalado baixa essa versão em segundo plano. Fora de uma luta, aparece "Nova versão pronta, reiniciar agora?".
+5. Tag **com hífen** (`v1.2.0-beta.1`) sai como pré-release. O updater estável ignora, e `releases/latest` continua na última estável.
+
+O app checa o GitHub ao abrir, baixa em silêncio e só pergunta quando a pessoa está no menu ou no título. Sem internet, ou se ainda não existe release, o jogo abre do mesmo jeito.
+
+### Aviso do Windows (SmartScreen)
+
+O instalador **não tem certificado de assinatura** (isso é pago, e este projeto não compra). Na primeira vez o Windows mostra "O Windows protegeu o seu PC". Dá para seguir em **Mais informações** → **Executar mesmo assim**. O atalho "DS Fighters" fica na área de trabalho e no menu Iniciar.
+
 ## ▶️ Rodar local
 
 ```bash
@@ -40,6 +77,7 @@ Sem build, sem dependências: é só servir os arquivos. (Nesse servidor local o
 
 ```
 index.html          tela única; carrega os scripts na ordem certa
+desktop/            janela Electron, splash, updater e o ícone do instalador
 css/style.css       tema retrô (fonte Press Start 2P, painéis, animações)
 js/engine/          game.js (loop/sim 60Hz + render), fighter.js, stage.js (palco+clima+fauna),
                     weather.js (16 climas), mechanics.js (mecânicas de arena), vfx.js, ai.js, net/

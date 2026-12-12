@@ -1,0 +1,33 @@
+# Instalador Windows do DS Fighters. Dispara numa tag v* (v1.2.0 estável,
+# v1.2.0-beta.1 pré-release). O electron-builder publica o .exe e o latest.yml
+# no GitHub Releases para o electron-updater. Sem certificado: o exe não é assinado.
+name: PC Windows
+on:
+  push:
+    tags:
+      - "v*"
+permissions:
+  contents: write
+concurrency:
+  group: pc-windows
+  cancel-in-progress: false
+jobs:
+  instalador:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Dependencias
+        run: npm ci
+      - name: Versao da tag
+        shell: bash
+        run: node -e "const fs=require('fs'); const p=JSON.parse(fs.readFileSync('package.json','utf8')); const tag=process.env.GITHUB_REF_NAME.replace(/^v/,''); p.version=tag; p.build.publish.releaseType=tag.includes('-')?'prerelease':'release'; fs.writeFileSync('package.json', JSON.stringify(p,null,2)+'\n');"
+      - name: Instalador NSIS e latest.yml
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: npx electron-builder --win nsis --x64 --publish always

@@ -209,6 +209,13 @@ const UI = {
     else if (!push) this.stack = [];
     document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.dataset.screen === name));
     this.screen = name;
+    try {
+      if (typeof window !== 'undefined' && window.dsDesktop && typeof window.dsDesktop.notifyScreen === 'function') {
+        const stack = (this.stack || []).concat([name]);
+        const inMatch = stack.some((s) => s === 'fight' || s === 'pause' || s === 'vs');
+        window.dsDesktop.notifyScreen(name, inMatch);
+      }
+    } catch (e) { /* no site nao existe a ponte do .exe */ }
     if (name !== 'fight' && this.photoMode) this.exitPhoto(false);
     if (name !== 'select') this.stopSelectBg();
     this.screenEl = document.querySelector(`.screen[data-screen="${name}"]`);
