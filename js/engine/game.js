@@ -98,7 +98,7 @@ class Game {
       const pet = (this.cfg.pets && this.cfg.pets[ti]) || PETS[0];
       return {
         members: ids.map((id, k) => {
-          let def = FIGHTERS.find((f) => f.id === id) || FIGHTERS[3];
+          let def = FIGHTERS.find((f) => f.id === id) || (typeof STORY_CAST !== 'undefined' && STORY_CAST.find((f) => f.id === id)) || FIGHTERS[3];
           /* bossScale antigo (testes) ainda pode reduzir o chefe. A luta do
              torneio usa bossFight e aumenta a vida DEPOIS do teto de 500. */
           const bs = this.cfg.bossScale;
@@ -957,7 +957,8 @@ class Game {
       return;
     }
     if (fighting) {
-      if (this.roundTimer !== Infinity) this.roundTimer--;
+      if (this.timeVoid && typeof this.tickTimeVoid === 'function') this.tickTimeVoid();
+      if (this.roundTimer !== Infinity && !(this.timeVoid && this.timeVoid.left > 0)) this.roundTimer--;
       this.tickInferno();
       this.tickSudden();
       for (const ti of [0, 1]) {
@@ -1553,6 +1554,7 @@ class Game {
     if (this.stage.drawLiving) this.stage.drawLiving(ctx);         /* fundo vivo: fumaca, neon, agua, lanternas */
     if (this.stage.drawEventBack) this.stage.drawEventBack(ctx);   /* especiais do evento (fundo) */
     if (this.shadow && this.drawShadowBackdrop) this.drawShadowBackdrop(ctx, W, H); /* luta sombria: mapa sem cor */
+    if (this.timeVoid && this.drawTimeVoid) this.drawTimeVoid(ctx, W, H);
     if (this.freeze > 0) {
       ctx.fillStyle = 'rgba(0,0,10,0.62)';
       ctx.fillRect(-20, -20, W + 40, H + 40);
@@ -1709,6 +1711,7 @@ class Game {
       ctx.fillRect(0, 0, W, H);
     }
     this.weather.drawOverlay(ctx, W, H);
+    if (this.timeVoid && this.drawTimeVoidHud) this.drawTimeVoidHud(ctx, W, H);
     if (this.stage.drawVibeGrade) this.stage.drawVibeGrade(ctx);   /* vibe do mapa: gradacao de cor + luz chave + grao */
     /* GÁS ROSA do Daltonic Mode: neblina rosa cobre a tela do jogador atingido. */
     const gasF = this.localTeams().map((ti) => this.activeOf(ti)).find((f) => f && f.has('daltonic'));
