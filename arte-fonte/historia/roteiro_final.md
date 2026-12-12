@@ -38,8 +38,8 @@ Cada amigo carrega uma pequena luta que espelha um tema do T — e resolve ela n
 | **Vigilante** (T do futuro) | thl | já tirou a máscara, mas sempre lutou sozinho — e sempre perdeu | medo de pedir ajuda | "Eu sempre vim sozinho." (fase 20) | no clímax vê o T chegar com os amigos; some em luz, aliviado |
 | **Jess** | jess | perfeccionismo; não aguenta bug que não consegue reproduzir; finge competência | ansiedade (controle) | "Jess Não Fecha" (fase 23) | "Reaberto. Dessa vez a gente resolve junto." |
 | **O Tremor** | urbano | mãos que tremem desde um acidente; esconde no bolso | ansiedade no corpo | "Mãos Que Tremem" (fase 12) | mostra as mãos pro grupo: "Tremer não é cair." |
-| **Kauê** (antigo Henrico) | kaue | orgulho; nunca disse que doeu o soco do T | raiva / vergonha | "A Quadra e a Fênix" (fase 10) | "Eu já tinha perdoado. Faltava você pedir." |
-| **Dante** (antigo Nunes) | dante | culpa de sobrevivente (um colega não voltou do incêndio das 2:17) | culpa / luto | "Cinzas" + "A Quadra e a Fênix" | planta uma muda no terreno da casa queimada |
+| **Kauê** | kaue | orgulho; nunca disse que doeu o soco do T | raiva / vergonha | "A Quadra e a Fênix" (fase 10) | "Eu já tinha perdoado. Faltava você pedir." |
+| **Dante** | dante | culpa de sobrevivente (um colega não voltou do incêndio das 2:17) | culpa / luto | "Cinzas" + "A Quadra e a Fênix" | planta uma muda no terreno da casa queimada |
 | **Dev Veterano** (antigo Kaike) | dev-veterano | luto deslocado em trabalho: plantão que nunca acaba | fuga | "Plantão" (fase 4) | tira folga pela primeira vez: "Fim do plantão..." vira descanso |
 | **Lzin** | lzinn | filma tudo pra nunca ficar sozinho de madrugada | medo de ficar sozinho / ser visto | "Lzin Offline" (fase 17) | desliga a câmera: "Essa é só nossa." |
 | **Lyra** | lyra | entende tudo pela cabeça pra não sentir nada | memória / racionalizar | "As Horas dos Outros" (fase 27) | admite "não sei" — e gosta |
@@ -140,8 +140,8 @@ Na luta final, a ultimate funciona nas fases A e B da Hora Morta; na fase C ela 
 | Vigilante | `thl` | |
 | Jess | `jess` | |
 | O Tremor | `urbano` | |
-| Kauê (antigo Henrico) | `kaue` | |
-| Dante (antigo Nunes) | `dante` | |
+| Kauê | `kaue` | |
+| Dante | `dante` | |
 | Lzin | `lzinn` | |
 | Lyra | `lyra` | |
 | "Rostos da cidade" (desconhecidos do loop) | `cracker`, `captcha-guard`, `larper`, `hacker`, `cyber-psicopata` | estranhos que T não reconhece — cada um encarna um pensamento intrusivo |
