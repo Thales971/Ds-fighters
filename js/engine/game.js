@@ -98,7 +98,7 @@ class Game {
       const pet = (this.cfg.pets && this.cfg.pets[ti]) || PETS[0];
       return {
         members: ids.map((id, k) => {
-          let def = FIGHTERS.find((f) => f.id === id) || FIGHTERS[3];
+          let def = FIGHTERS.find((f) => f.id === id) || (typeof STORY_CAST !== 'undefined' && STORY_CAST.find((f) => f.id === id)) || FIGHTERS[3];
           /* bossScale antigo (testes) ainda pode reduzir o chefe. A luta do
              torneio usa bossFight e aumenta a vida DEPOIS do teto de 500. */
           const bs = this.cfg.bossScale;
@@ -128,11 +128,13 @@ class Game {
     this.refreshSpriteSheets();
     this.beginRound();
     this.applyCpuLevel();
+    this.applyStoryPace();
     if (this.mode !== 'demo') {
       if (typeof AudioSys !== 'undefined') {
         AudioSys.stageHint = this.stageDef || null;
         AudioSys.modeHint = this.mode;
         AudioSys.historiaId = this.cfg && this.cfg.historia;
+        AudioSys.storyCue = (this.cfg && this.cfg.storyCue) || null;
       }
       AudioSys.playMusic((this.cfg && this.cfg.music) || 'battle');
     } else AudioSys.stopLoops && AudioSys.stopLoops();
@@ -239,6 +241,9 @@ class Game {
     const body = this.mode === 'arcade' && AI.tourneyBody ? AI.tourneyBody(level) : null;
     for (const f of this.teams[1].members) {
       f.aiLevel = level;
+      if (this.mode === 'hora' && this.cfg.horaTaken && this.teams[0] && this.teams[0].members[0]) {
+        this.teams[0].members[0].tourneyDef = this.cfg.horaTaken;
+      }
       if (tune) f.aiTune = tune;
       /* O chefe usa bossDmg/bossTaken. Os outros degraus escalam aqui. */
       if (body && !f.bossDmg) {
@@ -282,7 +287,31 @@ class Game {
        não toma dano extra. A fase 2 ainda aumenta o golpe. */
     p.bossDmg = 0.42;
     p.bossTaken = 2.05;
+    if (this.mode === 'hora' && this.cfg.horaTaken) {
+      p.bossDmg *= this.cfg.horaTaken;
+      p.bossTaken /= this.cfg.horaTaken;
+    }
     p.enrage = 0;
+  }
+  /* Capítulo 1: os rounds duram. O versus não usa isto. tempoMax continua curto. */
+  applyStoryPace() {
+    if (this.mode !== 'hora') return;
+    const tipo = this.cfg.horaMissao && this.cfg.horaMissao.tipo;
+    let fator = 0.2;
+    if (tipo === 'tempoMax') fator = 1;
+    if (tipo === 'sobreviver') fator = 0.18;
+    fator *= (this.cfg.horaDmg || 1);
+    this.allFighters().forEach((f) => {
+      if (f.bossDmg) return;
+      const fase = this.cfg.horaFase || 1;
+      let eu = f.team === 0 ? (1.58 - (fase - 1) * 0.016) : 1;
+      if (this.cfg.bossFight && f.team === 0) eu = Math.max(eu, 2.6);
+      if (fase >= 30 && f.team === 0 && !this.cfg.bossFight) eu = Math.max(eu, 1.62);
+      const folga = { 7: 1.34, 8: 1.32, 10: 1.72, 19: 1.5, 24: 1.55 };
+      const grau = this.cfg.difficulty == null ? 1 : this.cfg.difficulty;
+      if (f.team === 0 && folga[fase] && grau <= 1) eu *= folga[fase];
+      f.tourneyDmg = (f.tourneyDmg || 1) * fator * eu;
+    });
   }
   startAmbience() {
     const name = typeof stageAmbient === 'function' ? stageAmbient(this.stageDef) : null;
@@ -854,9 +883,39 @@ class Game {
     if (this.cfg.cpu[ti]) {
       const by = this.cfg.difficultyByTeam;
       const diff = f.aiLevel != null ? f.aiLevel : (by && by[ti] != null ? by[ti] : this.cfg.difficulty);
-      return AI.think(f, opp, diff);
+      const input = AI.think(f, opp, diff);
+      return this.storyMissionInput(ti, f, opp, input);
     }
     return Input.read(this.cfg.cpu[0] ? 0 : ti);
+  }
+
+  /* O bot do capítulo cumpre a missão do mesmo jeito que um jogador: sem
+     defender, ele não segura para trás; quatro poderes, ele alterna os botões. */
+  storyMissionInput(ti, f, opp, input) {
+    const m = this.mode === 'hora' && ti === 0 && this.cfg.horaMissao;
+    if (!m || !f || !opp) return input;
+    const costas = () => { if (opp.x > f.x) input.left = true; else input.right = true; };
+    const soltaCostas = () => { if (opp.x > f.x) input.left = false; else input.right = false; };
+    if (m.tipo === 'semDefender' || m.tipo === 'semRecuar') soltaCostas();
+    if (m.tipo === 'semPular' || m.tipo === 'semUlt') input.up = false;
+    if (m.tipo === 'semUlt') {
+      input.a4 = false;
+      input.a9 = false;
+      const kit = typeof f.currentKit === 'function' ? f.currentKit() : [];
+      kit.forEach((p, i) => { if (p && p.slot === 'ultimate') input['a' + i] = false; });
+    }
+    if (m.tipo === 'usarPoderes' && this.time % 110 === 50) input['a' + ((this.time / 110) | 0) % 5] = true;
+    if ((m.tipo === 'respirar' && f._horaRespirou) || (m.tipo === 'atender' && f._horaAtendeu)) return input;
+    if ((m.tipo === 'respirar' || m.tipo === 'atender') && f.onGround && f.hp / f.maxHp > 0.28) {
+      const ciclo = this.time % 360;
+      if (ciclo < 170) {
+        costas();
+        input.punch = false;
+        input.kick = false;
+        input.up = false;
+      }
+    }
+    return input;
   }
 
   /* ---------- loop ---------- */
@@ -957,7 +1016,9 @@ class Game {
       return;
     }
     if (fighting) {
-      if (this.roundTimer !== Infinity) this.roundTimer--;
+      if (this.cfg && typeof this.cfg.horaTick === 'function') this.cfg.horaTick(this);
+      if (this.timeVoid && typeof this.tickTimeVoid === 'function') this.tickTimeVoid();
+      if (this.roundTimer !== Infinity && !(this.timeVoid && this.timeVoid.left > 0)) this.roundTimer--;
       this.tickInferno();
       this.tickSudden();
       for (const ti of [0, 1]) {
@@ -1553,6 +1614,7 @@ class Game {
     if (this.stage.drawLiving) this.stage.drawLiving(ctx);         /* fundo vivo: fumaca, neon, agua, lanternas */
     if (this.stage.drawEventBack) this.stage.drawEventBack(ctx);   /* especiais do evento (fundo) */
     if (this.shadow && this.drawShadowBackdrop) this.drawShadowBackdrop(ctx, W, H); /* luta sombria: mapa sem cor */
+    if (this.timeVoid && this.drawTimeVoid) this.drawTimeVoid(ctx, W, H);
     if (this.freeze > 0) {
       ctx.fillStyle = 'rgba(0,0,10,0.62)';
       ctx.fillRect(-20, -20, W + 40, H + 40);
@@ -1709,6 +1771,7 @@ class Game {
       ctx.fillRect(0, 0, W, H);
     }
     this.weather.drawOverlay(ctx, W, H);
+    if (this.timeVoid && this.drawTimeVoidHud) this.drawTimeVoidHud(ctx, W, H);
     if (this.stage.drawVibeGrade) this.stage.drawVibeGrade(ctx);   /* vibe do mapa: gradacao de cor + luz chave + grao */
     /* GÁS ROSA do Daltonic Mode: neblina rosa cobre a tela do jogador atingido. */
     const gasF = this.localTeams().map((ti) => this.activeOf(ti)).find((f) => f && f.has('daltonic'));

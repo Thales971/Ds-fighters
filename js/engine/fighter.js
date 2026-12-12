@@ -453,8 +453,27 @@ class Fighter {
     if (aggr) this.lastHitBy = aggr;
     if (!this.alive || this.benched) return false;
     const atk = o.attacker || null;
-    const unblockable = o.height === 'unblockable';
     const game = this.game;
+    /* Dano guardado no vazio: não entra na vida até o estalo. */
+    if (game && game.timeVoid && game.timeVoid.foe === this && atk === game.timeVoid.owner && game.timeVoid.left > 0 && !o._voidPay && typeof game.storeVoidHit === 'function') {
+      return game.storeVoidHit(dmg, o);
+    }
+    /* Contra-ataque do Um Segundo à Frente: defender, desviar ou pular na janela. */
+    if (this.foresight && this.foresight.t > 0 && this.foresight.ghost && !this.foresight.used && atk && !o._fsCounter) {
+      const reagiu = this.blocking || this.state === 'dash' || this.state === 'backdash' || this.state === 'jump' || this.state === 'block' || this.state === 'blockstun';
+      if (reagiu) {
+        this.foresight.used = true;
+        this.foresight.t = 0;
+        const boss = atk.maxHp >= 1500;
+        const dmgC = boss ? this.foresight.bossCounter : (this.foresight.counter.dmg || 18);
+        this.x = atk.x - (atk.dir || 1) * 56;
+        this.dir = atk.x >= this.x ? 1 : -1;
+        game.floatText(this.x, this.y - 240, 'EU VI ISSO!', '#6fe0ff');
+        atk.takeHit(dmgC, { attacker: this, height: 'unblockable', stun: this.foresight.counter.stun || 30, kx: 9, dirSign: this.dir, _fsCounter: true, ability: true });
+        return false;
+      }
+    }
+    const unblockable = o.height === 'unblockable';
     if (this.has('invuln') && !unblockable) {
       if (this.def.id === 'merc' && (this.state === 'dash' || this.state === 'backdash') && atk && !this.perfectDone) {
         this.perfectDone = true;
@@ -857,6 +876,8 @@ class Fighter {
   }
   tryCast(i) {
     if (this.castLock > 0) return false;
+    /* No vazio o T só soca e chuta — teclas 1 a 5 ficam travadas. */
+    if (this.game && this.game.timeVoid && this.game.timeVoid.owner === this && this.game.timeVoid.left > 0) return false;
     const kit = this.currentKit();
     const early = kit[i];
     if (early && early.overheat && this.aura && this.aura.id === early.id && this.has('aura')) {
@@ -934,6 +955,7 @@ class Fighter {
     }
     this.cast = { p, i, t: 0, fired: false };
     this.state = 'cast';
+    if (typeof this.noteForesight === 'function') this.noteForesight();
     this.stateTime = 0;
     this.attack = null;
     this.hasHit = false;
@@ -1039,10 +1061,12 @@ class Fighter {
       }
       case 'kradial': {
         /* LEVE DE LAMINAS (KERNOR): 8 laminas num meio-circulo pra cima.
+           Hora Morta passa count 12; sem count continua 8 (Kernor intacto).
            O angulo entra no construtor — escrever vx depois era reescrito
            no primeiro quadro e o leque virava um tiro so. */
-        for (let k = 0; k < 8; k++) {
-          const ang = -Math.PI + (k / 7) * Math.PI;
+        const blades = p.count || 8;
+        for (let k = 0; k < blades; k++) {
+          const ang = -Math.PI + (k / Math.max(1, blades - 1)) * Math.PI;
           this.queue.push({ at: 10, fn: () => {
             game.projectiles.push(new Projectile(this, Object.assign({}, p, { kind: 'shot', speed: 7, homing: 0, seek: false }), { fid, dmg: p.dmg || 7, angle: ang, scale: 1.3, y: -140 }));
           } });
@@ -1217,8 +1241,42 @@ class Fighter {
         }
         break;
       }
+      case 'foresight': {
+        const bossFoe = tgt && tgt.maxHp >= 1500;
+        this.foresight = {
+          t: p.time || 180,
+          delay: bossFoe && p.boss ? p.boss.delayFoe : (p.delayFoe || 18),
+          bossDelay: p.boss ? p.boss.delayFoe : 9,
+          counter: p.counter || { dmg: 18, stun: 30 },
+          bossCounter: p.boss ? p.boss.counterDmg : 12,
+          ghost: null,
+          used: false,
+        };
+        game.floatText(this.x, this.y - 230, 'UM SEGUNDO À FRENTE', '#6fe0ff');
+        game.audio.play('magic');
+        break;
+      }
+      case 'timevoid': {
+        if (typeof game.openTimeVoid === 'function') game.openTimeVoid(this, p, tgt);
+        else game.floatText(this.x, this.y - 220, 'VAZIO', '#b0142e');
+        break;
+      }
       case 'dash': {
         let sp = p.speed || 13;
+        if (p.id === 'rastro-ontem') {
+          this.queue.push({
+            at: 30,
+            fn: () => {
+              const echo = this.enemy();
+              if (!echo || !echo.alive) return;
+              if (Math.abs(echo.x - this.x) > 160) return;
+              echo.takeHit(Math.round((p.dmg || 20) * 0.7), {
+                attacker: this, kx: 6, dirSign: this.dir, stun: p.stun || 16, ability: true, power: p, slow: 60,
+              });
+              game.floatText(echo.x, echo.y - 200, 'ECO', '#8a5bff');
+            },
+          });
+        }
         if (seek && tgt) this.dir = tgt.x >= this.x ? 1 : -1;
         this.vx = this.dir * sp;
         /* FIX: a janela de hit do dash cobre pelo menos 260px — antes, dashes
@@ -1585,6 +1643,7 @@ class Fighter {
     this.state = 'attack';
     this.stateTime = 0;
     this.attack = this.attackSpec(kind);
+    if (typeof this.noteForesight === 'function') this.noteForesight();
     this.hasHit = false;
     this._swing = (this._swing || 0) + 1;
     this.blocking = false;
@@ -1685,6 +1744,18 @@ class Fighter {
   update(input, ctxFlags = {}) {
     const game = this.game;
     this.now = game.time;
+    if (this.foresight && this.foresight.t > 0) this.foresight.t--;
+    /* VAZIO (ult do T): o rival fica parado. Com armadura de chefe ele ainda defende. */
+    const tv = game && game.timeVoid;
+    if (tv && tv.foe === this && tv.left > 0 && this.alive) {
+      this.vx = 0;
+      if (!tv.canBlock) {
+        this.blocking = false;
+        this.state = 'hit';
+      }
+      this.physics();
+      return this.endUpdate(input);
+    }
     /* MAXIMILIAN — REBOBINAR: guarda a propria historia a cada 30 ticks.
        A ultimate 'rewind' restaura vida e posicao de 3 segundos atras. */
     if (this.def.id === 'maximilian' && this.alive && game.time % 30 === 0) {
@@ -1753,7 +1824,8 @@ class Fighter {
       if (this.bossPhase && this.alive && this.hp > 0 && this.hp <= this.maxHp * 0.5) {
         if (!this.enrage) {
           this.enrage = 1.3;
-          this.game.announce('FASE 2', '#ff2a4a', 'NÚCLEO EM FÚRIA');
+          if (this.def.id === 'hora-morta') this.game.announce('FASE 2', '#b0142e', 'O RELÓGIO ACELERA');
+          else this.game.announce('FASE 2', '#ff2a4a', 'NÚCLEO EM FÚRIA');
           this.game.shake(16);
           this.game._bossDim = 40;
         }
@@ -1937,6 +2009,7 @@ class Fighter {
   stepAttack(input) {
     const mv = this.attack;
     if (!mv) { this.state = 'idle'; return; }
+    if (this._fsDelay > 0) { this._fsDelay--; return; }
     const total = mv.startup + mv.active + mv.recovery;
     if (this.stateTime >= mv.startup && this.stateTime < mv.startup + mv.active) this.checkMelee(mv);
     // cancel so no acerto limpo. Golpe bloqueado nao abre a janela.
@@ -2092,6 +2165,7 @@ class Fighter {
   stepCast() {
     const c = this.cast;
     if (!c) { this.state = 'idle'; return; }
+    if (this._fsDelay > 0) { this._fsDelay--; return; }
     if (this.shadowPort) { this.stepShadowPort(); return; }
     c.t++;
     const fireAt = c.p.slot === 'ultimate' ? 4 : 6;

@@ -11,7 +11,7 @@ const Profile = {
      Os codigos em si ficam so nas comparacoes abaixo — nunca em comentarios,
      README ou mensagens de erro (anti-vazamento, pedido do dono).
      Winx.exe e Qwen sao personagens NORMAIS (sem codigo). */
-  SECRET_IDS: ['du', 'iales', 'felipinho', 'maximilian', 'dolynho', 'kernor'],
+  SECRET_IDS: ['du', 'iales', 'felipinho', 'maximilian', 'dolynho', 'kernor', 't', 'hora-morta'],
   LEGACY_IDS: ['du', 'iales', 'felipinho'],
   /* RECOMPENSA DE LOGIN: so libera com conta (email) conectada. Nao entram em
      codigo nenhum — sair da conta trava de novo. */
@@ -295,6 +295,22 @@ const Profile = {
     if (this.LOGIN_IDS.includes(id)) return this.loggedIn();
     return !this.SECRET_IDS.includes(id) || (this.data && Array.isArray(this.data.unlocked) && this.data.unlocked.includes(id));
   },
+  /* Personagem de código fica fora do torneio. O T liberado é a exceção:
+     a Hora Morta e os outros códigos continuam de fora. */
+  foraDoTorneio(id) {
+    if (id === 't' && this.isUnlocked('t')) return false;
+    return this.SECRET_IDS.includes(id);
+  },
+  /* Junta o que esta no disco com a memoria, para duas abas nao apagarem
+     o desbloqueio uma da outra. */
+  _juntarDesbloqueios(extra) {
+    let disco = [];
+    try {
+      const raw = JSON.parse(localStorage.getItem(this.KEY) || 'null');
+      if (raw && Array.isArray(raw.unlocked)) disco = raw.unlocked.filter((id) => typeof id === 'string');
+    } catch (e) { /* perfil ilegível */ }
+    this.data.unlocked = [...new Set([].concat(disco, this.data.unlocked || [], extra || []))];
+  },
 
   /* Retorna { ok, msg, ids } — o código é verificado sem diferenciar maiúsculas. */
   redeem(code) {
@@ -325,6 +341,22 @@ const Profile = {
       this.data.unlocked.push(...fresh);
       this.save();
       return { ok: true, msg: 'Desbloqueado: KERNOR, o chefe final!', ids: fresh };
+    }
+    if (c === 't') {
+      const ids = ['t'];
+      const fresh = ids.filter((id) => !this.data.unlocked.includes(id));
+      if (!fresh.length) return { ok: true, already: true, msg: 'T já está liberado.', ids };
+      this._juntarDesbloqueios(fresh);
+      this.save();
+      return { ok: true, msg: 'Desbloqueado: T!', ids: fresh };
+    }
+    if (c === 'hmrt') {
+      const ids = ['hora-morta'];
+      const fresh = ids.filter((id) => !this.data.unlocked.includes(id));
+      if (!fresh.length) return { ok: true, already: true, msg: 'HORA MORTA já está liberada.', ids };
+      this._juntarDesbloqueios(fresh);
+      this.save();
+      return { ok: true, msg: 'Desbloqueado: HORA MORTA!', ids: fresh };
     }
     if (c === 'dolly') {
       const ids = ['dolynho'];

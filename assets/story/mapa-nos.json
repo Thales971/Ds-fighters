@@ -1,0 +1,281 @@
+{
+  "w": 2000,
+  "h": 1280,
+  "nos": [
+    {
+      "id": 1,
+      "x": 160,
+      "y": 1080,
+      "act": 1,
+      "nome": "Terminal de ônibus",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 2,
+      "x": 370,
+      "y": 1080,
+      "act": 1,
+      "nome": "Café da madrugada",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 3,
+      "x": 580,
+      "y": 1080,
+      "act": 1,
+      "nome": "Oficina SENAI",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 4,
+      "x": 790,
+      "y": 1080,
+      "act": 1,
+      "nome": "Datacenter",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 5,
+      "x": 1000,
+      "y": 1080,
+      "act": 1,
+      "nome": "Telhado da escola",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 6,
+      "x": 1210,
+      "y": 1080,
+      "act": 1,
+      "nome": "Prédio do T",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 7,
+      "x": 1680,
+      "y": 610,
+      "act": 2,
+      "nome": "Ginásio da quadra",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 8,
+      "x": 1510,
+      "y": 610,
+      "act": 2,
+      "nome": "Rua da casa queimada",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 9,
+      "x": 1340,
+      "y": 610,
+      "act": 2,
+      "nome": "Estúdio pixel",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 10,
+      "x": 1170,
+      "y": 610,
+      "act": 2,
+      "nome": "Quadra de areia",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 11,
+      "x": 1000,
+      "y": 610,
+      "act": 2,
+      "nome": "Ponte do rio",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 12,
+      "x": 830,
+      "y": 610,
+      "act": 2,
+      "nome": "Antena do morro",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 13,
+      "x": 660,
+      "y": 610,
+      "act": 2,
+      "nome": "Biblioteca noturna",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 14,
+      "x": 490,
+      "y": 610,
+      "act": 2,
+      "nome": "Oficina dourada",
+      "memoria": true,
+      "chefe": false
+    },
+    {
+      "id": 15,
+      "x": 320,
+      "y": 610,
+      "act": 2,
+      "nome": "Cadeira vazia",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 16,
+      "x": 180,
+      "y": 390,
+      "act": 3,
+      "nome": "Terminal sem letreiros",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 17,
+      "x": 360,
+      "y": 390,
+      "act": 3,
+      "nome": "Pista de skate",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 18,
+      "x": 540,
+      "y": 390,
+      "act": 3,
+      "nome": "Ponto de ônibus 3:33",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 19,
+      "x": 720,
+      "y": 390,
+      "act": 3,
+      "nome": "Ponto na chuva",
+      "memoria": true,
+      "chefe": false
+    },
+    {
+      "id": 20,
+      "x": 900,
+      "y": 390,
+      "act": 3,
+      "nome": "Telhado invertido",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 21,
+      "x": 1080,
+      "y": 390,
+      "act": 3,
+      "nome": "Centro vazio",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 22,
+      "x": 1260,
+      "y": 390,
+      "act": 3,
+      "nome": "Quarto do T",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 23,
+      "x": 1440,
+      "y": 390,
+      "act": 3,
+      "nome": "Sala de deploy",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 24,
+      "x": 1620,
+      "y": 390,
+      "act": 3,
+      "nome": "Oficina às 3:33",
+      "memoria": true,
+      "chefe": false
+    },
+    {
+      "id": 25,
+      "x": 360,
+      "y": 150,
+      "act": 4,
+      "nome": "Pátio do SESI",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 26,
+      "x": 600,
+      "y": 150,
+      "act": 4,
+      "nome": "Biblioteca reorganizada",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 27,
+      "x": 840,
+      "y": 150,
+      "act": 4,
+      "nome": "Represa dos relógios",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 28,
+      "x": 1080,
+      "y": 150,
+      "act": 4,
+      "nome": "Telhado no Fim do Mundo",
+      "memoria": false,
+      "chefe": false
+    },
+    {
+      "id": 29,
+      "x": 1320,
+      "y": 150,
+      "act": 4,
+      "nome": "Quarto 3:33 Infinito",
+      "memoria": false,
+      "chefe": true
+    },
+    {
+      "id": 30,
+      "x": 160,
+      "y": 960,
+      "act": 1,
+      "nome": "Terminal ao nascer do sol",
+      "memoria": false,
+      "chefe": false
+    }
+  ],
+  "cap2": {
+    "x": 1760,
+    "y": 120,
+    "nome": "Capítulo 2 — em breve"
+  }
+}

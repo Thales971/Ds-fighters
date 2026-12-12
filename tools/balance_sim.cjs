@@ -49,7 +49,7 @@ vm.createContext(ctx);
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const files = [...html.matchAll(/<script src="([^"?]+)/g)].map((m) => m[1])
-  .filter((f) => /^(assets\/sprites|assets\/stages|assets\/maps|js\/data|js\/engine)\//.test(f))
+  .filter((f) => /^(assets\/sprites|assets\/stages|assets\/maps|js\/data|js\/engine|js\/story)\//.test(f))
   .filter((f) => !/engine\/(audio|input)\.js$/.test(f)); /* stubs acima */
 for (const f of files) {
   try { vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f }); } catch (e) { process.stderr.write('carga ' + f + ': ' + e.message.slice(0, 80) + '\n'); }
@@ -77,7 +77,8 @@ const secrets = api.FIGHTERS.filter((f) => SECRETS.includes(f.id)).map((f) => f.
 let pool = arg('secret', false) ? secrets : normals;
 const idsArg = arg('ids', null);
 if (idsArg && idsArg !== true) pool = String(idsArg).split(',');
-const vs = arg('vs', null) === 'normal' ? normals : pool;
+const vsArg = arg('vs', null);
+const vs = vsArg === 'normal' ? normals : (vsArg && vsArg !== true ? String(vsArg).split(',') : pool);
 
 const canvas = { width: 960, height: 540, getContext: () => fake2d(), classList: { toggle() {}, add() {}, remove() {} } };
 const none = api.PETS.find((p) => p.id === 'none') || api.PETS[0];

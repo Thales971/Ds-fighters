@@ -27,7 +27,7 @@ check('validPicks valida por formato (sem FIGHTER_IDS.includes) e bloqueia bonec
 check('cleanResult preserva ids novos (validFighterId) em vez de trocar por stack', /id: validFighterId\(m && m\.id\) \? String\(m\.id\)\.toLowerCase\(\) : 'stack'/.test(coreJs));
 check('online.js startMatch sanitiza ids desconhecidos -> stack (FIGHTERS.find; id renomeado vira o novo)', /const sanitize = \(id0\) => \{[\s\S]{0,200}?Profile\.idAtual\(id0\)[\s\S]{0,120}?return FIGHTERS\.find\(\(f\) => f\.id === id\) \? id : 'stack';/.test(onlineJs) && /\.picks \|\| \['stack'\]\)\.map\(sanitize\)/.test(onlineJs));
 check('online.js renderLobby mostra ? para id sem lutador (sem face quebrada)', /FIGHTERS\.some\(\(f\) => f\.id === id\)[\s\S]*?<i class="q">\?<\/i>/.test(onlineJs));
-check('ui.js showVs nao quebra com id desconhecido (fallback FIGHTERS[3])', /const side = \(ti\) => cfg\.teams\[ti\]\.map\(\(id\) => \{\s*const d = FIGHTERS\.find\(\(x\) => x\.id === id\) \|\| FIGHTERS\[3\];/.test(uiJs));
+check('ui.js showVs nao quebra com id desconhecido (fallback FIGHTERS[3])', /const d = FIGHTERS\.find\(\(x\) => x\.id === id\).{0,160}\|\| FIGHTERS\[3\];/.test(uiJs));
 check('css tem fallback .lp .faces i.q', /\.lp \.faces i\.q \{/.test(css));
 
 // ================= 2. FUNCIONAL (RoomCore real, 2 conexoes fake) =================

@@ -52,14 +52,19 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       const idx = (id) => FIGHTERS.findIndex((d) => d.id === id);
       const out = {};
       UI.startFlow('arcade');
-      /* TODOS os personagens de codigo, liberados, barrados no torneio */
+      /* Personagens de codigo, liberados, barrados no torneio. O T liberado entra. */
       out.secrets = {};
       for (const id of Profile.SECRET_IDS) {
+        if (id === 't') continue;
         if (!Profile.data.unlocked.includes(id)) Profile.data.unlocked.push(id);
         UI.flow.picks[0] = []; UI.flow.cursor[0] = idx(id); UI.selConfirm(0);
         out.secrets[id] = UI.flow.picks[0].length === 0;
         UI.flow.picks[0] = []; UI.flow.done = [false, false];
       }
+      if (!Profile.data.unlocked.includes('t')) Profile.data.unlocked.push('t');
+      UI.flow.picks[0] = []; UI.flow.done = [false, false];
+      UI.flow.cursor[0] = idx('t'); UI.selConfirm(0);
+      out.tNoTorneio = UI.flow.picks[0].length === 1;
       Profile.data.unlocked = Profile.data.unlocked.filter((x) => x !== 'kernor');
       out.duBlocked = Object.values(out.secrets).every(Boolean) && Object.keys(out.secrets).length >= 6;
       UI.flow.cursor[0] = idx('iales'); UI.selConfirm(0);
@@ -69,7 +74,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       out.kernorLockedFresh = !Profile.isUnlocked('kernor');
       return out;
     });
-    check('torneio barra TODOS os personagens de codigo mesmo liberados', sel.duBlocked, JSON.stringify(sel.secrets));
+    check('torneio barra os personagens de codigo, menos o T liberado', sel.duBlocked && sel.tNoTorneio && sel.secrets['hora-morta'] === true && sel.secrets.t === undefined, JSON.stringify(sel.secrets));
     check('Iales barrado no torneio e liberado no Versus', sel.ialesArcadeBlocked && sel.ialesVersusOk);
     check('Kernor e Iales fora do online', sel.kernorOnlineBanned);
 

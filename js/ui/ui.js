@@ -536,7 +536,7 @@ const UI = {
   modeBanned(id, mode) {
     if (mode === 'online') return this.onlineBanned(id);
     if (id === 'iales' && mode !== 'versus') return true;
-    if (mode === 'arcade' && typeof Profile !== 'undefined' && Profile.SECRET_IDS.includes(id)) return true;
+    if (mode === 'arcade' && typeof Profile !== 'undefined' && typeof Profile.foraDoTorneio === 'function' && Profile.foraDoTorneio(id)) return true;
     return false;
   },
   startDemo() {
@@ -563,6 +563,7 @@ const UI = {
       if (!Profile.hasAchievement('eu-mesmo')) { AudioSys.back(); this.toast('Vença a si mesmo no torneio para liberar.'); return; }
       return this.startFlow('shadow');
     }
+    if (go === 'hora' && typeof StoryMap !== 'undefined') return StoryMap.open();
     if (['arcade', 'versus', 'tag', 'training', 'survival'].includes(go)) return this.startFlow(go);
     this.show(go, false);
   },
@@ -802,7 +803,7 @@ const UI = {
       }
       const d = FIGHTERS[i];
       const offline = UI.modeBanned(d.id, f.mode);
-      const tourneyCode = f.mode === 'arcade' && typeof Profile !== 'undefined' && Profile.SECRET_IDS.includes(d.id);
+      const tourneyCode = f.mode === 'arcade' && typeof Profile !== 'undefined' && typeof Profile.foraDoTorneio === 'function' && Profile.foraDoTorneio(d.id);
       const lock = f.mode === 'training' ? false : (offline || !Profile.isUnlocked(d.id));
       /* Foto SO aparece para lutadores desbloqueados — travado e silhueta de
          interrogacao, sem vazar nem a cara nem o sprite (pedido do dono).
@@ -1016,7 +1017,7 @@ const UI = {
       el.innerHTML = `<div class="card-empty"><b>${ti === 0 ? 'JOGADOR 1' : 'CPU / JOGADOR 2'}</b><p>Escolha um lutador.</p></div>`;
       return;
     }
-    const tourneyCode = !!(d && f.mode === 'arcade' && Profile.SECRET_IDS.includes(d.id));
+    const tourneyCode = !!(d && f.mode === 'arcade' && typeof Profile.foraDoTorneio === 'function' && Profile.foraDoTorneio(d.id));
     const lock = d && (tourneyCode || !Profile.isUnlocked(d.id));
     const isRandom = idx >= FIGHTERS.length;
     const kit = d ? POWERS[d.id] : null;
@@ -1107,7 +1108,7 @@ const UI = {
     const d = FIGHTERS[i];
     if (this.modeBanned(d.id, f.mode)) {
       AudioSys.back();
-      const msg = f.mode === 'arcade' && Profile.SECRET_IDS.includes(d.id)
+      const msg = f.mode === 'arcade' && typeof Profile.foraDoTorneio === 'function' && Profile.foraDoTorneio(d.id)
         ? 'Personagem de código não entra no torneio. O Kernor segue como chefe.'
         : d.name + (f.mode === 'online' ? ' não pode ser usado no online.' : ' só pode ser usado no modo Versus.');
       this.toast(msg);
@@ -1353,7 +1354,7 @@ const UI = {
   },
   showVs(cfg, then) {
     const side = (ti) => cfg.teams[ti].map((id) => {
-      const d = FIGHTERS.find((x) => x.id === id) || FIGHTERS[3]; /* id estranho nunca quebra a tela VS */
+      const d = FIGHTERS.find((x) => x.id === id) || (typeof STORY_CAST !== 'undefined' && STORY_CAST.find((x) => x.id === id)) || FIGHTERS[3];
       const sheetClass = ROSTER_4X8_SPRITES.has(id) ? ' sprite-4x8' : '';
       return `<div class="vs-f"><div class="vs-sprite${sheetClass}" style="background-image:url(${SpriteGen.url(id)})"></div><b style="--c:${d.colors.accent}">${d.name}</b><small>${d.title}</small></div>`;
     }).join('');
@@ -1676,6 +1677,7 @@ const UI = {
     if (this.lastCfg) this.launch(this.lastCfg);
   },
   onMatchEnd(res, game) {
+    if (game && game.mode === 'hora' && typeof HoraModo !== 'undefined') return HoraModo.onMatchEnd(res, game);
     HUD.hide();
     if (game && game.shadowHudOff) game.shadowHudOff();
     if (typeof MatchStats !== 'undefined') MatchStats.record(game, res); /* resultado anonimo pro balanceamento */
