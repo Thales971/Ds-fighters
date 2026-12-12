@@ -39,32 +39,32 @@ const check = (name, c, x) => { n++; console.log((c ? 'OK   ' : 'FALHA') + ' ' +
 const jan = (t) => {
   const g = mk();
   const f = g.activeOf(0);
-  f.state = 'down'; f.stateTime = t; f.cast = null; f.attack = null; f.status = {};
+  f.state = 'down'; f.stateTime = t; f.cast = null; f.attack = null; f.status = {}; f.charge = [40, 40];
   f.update(KICK_IN);
   return f.state === 'attack';
 };
 check('wake-up frame 17: FORA da janela', jan(17) === false);
 check('wake-up frame 18: DENTRO', jan(18) === true);
-check('wake-up frame 34: DENTRO (ultimo)', jan(34) === true);
-check('wake-up frame 35: FORA (ja levantou)', jan(35) === false);
-check('wake-up com SOCO tambem funciona', (() => { const g = mk(); const f = g.activeOf(0); f.state = 'down'; f.stateTime = 20; f.cast = null; f.attack = null; f.status = {}; f.update(PUNCH_IN); return f.state === 'attack' && f.attack.kind === 'punch'; })());
-check('wake-up com CHUTE da chute', (() => { const g = mk(); const f = g.activeOf(0); f.state = 'down'; f.stateTime = 20; f.cast = null; f.attack = null; f.status = {}; f.update(KICK_IN); return f.state === 'attack' && f.attack.kind === 'kick'; })());
+check('wake-up frame 27: DENTRO (ultimo)', jan(27) === true);
+check('wake-up frame 28: FORA', jan(28) === false);
+check('wake-up com SOCO tambem funciona', (() => { const g = mk(); const f = g.activeOf(0); f.state = 'down'; f.stateTime = 20; f.cast = null; f.attack = null; f.status = {}; f.charge = [40, 40]; f.update(PUNCH_IN); return f.state === 'attack' && f.attack.kind === 'punch'; })());
+check('wake-up com CHUTE da chute', (() => { const g = mk(); const f = g.activeOf(0); f.state = 'down'; f.stateTime = 20; f.cast = null; f.attack = null; f.status = {}; f.charge = [40, 40]; f.update(KICK_IN); return f.state === 'attack' && f.attack.kind === 'kick'; })());
 
 // invuln dura: 14 ticks
 const gI = mk();
 const fI = gI.activeOf(0);
-fI.state = 'down'; fI.stateTime = 20; fI.cast = null; fI.attack = null; fI.status = {};
+fI.state = 'down'; fI.stateTime = 20; fI.cast = null; fI.attack = null; fI.status = {}; fI.charge = [40, 40];
 fI.update(KICK_IN);
 let durou = 0;
 for (let t = 0; t < 20; t++) { gI.tick(); if (fI.has('invuln')) durou++; }
-check('wake-up invuln dura ~14 ticks', durou >= 10 && durou <= 16, durou + ' ticks');
+check('wake-up invuln dura cerca de 10 ticks', durou >= 8 && durou <= 12, durou + ' ticks');
 
 // wake-up MACHUCA: o golpe do levantar acerta o rival perto
 const gW = mk();
 const fW = gW.activeOf(0), oW = gW.activeOf(1);
 fW.x = 300; oW.x = 340; fW.dir = 1; oW.dir = -1;
 oW.hp = oW.maxHp;
-fW.state = 'down'; fW.stateTime = 20; fW.cast = null; fW.attack = null; fW.status = {};
+fW.state = 'down'; fW.stateTime = 20; fW.cast = null; fW.attack = null; fW.status = {}; fW.charge = [40, 40];
 fW.update(KICK_IN);
 let acertou = false;
 for (let t = 0; t < 60; t++) { gW.tick(); if (oW.hp < oW.maxHp) { acertou = true; break; } }
@@ -76,7 +76,7 @@ for (const modo of ['versus', 'arcade', 'training', 'tag', 'survival']) {
   try {
     const gm = mk(modo);
     const fm = gm.activeOf(0);
-    if (fm) { fm.state = 'down'; fm.stateTime = 20; fm.cast = null; fm.attack = null; fm.status = {}; fm.update(KICK_IN); }
+    if (fm) { fm.state = 'down'; fm.stateTime = 20; fm.cast = null; fm.attack = null; fm.status = {}; fm.charge = [40, 40]; fm.update(KICK_IN); }
     for (let t = 0; t < 30; t++) gm.tick();
     modosOk++;
   } catch (e) { console.log('   ERRO wake-up no modo ' + modo + ': ' + String(e).slice(0, 50)); }
@@ -106,7 +106,7 @@ check('double-jump-50 com 50 pulos extras', Profile.hasAchievement('double-jump-
 /* wake-up medalha */
 const gWK = mk();
 const fWK = gWK.activeOf(0);
-fWK.state = 'down'; fWK.stateTime = 20; fWK.cast = null; fWK.attack = null; fWK.status = {};
+fWK.state = 'down'; fWK.stateTime = 20; fWK.cast = null; fWK.attack = null; fWK.status = {}; fWK.charge = [40, 40];
 fWK.update(KICK_IN);
 check('wake-up medalha', Profile.hasAchievement('wake-up'));
 /* variedade: 10 e 25 lutadores + 6 elementos (as medalhas disparam no finishMatch) */
