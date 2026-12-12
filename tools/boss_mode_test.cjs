@@ -15,10 +15,10 @@ const check = (name, c, x) => { n++; console.log((c ? 'OK   ' : 'FALHA') + ' ' +
 
 // ===== 1. playlist boss =====
 const pl = JSON.parse(fs.readFileSync('assets/music/playlist.json', 'utf8'));
-check('playlist.json tem lista "boss" com >=10 faixas AMV', Array.isArray(pl.boss) && pl.boss.length >= 10, (pl.boss || []).length + ' faixas');
+check('playlist boss usa so as duas trilhas proprias', Array.isArray(pl.boss) && pl.boss.length === 2 && pl.boss.every((t) => /battle_rock_\d\.mp3$/.test(t.file) && fs.existsSync(t.file)), (pl.boss || []).map((t) => t.file).join(' '));
 const trackFiles = new Set((pl.tracks || []).map((t) => t.file));
-check('toda faixa boss existe em tracks e o arquivo existe no disco', (pl.boss || []).every((t) => trackFiles.has(t.file) && fs.existsSync(t.file)), '');
-check('boss inclui Skillet Monster (a pedida)', (pl.boss || []).some((t) => /Skillet — Monster/.test(t.title)), '');
+check('toda faixa boss existe em tracks e o arquivo existe no disco', (pl.boss || []).every((t) => trackFiles.has(t.file) && fs.existsSync(t.file) && !t.file.includes('/rock/')), '');
+check('boss nao tem faixa comercial', !(pl.boss || []).some((t) => /Skillet|Slipknot|rock\//.test(t.title + t.file)), '');
 
 // ===== 2. AudioSys real: pickBattleTrack('boss') e playMusic('boss') =====
 const ctx = { console, Math, Date, setTimeout, clearTimeout,
@@ -50,8 +50,8 @@ const kindB = AudioSys.musicKind;
 JSON.stringify({ inBoss, bossN: picks.size, normalN: normal.size, kind1, src1, inBossSrc: bossFiles.has(src1), sameEl, kindB });
 `, ctx);
 const bossRes = JSON.parse(r);
-check('pickBattleTrack(\'boss\') sorteia SOMENTE da lista boss', bossRes.inBoss && bossRes.bossN >= 3, bossRes.bossN + ' Nafas distintas de ' + bossFilesSize());
-check('pickBattleTrack() normal continua das 57 faixas', bossRes.normalN >= 3, bossRes.normalN + ' distintas');
+check('pickBattleTrack(\'boss\') sorteia SOMENTE da lista boss', bossRes.inBoss && bossRes.bossN >= 1 && bossRes.bossN <= 2, bossRes.bossN + ' faixas distintas de ' + bossFilesSize());
+check('pickBattleTrack() normal fica nas duas trilhas proprias', bossRes.normalN >= 1 && bossRes.normalN <= 2, bossRes.normalN + ' distintas');
 check("playMusic('boss') liga musicKind='boss' com faixa da lista boss", bossRes.kind1 === 'boss' && bossRes.inBossSrc, bossRes.kind1 + ' ' + bossRes.src1);
 check("playMusic('boss') de novo NAO reinicia a faixa (nao troca de musica no meio)", bossRes.sameEl === true);
 check("playMusic('battle') volta pro pool normal", bossRes.kindB === 'battle');

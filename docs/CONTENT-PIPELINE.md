@@ -109,7 +109,7 @@ Três camadas, fáceis de misturar:
 2. **Partículas da arena** (`Stage`, flags do mapa). Pétalas e neon usam `assets/weather/petals.png` e `neon.png`. Brasa, fagulha, vaga-lume, bolha, poeira, glitch e chuva de código saem dessas flags. Não é um sistema novo: é um `if (d.petals)` na montagem das partículas.
 3. **Mecânica nomeada** (`mech`). Perigo de verdade (lava, gongo, abelha, container, query, drone…) mora em `MECHS`. Vazio (`lowgrav`, `highjump`, `bounce`) só altera física lida em outro ponto. Mascote é outra coisa: `js/data/pets.js` + linha em `assets/pets/pets.png`.
 
-Música de luta: `assets/music/playlist.json` aponta os MP3 em `assets/music/rock/`. O menu tem faixa própria (`menu`). Fotos de referência de personagem futuro **não** são música e não devem ser apagadas só porque nenhum script cita o arquivo (ver o fim deste texto).
+Música de luta: `assets/music/playlist.json` aponta só `menu_theme.mp3`, `battle_rock_1.mp3` e `battle_rock_2.mp3`. Fotos de referência de personagem futuro **não** são música e não devem ser apagadas só porque nenhum script cita o arquivo (ver o fim deste texto).
 
 ## Quem pôs o quê, e a dívida
 

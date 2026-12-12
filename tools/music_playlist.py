@@ -73,7 +73,8 @@ def main():
     pl = json.loads(PL.read_text(encoding='utf-8'))
     lists = ('tracks', 'fallback', 'boss', 'shadow', 'menuTracks')
     if '--so-ganho' not in sys.argv:
-        files = [str(Path(r, f).relative_to(ROOT)).replace(os.sep, '/') for r, _, fs in os.walk(ROOT / ROCK) for f in fs if f.lower().endswith('.mp3')]
+        rock = ROOT / ROCK
+        files = [str(Path(r, f).relative_to(ROOT)).replace(os.sep, '/') for r, _, fs in os.walk(rock) for f in fs if f.lower().endswith('.mp3')] if rock.is_dir() else []
         groups = {}
         for f in files:
             groups.setdefault(md5(f), []).append(f)
@@ -105,12 +106,9 @@ def main():
     if v is not None:
         m['lufs'] = round(v, 1)
         m['gain'] = round(min(1.0, 10 ** ((TARGET - v) / 20)), 3)
-    pl['_como_usar'] = ('Faixas do proprietario. Sorteio por luta, sem repeticao consecutiva; ducking durante o narrador. '
-                        'A lista "boss" (pasta rock/AMV) toca na luta final contra o chefe no torneio. '
-                        'A lista "shadow" toca SO na luta contra si mesmo (fica fora do sorteio normal). '
-                        '"menuTracks" alterna no menu e na tela de START junto com o tema. '
-                        'Cada faixa tem "gain" (volume medido em LUFS, alvo -12): rode python3 tools/music_playlist.py '
-                        'depois de colocar musica nova em assets/music/rock.')
+    pl['_como_usar'] = ('So as tres trilhas proprias. A luta sorteia battle_rock_1 e battle_rock_2. '
+                        'O menu toca menu_theme. Chefe e sombra usam as mesmas faixas de luta. '
+                        'Musica do aparelho fica em Opcoes.')
     PL.write_text(json.dumps(pl, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     loud = sorted(((t.get('lufs') or 0), t['title']) for t in pl['tracks'])[-5:]
     print('faixas:', len(pl['tracks']), 'chefe:', len(pl['boss']), '| mais altas:', loud)
