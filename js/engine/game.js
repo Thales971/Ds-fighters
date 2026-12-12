@@ -305,7 +305,8 @@ class Game {
       if (f.bossDmg) return;
       const fase = this.cfg.horaFase || 1;
       let eu = f.team === 0 ? (1.58 - (fase - 1) * 0.016) : 1;
-      if (this.cfg.bossFight && f.team === 0) eu = Math.max(eu, 4.4);
+      if (this.cfg.bossFight && f.team === 0) eu = Math.max(eu, 2.6);
+      if (fase >= 30 && f.team === 0 && !this.cfg.bossFight) eu = Math.max(eu, 1.62);
       f.tourneyDmg = (f.tourneyDmg || 1) * fator * eu;
     });
   }
