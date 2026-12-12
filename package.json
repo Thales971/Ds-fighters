@@ -4,9 +4,6 @@
   "description": "Jogo de luta 2D arcade no navegador — pixel art, JS/HTML/CSS puro, sem engine. Publicado em <https://ds-fighters.vercel.app>.",
   "author": "Thales971",
   "main": "desktop/main.js",
-  "directories": {
-    "doc": "docs"
-  },
   "scripts": {
     "test": "node tools/run-tests.cjs",
     "desktop": "electron .",
