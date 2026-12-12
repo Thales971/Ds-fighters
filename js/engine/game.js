@@ -115,7 +115,6 @@ class Game {
     this.paused = false;
     this.applyTourneyBuffs();
     this.applyBossFight();
-    this.applyStoryPace();
     this.shadow = null;
     if (this.applyShadowFight) this.applyShadowFight(); /* luta contra si mesmo (shadow-mode.js) */
     if (typeof AudioSys !== 'undefined') AudioSys.voiceDark = !!this.shadow; /* narrador sombrio */
@@ -129,6 +128,7 @@ class Game {
     this.refreshSpriteSheets();
     this.beginRound();
     this.applyCpuLevel();
+    this.applyStoryPace();
     if (this.mode !== 'demo') {
       if (typeof AudioSys !== 'undefined') {
         AudioSys.stageHint = this.stageDef || null;
@@ -893,7 +893,12 @@ class Game {
     const soltaCostas = () => { if (opp.x > f.x) input.left = false; else input.right = false; };
     if (m.tipo === 'semDefender' || m.tipo === 'semRecuar') soltaCostas();
     if (m.tipo === 'semPular' || m.tipo === 'semUlt') input.up = false;
-    if (m.tipo === 'semUlt') input.a4 = false;
+    if (m.tipo === 'semUlt') {
+      input.a4 = false;
+      input.a9 = false;
+      const kit = typeof f.currentKit === 'function' ? f.currentKit() : [];
+      kit.forEach((p, i) => { if (p && p.slot === 'ultimate') input['a' + i] = false; });
+    }
     if (m.tipo === 'usarPoderes' && this.time % 110 === 50) input['a' + ((this.time / 110) | 0) % 5] = true;
     if ((m.tipo === 'respirar' && f._horaRespirou) || (m.tipo === 'atender' && f._horaAtendeu)) return input;
     if ((m.tipo === 'respirar' || m.tipo === 'atender') && f.onGround && f.hp / f.maxHp > 0.28) {

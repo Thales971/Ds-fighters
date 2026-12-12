@@ -120,7 +120,7 @@ const HoraModo = {
     this.caixa(HORA_AVISO, 'CONTINUAR', depois);
   },
 
-  caixa(texto, botao, depois) {
+  caixa(texto, botao, depois, extra) {
     let box = document.getElementById('hora-caixa');
     if (!box) {
       box = document.createElement('div');
@@ -147,20 +147,47 @@ const HoraModo = {
       box.remove();
       depois();
     };
+    const botoes = () => [...card.querySelectorAll('button')];
     const onKey = (e) => {
-      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); fechar(); }
+      const lista = botoes();
+      const i = lista.indexOf(document.activeElement);
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); const n = lista[Math.min(lista.length - 1, (i < 0 ? 0 : i) + 1)]; if (n) n.focus(); return; }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); const n = lista[Math.max(0, (i < 0 ? 0 : i) - 1)]; if (n) n.focus(); return; }
+      if (e.key === 'Escape') { e.preventDefault(); fechar(); return; }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); (document.activeElement && card.contains(document.activeElement) ? document.activeElement : b).click(); }
     };
     b.onclick = fechar;
     window.addEventListener('keydown', onKey);
     card.appendChild(t);
     card.appendChild(b);
+    if (extra) {
+      const b2 = document.createElement('button');
+      b2.type = 'button';
+      b2.textContent = extra.rotulo;
+      b2.style.cssText = 'background:#2a2430;color:#f4f0e6;font-weight:700;min-height:44px;padding:8px 18px;border:0;margin-left:8px;';
+      b2.onclick = () => { if (fechou) return; fechou = true; window.removeEventListener('keydown', onKey); box.remove(); extra.fn(); };
+      card.appendChild(b2);
+    }
     box.appendChild(card);
     b.focus();
     const ler = () => {
       if (fechou || !box.isConnected) return;
       const gp = (typeof navigator !== 'undefined' && navigator.getGamepads) ? navigator.getGamepads()[0] : null;
-      const ok = gp && gp.buttons[0] && gp.buttons[0].pressed;
-      if (ok && !this._caixaPad) fechar();
+      const ok = !!(gp && gp.buttons[0] && gp.buttons[0].pressed);
+      const dir = gp && ((gp.buttons[15] && gp.buttons[15].pressed) || gp.axes[0] > 0.6 ? 1 : ((gp.buttons[14] && gp.buttons[14].pressed) || gp.axes[0] < -0.6 ? -1 : 0));
+      if (dir && !this._finDir) {
+        const lista = botoes();
+        const i = Math.max(0, lista.indexOf(document.activeElement));
+        const n = lista[Math.max(0, Math.min(lista.length - 1, i + dir))];
+        if (n) n.focus();
+      }
+      this._finDir = dir || 0;
+      if (ok && !this._caixaPad) {
+        this._caixaPad = true;
+        const alvo = document.activeElement && card.contains(document.activeElement) ? document.activeElement : b;
+        alvo.click();
+        return;
+      }
       this._caixaPad = ok;
       if (!fechou) requestAnimationFrame(ler);
     };
@@ -212,6 +239,7 @@ const HoraModo = {
       horaTick: (g) => this.tick(g, rel, L),
       _horaRel: rel,
     };
+    if (L.contra === 'hora-morta' && typeof AudioSys !== 'undefined' && AudioSys.storyFx) AudioSys.storyFx('sino');
     UI.launch(cfg);
   },
 
@@ -269,6 +297,17 @@ const HoraModo = {
       this.caixa('A missão não fechou. Tentar de novo.', 'DE NOVO', () => this.lutar());
       return;
     }
+    if (this._ladoDepois) {
+      const salvo = this.ler();
+      salvo.coletados = salvo.coletados || [];
+      if (this._lado && !salvo.coletados.includes(this._lado.id)) salvo.coletados.push(this._lado.id);
+      this.gravar(salvo);
+      const fim = this._ladoDepois;
+      this._lado = null;
+      this._ladoDepois = null;
+      fim();
+      return;
+    }
     if (L.po) {
       this.poeira(() => this.depoisDaLuta());
       return;
@@ -288,10 +327,33 @@ const HoraModo = {
     if (!p.feitos.includes(f.id)) p.feitos.push(f.id);
     this.gravar(p);
     this.cena(f.depois, () => {
-      if (f.id === 29) this.finais();
-      else if (f.id === 30) this.cartao();
-      else if (typeof StoryMap !== 'undefined') StoryMap.open();
+      const seguir = () => {
+        if (f.id === 29) this.finais();
+        else if (f.id === 30) this.cartao();
+        else if (typeof StoryMap !== 'undefined') StoryMap.open();
+      };
+      this.oferecerLado(f.id, seguir);
     });
+  },
+
+  oferecerLado(faseId, depois) {
+    const lista = typeof HORA_LADOS !== 'undefined' ? HORA_LADOS : [];
+    const p = this.ler();
+    const lado = lista.find((x) => x.fase === faseId && !(p.coletados || []).includes(x.id));
+    if (!lado) { depois(); return; }
+    this.caixa(lado.nome + '. Luta extra, fora do caminho.', 'SEGUIR', depois, {
+      rotulo: 'PEGAR',
+      fn: () => this.pegarLado(lado, depois),
+    });
+  },
+
+  pegarLado(lado, depois) {
+    const real = this.fase;
+    this._lado = lado;
+    this._ladoDepois = () => { this.fase = real; depois(); };
+    this.fase = { id: real.id, nome: lado.nome, mapa: real.mapa, lutas: [{ contra: lado.contra, missao: lado.missao }], antes: [], depois: [] };
+    this.lutaI = 0;
+    this.lutar();
   },
 
   poeira(depois) {
@@ -365,6 +427,22 @@ const HoraModo = {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); (document.activeElement || btns[0]).click(); }
     };
     window.addEventListener('keydown', onKey);
+    let iPad = 0;
+    const ler = () => {
+      if (!box.isConnected) return;
+      const gp = (typeof navigator !== 'undefined' && navigator.getGamepads) ? navigator.getGamepads()[0] : null;
+      if (gp) {
+        const dir = (gp.buttons[15] && gp.buttons[15].pressed) || (gp.axes[0] > 0.6) ? 1 : ((gp.buttons[14] && gp.buttons[14].pressed) || (gp.axes[0] < -0.6) ? -1 : 0);
+        const ok = gp.buttons[0] && gp.buttons[0].pressed;
+        if (dir && !this._finDir) { iPad = Math.max(0, Math.min(btns.length - 1, iPad + dir)); if (btns[iPad]) btns[iPad].focus(); }
+        if (ok && !this._caixaPad && btns[iPad]) btns[iPad].click();
+        this._finDir = dir;
+        this._caixaPad = !!ok;
+      }
+      if (box.isConnected) requestAnimationFrame(ler);
+    };
+    this._caixaPad = true;
+    ler();
     const velho = box.remove.bind(box);
     box.remove = () => { window.removeEventListener('keydown', onKey); velho(); };
   },

@@ -19,6 +19,8 @@ check('fase 12 é sem defender', fases[11].lutas.some((L) => L.missao.tipo === '
 check('fase 16 pede quatro poderes', fases[15].lutas.some((L) => L.missao.tipo === 'usarPoderes' && L.missao.n === 4));
 check('difícil no começo não vira parede', vm.runInContext('horaRitmo(4, 2).taken <= 1', ctx));
 check('colecionáveis opcionais', vm.runInContext('HORA_LADOS.length >= 6', ctx));
+const modoSrc = fs.readFileSync('js/story/modo.js', 'utf8');
+check('a luta extra entra no fluxo da fase', modoSrc.includes('oferecerLado') && modoSrc.includes('HORA_LADOS') && modoSrc.includes('coletados'));
 check('chefe é a Hora Morta na 29', fases[28].lutas[0].contra === 'hora-morta' && fases[28].lutas[0].chefe);
 check('fase 24 marca o pó', fases[23].lutas.some((L) => L.po));
 check('fase 29 pede atender', fases[28].lutas[0].missao.tipo === 'atender');

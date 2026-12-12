@@ -11,8 +11,8 @@ check('sliders de música, efeito e voz', html.includes('data-set="music"') && h
 check('opção de tremor e de movimento reduzido', html.includes('data-set="shake"') && html.includes('data-set="reducedMotion"'));
 check('aviso do CVV no capítulo', fs.readFileSync('js/story/fases.js', 'utf8').includes('CVV — 188'));
 check('cena mostra quem fala e a fala', modo.includes('ln.quem') && modo.includes('ln.fala') && modo.includes('storyVoz'));
-check('teclado avança a caixa e os finais', modo.includes("e.key === 'Enter'") && modo.includes('ArrowRight'));
-check('controle avança a caixa', modo.includes('getGamepads') && modo.includes('buttons[0]'));
+check('teclado avança a caixa e os finais', modo.includes("e.key === 'Enter'") && modo.includes('ArrowRight') && modo.includes('oferecerLado'));
+check('controle avança a caixa e os finais', modo.includes('getGamepads') && modo.includes('_caixaPad = true') && modo.indexOf('getGamepads') !== modo.lastIndexOf('getGamepads'));
 check('mapa anda no teclado e no controle', mapa.includes('ArrowLeft') && mapa.includes('getGamepads'));
 check('pó respeita tremor e movimento reduzido', modo.includes('reducedMotion') && modo.includes('settings.shake'));
 check('vazio respeita o tremor desligado', vazio.includes('settings.shake === false'));
