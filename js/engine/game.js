@@ -133,6 +133,7 @@ class Game {
         AudioSys.stageHint = this.stageDef || null;
         AudioSys.modeHint = this.mode;
         AudioSys.historiaId = this.cfg && this.cfg.historia;
+        AudioSys.storyCue = (this.cfg && this.cfg.storyCue) || null;
       }
       AudioSys.playMusic((this.cfg && this.cfg.music) || 'battle');
     } else AudioSys.stopLoops && AudioSys.stopLoops();

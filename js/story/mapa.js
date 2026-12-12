@@ -49,6 +49,8 @@ const StoryMap = {
       const camY = Math.max(0, Math.min(this.worldH - cv.height, this.y - cv.height / 2));
       if (this.cap2 && Math.hypot(this.cap2.x - (sx + camX), this.cap2.y - (sy + camY)) < 80) this.clickCap2();
     };
+    const cred = document.getElementById('hora-creditos');
+    if (cred) cred.onclick = () => this.creditos();
     this._onKey = (e) => this.onKey(e, true);
     this._offKey = (e) => this.onKey(e, false);
     window.addEventListener('keydown', this._onKey);
@@ -121,6 +123,11 @@ const StoryMap = {
       this._near = i;
       AudioSys.play('menu_move');
     }
+    const act = this.actOf(i);
+    if (act && this._actMus !== act && typeof AudioSys !== 'undefined' && AudioSys.playStory) {
+      this._actMus = act;
+      AudioSys.playStory('ato' + act);
+    }
   },
 
   enterNode() {
@@ -138,6 +145,16 @@ const StoryMap = {
 
   clickCap2() {
     if (typeof UI !== 'undefined' && UI.toast) UI.toast('Novos capítulos em breve.');
+  },
+
+  creditos() {
+    const linhas = (typeof HORA_TRILHA !== 'undefined') ? Object.values(HORA_TRILHA) : [];
+    const texto = linhas.map((t) => t.titulo + ' — ' + t.autor + ' (' + t.licenca + ')').join('\n');
+    if (typeof HoraModo !== 'undefined' && HoraModo.caixa) {
+      HoraModo.caixa(texto || 'Créditos da trilha', 'FECHAR', () => {});
+      return;
+    }
+    if (typeof UI !== 'undefined' && UI.toast) UI.toast('Trilha CC0. Veja assets/story/music/CREDITOS.md');
   },
 
   rowOf() {

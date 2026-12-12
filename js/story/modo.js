@@ -72,6 +72,7 @@ const HoraModo = {
     const card = document.createElement('div');
     card.style.cssText = 'max-width:520px;background:#16141c;color:#eeeae0;padding:22px;border:2px solid #6fe0ff;';
     const t = document.createElement('p');
+    t.style.whiteSpace = 'pre-wrap';
     t.textContent = texto;
     const b = document.createElement('button');
     b.type = 'button';
@@ -112,6 +113,7 @@ const HoraModo = {
       timer: L.missao && L.missao.tipo === 'sobreviver' ? L.missao.n + 5 : (L.chefe ? 180 : 99),
       music: L.chefe ? 'boss' : 'battle',
       historia: 'hora-' + f.id,
+      storyCue: L.chefe ? 'chefe' : (L.po ? 'poeira' : (f.id >= 30 ? 'final' : (f.id >= 25 ? 'ato4' : (f.id >= 16 ? 'ato3' : (f.id >= 7 ? 'ato2' : 'ato1'))))),
       horaPo: !!L.po,
       horaMissao: L.missao,
       horaTick: (g) => this.tick(g, rel, L),
