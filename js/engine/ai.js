@@ -17,14 +17,14 @@ const AI_LEVELS = [
 /* Ajuste só do torneio, por degrau (1 médio, 2 difícil, 3 extremo).
    O Versus continua nos AI_LEVELS. */
 const TOURNEY_AI = {
-  1: { react: 14, block: 0.5, lowRead: 0.58, antiAir: 0.22, punish: 0.55, combo: 3, ability: 0.06, ult: 0.05, aggro: 0.12, mistake: 0.09, dodge: 0.06, spacing: 124 },
-  2: { react: 8, block: 0.74, lowRead: 0.8, antiAir: 0.48, punish: 0.8, combo: 4, ability: 0.09, ult: 0.08, aggro: 0.18, mistake: 0.03, dodge: 0.12, spacing: 112 },
-  3: { react: 3, block: 0.93, lowRead: 0.97, antiAir: 0.8, punish: 0.95, combo: 7, ability: 0.12, ult: 0.12, aggro: 0.22, mistake: 0, dodge: 0.3, spacing: 100 }, /* EXTREMO = Pesadelo de verdade */
+  1: { react: 16, block: 0.46, lowRead: 0.55, antiAir: 0.2, punish: 0.48, combo: 3, ability: 0.04, ult: 0.03, aggro: 0.1, mistake: 0.1, dodge: 0.05, spacing: 128 },
+  2: { react: 9, block: 0.66, lowRead: 0.74, antiAir: 0.4, punish: 0.66, combo: 4, ability: 0.06, ult: 0.05, aggro: 0.16, mistake: 0.04, dodge: 0.1, spacing: 116 },
+  3: { react: 5, block: 0.84, lowRead: 0.9, antiAir: 0.66, punish: 0.8, combo: 5, ability: 0.08, ult: 0.07, aggro: 0.18, mistake: 0.02, dodge: 0.18, spacing: 110 },
 };
 const TOURNEY_BODY = {
-  1: { dmg: 1, taken: 1.02 },
-  2: { dmg: 1.2, taken: 0.9 },
-  3: { dmg: 1.26, taken: 0.88 },
+  1: { dmg: 0.94, taken: 1.28 },
+  2: { dmg: 1.08, taken: 1.08 },
+  3: { dmg: 1.16, taken: 0.98 },
 };
 
 const AI = {
@@ -125,24 +125,37 @@ const AI = {
       if (m.planT === 2) { if (m.dodgeSign < 0) input.left = true; else input.right = true; }
       return input;
     }
-    if (me.def.id === 'merc' && seenAtk && dist < 180 && me.onGround && me.canAct() && Math.random() < 0.2 + L.dodge) {
-      m.plan = 'dodge';
-      m.planT = 4;
-      m.dodgeSign = Math.random() < 0.55 ? (toRight ? -1 : 1) : (toRight ? 1 : -1);
-      if (m.dodgeSign < 0) input.left = true; else input.right = true;
-      return input;
+    if (me.def.id === 'merc' && seenAtk && m.mercFor !== (opp._swing || 0) && dist < 180 && me.onGround && me.canAct()) {
+      m.mercFor = opp._swing || 0;
+      if (Math.random() < 0.2 + L.dodge) {
+        m.plan = 'dodge';
+        m.planT = 4;
+        m.dodgeSign = Math.random() < 0.55 ? (toRight ? -1 : 1) : (toRight ? 1 : -1);
+        if (m.dodgeSign < 0) input.left = true; else input.right = true;
+        return input;
+      }
     }
     const atk = opp.attack;
     const activeFrames = (atk && (atk.startup || 0) + (atk.active || 0)) || 0;
     const recovering = (opp.state === 'attack' && atk && opp.stateTime > activeFrames) || (opp.state === 'cast' && opp.cast && opp.cast.fired);
     const punishP = me.aiTune ? L.punish : L.punish * 0.5;
-    if (!recovering) m.punished = false;
-    /* Uma punição por buraco, não um teste a cada quadro (isso virava 100%). */
-    /* TORNEIO: quem so aperta habilidade fica parado no cast. A CPU encurta
-       a distancia enquanto o rival conjura e pune de mais longe. */
-    if (me.aiTune && opp.state === 'cast' && !recovering && dist > 110 && dist < 320 && me.onGround && me.canAct() && Math.random() < 0.35 + lvl * 0.15) { fwd(); return input; }
+    /* Uma decisao por ameaca. Sortear de novo a cada quadro fazia ate o medio bloquear quase sempre. */
+    const threatSig = (seenAtk && !recovering)
+      ? (seen.st || opp.state) + ':' + (opp._swing || 0)
+      : '';
+    if (threatSig && m.threatSig !== threatSig) {
+      m.threatSig = threatSig;
+      m.willBlock = Math.random() < L.block;
+      m.willLow = (seen.atk === 'low' || (atk && atk.height === 'low')) ? Math.random() < L.lowRead : Math.random() < (me.aiTune ? 0.08 : 0.15);
+      m.willPush = Math.random() < (0.35 + lvl * 0.15);
+    }
+    if (!threatSig) m.threatSig = '';
+    if (recovering) {
+      if (!m.punishRolled) { m.punishRolled = true; m.willPunish = Math.random() < punishP; }
+    } else { m.punishRolled = false; m.punished = false; }
+    if (me.aiTune && opp.state === 'cast' && !recovering && m.willPush && dist > 110 && dist < 320 && me.onGround && me.canAct()) { fwd(); return input; }
     const punishRange = me.aiTune && opp.state === 'cast' ? 230 : 160;
-    if (!m.punished && recovering && dist < punishRange && me.onGround && me.canAct() && Math.random() < punishP) {
+    if (m.willPunish && !m.punished && recovering && dist < punishRange && me.onGround && me.canAct()) {
       m.punished = true;
       m.combo = this.routes(me, L);
       m.step = 1;
@@ -151,27 +164,31 @@ const AI = {
       fwd();
       return input;
     }
-    const threat = (seenAtk || (opp.state === 'attack' && !recovering)) && !recovering;
-    if (threat && dist < 220 && me.onGround && me.canAct() && Math.random() < L.block) {
+    const threat = seenAtk && !recovering;
+    if (threat && m.willBlock && dist < 220 && me.onGround && me.canAct()) {
       m.plan = 'block';
       m.planT = 6 + Math.min(8, L.react);
-      m.low = (seen.atk === 'low' || (atk && atk.height === 'low')) ? Math.random() < L.lowRead : Math.random() < (me.aiTune ? 0.08 : 0.15);
+      m.low = !!m.willLow;
       back();
       input.down = m.low;
       return input;
     }
-    // 3) projéteis chegando: pular ou defender
+    // 3) projéteis: uma decisao por tiro
     const shots = (me.game.projectiles || []).filter((p) => p.owner && p.owner.team !== me.team && Math.abs(p.x - me.x) < 230 && Math.sign(p.vx || 0) === Math.sign(me.x - p.x));
-    if (shots.length && me.onGround && me.canAct()) {
+    if (shots.length && me.onGround && me.canAct() && m.shotObj !== shots[0]) {
+      m.shotObj = shots[0];
       if (Math.random() < L.dodge) { input.up = true; fwd(); return input; }
       if (Math.random() < L.block * 0.6) { m.plan = 'block'; m.planT = 16; m.low = !!shots[0].p.ground; back(); return input; }
     }
     if (!me.canAct()) return input;
-    // 4) anti-aéreo
-    const airP = me.aiTune ? Math.min(1, L.antiAir) : L.antiAir * 0.5;
-    if (!opp.onGround && dist < 180 && me.onGround && Math.random() < airP) {
-      input.down = true; input.punch = true; return input;
-    }
+    // 4) anti-aéreo: uma chance por pulo, nao por quadro
+    if (!opp.onGround) {
+      const airP = me.aiTune ? Math.min(1, L.antiAir) : L.antiAir * 0.5;
+      if (m.airFor !== (opp._jumpId || 0)) {
+        m.airFor = opp._jumpId || 0;
+        if (dist < 180 && me.onGround && Math.random() < airP) { input.down = true; input.punch = true; return input; }
+      }
+    } else m.airFor = -1;
     // rival tonto: combo máximo
     if (opp.has('dizzy') && dist < 160) {
       if (dist > 80) { fwd(); return input; }

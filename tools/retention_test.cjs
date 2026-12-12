@@ -43,6 +43,7 @@ f.status = {};
 for (let t = 0; t < 22; t++) g.tick();
 check('caiu no chao esperando wake-up', f.state === 'down');
 /* aperta chute na janela: levanta ATACANDO (input direto, o tick zera o buf) */
+f.charge = [40, 40];
 f.update({ left: false, right: false, down: false, up: false, punch: false, kick: true });
 const acordouAtacando = f.state === 'attack' && f.attack && (f.attack.kind === 'kick' || f.attack.kind === 'punch');
 check('WAKE-UP ATTACK: levanta atacando', acordouAtacando, 'estado=' + f.state + ' golpe=' + (f.attack ? f.attack.kind : '-'));
@@ -114,7 +115,7 @@ check('preload aquece o elenco', preloadOk && nPre >= 40, nPre + ' sprites aquec
 Profile.data.achievements = [];
 const g7 = mk();
 const f7 = g7.activeOf(0);
-f7.state = 'down'; f7.stateTime = 20; f7.cast = null; f7.attack = null; f7.status = {};
+f7.state = 'down'; f7.stateTime = 20; f7.cast = null; f7.attack = null; f7.status = {}; f7.charge = [40, 40];
 f7.update({ left: false, right: false, down: false, up: false, punch: false, kick: true });
 check('wake-up concede a medalha', Profile.hasAchievement('wake-up') === true);
 

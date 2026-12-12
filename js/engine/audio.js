@@ -2,9 +2,8 @@
    DS FIGHTERS — Áudio.
    - Efeitos (assets/audio/sfx/*.mp3) e narrador (assets/audio/voice/*.mp3)
      decodificados em WebAudio, com sintetizador de reserva.
-   - Música: assets/music/playlist.json. A cada batalha uma faixa aleatória
-     é sorteada (sem repetir a anterior). Coloque seus rocks em
-     assets/music/rock/ e liste em "tracks". Sem faixas próprias, usa "fallback".
+   - Música: assets/music/playlist.json. A luta sorteia as duas trilhas
+     próprias. O menu toca o tema. Música extra fica no aparelho, em Opções.
    - Nada toca antes do primeiro gesto do jogador (política dos navegadores).
    ============================================================ */
 const SFX_FILES = ['axe', 'bees_loop', 'block', 'crowd', 'dash', 'dragon', 'explosion', 'fire', 'hazard', 'heavy', 'jump', 'kick', 'ko', 'magic', 'menu_back', 'menu_move', 'menu_ok', 'pickup', 'punch', 'rain_loop', 'shield', 'steal', 'thunder', 'thunder_cast', 'ultimate', 'unlock', 'water', 'whoosh', 'wind_loop', 'metal', 'neon', 'ice', 'poison', 'zap', 'amb_gym', 'amb_workshop', 'amb_metro', 'amb_rain', 'amb_park', 'amb_cafe', 'amb_server', 'amb_market', 'amb_night', 'amb_sesi', 'amb_estacao-valinhos', 'amb_feira-valinhos', 'amb_represa', 'amb_rua-centro-noite', 'amb_quadra-areia', 'amb_arquibancada', 'amb_oficina-senai', 'amb_terminal-onibus', 'amb_cafe-madrugada', 'amb_corredor-datacenter', 'amb_sala-deploy', 'amb_hackerspace', 'amb_telhado-escola', 'amb_ponte-rio', 'amb_parque-lago', 'amb_mercado-municipal', 'amb_estudio-pixel', 'amb_antena-morro', 'amb_biblioteca-noturna', 'amb_pista-skate', 'amb_torneio-praca', 'amb_torneio-floresta', 'amb_torneio-ponte', 'amb_torneio-fabrica', 'amb_torneio-git', 'amb_torneio-fortaleza',
@@ -403,9 +402,26 @@ const AudioSys = {
   sfx(name) { if (name && !this.play(name)) this.special(); },
 
   /* ---------- música ---------- */
-  /* MENU: "menuTracks" alterna (Helena primeiro, depois o tema do jogo...).
-     Sem a lista, so o tema em loop. */
+  /* MENU: o tema proprio em loop. Se o jogador escolheu arquivos locais, usa esses. */
+  usingOwn() {
+    return !!(this.ownList && this.ownList.length && typeof Profile !== 'undefined' && Profile.setting && Profile.setting('ownMusic'));
+  },
+  /* Arquivos do aparelho. Ficam so nesta visita: o navegador nao envia nada. */
+  setOwnFiles(list) {
+    (this.ownList || []).forEach((t) => { try { if (t.own && typeof URL !== 'undefined') URL.revokeObjectURL(t.file); } catch (e) {} });
+    const out = [];
+    [...(list || [])].forEach((f) => {
+      if (!f) return;
+      const nome = String(f.name || 'faixa');
+      if (f.type && f.type.indexOf('audio') !== 0 && !/\.(mp3|ogg|wav|m4a|flac)$/i.test(nome)) return;
+      out.push({ title: nome.replace(/\.[^.]+$/, ''), file: URL.createObjectURL(f), gain: 1, own: true });
+    });
+    this.ownList = out;
+    if (typeof Profile !== 'undefined' && Profile.setting) Profile.setting('ownMusic', out.length > 0);
+    return out.length;
+  },
   menuList() {
+    if (this.usingOwn()) return this.ownList.slice();
     const l = (this.playlist.menuTracks || []).filter((t) => t && t.file);
     return l.length ? l : (this.playlist.menu ? [this.playlist.menu] : []);
   },
@@ -435,6 +451,11 @@ const AudioSys = {
     if (this._ready && typeof this._ready.then === 'function') this._ready.then(go, go); else go();
   },
   pickBattleTrack(kind) {
+    if (this.usingOwn()) {
+      const i = (this._ownIdx || 0) % this.ownList.length;
+      this._ownIdx = i + 1;
+      return this.ownList[i];
+    }
     const uniqueByFile = (list) => {
       const seen = new Set();
       return (Array.isArray(list) ? list : []).filter((t) => {
@@ -443,7 +464,7 @@ const AudioSys = {
         return true;
       });
     };
-    /* modo chefe: so as faixas mais AMV da lista "boss" (Skillet Monster etc.) */
+    /* chefe: as mesmas trilhas proprias, na lista "boss" */
     if (kind === 'boss' && this.playlist.boss && this.playlist.boss.length) {
       const boss = uniqueByFile(this.playlist.boss);
       const ch = boss.length > 1 && this.lastTrack ? boss.filter((t) => t.file !== this.lastTrack) : boss;
@@ -452,7 +473,7 @@ const AudioSys = {
       this.lastTrack = c.file;
       return c;
     }
-    /* O SEU MAIOR INIMIGO: so as faixas sombrias ("shadow"), nunca o rock normal */
+    /* luta contra si mesmo: lista "shadow", tambem so trilhas proprias */
     if (kind === 'shadow' && this.playlist.shadow && this.playlist.shadow.length) {
       const sh = uniqueByFile(this.playlist.shadow);
       const ch = sh.length > 1 && this.lastTrack ? sh.filter((t) => t.file !== this.lastTrack) : sh;
@@ -475,7 +496,7 @@ const AudioSys = {
     if (!this.unlocked && !force) { this.pending = kind; return; }
     if ((kind === 'menu' || kind === 'boss' || kind === 'shadow') && this.musicKind === kind && this.music && !this.music.paused) return this.music;
     /* faixa do menu que o navegador ainda nao deixou comecar (autoplay barrado,
-       pedido pendente): retoma a MESMA faixa (Helena) em vez de pular pra
+       pedido pendente): retoma a MESMA faixa em vez de pular pra
        proxima e criar uma segunda musica por cima */
     if (kind === 'menu' && this.musicKind === 'menu' && this.music && this.music.paused && !this.music.ended && !(this.music.currentTime > 0)) {
       const m = this.music;
@@ -493,12 +514,14 @@ const AudioSys = {
     const track = kind === 'menu' ? this.nextMenuTrack() : this.pickBattleTrack(kind);
     this.musicKind = kind;
     if (!track || !track.file) return;
-    const a = new Audio(track.file);
+    const a = new Audio();
+    a.preload = 'none';
+    a.src = track.file;
     this._guardMusic(a);
     a.loop = kind === 'menu' && this.menuList().length <= 1;
     a.volume = 0;
     a.onended = () => {
-      /* menu: acabou a faixa, entra a proxima da lista (Helena <-> tema) */
+      /* menu: com uma faixa so, o loop do elemento ja segura; se houver lista, entra a proxima */
       if (this.music === a && this.musicKind === kind) { this.stopMusic(); this.playMusic(kind, true); } /* stop antes: nunca "retoma" a faixa que acabou */
     };
     a.onerror = () => {
@@ -625,7 +648,9 @@ const AudioSys = {
     this._hotDone = true; /* uma hot track por faixa — nao fica trocando */
     const next = this.pickBattleTrack();
     if (!next || !next.file || next.file === this.music.src) { this._hotMiss = true; return; }
-    const a = new Audio(next.file);
+    const a = new Audio();
+    a.preload = 'none';
+    a.src = next.file;
     this._guardMusic(a);
     a.loop = false;
     a.volume = 0;

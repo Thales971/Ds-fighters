@@ -273,7 +273,9 @@ body.mobile.arena-full #touch-controls .tbtns .t-big { background: rgba(60,36,10
 body.mobile.arena-full .hud-bottom { display: none; }
 /* PAUSA e TELA CHEIA: coluna na lateral esquerda, acima do direcional (a
    faixa de cima agora e o HUD de vida) */
-body.mobile.arena-full .touch-toolbar { left: max(6px, env(safe-area-inset-left)); right: auto; top: max(64px, 18%); transform: none; flex-direction: column; gap: 5px; }
+/* PAUSA / TELA CHEIA ficam na esquerda. No canto direito cobriam o nome do P2. */
+body.mobile.landscape .touch-toolbar,
+body.mobile.arena-full .touch-toolbar { left: max(6px, env(safe-area-inset-left)); right: auto; top: max(64px, 18%); transform: none; flex-direction: column; gap: 5px; z-index: 2; }
 body.mobile.arena-full #touch-controls .touch-toolbar button { width: 58px; min-width: 0; height: 28px; min-height: 0; padding: 2px 4px; font-size: 7px; line-height: 1.1; opacity: .85; }
 
 /* treino guiado no celular: texto legivel e abaixo do HUD */

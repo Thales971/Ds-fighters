@@ -1,0 +1,22 @@
+# Roda a bateria de tools/*_test.cjs em todo pull request.
+name: Testes
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  npm-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Dependencias (canvas, jsdom, pngjs)
+        run: npm ci
+      - name: Suítes
+        run: npm test

@@ -36,9 +36,9 @@ const Input = {
   },
   padLabel(action) {
     return {
-      punch: '□', kick: '✕', tag: 'L2',
-      a0: '○', a1: '△', a2: 'L1', a3: 'R1', a4: 'R2',
-      a5: 'L3', a6: 'R3', a7: 'Tpad', a8: '', a9: '',
+      punch: '□/X', kick: '✕/A', tag: 'L2/LT',
+      a0: '○/B', a1: '△/Y', a2: 'L1/LB', a3: 'R1/RB', a4: 'R2/RT',
+      a5: 'L3', a6: 'R3', a7: 'Touch', a8: 'View+Y', a9: 'View+A',
     }[action] || '';
   },
   init() {
@@ -56,8 +56,15 @@ const Input = {
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) e.preventDefault();
     });
     window.addEventListener('keyup', (e) => { this._physical.delete(e.code); if (!this._touchCodes.has(e.code)) this.keys.delete(e.code); });
-    window.addEventListener('blur', () => this.releaseAll());
-    document.addEventListener('visibilitychange', () => { if (document.hidden) this.releaseAll(); });
+    const pauseLocal = () => {
+      this.releaseAll();
+      const g = typeof window !== 'undefined' && window.DSGame;
+      if (!g || !g.running || g.paused) return;
+      if (g.mode === 'demo' || g.mode === 'online' || g.netRole) return;
+      if (typeof UI !== 'undefined' && UI.screen === 'fight' && UI.pause) UI.pause();
+    };
+    window.addEventListener('blur', pauseLocal);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pauseLocal(); });
     document.addEventListener('focusin', (e) => { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) this.releaseAll(); });
     const app = document.getElementById('app');
     const area = document.getElementById('stage-wrap');
@@ -299,6 +306,9 @@ const Input = {
       st.a5 = b(10);
       st.a6 = b(11);
       st.a7 = b(17);
+      /* Poderes 9 e 10: View/Share segurado com Y ou B. Sem isso o Iales e o Kernor perdiam dois golpes. */
+      st.a8 = b(8) && b(3);
+      st.a9 = b(8) && b(1);
       st.tag = b(6);
       st.start = b(9);
       st.back = b(8);

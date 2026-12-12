@@ -45,6 +45,8 @@ for (const f of files) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, 
   const R = JSON.parse(r);
   check('ranking cobre o roster todo (' + R.n + ' lutadores) e esta ordenado', R.n >= 50 && R.monotone, R.sampleTop + ' ... ' + R.sampleBottom);
   check('buff dos fracos DESLIGADO (dez/2026): ninguem ganha buff, o balanceamento vem do simulador e do tipo de corpo', R.buffed === 0 && R.bottomBuff === null && R.topBuff === null, 'buffed=' + R.buffed);
+  const on = JSON.parse(vm.runInContext(`(function(){ Balance.ATIVO = true; Balance.reset(); const rank = Balance.ranking(); const n = rank.length; const buffed = FIGHTERS.filter((d) => d.id !== 'boneco-treino' && Balance.buffFor(d)).length; Balance.ATIVO = false; Balance.reset(); return JSON.stringify({ n, buffed, expect: n - Math.floor(n / 2) }); })()`, ctx));
+  check('com o buff ligado, a contagem e exatamente a metade inferior do ranking', on.buffed === on.expect && on.buffed > 0, JSON.stringify(on));
   check('IALES (forte/secreto) esta no topo do ranking', R.ialesRank >= 0 && R.ialesRank <= 5, 'rank=' + R.ialesRank);
 }
 
@@ -153,6 +155,7 @@ for (const f of files) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, 
   check('index.html: SEM botao de modo torneio novo (torneio existente intacto) + script balance.js antes do fighter.js', !/data-go="torneio"/.test(html) && /js\/data\/balance\.js/.test(html) && /data-go="arcade"/.test(html) && html.indexOf('balance.js') < html.indexOf('engine/fighter.js'));
   check('ui.js: arcade intacto (buildArcade/launchArcade, sem buildTorneio) + badge BUFF no grid em TODOS os modos + toast BUFF PERMANENTE', /buildArcade/.test(ui) && /launchArcade/.test(ui) && !/buildTorneio/.test(ui) && /Balance\.buffFor\(d\)/.test(ui) && /BUFF PERMANENTE/.test(ui));
   check('ui.js: badge BUFF sem condicao de modo arcade + card do arcade fala em buff permanente em qualquer modo', !/f\.mode === 'arcade' && typeof Balance/.test(ui) && /BUFF permanente/.test(ui));
+  check('card do arcade esconde a frase quando a contagem de buff e 0', /nBuff > 0/.test(ui) && !/\$\{nBuff\} lutadores fracos têm BUFF permanente/.test(ui));
   check('css: badge .sx.buff com estilo', /\.cell \.sx\.buff/.test(css));
   check('fighter.js: HP_LIMIT=500 no cap do maxHp (com e sem buff) e buff global balanceBuff sem condicao de modo', /HP_LIMIT = 500/.test(fig) && (fig.match(/Math\.min\(HP_LIMIT/g) || []).length >= 2 && /balanceBuff/.test(fig) && !/game\.mode === 'arcade'/.test(fig));
 }

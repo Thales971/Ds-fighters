@@ -5,6 +5,7 @@
 // 4) PIXEL REAL: luta com gorro ligado vs desligado -> diff grande na regiao da cabeca;
 // 5) wiring: menu/tela ACESSORIOS, ui.js enter_acc/toggle, fighter.js desenha, css.
 const fs = require('fs'); const vm = require('vm');
+fs.mkdirSync('.vibe', { recursive: true });
 function req(name) { return require(name); }
 const { createCanvas, Image: CanvasImage, loadImage } = req('canvas');
 let fails = 0, n = 0;

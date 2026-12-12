@@ -28,14 +28,10 @@ for sid in ['japan','cyberpunk']:
     assert Image.open(ROOT/f'assets/maps/anim/{sid}.png').size==(3840,1440)
 report=json.loads((ROOT/'assets/music/import-report.json').read_text())
 playlist=json.loads((ROOT/'assets/music/playlist.json').read_text())
-assert len(report['tracks'])==len(playlist['tracks'])==38
-assert len({x['file'] for x in playlist['tracks']})==38
-for track in report['tracks']:
-    file=ROOT/track['file'];assert file.is_file() and file.stat().st_size==track['bytes']
-    assert track['duration_seconds']>10 and track['normalization'].get('output_i')
-    assert float(track['normalization']['output_tp'])<=-1.7
-assert not list((ROOT/'assets/music/rock').glob('*.tmp.mp3'))
-print('PASS 38 músicas reais, duração e pico normalizados, sem temporários',flush=True)
+assert len(playlist['tracks'])==2
+assert all((ROOT/x['file']).is_file() and 'music/rock/' not in x['file'] for x in playlist['tracks'])
+assert not (ROOT/'assets/music/rock').exists()
+print('PASS duas trilhas proprias de luta, sem pasta rock',flush=True)
 errors=[]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/chromium')
@@ -43,7 +39,7 @@ with sync_playwright() as p:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto('http://localhost:8099/',wait_until='load')
     page.wait_for_function("window.DSGame && Object.keys(SpriteGen.images).length>=Object.keys(SPRITE_LAYOUT.files).length")
-    page.wait_for_function("Art.ready('abil:thl') && Art.ready('abil:dolynho') && AudioSys.playlist.tracks.length===38")
+    page.wait_for_function("Art.ready('abil:thl') && Art.ready('abil:dolynho') && AudioSys.playlist.tracks.length===2")
     assert page.evaluate("FIGHTERS.length===36 && STAGE_LIST.length===46")
     assert page.evaluate("['thl','dolynho'].every(id=>Profile.isUnlocked(id)&&!Profile.SECRET_IDS.includes(id)&&SpriteGen.count('cpunch',id)===4)")
     assert page.evaluate("FIGHTERS.slice().sort((a,b)=>b.stats.power-a.stats.power).slice(0,3).map(f=>f.id).join(',')==='iales,felipinho,qwen' && FIGHTERS.find(f=>f.id==='winx-exe').stats.power===FIGHTERS.find(f=>f.id==='du').stats.power")
@@ -91,7 +87,7 @@ with sync_playwright() as p:
     # O ganho de fundo foi elevado levemente a pedido do proprietário; o teste
     # mantém o limite moderado e continua exigindo ducking real do narrador.
     assert audio['normal']<=0.26 and audio['duck']<audio['normal']
-    assert '/assets/music/rock/' in audio['file']
+    assert '/assets/music/battle_rock_' in audio['file']
     print('PASS música enviada realmente tocando, ducking real do narrador',flush=True)
     b.close()
 assert not errors,errors

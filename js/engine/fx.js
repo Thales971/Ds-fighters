@@ -112,10 +112,20 @@ const Art = {
     if (typeof assetUrl === 'function' && typeof ASSET_HASH !== 'undefined' && ASSET_HASH[src]) return assetUrl(src);
     return src + '?v=' + (v || 'v39-floraatlas');
   },
-  load() {
-    Object.entries(ART_SHEETS).forEach(([key, s]) => {
+  /* keys vazio: nao baixa os atlas. A mesma imagem serve abil: e fx2:. */
+  load(keys) {
+    if (!keys || !keys.length) return;
+    keys.forEach((key) => {
+      const s = ART_SHEETS[key];
+      if (!s || this.images[key]) return;
+      const twin = Object.keys(ART_SHEETS).find((k) => k !== key && ART_SHEETS[k].src === s.src && this.images[k]);
+      if (twin) { this.images[key] = this.images[twin]; return; }
+      if (this._asked && this._asked[s.src]) return;
+      (this._asked = this._asked || {})[s.src] = true;
       const img = new Image();
-      img.onload = () => { this.images[key] = img; };
+      img.onload = () => {
+        Object.entries(ART_SHEETS).forEach(([k, spec]) => { if (spec.src === s.src) this.images[k] = img; });
+      };
       img.src = this.url(s.src, s.v);
     });
   },
@@ -159,7 +169,6 @@ const Art = {
     return `background-image:url(${this.url(s.src, s.v)});background-size:${w * k}px ${h * k}px;background-position:${-col * px}px ${-r * px}px;`;
   },
 };
-Art.load();
 
 /* Folhas antigas por elemento (8x5, 96px) — mantidas para impactos e auras genéricas. */
 const FX_LAYOUT = {
@@ -188,10 +197,12 @@ Object.assign(ELEMENT_TO_OLD, { mis: 'fogo', 'dev-senior': 'metal' });
 const Fx = {
   images: {},
   load() {
+    if (this._started) return;
+    this._started = true;
     Object.entries(FX_LAYOUT.sheets).forEach(([id, src]) => {
       const img = new Image();
       img.onload = () => { this.images[id] = img; };
-      img.src = src;
+      img.src = (typeof assetUrl === 'function' ? assetUrl : (u) => u)(src);
     });
   },
   blit(ctx, sheet, clip, frame, x, y, opts = {}) {
@@ -213,4 +224,3 @@ const Fx = {
     ctx.restore();
   },
 };
-Fx.load();

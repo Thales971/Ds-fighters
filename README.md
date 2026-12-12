@@ -4,12 +4,11 @@ Jogo de luta 2D arcade no navegador — pixel art, JS/HTML/CSS puro, **sem engin
 
 ▶️ **Jogar agora:** <https://ds-fighters.vercel.app>
 
-**53 lutadores na grade** (+ boneco de treino oculto e 5 personagens secretos por código) · **94 arenas** · **16 climas**.
-A tela de título lê esses números direto dos dados (`FIGHTERS` / `STAGE_LIST`), então eles nunca ficam desatualizados.
+A tela de título conta os lutadores e as arenas direto de `FIGHTERS` e `STAGE_LIST`. Nesta versão ela mostra **62 lutadores** e **116 arenas**. Não copie um número antigo para outro documento: a tela é a conta certa.
 
 ## ✨ O que tem no jogo
 
-- **Modos:** Versus local (2 jogadores no mesmo teclado) ou contra CPU · 2×2 por equipes com troca · **Arcade "Torneio até o Chefe"** (Larper, Cyber Psicopata, Rafael, Dev Senior, Lyra, Nimbo e o chefe **Kernor**, com música de AMV na luta final) · Survival · Morte Súbita · Treino com boneco configurável · Tutorial guiado · Regras personalizadas (rounds, tempo, vida infinita) · Online P2P até 4 jogadores · Torneio com chave (Redis na Vercel).
+- **Modos:** Versus local (2 jogadores no mesmo teclado) ou contra CPU · 2×2 por equipes com troca · **Arcade "Torneio até o Chefe"** (Larper, Cyber Psicopata, Rafael, Dev Senior, Lyra, Nimbo e o chefe **Kernor**, com a trilha própria na luta final) · Survival · Morte Súbita · Treino com boneco configurável · Tutorial guiado · Regras personalizadas (rounds, tempo, vida infinita) · Online P2P até 4 jogadores · Torneio com chave (Redis na Vercel).
 - **Arenas vivas:** cada uma tem **clima aleatório** (chuva com anéis no chão, tempestade com raio, nevasca, aurora boreal, eclipse solar, arco-íris, neblina, onda de calor, granizo, ventania, chuva de folhas, vagalumes, confete, fogos...), **fauna reagindo à luta** (pombos que fogem, gato que se assusta, peixes na água, morcegos à noite — sempre no bioma certo) e **mecânica própria** (maré alta, lava, baixa gravidade, raio, esteira, …).
 - **Gráficos:** palcos com arte própria, iluminação com halos, vignette de drama, letterbox de cinema no round final, reflexo molhado no chão na chuva/maré, aberração cromática no golpe pesado/KO, qualidade gráfica (Baixo/Médio/Alto) e limite de FPS ajustável.
 - **Progressão local:** perfil no navegador, conquistas, mascotes com bônus, skins e códigos secretos para desbloquear lutadores extras.
@@ -64,7 +63,7 @@ Cada suite imprime `TUDO OK (N checks)`. Algumas suites legadas exigem `jsdom` (
 
 ## 🤫 Códigos secretos
 
- Existem códigos que desbloqueiam lutadores e mascotes secretos. Eles **não estão escritos em nenhum arquivo público** — nem neste README, nem em comentários de código, nem na mensagem de erro quando você digita errado. Descubra jogando ou pergunte ao dono. 😉
+ Existem códigos que desbloqueiam lutadores e mascotes secretos. Este README não lista os códigos. Eles estão na lógica de resgate do jogo, então quem lê o código-fonte consegue achá-los. A trilha do jogo são três faixas próprias (tema do menu e duas de luta). Música extra fica no aparelho, em Opções.
 
 ## 🌐 Online, torneio e login
 

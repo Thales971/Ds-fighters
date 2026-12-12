@@ -13,9 +13,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DS Fighters" />
   <link rel="icon" type="image/png" href="assets/share/favicon.png?v=1ec932d5" />
-  <link rel="stylesheet" href="css/style.css?v=920162bf" />
+  <link rel="stylesheet" href="css/style.css?v=b331cb5c" />
   <link rel="stylesheet" href="css/account.css?v=51d3dc8d" />
-  <link rel="stylesheet" href="css/mobile.css?v=2f9c3920" />
+  <link rel="stylesheet" href="css/mobile.css?v=b920591a" />
 </head>
 <body>
   <div id="loader" role="status" aria-live="polite">
@@ -59,7 +59,7 @@
     <section class="screen" id="scr-title" data-screen="title">
       <div class="title-bg"></div>
       <div class="title-fx"></div>
-      <img class="logo" src="assets/ui/logo.png?v=366a5494" alt="DS Fighters" />
+      <img class="logo" src="assets/ui/logo.png?v=01ae24ea" alt="DS Fighters" />
       <p class="tagline">EDIÇÃO V20 · 42 LUTADORES · 47 ARENAS</p>
       <button class="press-start nav" id="btn-start">PRESSIONE START</button>
       <p class="hint">Enter, toque ou botão Start do controle</p>
@@ -69,37 +69,42 @@
 
     <section class="screen" id="scr-menu" data-screen="menu">
       <div class="menu-bg"></div>
-      <img class="menu-skin" id="skin-natal" alt="" src="assets/ui/skin-natal.png?v=2bed5562" />
-      <img class="menu-skin" id="skin-halloween" alt="" src="assets/ui/skin-halloween.png?v=19fa4c1c" />
-      <img class="menu-skin" id="skin-carnaval" alt="" src="assets/ui/skin-carnaval.png?v=00f4ea23" />
-      <img class="menu-skin" id="skin-pascoa" alt="" src="assets/ui/skin-pascoa.png?v=a7bccd50" />
-      <img class="menu-skin" id="skin-junina" alt="" src="assets/ui/skin-junina.png?v=d14d4f05" />
-      <img class="menu-skin" id="skin-criancas" alt="" src="assets/ui/skin-criancas.png?v=16fc93ce" />
-      <img class="menu-skin" id="skin-anonovo" alt="" src="assets/ui/skin-anonovo.png?v=8f682306" />
+      <img class="menu-skin" id="skin-natal" alt="" src="assets/ui/skin-natal.png?v=85cc6a0d" />
+      <img class="menu-skin" id="skin-halloween" alt="" src="assets/ui/skin-halloween.png?v=a4f2d45b" />
+      <img class="menu-skin" id="skin-carnaval" alt="" src="assets/ui/skin-carnaval.png?v=a04fb132" />
+      <img class="menu-skin" id="skin-pascoa" alt="" src="assets/ui/skin-pascoa.png?v=cfac32b2" />
+      <img class="menu-skin" id="skin-junina" alt="" src="assets/ui/skin-junina.png?v=91cc5dbd" />
+      <img class="menu-skin" id="skin-criancas" alt="" src="assets/ui/skin-criancas.png?v=226ebb6f" />
+      <img class="menu-skin" id="skin-anonovo" alt="" src="assets/ui/skin-anonovo.png?v=a7d4530a" />
       <div class="menu-fx" id="fx-natal"></div>
       <div class="menu-fx" id="fx-halloween"></div>
       <div class="menu-parade" id="menu-parade" aria-hidden="true"></div>
       <div class="menu-motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <img class="logo small" src="assets/ui/logo.png?v=366a5494" alt="DS Fighters" />
+      <img class="logo small" src="assets/ui/logo.png?v=01ae24ea" alt="DS Fighters" />
       <button class="nav btn mobile-only" id="btn-mobile-account">CONTA / SALVAR PROGRESSO</button>
       <nav class="main-menu" aria-label="Menu principal">
-        <button class="nav mm" data-go="arcade"><span>TORNEIO ATÉ O CHEFE</span><small>6 rivais + KERNOR · música AMV no chefe</small></button>
+        <p class="mm-grupo">JOGAR</p>
+        <button class="nav mm" data-go="arcade"><span>TORNEIO ATÉ O CHEFE</span><small>6 rivais + KERNOR</small></button>
         <button class="nav mm" data-go="historia"><span>HISTÓRIA</span><small>O Último Deploy · 8 capítulos</small></button>
         <button class="nav mm" data-go="versus"><span>VERSUS</span><small>1 contra 1 local ou contra a CPU</small></button>
         <button class="nav mm" data-go="tag"><span>2 × 2 EQUIPES</span><small>Duplas com troca (R / 8)</small></button>
         <button class="nav mm" data-go="survival"><span>SURVIVAL</span><small>Lute contra todos até cair — placar de vitórias</small></button>
         <button class="nav mm mm-shadow" id="btn-shadow-mode" data-go="shadow" hidden><span>VOCÊ MESMO</span><small>Enfrente a sua sombra de novo — com qualquer lutador</small></button>
         <button class="nav mm" data-go="events"><span>EVENTOS</span><small>Calendário do ano e mapas de festa</small></button>
+        <p class="mm-grupo">TREINAR</p>
         <button class="nav mm" data-go="training"><span>TREINO</span><small>Boneco, medidores infinitos</small></button>
         <button class="nav mm" id="btn-tutorial" data-go="tutorial" hidden><span>TREINO GUIADO</span><small>Novo por aqui? Aprenda em 1 minuto</small></button>
         <button class="nav mm" data-go="rules"><span>PERSONALIZADO</span><small>Vida infinita, rounds e salas ao vivo</small></button>
+        <p class="mm-grupo">ONLINE</p>
         <button class="nav mm" data-go="online"><span>ONLINE</span><small>Salas com código de convite</small></button>
+        <p class="mm-grupo">EXTRAS</p>
         <button class="nav mm" data-go="custom"><span>MASCOTES</span><small>Equipe companheiros com bônus</small></button>
-        <button class="nav mm" data-go="skins"><span>SKINS</span><small>EM BREVE</small></button>
+        <button class="nav mm" data-go="skins" hidden><span>SKINS</span><small>EM BREVE</small></button>
         <button class="nav mm" data-go="desafios"><span>DESAFIOS</span><small>3 por dia + combos no treino</small></button>
         <button class="nav mm" data-go="acc"><span>ACESSÓRIOS</span><small>🎅 para todos os lutadores</small></button>
         <button class="nav mm" data-go="ranking"><span>RANKING</span><small>Mais vitórias e torneio mais rápido</small></button>
         <button class="nav mm" data-go="conquistas"><span>CONQUISTAS</span><small>Medalhas e recordes</small></button>
+        <p class="mm-grupo">CONTA</p>
         <button class="nav mm" data-go="redeem"><span>RESGATAR CÓDIGO</span><small>Libere lutadores secretos</small></button>
         <button class="nav mm" data-go="moves"><span>LISTA DE GOLPES</span><small>Controles e habilidades</small></button>
         <button class="nav mm" data-go="options"><span>OPÇÕES</span><small>Áudio, vídeo e controles</small></button>
@@ -331,6 +336,13 @@
         <h2>OPÇÕES</h2>
         <div class="opts">
           <label>Música <input type="range" min="0" max="1" step="0.05" data-set="music" /></label>
+          <label class="chk"><input type="checkbox" data-set="ownMusic" /> Usar minhas músicas</label>
+          <input type="file" id="own-music-files" accept="audio/*,.mp3,.ogg,.wav,.m4a" multiple hidden />
+          <button type="button" class="btn" id="btn-own-music">ESCOLHER MÚSICAS DESTE APARELHO</button>
+          <p class="sub small" id="own-music-note">Nada sai do aparelho. Vale nesta visita, no menu e nas lutas. Desligando, volta a playlist do jogo.</p>
+          <button type="button" class="btn" id="btn-export-profile">BAIXAR PERFIL</button>
+          <input type="file" id="import-profile" accept="application/json,.json" hidden />
+          <button type="button" class="btn" id="btn-import-profile">IMPORTAR PERFIL</button>
           <label>Efeitos <input type="range" min="0" max="1" step="0.05" data-set="sfx" /></label>
           <label>Vozes <input type="range" min="0" max="1" step="0.05" data-set="voice" /></label>
           <label class="chk"><input type="checkbox" data-set="mute" /> Silenciar tudo</label>
@@ -353,7 +365,7 @@
           <label>Servidor online <input type="text" data-set="serverUrl" placeholder="wss://seu-servidor.exemplo.com" /></label>
         </div>
         <button class="btn" id="btn-controles" type="button">CONTROLES: TECLAS, COMANDOS NA TELA E DADOS DO GOLPE</button>
-        <p class="sub small">Trilha atual: <span id="now-playing">—</span> · Envie seus rocks para <code>assets/music/rock/</code> e liste em <code>playlist.json</code>.</p>
+        <p class="sub small">Trilha atual: <span id="now-playing">—</span> · O jogo toca as três faixas próprias. Para usar outras, escolha arquivos deste aparelho acima.</p>
         <button class="nav btn" data-back>VOLTAR</button>
       </div>
     </section>
@@ -405,6 +417,7 @@
           <label>Mostrar comandos na tela <select data-ctl="inputDisplay"><option value="treino">Só no treino</option><option value="sempre">Em toda luta local</option><option value="nunca">Nunca</option></select></label>
           <label class="chk"><input type="checkbox" data-ctl="frameData" checked /> Dados do golpe no treino (dano, início, recuperação e vantagem)</label>
         </div>
+        <button class="btn" id="ctrl-arcade" type="button">TECLAS DE ARCADE (J K U I O P)</button>
         <button class="btn" id="ctrl-padrao" type="button">RESTAURAR TECLAS PADRÃO</button>
         <button class="nav btn" data-back>VOLTAR</button>
       </div>
@@ -559,7 +572,7 @@
     <div class="turn-phone"><b>GIRE O CELULAR</b><p>A luta é na horizontal. A arena fica no meio e os botões nos cantos.</p></div>
   </div>
 
-  <script src="js/asset-hashes.js?v=3b4f2d9c"></script>
+  <script src="js/asset-hashes.js?v=e56f43f2"></script>
   <script src="assets/sprites/layout.js?v=d3c76a53"></script>
   <script>
     /* Blindagem contra layout.js velho em cache: os arquivos de dados
@@ -587,7 +600,7 @@
   <script src="assets/stages/sheets.js?v=32937ba4"></script>
   <script src="assets/maps/anim.js?v=1ba9a59d"></script>
   <script src="js/data/achievements.js?v=09765d53"></script>
-  <script src="js/core/profile.js?v=a0ae7f92"></script>
+  <script src="js/core/profile.js?v=aaa1cb2c"></script>
   <script src="js/config/firebase-config.js?v=c312e2aa"></script>
   <script src="js/core/cloud.js?v=35706385"></script>
   <script src="js/config/supabase-config.js?v=c4eb2739"></script>
@@ -617,14 +630,14 @@
   <script src="js/data/events.js?v=e21e7371"></script>
   <script src="js/data/stages-events.js?v=437bf603"></script>
   <script src="js/data/stages-brasil.js?v=2ff975df"></script>
-  <script src="js/engine/sprites.js?v=56728a83"></script>
-  <script src="js/engine/fx.js?v=3e4f1100"></script>
+  <script src="js/engine/sprites.js?v=753f33b2"></script>
+  <script src="js/engine/fx.js?v=9021b244"></script>
   <script src="js/data/voice-book.js?v=5288509c"></script>
-  <script src="js/engine/audio.js?v=9df0fa37"></script>
-  <script src="js/engine/input.js?v=6b48227b"></script>
-  <script src="js/ui/viewport.js?v=d8e65dc3"></script>
+  <script src="js/engine/audio.js?v=83a450f0"></script>
+  <script src="js/engine/input.js?v=8d80d4e1"></script>
+  <script src="js/ui/viewport.js?v=cf841ea8"></script>
   <script src="js/engine/projectile.js?v=74d33b17"></script>
-  <script src="js/engine/fighter.js?v=77723a40"></script>
+  <script src="js/engine/fighter.js?v=14264480"></script>
   <script src="js/engine/pet-skills.js?v=9978f27c"></script>
   <script src="js/engine/vfx.js?v=80694374"></script>
   <script src="js/engine/weather.js?v=d5a67b3a"></script>
@@ -634,8 +647,8 @@
   <script src="js/engine/stage-extras.js?v=4211e33a"></script>
   <script src="js/engine/stage-vibe.js?v=2e7b5e6d"></script>
   <script src="js/engine/stage-urban.js?v=bbd82462"></script>
-  <script src="js/engine/ai.js?v=9b3ec81e"></script>
-  <script src="js/engine/game.js?v=87ec66dc"></script>
+  <script src="js/engine/ai.js?v=50db958b"></script>
+  <script src="js/engine/game.js?v=8403b834"></script>
   <script src="js/engine/impact-fx.js?v=f0c026f2"></script>
   <script src="js/engine/weather-react.js?v=bd55179a"></script>
   <script src="js/engine/shadow-mode.js?v=2ef718ad"></script>
@@ -653,14 +666,15 @@
   <script src="js/data/devvet-v2.js?v=e7544b79"></script>
   <script src="js/data/kits-final.js?v=1bf95561"></script>
   <script src="js/data/iniciantes.js?v=a109612c"></script>
-  <script src="js/ui/ui.js?v=190ba002"></script>
-  <script src="js/ui/controles.js?v=48465584"></script>
+  <script src="js/ui/ui.js?v=714511b4"></script>
+  <script src="js/ui/controles.js?v=d07e8e9e"></script>
   <script src="js/ui/desafios.js?v=42b0dd57"></script>
   <script src="js/data/historia.js?v=8704f839"></script>
   <script src="js/ui/dominio.js?v=36dc1a79"></script>
   <script src="js/ui/historia.js?v=f2be91bb"></script>
   <script src="js/ui/account.js?v=2ca35397"></script>
-  <script src="js/main.js?v=eba25c4e"></script>
+  <script src="js/engine/loadout.js?v=b9f47e69"></script>
+  <script src="js/main.js?v=066e6758"></script>
   <script src="js/net/tournament.js?v=488b5f3e"></script>
 </body>
 </html>

@@ -190,10 +190,11 @@ const UI = {
       const f = pool[(Math.random() * pool.length) | 0];
       if (!pick.includes(f)) pick.push(f);
     }
-    const rowOf = (id) => { try { return SpriteGen.rowOf('walk', id); } catch (e) { return 1; } };
+    /* Retrato do atlas que o boot ja baixou. A folha inteira so entra na luta. */
     box.innerHTML = pick.map((f, k) => {
       const dur = 22 + (k % 3) * 5;
-      return `<span class="pz" style="--d:${-(k * dur) / pick.length}s;--t:${dur}s;--row:${rowOf(f.id)};background-image:url(${SpriteGen.url(f.id)})"></span>`;
+      const face = typeof rosterPortraitStyle === 'function' ? rosterPortraitStyle(f.id) : '';
+      return `<span class="pz pz-face" style="--d:${-(k * dur) / pick.length}s;--t:${dur}s;${face}"></span>`;
     }).join('');
   },
   show(name, push) {
@@ -532,12 +533,16 @@ const UI = {
     return false;
   },
   startDemo() {
+    const boot = (typeof window !== 'undefined' && window.__bootDemo) || null;
+    if (boot) window.__bootDemo = null;
     const ids = FIGHTERS.filter((f) => Profile.isUnlocked(f.id)).map((f) => f.id);
-    const a = ids[(Math.random() * ids.length) | 0];
-    let b = ids[(Math.random() * ids.length) | 0];
-    if (b === a) b = ids[(ids.indexOf(a) + 1) % ids.length];
+    let a = boot && boot.ids ? boot.ids[0] : ids[(Math.random() * ids.length) | 0];
+    let b = boot && boot.ids ? boot.ids[1] : ids[(Math.random() * ids.length) | 0];
+    if (!a) a = ids[0];
+    if (!b || b === a) b = ids[(Math.max(0, ids.indexOf(a)) + 1) % Math.max(1, ids.length)] || a;
+    const stageId = boot && boot.stage ? boot.stage.id : 'random';
     this.$('stage-wrap').classList.add('on', 'demo');
-    this.game.start({ mode: 'demo', teams: [[a], [b]], stage: 'random', timer: 180, roundsToWin: 9 });
+    this.game.start({ mode: 'demo', teams: [[a], [b]], stage: stageId, timer: 180, roundsToWin: 9 });
     AudioSys.stopMusic();
     AudioSys.playMusic('menu');
     HUD.hide();
@@ -722,16 +727,29 @@ const UI = {
     if (st && st.done()) { t.step++; AudioSys.select(); this.tutorialBanner(); }
   },
 
+  /* Primeiro lutador que da pra escolher neste modo. skip pula os primeiros livres. */
+  firstOpen(mode, skip) {
+    let seen = 0;
+    const n = skip || 0;
+    for (let i = 0; i < FIGHTERS.length; i++) {
+      const d = FIGHTERS[i];
+      if (!d) continue;
+      const locked = mode === 'training' ? false : (this.modeBanned(d.id, mode) || !Profile.isUnlocked(d.id));
+      if (locked) continue;
+      if (seen === n) return i;
+      seen++;
+    }
+    return 0;
+  },
   /* ---------- fluxo de seleção ---------- */
   startFlow(mode, extra) {
-    if (typeof SpriteGen !== 'undefined' && SpriteGen.preloadAll) SpriteGen.preloadAll(); /* aquece os 46 sprites */
     if (this.game.running) this.game.stop();
     HUD.hide();
     this.flow = Object.assign({
       mode,
       need: mode === 'tag' ? 2 : 1,
       picks: [[], []],
-      cursor: [0, 1],
+      cursor: [this.firstOpen(mode), this.firstOpen(mode, 1)],
       done: [false, false],
       p2Human: false,
       picking: 0,
@@ -750,6 +768,14 @@ const UI = {
       /* treino guiado: o cursor ja comeca num lutador FACIL */
       const i0 = FIGHTERS.findIndex((d) => d.id === LUTADORES_FACEIS[0]);
       if (i0 >= 0) f.cursor[0] = i0;
+    } else if (f) {
+      const aberto = (i) => {
+        const d = FIGHTERS[i];
+        if (!d) return false;
+        return f.mode === 'training' || (!this.modeBanned(d.id, f.mode) && Profile.isUnlocked(d.id));
+      };
+      if (!aberto(f.cursor[0])) f.cursor[0] = this.firstOpen(f.mode);
+      if (!aberto(f.cursor[1])) f.cursor[1] = this.firstOpen(f.mode, 1);
     }
     this.buildSelGrid();
     this.bindSelTools();
@@ -856,8 +882,9 @@ const UI = {
     /* Palco ao vivo atras da selecao: se o fluxo ja tem arena FIXA (voltou da
        tela de arenas, ou modo treino), mostra ela direto; se for "random",
        cicla entre os palcos a cada ~9s para mostrar o jogo inteiro. */
+    const pool = (typeof Loadout !== 'undefined' && Loadout.pool) ? Loadout.pool() : STAGE_LIST;
     const fixed = (f && f.stage && f.stage !== 'random') ? STAGE_LIST.find((s) => s.id === f.stage) : null;
-    let def = fixed || STAGE_LIST[(Math.random() * STAGE_LIST.length) | 0];
+    let def = fixed || pool.find((s) => s.id === 'treino-dojo') || pool[0];
     let stage = null, weather = null;
     const reduced = Profile.reducedMotion();
     const q = (typeof Profile !== 'undefined' && Profile.setting('quality')) || 'medium';
@@ -885,11 +912,7 @@ const UI = {
     let t = 0;
     const paint = () => {
       t++;
-      if (!fixed && q !== 'low' && t % 540 === 0) {
-        /* arena aleatoria: troca de palco a cada ~9s */
-        def = STAGE_LIST[(Math.random() * STAGE_LIST.length) | 0];
-        build();
-      }
+      /* Um palco so. Trocar a cada 9s baixava o catalogo inteiro atras da selecao. */
       try {
         weather.update(false);
         stage.update(weather);
@@ -966,8 +989,11 @@ const UI = {
       if (f.mode === 'shadow') {
         el.innerHTML = `<div class="card-empty shadow-card"><b>VOCÊ MESMO</b><p>A sombra do lutador que você escolher. Ela lê tudo e pune cada erro.</p><p>Pegue os fragmentos de memória ou deixe-os cair para paralisá-la por 10 s. 3 vidas, 10 minutos.</p></div>`;
       } else if (f.mode === 'arcade') {
-        const nBuff = FIGHTERS.filter((d) => d.id !== 'boneco-treino' && Balance.buffFor(d)).length;
-        el.innerHTML = `<div class="card-empty"><b>TORNEIO ATÉ O CHEFE</b><p>Larper e Cyber Psicopata (médio), Rafael e Dev Senior (difícil), Lyra e Nimbo (extremo), depois o chefe.</p><p>6 mapas exclusivos · Chefe: ${Profile.isUnlocked('kernor') ? 'KERNOR' : '???'} na Fortaleza, IA extrema. Vencer libera o Kernor.</p><p><b>${nBuff} lutadores fracos têm BUFF permanente</b> (+HP/+força, badge BUFF) — no torneio e em qualquer modo!</p></div>`;
+        const nBuff = (typeof Balance !== 'undefined' && Balance.buffFor) ? FIGHTERS.filter((d) => d.id !== 'boneco-treino' && Balance.buffFor(d)).length : 0;
+        const buffLine = nBuff > 0
+          ? `<p><b>${nBuff} ${nBuff === 1 ? 'lutador fraco tem' : 'lutadores fracos têm'} BUFF permanente</b> (+HP/+força, badge BUFF) — no torneio e em qualquer modo!</p>`
+          : '';
+        el.innerHTML = `<div class="card-empty"><b>TORNEIO ATÉ O CHEFE</b><p>Larper e Cyber Psicopata (médio), Rafael e Dev Senior (difícil), Lyra e Nimbo (extremo), depois o chefe.</p><p>6 mapas exclusivos · Chefe: ${Profile.isUnlocked('kernor') ? 'KERNOR' : '???'} na Fortaleza, IA extrema. Vencer libera o Kernor.</p>${buffLine}</div>`;
       } else el.innerHTML = `<div class="card-empty"><b>ONLINE</b><p>O adversário escolhe no computador dele.</p></div>`;
       return;
     }
@@ -1182,13 +1208,25 @@ const UI = {
     const f = this.flow;
     const grid = this.$('stage-grid');
     let lastGroup = '';
-    grid.innerHTML = `<button class="nav st-cell random" data-id="random"><span class="th q">?</span><span class="nm">ALEATÓRIA</span></button>` + STAGE_LIST.map((s) => {
-      const thumb = s.image ? (typeof assetUrl === 'function' ? assetUrl : (u) => u)(s.image) : null;
+    const stagePool = (typeof Loadout !== 'undefined' && Loadout.pool) ? Loadout.pool() : STAGE_LIST;
+    grid.innerHTML = `<button class="nav st-cell random" data-id="random"><span class="th q">?</span><span class="nm">ALEATÓRIA</span></button>` + stagePool.map((s) => {
+      const src = s.image || s.sheet || '';
       const head = s.group !== lastGroup ? ((lastGroup = s.group), `<div class="st-group">${s.group}</div>`) : '';
-      return head + `<button class="nav st-cell" data-id="${s.id}"><span class="th" style="${thumb ? `background-image:url(${thumb})` : `background-image:url(${(typeof assetUrl === 'function' ? assetUrl : (u) => u)(s.sheet)});background-size:600% 400%;background-position:0 0`}"></span><span class="nm">${s.name}</span></button>`;
+      return head + `<button class="nav st-cell" data-id="${s.id}"><span class="th" data-src="${src}" data-sheet="${s.sheet ? '1' : ''}"></span><span class="nm">${s.name}</span></button>`;
     }).join('');
     grid.querySelectorAll('.st-cell').forEach((b) => {
-      const pick = () => { f.stage = b.dataset.id; this.renderStagePreview(); grid.querySelectorAll('.st-cell').forEach((x) => x.classList.toggle('on', x === b)); };
+      const pick = () => {
+        f.stage = b.dataset.id;
+        const th = b.querySelector('.th');
+        if (th && th.dataset.src && !th.dataset.shown) {
+          const url = (typeof assetUrl === 'function' ? assetUrl : (u) => u)(th.dataset.src);
+          th.dataset.shown = '1';
+          th.style.backgroundImage = 'url(' + url + ')';
+          if (th.dataset.sheet) { th.style.backgroundSize = '600% 400%'; th.style.backgroundPosition = '0 0'; }
+        }
+        this.renderStagePreview();
+        grid.querySelectorAll('.st-cell').forEach((x) => x.classList.toggle('on', x === b));
+      };
       b.addEventListener('focus', pick);
       b.addEventListener('mouseenter', pick);
       b.addEventListener('click', () => { pick(); this.$('btn-fight').focus(); });
@@ -1207,7 +1245,8 @@ const UI = {
     const f = this.flow;
     const s = STAGE_LIST.find((x) => x.id === f.stage);
     const el = this.$('stage-preview');
-    if (!s) { el.innerHTML = `<div class="sp-img q">?</div><h3>ARENA ALEATÓRIA</h3><p>Uma das ${STAGE_LIST.length} arenas, com clima sorteado.</p>`; return; }
+    const nArenas = (typeof Loadout !== 'undefined' && Loadout.pool) ? Loadout.pool().length : STAGE_LIST.length;
+    if (!s) { el.innerHTML = `<div class="sp-img q">?</div><h3>ARENA ALEATÓRIA</h3><p>Uma das ${nArenas} arenas da estação, com clima sorteado.</p>`; return; }
     const img = s.image ? `background-image:url(${(typeof assetUrl === 'function' ? assetUrl : (u) => u)(s.image)})` : `background-image:url(${(typeof assetUrl === 'function' ? assetUrl : (u) => u)(s.sheet)});background-size:600% 400%;background-position:0 0`;
     const fauna = {
       bee: 'abelhas', bird: 'pássaros', birds: 'pássaros', butterfly: 'borboletas', butterflies: 'borboletas',
@@ -1233,8 +1272,9 @@ const UI = {
     this.$('events-year').textContent = String(Events.today().getFullYear());
     const dias = (n) => (n === 1 ? '1 dia' : `${n} dias`);
     const stage = now && (STAGE_LIST.find((s) => s.id === now.ev.hero) || STAGE_LIST.find((s) => s.event === now.ev.id));
+    const heroLive = !!(now && now.active && stage && stage.image);
     const when = !now ? '' : now.live ? (now.daysLeft <= 0 ? 'Termina hoje' : `Termina em ${dias(now.daysLeft)}`) : now.active ? 'Modo teste' : `Começa em ${dias(now.daysUntil)}`;
-    this.$('events-hero').innerHTML = now ? `<div class="ev-hero" data-ev="${now.ev.id}" style="${stage ? `background-image:url(${(typeof assetUrl === 'function' ? assetUrl : (u) => u)(stage.image)})` : ''}">${evDecor(now.ev.id, 'hero')}
+    this.$('events-hero').innerHTML = now ? `<div class="ev-hero" data-ev="${now.ev.id}" style="${heroLive ? `background-image:url(${(typeof assetUrl === 'function' ? assetUrl : (u) => u)(stage.image)})` : ''}">${evDecor(now.ev.id, 'hero')}
       <div class="ev-hero-copy"><span>${now.ev.icon} ${now.active ? 'NO AR' : 'PRÓXIMO'}</span><h3>${now.ev.name}</h3><p>${when} · ${Events.fmt(now.window.start)} – ${Events.fmt(now.window.end)}</p></div>
     </div>` : '';
     this.$('events-upcoming').innerHTML = rows.map((r) => {
@@ -1244,7 +1284,11 @@ const UI = {
     const activeId = now && now.active ? now.ev.id : '';
     const maps = STAGE_LIST.filter((s) => s.event);
     maps.sort((a, b) => (a.event === activeId ? 0 : 1) - (b.event === activeId ? 0 : 1));
-    this.$('events-maps').innerHTML = maps.map((s) => `<button class="nav ev-map" data-id="${s.id}" data-ev="${s.event}">${evDecor(s.event, 'map')}<span class="th" style="background-image:url(${(typeof assetUrl === 'function' ? assetUrl : (u) => u)(s.image)})"></span><b>${s.name}</b><small>${s.blurb || ''}</small></button>`).join('');
+    this.$('events-maps').innerHTML = maps.map((s) => {
+      const live = typeof Loadout !== 'undefined' && Loadout.eventLive(s.event);
+      const thumb = live && s.image ? `background-image:url(${(typeof assetUrl === 'function' ? assetUrl : (u) => u)(s.image)})` : '';
+      return `<button class="nav ev-map" data-id="${s.id}" data-ev="${s.event}">${evDecor(s.event, 'map')}<span class="th" style="${thumb}"></span><b>${s.name}</b><small>${s.blurb || ''}</small></button>`;
+    }).join('');
     this.$('events-maps').querySelectorAll('.ev-map').forEach((b) => {
       b.addEventListener('click', () => {
         this.startFlow('versus', { stage: b.dataset.id });
@@ -1859,6 +1903,48 @@ const UI = {
       });
     });
     document.body.classList.toggle('reduced', Profile.reducedMotion());
+    const ownBtn = document.getElementById('btn-own-music');
+    const ownInp = document.getElementById('own-music-files');
+    if (ownBtn && ownInp && !ownBtn.dataset.wired) {
+      ownBtn.dataset.wired = '1';
+      ownBtn.addEventListener('click', () => ownInp.click());
+      ownInp.addEventListener('change', () => {
+        const n = (typeof AudioSys !== 'undefined' && AudioSys.setOwnFiles) ? AudioSys.setOwnFiles(ownInp.files) : 0;
+        const note = document.getElementById('own-music-note');
+        if (note) note.textContent = n ? (n + (n === 1 ? ' faixa deste aparelho. ' : ' faixas deste aparelho. ') + 'Nada foi enviado.') : 'Nenhum áudio nessa escolha.';
+        if (n) this.toast(n + ' músicas suas no lugar da playlist do jogo');
+      });
+    }
+    const exp = document.getElementById('btn-export-profile');
+    const imp = document.getElementById('btn-import-profile');
+    const impFile = document.getElementById('import-profile');
+    if (exp && !exp.dataset.wired) {
+      exp.dataset.wired = '1';
+      exp.addEventListener('click', () => {
+        if (typeof Profile === 'undefined' || !Profile.exportJson) return;
+        const blob = new Blob([Profile.exportJson()], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'ds-fighters-perfil.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        this.toast('Perfil baixado neste aparelho');
+      });
+    }
+    if (imp && impFile && !imp.dataset.wired) {
+      imp.dataset.wired = '1';
+      imp.addEventListener('click', () => impFile.click());
+      impFile.addEventListener('change', () => {
+        const file = impFile.files && impFile.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const ok = Profile.importJson(String(reader.result || ''));
+          this.toast(ok ? 'Perfil importado. Recarregue a página.' : 'Arquivo de perfil inválido');
+        };
+        reader.readAsText(file);
+      });
+    }
   },
   updateTouch() {
     const t = Profile.setting('touch');

@@ -1,34 +1,16 @@
 /* ============================================================
    DS FIGHTERS — Inicialização e loop principal (60 Hz fixo).
    ============================================================ */
-/* Pré-carrega as folhas principais com progresso real antes de liberar o título. */
-/* Lista COMPLETA do que precisa estar em cache antes de liberar o jogo:
-   sprites dos lutadores, atlas de habilidades/fx/fauna/pets, mapas e camadas
-   de TODAS as arenas, torcida e sprites de clima. Antes eles carregavam
-   na hora da luta (mapa/personagem faltando ao entrar) — agora o loader segura
-   ate 100% para o jogo entrar pronto. */
+/* O titulo espera so o menu e a luta de demonstracao (dois lutadores + um mapa).
+   O resto baixa quando a luta pede, em Loadout. */
 function buildPreloadUrls() {
-  /* assetUrl vem de js/asset-hashes.js (1o script); sem ele, caminho cru */
   const assetUrl = typeof window !== 'undefined' && typeof window.assetUrl === 'function' ? window.assetUrl
     : (typeof globalThis.assetUrl === 'function' ? globalThis.assetUrl : (u) => u);
   const urls = new Set();
-  Object.values(ART_SHEETS).forEach((s) => urls.add(Art.url(s.src, s.v)));
-  Object.keys((typeof SPRITE_LAYOUT !== 'undefined' && SPRITE_LAYOUT.files) || {}).forEach((id) => urls.add(SpriteGen.url(id)));
-  /* mapas (jpg ou spritesheet) + camadas parallax de todas as arenas */
-  (typeof STAGE_LIST !== 'undefined' ? STAGE_LIST : []).forEach((s) => {
-    if (s.image) urls.add(assetUrl(s.image));
-    if (s.sheet) urls.add(assetUrl(s.sheet));
-    (s.layers || []).forEach((l) => urls.add(assetUrl(String(l.src))));
-  });
-  urls.add(assetUrl('assets/fx/rain-streaks.png'));
-  urls.add(assetUrl('assets/fx/mare.png'));
-  urls.add(assetUrl('assets/fauna/torcida.png'));
-  urls.add(assetUrl('assets/weather/petals.png'));
-  urls.add(assetUrl('assets/weather/neon.png'));
-  urls.add(assetUrl('assets/weather/snowflakes.png'));
-  urls.add(assetUrl('assets/weather/leaf.png'));
-  urls.add(assetUrl('assets/weather/spark.png'));
-  urls.add(assetUrl('assets/pets/pitoco.png'));
+  urls.add(assetUrl('assets/ui/roster-portraits.png'));
+  urls.add(assetUrl('assets/ui/logo.png'));
+  const demo = (typeof window !== 'undefined' && window.__bootDemo) || (typeof globalThis !== 'undefined' && globalThis.__bootDemo) || null;
+  if (demo && typeof Loadout !== 'undefined') Loadout.urlsFor(demo.ids, demo.stage).forEach((u) => urls.add(u));
   return [...urls];
 }
 
@@ -55,6 +37,8 @@ function netHudText() {
 /* Pré-carrega TUDO com progresso real antes de liberar o título. Se algum
    arquivo falhar, mostra retry — o jogo NAO entra com asset faltando. */
 function preloadAll() {
+  const demo = (typeof window !== 'undefined' && window.__bootDemo) || null;
+  if (demo && typeof Loadout !== 'undefined') Loadout.begin(demo);
   const list = buildPreloadUrls();
   const fill = document.getElementById('ld-fill');
   const text = document.getElementById('ld-text');
@@ -72,7 +56,7 @@ function preloadAll() {
     } else {
       box.classList.add('done');
       setTimeout(() => box.remove(), 400);
-      /* assets prontos: a musica do menu (Helena primeiro) ja toca na tela de
+      /* assets prontos: o tema do menu ja toca na tela de
          START. Sem autoplay, fica pendente ate o 1o toque e o START continua
          a mesma faixa no menu. */
       if (typeof AudioSys !== 'undefined' && AudioSys.titleMusic && typeof UI !== 'undefined' && UI.screen === 'title') AudioSys.titleMusic();
@@ -95,11 +79,9 @@ function buildToken() {
 }
 
 (function boot() {
+  if (typeof Loadout !== 'undefined') window.__bootDemo = Loadout.pickDemo();
   preloadAll();
   const canvas = document.getElementById('game');
-  SpriteGen.load();
-  Art.load();
-  if (typeof Fx !== 'undefined' && Fx.load) Fx.load();
   // Selo de build: BUILD_ID (hash do codigo + arte, gerado por tools/stamp.cjs).
   // Antes mostrava a versao da folha do Du (v47), que nao mudava, e parecia
   // que o jogo nao atualizava. Versao nova = codigo novo aqui na hora.
