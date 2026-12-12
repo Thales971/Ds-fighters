@@ -1959,6 +1959,10 @@ const UI = {
     return Array.isArray(raw) ? raw.slice() : [];
   },
   toggleFav(id) {
+    const fresh = Profile._read && Profile.DEVICE_SETTINGS_KEY ? Profile._read(Profile.DEVICE_SETTINGS_KEY) : null;
+    if (fresh && Array.isArray(fresh.musicFav) && Profile.data && Profile.data.settings) {
+      Profile.data.settings.musicFav = fresh.musicFav.slice();
+    }
     const cur = this.favTracks();
     const i = cur.indexOf(id);
     if (i >= 0) cur.splice(i, 1);
@@ -1978,17 +1982,56 @@ const UI = {
       ['chefe-kernor', 'Chefe Kernor'], ['chefe-nucleo', 'Vilão da história'], ['fav', 'Favoritas'],
     ];
     const draw = () => {
-      const style = (box.querySelector('select') || {}).value || 'metal';
-      const fav = this.favTracks();
-      const list = style === 'fav' ? Score.tracks.filter((t) => fav.includes(t.id)) : Score.byStyle(style);
-      const rows = list.map((t) => `<div class="jk-row"><button type="button" data-play="${t.id}">OUVIR</button><button type="button" data-fav="${t.id}" class="${fav.includes(t.id) ? 'jk-on' : ''}">★</button><span class="jk-name">${t.name}<br>${t.bpm} BPM · ${t.key} ${t.mode}</span></div>`).join('');
       const keep = box.querySelector('select');
       const value = keep ? keep.value : 'metal';
-      box.innerHTML = `<select aria-label="Estilo">${styles.map(([id, label]) => `<option value="${id}"${id === value ? ' selected' : ''}>${label}</option>`).join('')}</select>${rows || '<p class="sub small">Nenhuma faixa favorita ainda.</p>'}`;
+      const fav = this.favTracks();
+      const list = value === 'fav' ? Score.tracks.filter((t) => fav.includes(t.id)) : Score.byStyle(value);
+      box.replaceChildren();
+      const select = document.createElement('select');
+      select.setAttribute('aria-label', 'Estilo');
+      styles.forEach(([id, label]) => {
+        const opt = document.createElement('option');
+        opt.value = id;
+        opt.textContent = label;
+        if (id === value) opt.selected = true;
+        select.appendChild(opt);
+      });
+      box.appendChild(select);
+      const note = document.createElement('p');
+      note.className = 'sub small';
+      note.textContent = 'Favoritas neste aparelho.';
+      box.appendChild(note);
+      if (!list.length) {
+        const empty = document.createElement('p');
+        empty.className = 'sub small';
+        empty.textContent = 'Nenhuma faixa favorita ainda.';
+        box.appendChild(empty);
+        return;
+      }
+      list.forEach((t) => {
+        const row = document.createElement('div');
+        row.className = 'jk-row';
+        const play = document.createElement('button');
+        play.type = 'button';
+        play.dataset.play = t.id;
+        play.textContent = 'OUVIR';
+        const star = document.createElement('button');
+        star.type = 'button';
+        star.dataset.fav = t.id;
+        star.textContent = '★';
+        if (fav.includes(t.id)) star.className = 'jk-on';
+        const name = document.createElement('span');
+        name.className = 'jk-name';
+        name.textContent = t.name + ' · ' + t.bpm + ' BPM · ' + t.key + ' ' + t.mode;
+        row.append(play, star, name);
+        box.appendChild(row);
+      });
     };
     btn.addEventListener('click', () => {
       box.hidden = !box.hidden;
-      if (!box.hidden) draw();
+      if (box.hidden) {
+        if (typeof AudioSys !== 'undefined' && AudioSys.stopPreview) AudioSys.stopPreview();
+      } else draw();
     });
     box.addEventListener('change', (event) => { if (event.target.tagName === 'SELECT') draw(); });
     box.addEventListener('click', (event) => {

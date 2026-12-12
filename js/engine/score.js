@@ -139,7 +139,7 @@
       const bar = Math.floor(s / 16);
       const sec = sectionOf(bar);
       const slot = s % 16;
-      const chord = prog[Math.floor(bar % 4)];
+      const chord = prog[bar % prog.length];
       const hot = sec === 'refrao' || sec === 'b';
       const mark = drum[slot] || '.';
       if (mark.indexOf('k') >= 0 && sec !== 'intro' || (mark.indexOf('k') >= 0 && slot % 8 === 0)) {
@@ -225,13 +225,16 @@
 
   const MAX_VOICES = 12;
   const MAX_VOICES_LITE = 6;
+  function admitVoice(live, cap) {
+    return live < cap;
+  }
 
   function start(ctx, track, opt) {
     const options = opt || {};
     const lite = !!options.lite;
     const cap = lite ? MAX_VOICES_LITE : MAX_VOICES;
     const master = ctx.createGain();
-    master.gain.value = 0;
+    master.gain.value = 1;
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
     filter.frequency.value = lite ? 2200 : 3200;
@@ -248,7 +251,8 @@
       ctx._scoreNoise = buf;
     }
     const events = compose(track, 240, lite);
-    const t0 = ctx.currentTime + 0.05;
+    const span = events.length ? events[events.length - 1].t + events[events.length - 1].dur : 240;
+    let origin = ctx.currentTime + 0.05;
     let cursor = 0;
     let level = 0.8;
     let alive = true;
@@ -257,12 +261,15 @@
       if (!alive) return;
       const now = ctx.currentTime;
       const horizon = now + 0.12;
-      while (cursor < events.length && t0 + events[cursor].t < horizon) {
+      while (cursor < events.length && origin + events[cursor].t < horizon) {
         const ev = events[cursor++];
-        if (live >= cap && (ev.kind === 'hat' || ev.kind === 'pad')) continue;
-        schedule(ctx, master, ev, t0);
+        if (!admitVoice(live, cap)) continue;
+        schedule(ctx, master, ev, origin);
       }
-      if (cursor >= events.length) cursor = 0;
+      if (cursor >= events.length) {
+        origin += span;
+        cursor = 0;
+      }
       const cur = out.gain.value;
       out.gain.value = cur + (level - cur) * 0.18;
     }, 40);
@@ -344,6 +351,7 @@
     tracks,
     MAX_VOICES,
     MAX_VOICES_LITE,
+    admitVoice,
     compose,
     renderPcm,
     start,

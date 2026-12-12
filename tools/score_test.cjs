@@ -28,6 +28,11 @@ const a = Score.compose(metal, 12, false);
 const b = Score.compose(metal, 12, false);
 check('compor e deterministico', a.length === b.length && a[0].freq === b[0].freq && a.length > 20);
 check('passa do intro', Math.max(...a.map((e) => e.t)) > 8);
+['menu-1', 'vitoria-1', 'derrota-1', 'chefe-kernor-1', 'chefe-nucleo-1', 'metal-1'].forEach((id) => {
+  const ev = Score.compose(Score.get(id), 20, false);
+  check(id + ' frequencia finita', ev.length > 0 && ev.every((e) => Number.isFinite(e.freq) && e.freq > 0));
+});
+check('cap vale para qualquer voz', Score.admitVoice(5, 6) === true && Score.admitVoice(6, 6) === false && Score.admitVoice(11, 12) === true && Score.admitVoice(12, 12) === false);
 const lite = Score.compose(metal, 8, true);
 const full = Score.compose(metal, 8, false);
 check('celular usa menos notas', lite.length < full.length, lite.length + ' < ' + full.length);
@@ -60,9 +65,35 @@ check('chefe kernor e nucleo sao listas proprias', Score.forBoss('kernor').style
 
 const audio = fs.readFileSync(path.join(__dirname, '..', 'js', 'engine', 'audio.js'), 'utf8');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-check('nao toca antes do gesto', /if \(!this\.unlocked && !force\)/.test(audio) && /kind === 'menu' \|\| this\.usingOwn\(\)\) return false/.test(audio));
-check('menu procedural nao substitui o mp3', /if \(kind === 'menu' \|\| this\.usingOwn\(\)\) return false/.test(audio));
+check('menu procedural nao substitui o mp3 no fonte', /kind === 'menu' \|\| this\.usingOwn\(\)\) return false/.test(audio));
+{
+  const vm = require('vm');
+  const locked = {
+    console, Math, Date, setTimeout, clearTimeout, JSON,
+    fetch: () => Promise.resolve({ ok: true, json: () => Promise.resolve({ tracks: [{ file: 'assets/music/battle_rock_1.mp3', title: 'a', gain: 1 }], menu: { file: 'assets/music/menu_theme.mp3', title: 'menu', gain: 1 } }) }),
+    Audio: class {
+      constructor() { this.src = ''; this.paused = true; this.volume = 1; this.loop = false; this.currentTime = 0; this.started = false; }
+      play() { this.started = true; this.paused = false; return { catch() {} }; }
+      pause() { this.paused = true; }
+      addEventListener() {}
+      removeAttribute() {}
+      load() {}
+    },
+    Profile: { data: { settings: { music: 0.3, sfx: 0.8, voice: 0.9, mute: false } }, setting() { return null; } },
+    window: {}, document: { addEventListener() {}, body: { classList: { contains: () => false } } },
+  };
+  locked.globalThis = locked;
+  vm.createContext(locked);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js', 'engine', 'audio.js'), 'utf8'), locked, { filename: 'audio.js' });
+  const lockedRes = JSON.parse(vm.runInContext(`
+    AudioSys.playMusic('battle');
+    JSON.stringify({ pending: AudioSys.pending, music: !!AudioSys.music, unlocked: AudioSys.unlocked });
+  `, locked));
+  check('playMusic travado nao inicia audio', lockedRes.pending === 'battle' && lockedRes.music === false && lockedRes.unlocked === false, JSON.stringify(lockedRes));
+}
 check('jukebox e volume de musica ja existente', html.includes('id="btn-jukebox"') && html.includes('data-set="music"') && html.includes('id="btn-own-music"'));
+const jukeboxSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'ui', 'ui.js'), 'utf8').split('bindJukebox()')[1].split('updateTouch()')[0];
+check('jukebox nao injeta html', !/innerHTML/.test(jukeboxSrc));
 check('score entra antes do audio e vai no exe', html.indexOf('js/engine/score.js') > 0 && html.indexOf('js/engine/score.js') < html.indexOf('js/engine/audio.js'));
 check('tres mp3 proprios seguem no disco', ['assets/music/menu_theme.mp3', 'assets/music/battle_rock_1.mp3', 'assets/music/battle_rock_2.mp3'].every((p) => fs.existsSync(path.join(__dirname, '..', p))));
 check('fonte nao chama start sozinho', !/^Score\.start\(/m.test(fs.readFileSync(path.join(__dirname, '..', 'js', 'engine', 'score.js'), 'utf8')));

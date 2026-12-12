@@ -149,6 +149,7 @@ const AudioSys = {
     if (this.musicHot) this.musicHot.volume = this.safeVol(level * cross * this.trackGain(this.musicHotGain));
     if (this._proc && this._proc.setLevel) this._proc.setLevel(this.safeVol(level * (1 - cross)));
     if (this._proc && this._proc.setHeat) this._proc.setHeat(this.intensity || 0);
+    if (this._sting && this._sting.setLevel) this._sting.setLevel(level);
     setRate(this.music);
     setRate(this.musicHot);
   },
@@ -539,6 +540,11 @@ const AudioSys = {
     if (seconds && old.setLevel) old.setLevel(0);
     try { old.stop(seconds || 0.08); } catch (e) { /* já parou */ }
   },
+  _stopSting() {
+    if (!this._sting) return;
+    try { this._sting.stop(0.12); } catch (e) { /* já parou */ }
+    this._sting = null;
+  },
   _startScore(track, kind) {
     if (!this.ctx || !track) return false;
     const lite = typeof document !== 'undefined' && document.body && document.body.classList.contains('mobile');
@@ -571,17 +577,23 @@ const AudioSys = {
     if (!this.ctx || typeof Score === 'undefined') return null;
     const track = Score.get(id);
     if (!track) return null;
-    this._releaseProc(0.4);
+    if (this.musicKind !== 'preview') this._previewRestore = { kind: this.musicKind, scoreId: this._scoreId };
+    this._releaseProc(0.3);
     if (this.music && this.music.pause) { try { this.music.pause(); } catch (e) {} }
-    this._previewKind = this.musicKind;
     return this._startScore(track, 'preview');
   },
   stopPreview() {
     if (this.musicKind !== 'preview') return;
-    this._releaseProc(0.3);
+    const restore = this._previewRestore;
+    this._previewRestore = null;
+    this._releaseProc(0.25);
     this.stopMusic();
-    if (this._previewKind === 'menu') this.playMusic('menu');
-    this._previewKind = null;
+    if (!restore || !restore.kind || restore.kind === 'preview') return;
+    if (restore.scoreId && typeof Score !== 'undefined' && this.ctx) {
+      const back = Score.get(restore.scoreId);
+      if (back && this._startScore(back, restore.kind)) return;
+    }
+    this.playMusic(restore.kind, true);
   },
   playMusic(kind, force) {
     if (!this.unlocked && !force) { this.pending = kind; return; }
@@ -601,6 +613,7 @@ const AudioSys = {
       this._hitMarks = [];
       this._ultUntil = 0;
     }
+    this._stopSting();
     this._releaseProc(1.1);
     this.stopMusic();
     if (this._useScore(kind)) {
@@ -657,6 +670,7 @@ const AudioSys = {
   },
   stopMusic() {
     this._stopHot();
+    this._stopSting();
     this._releaseProc(0.08);
     this.musicCross = 0;
     this.hotWanted = false;
