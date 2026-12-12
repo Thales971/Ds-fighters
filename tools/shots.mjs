@@ -54,6 +54,7 @@ async function size(w, h) {
 }
 
 await send('Page.enable');
+try { await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 }); } catch (e) { /* chrome antigo */ }
 await send('Page.navigate', { url: 'http://127.0.0.1:' + PORT + '/' });
 await ev(`new Promise((res) => { const t = setInterval(() => { const l = document.getElementById('loader'); if (!l) { clearInterval(t); res(true); } }, 200); setTimeout(() => res(false), 20000); })`);
 await sleep(600);

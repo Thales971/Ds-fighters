@@ -39,7 +39,9 @@ const AppViewport = {
     const width = Math.max(1, Math.min(vv ? vv.width : innerWidth, document.documentElement.clientWidth || innerWidth));
     const height = Math.max(1, vv ? vv.height : innerHeight);
     const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-    const mobile = width < 760 || ((coarse || navigator.maxTouchPoints > 0) && width < 1200);
+    /* 844x390 e celular deitado mesmo sem ponteiro grosso: a altura nao cabe um desktop. */
+    const phoneLandscape = width > height && height <= 480 && width <= 1000;
+    const mobile = width < 760 || phoneLandscape || ((coarse || navigator.maxTouchPoints > 0) && width < 1200);
     const landscape = width > height;
     document.body.classList.toggle('mobile', mobile);
     document.body.classList.toggle('landscape', landscape);

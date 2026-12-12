@@ -989,8 +989,11 @@ const UI = {
       if (f.mode === 'shadow') {
         el.innerHTML = `<div class="card-empty shadow-card"><b>VOCÊ MESMO</b><p>A sombra do lutador que você escolher. Ela lê tudo e pune cada erro.</p><p>Pegue os fragmentos de memória ou deixe-os cair para paralisá-la por 10 s. 3 vidas, 10 minutos.</p></div>`;
       } else if (f.mode === 'arcade') {
-        const nBuff = FIGHTERS.filter((d) => d.id !== 'boneco-treino' && Balance.buffFor(d)).length;
-        el.innerHTML = `<div class="card-empty"><b>TORNEIO ATÉ O CHEFE</b><p>Larper e Cyber Psicopata (médio), Rafael e Dev Senior (difícil), Lyra e Nimbo (extremo), depois o chefe.</p><p>6 mapas exclusivos · Chefe: ${Profile.isUnlocked('kernor') ? 'KERNOR' : '???'} na Fortaleza, IA extrema. Vencer libera o Kernor.</p><p><b>${nBuff} lutadores fracos têm BUFF permanente</b> (+HP/+força, badge BUFF) — no torneio e em qualquer modo!</p></div>`;
+        const nBuff = (typeof Balance !== 'undefined' && Balance.buffFor) ? FIGHTERS.filter((d) => d.id !== 'boneco-treino' && Balance.buffFor(d)).length : 0;
+        const buffLine = nBuff > 0
+          ? `<p><b>${nBuff} ${nBuff === 1 ? 'lutador fraco tem' : 'lutadores fracos têm'} BUFF permanente</b> (+HP/+força, badge BUFF) — no torneio e em qualquer modo!</p>`
+          : '';
+        el.innerHTML = `<div class="card-empty"><b>TORNEIO ATÉ O CHEFE</b><p>Larper e Cyber Psicopata (médio), Rafael e Dev Senior (difícil), Lyra e Nimbo (extremo), depois o chefe.</p><p>6 mapas exclusivos · Chefe: ${Profile.isUnlocked('kernor') ? 'KERNOR' : '???'} na Fortaleza, IA extrema. Vencer libera o Kernor.</p>${buffLine}</div>`;
       } else el.innerHTML = `<div class="card-empty"><b>ONLINE</b><p>O adversário escolhe no computador dele.</p></div>`;
       return;
     }
