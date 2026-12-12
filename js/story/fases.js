@@ -201,8 +201,8 @@ const HORA_FASES = [
     ['Kauê', 'Faltava você pedir.'],
     ['Urbano', 'Tremer não é cair.'],
   ], [
-    luta('kaue', { tipo: 'semRecuar' }),
-    luta('dante', { tipo: 'vidaMin', n: 35 }),
+    luta('kaue', { tipo: 'vencer' }),
+    luta('dante', { tipo: 'vencer' }),
     luta('urbano', { tipo: 'vencer' }),
   ], [
     ['Dante', 'Medo de saber é medo de ficar sozinho com a resposta. Você não vai ficar.'],
