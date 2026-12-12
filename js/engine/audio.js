@@ -385,10 +385,49 @@ const AudioSys = {
   /* Assobio do golpe no ar. O impacto de verdade usa impact(). */
   whiff(kind) { this.play('swing', { vol: kind === 'kick' ? 0.5 : 0.42, rate: kind === 'kick' ? 0.85 + Math.random() * 0.1 : undefined }) || (kind === 'kick' ? this.kick(0.34) : this.punch(0.3)); },
   impact(kind, heavy, ult) {
-    if (ult) { this.super_(); return; }
-    if (heavy) { this.play('heavy', { vol: 0.95 }) || this.hit(true); return; }
-    if (kind === 'kick') this.kick(1);
-    else this.punch(1);
+    if (ult) { this.super_(); this.tone(140, 0.18, 'square', 0.08, 40); return; }
+    if (heavy) {
+      this.play('heavy', { vol: 0.95, rate: 0.92 + Math.random() * 0.16 }) || this.hit(true);
+      this.tone(70 + Math.random() * 40, 0.08, 'sine', 0.06);
+      return;
+    }
+    const rate = 0.86 + Math.random() * 0.28;
+    if (kind === 'kick') this.play('kick', { vol: 1, rate: rate }) || this.kick(1);
+    else this.play('punch', { vol: 1, rate: rate }) || this.punch(1);
+    if (Math.random() < 0.35) this.noise(0.04, 0.08, 0, 1400);
+  },
+  /* Sons do capítulo: tudo procedural, no barramento de efeito ou de voz. */
+  storyFx(nome) {
+    if (!this.ctx || !this.unlocked || this.vol('sfx') <= 0) return;
+    if (nome === 'po') {
+      this.noise(0.35, 0.12, 300, 1800);
+      this.tone(4000, 0.4, 'sine', 0.03, 800);
+      return;
+    }
+    if (nome === 'missao_ok') { this.tone(523, 0.1, 'sine', 0.1); this.tone(659, 0.14, 'sine', 0.08, null, 0.08); return; }
+    if (nome === 'missao_falha') { this.tone(392, 0.12, 'sine', 0.08); this.tone(262, 0.16, 'sine', 0.07, null, 0.1); return; }
+    if (nome === 'tique') { this.tone(1800, 0.03, 'square', 0.05); return; }
+    if (nome === 'sino') { this.tone(520, 0.4, 'sine', 0.08, 180); return; }
+    if (nome === 'toque') { this.tone(880, 0.12, 'sine', 0.06); this.tone(660, 0.12, 'sine', 0.05, null, 0.14); return; }
+    this.tone(440, 0.06, 'square', 0.05);
+  },
+  storyVoz(quem) {
+    const ctx = this.ctx;
+    if (!ctx || !this.unlocked || this.vol('voice') <= 0) return;
+    const tons = { T: 180, Jess: 520, Lzin: 440, 'Kauê': 220, Kauê: 220, Dante: 200, Urbano: 140, Lyra: 600, 'Dev Veterano': 190, 'Dev Sênior': 160, Vigilante: 170, 'Hora Morta': 90, NARRADOR: 240 };
+    const f0 = tons[quem] || 200;
+    const bus = this.buses && this.buses.voice;
+    if (!bus) { this.tone(f0, 0.06, 'square', 0.04); return; }
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'square';
+    o.frequency.value = f0;
+    const t0 = ctx.currentTime;
+    g.gain.setValueAtTime(0.05 * this.vol('voice'), t0);
+    g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.07);
+    o.connect(g).connect(bus);
+    o.start(t0);
+    o.stop(t0 + 0.08);
   },
   hit(heavy) { this.play(heavy ? 'heavy' : 'punch', { vol: heavy ? 0.95 : 1 }) || (this.noise(0.15, 0.28, 0, 600), this.tone(90, 0.15, 'square', 0.2, 40)); },
   block() { this.play('block') || this.tone(300, 0.06, 'square', 0.1, 200); },

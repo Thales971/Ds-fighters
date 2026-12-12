@@ -1,0 +1,21 @@
+/* Acessibilidade do capítulo: legendas, volumes, tremor, teclado e o aviso do CVV. */
+const fs = require('fs');
+let fails = 0, n = 0;
+const check = (name, c) => { n++; console.log((c ? 'OK   ' : 'FALHA') + ' ' + name); if (!c) fails++; };
+const html = fs.readFileSync('index.html', 'utf8');
+const modo = fs.readFileSync('js/story/modo.js', 'utf8');
+const vazio = fs.readFileSync('js/story/vazio.js', 'utf8');
+const audio = fs.readFileSync('js/engine/audio.js', 'utf8');
+const mapa = fs.readFileSync('js/story/mapa.js', 'utf8');
+check('sliders de música, efeito e voz', html.includes('data-set="music"') && html.includes('data-set="sfx"') && html.includes('data-set="voice"'));
+check('opção de tremor e de movimento reduzido', html.includes('data-set="shake"') && html.includes('data-set="reducedMotion"'));
+check('aviso do CVV no capítulo', fs.readFileSync('js/story/fases.js', 'utf8').includes('CVV — 188'));
+check('cena mostra quem fala e a fala', modo.includes('ln.quem') && modo.includes('ln.fala') && modo.includes('storyVoz'));
+check('teclado avança a caixa e os finais', modo.includes("e.key === 'Enter'") && modo.includes('ArrowRight'));
+check('controle avança a caixa', modo.includes('getGamepads') && modo.includes('buttons[0]'));
+check('mapa anda no teclado e no controle', mapa.includes('ArrowLeft') && mapa.includes('getGamepads'));
+check('pó respeita tremor e movimento reduzido', modo.includes('reducedMotion') && modo.includes('settings.shake'));
+check('vazio respeita o tremor desligado', vazio.includes('settings.shake === false'));
+check('voz e efeito do capítulo existem', audio.includes('storyVoz') && audio.includes('storyFx'));
+console.log(fails ? 'A11Y HISTÓRIA: ' + fails + ' FALHAS de ' + n : 'A11Y HISTÓRIA: TUDO OK (' + n + ')');
+process.exit(fails ? 1 : 0);

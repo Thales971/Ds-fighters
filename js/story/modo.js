@@ -125,22 +125,46 @@ const HoraModo = {
     if (!box) {
       box = document.createElement('div');
       box.id = 'hora-caixa';
-      box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:40;display:flex;align-items:center;justify-content:center;';
+      box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:40;display:flex;align-items:center;justify-content:center;';
       document.body.appendChild(box);
     }
     box.textContent = '';
     const card = document.createElement('div');
-    card.style.cssText = 'max-width:520px;background:#16141c;color:#eeeae0;padding:22px;border:2px solid #6fe0ff;';
+    card.setAttribute('role', 'dialog');
+    card.style.cssText = 'max-width:560px;background:#121018;color:#f4f0e6;padding:22px;border:2px solid #6fe0ff;';
     const t = document.createElement('p');
-    t.style.whiteSpace = 'pre-wrap';
+    t.style.cssText = 'white-space:pre-wrap;font-size:18px;line-height:1.45;margin:0 0 16px;';
     t.textContent = texto;
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = botao;
-    b.onclick = () => { box.remove(); depois(); };
+    b.style.cssText = 'background:#6fe0ff;color:#121018;font-weight:700;min-height:44px;padding:8px 18px;border:0;';
+    let fechou = false;
+    const fechar = () => {
+      if (fechou) return;
+      fechou = true;
+      window.removeEventListener('keydown', onKey);
+      box.remove();
+      depois();
+    };
+    const onKey = (e) => {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); fechar(); }
+    };
+    b.onclick = fechar;
+    window.addEventListener('keydown', onKey);
     card.appendChild(t);
     card.appendChild(b);
     box.appendChild(card);
+    b.focus();
+    const ler = () => {
+      if (fechou || !box.isConnected) return;
+      const gp = (typeof navigator !== 'undefined' && navigator.getGamepads) ? navigator.getGamepads()[0] : null;
+      const ok = gp && gp.buttons[0] && gp.buttons[0].pressed;
+      if (ok && !this._caixaPad) fechar();
+      this._caixaPad = ok;
+      if (!fechou) requestAnimationFrame(ler);
+    };
+    ler();
   },
 
   cena(linhas, depois) {
@@ -149,6 +173,7 @@ const HoraModo = {
     const passo = () => {
       if (i >= lista.length) { depois(); return; }
       const ln = lista[i++];
+      if (typeof AudioSys !== 'undefined' && AudioSys.storyVoz) AudioSys.storyVoz(ln.quem);
       this.caixa(ln.quem + ': ' + ln.fala, 'AVANÇAR', passo);
     };
     passo();
@@ -161,7 +186,10 @@ const HoraModo = {
     const rel = { defendeu: false, recuo: 0, parado: 0, pulou: false, poderes: new Set(), respiros: 0, atendeu: 0, respiraHold: 0 };
     const dif = HORA_DIFS[this.dif == null ? this.difSalva() : this.dif] || HORA_DIFS[1];
     const missao = horaMissaoNoDif(L.missao, dif.id);
+    const ritmo = (typeof horaRitmo === 'function') ? horaRitmo(f.id, dif.id) : { taken: dif.taken, dmg: 1 };
+    if (missao && (missao.tipo === 'semDefender' || missao.tipo === 'semRecuar')) ritmo.taken = Math.round(ritmo.taken * 0.78 * 100) / 100;
     this.missaoAtual = missao;
+    const curta = missao && (missao.tipo === 'tempoMax' || missao.tipo === 'sobreviver');
     const cfg = {
       mode: 'hora',
       teams: [['t'], [L.contra]],
@@ -171,11 +199,12 @@ const HoraModo = {
       cpu: [false, true],
       cpuDifficulty: dif.ai,
       difficulty: dif.ai,
-      horaTaken: dif.taken,
+      horaTaken: ritmo.taken,
+      horaDmg: ritmo.dmg,
       horaMissao: missao,
       pets: [(typeof PETS !== 'undefined' ? PETS[0] : null), (typeof PETS !== 'undefined' ? PETS[0] : null)],
-      roundsToWin: L.chefe ? 2 : 1,
-      timer: L.missao && L.missao.tipo === 'sobreviver' ? L.missao.n + 5 : (L.chefe ? 180 : 99),
+      roundsToWin: L.chefe ? 2 : (curta ? 1 : 2),
+      timer: missao && missao.tipo === 'sobreviver' ? missao.n + 12 : (L.chefe ? 180 : (curta ? 99 : 150)),
       music: L.chefe ? 'boss' : 'battle',
       historia: 'hora-' + f.id,
       storyCue: L.chefe ? 'chefe' : (L.po ? 'poeira' : (f.id >= 30 ? 'final' : (f.id >= 25 ? 'ato4' : (f.id >= 16 ? 'ato3' : (f.id >= 7 ? 'ato2' : 'ato1'))))),
@@ -190,16 +219,23 @@ const HoraModo = {
     const p = g.teams && g.teams[0] && g.teams[0].members[0];
     if (!p || !p.alive) return;
     const h = p.held || {};
-    if (h.block || p.blocking) rel.defendeu = true;
-    if (h.left) rel.recuo += 1;
+    const guardando = !!(p.blocking || h.block);
+    if (guardando) rel.defendeu = true;
+    const costas = (p.dir === 1 && h.left) || (p.dir === -1 && h.right);
+    if (costas) rel.recuo += 1;
     if (!h.left && !h.right && !h.up && Math.abs(p.vx || 0) < 0.4) rel.parado += 1;
     else rel.parado = 0;
     if (!p.onGround) rel.pulou = true;
     if (p.cast && p.cast.p && p.cast.p.id) rel.poderes.add(p.cast.p.id);
-    if (h.block && p.onGround && Math.abs(p.vx || 0) < 0.3 && p.state === 'idle') rel.respiraHold += 1;
-    else rel.respiraHold = 0;
-    if (rel.respiraHold === 120) rel.respiros += 1;
-    if (L.missao && L.missao.tipo === 'atender' && h.block) rel.atendeu += 1;
+    if ((p.chain || 0) > (rel.combo || 0)) rel.combo = p.chain;
+    const quieto = guardando && p.onGround && (p.state === 'idle' || p.state === 'block' || p.state === 'crouchblock');
+    if (quieto) rel.respiraHold += 1;
+    else if (rel.respiraHold > 0) rel.respiraHold -= 1;
+    if (rel.respiraHold >= 90 && !rel._respiraCheia) { rel.respiros += 1; rel._respiraCheia = true; }
+    if (rel.respiraHold < 30) rel._respiraCheia = false;
+    if (L.missao && L.missao.tipo === 'atender' && guardando) rel.atendeu += 1;
+    if (L.missao && L.missao.tipo === 'respirar' && rel.respiros >= (L.missao.n || 1)) p._horaRespirou = true;
+    if (L.missao && L.missao.tipo === 'atender' && Math.floor((rel.atendeu || 0) / 60) >= (L.missao.n || 1)) p._horaAtendeu = true;
     g._horaRel = rel;
   },
 
@@ -229,13 +265,15 @@ const HoraModo = {
     const rel = this.relatorio(res, game);
     const ok = horaMissaoOk(this.missaoAtual || L.missao, rel);
     if (!ok) {
+      if (typeof AudioSys !== 'undefined' && AudioSys.storyFx) AudioSys.storyFx('missao_falha');
       this.caixa('A missão não fechou. Tentar de novo.', 'DE NOVO', () => this.lutar());
       return;
     }
     if (L.po) {
-      this.caixa('O Dev Sênior vira pó, dos pés à cabeça. Sem sangue. Só ausência.', 'SEGUIR', () => this.depoisDaLuta());
+      this.poeira(() => this.depoisDaLuta());
       return;
     }
+    if (typeof AudioSys !== 'undefined' && AudioSys.storyFx) AudioSys.storyFx('missao_ok');
     this.depoisDaLuta();
   },
 
@@ -254,6 +292,39 @@ const HoraModo = {
       else if (f.id === 30) this.cartao();
       else if (typeof StoryMap !== 'undefined') StoryMap.open();
     });
+  },
+
+  poeira(depois) {
+    const suave = typeof Profile !== 'undefined' && (Profile.reducedMotion() || (Profile.data && Profile.data.settings && Profile.data.settings.shake === false));
+    if (typeof AudioSys !== 'undefined' && AudioSys.storyFx) AudioSys.storyFx('po');
+    if (suave) {
+      this.caixa('O Dev Sênior vira pó, dos pés à cabeça. Sem sangue. Só ausência.', 'SEGUIR', depois);
+      return;
+    }
+    const c = document.createElement('canvas');
+    c.width = 960; c.height = 540;
+    c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:45;background:#0a0a0c;';
+    document.body.appendChild(c);
+    const g = c.getContext('2d');
+    const graos = Array.from({ length: 80 }, () => ({ x: 480 + (Math.random() - 0.5) * 80, y: 360, vy: -0.4 - Math.random() * 1.2, a: 1 }));
+    let quadro = 0;
+    const desenha = () => {
+      quadro++;
+      g.fillStyle = '#0a0a0c';
+      g.fillRect(0, 0, 960, 540);
+      graos.forEach((p) => {
+        p.y += p.vy; p.a *= 0.985;
+        g.fillStyle = 'rgba(230,224,214,' + p.a + ')';
+        g.fillRect(p.x, p.y, 3, 3);
+      });
+      g.fillStyle = '#f4f0e6';
+      g.font = '20px sans-serif';
+      g.textAlign = 'center';
+      g.fillText('O Dev Sênior vira pó. Sem sangue. Só ausência.', 480, 480);
+      if (quadro < 150) requestAnimationFrame(desenha);
+      else { c.remove(); this.caixa('Sem sangue. Só ausência.', 'SEGUIR', depois); }
+    };
+    desenha();
   },
 
   finais() {
@@ -284,6 +355,18 @@ const HoraModo = {
     };
     mk('TIRAR A MÁSCARA', 'mascara');
     mk('FICAR', 'ficar');
+    const btns = [...box.querySelectorAll('button')];
+    btns.forEach((b) => { b.style.cssText = 'background:#6fe0ff;color:#121018;font-weight:700;min-height:48px;margin:8px;padding:10px 16px;border:0;'; });
+    if (btns[0]) btns[0].focus();
+    const onKey = (e) => {
+      const i = btns.indexOf(document.activeElement);
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); btns[Math.min(btns.length - 1, i + 1)].focus(); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); btns[Math.max(0, (i < 0 ? 0 : i - 1))].focus(); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); (document.activeElement || btns[0]).click(); }
+    };
+    window.addEventListener('keydown', onKey);
+    const velho = box.remove.bind(box);
+    box.remove = () => { window.removeEventListener('keydown', onKey); velho(); };
   },
 
   cartao() {

@@ -9,6 +9,9 @@ const ROOT = path.resolve(__dirname, '..');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ? d : process.argv[i + 1]; };
 const RUNS = Number(arg('runs', 4));
 const SEED = Number(arg('seed', 3));
+const SEEDS = String(arg('seeds', String(SEED))).split(',').map((n) => Number(n)).filter((n) => Number.isFinite(n));
+const SO_FASE = arg('fase', '');
+const FASES = SO_FASE ? SO_FASE.split(',').map((n) => Number(n)) : null;
 
 function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const M = Object.create(Math); M.random = rng(SEED);
@@ -36,76 +39,78 @@ for (const f of files) {
   catch (e) { process.stderr.write('carga ' + f + ': ' + e.message.slice(0, 100) + '\n'); }
 }
 
-const api = vm.runInContext('({ Game, PETS, HORA_FASES, HORA_DIFS, horaMissaoOk, horaMissaoNoDif })', ctx);
+const api = vm.runInContext('({ Game, PETS, HORA_FASES, HORA_DIFS, HoraModo, horaMissaoOk, horaMissaoNoDif, horaRitmo })', ctx);
 const none = api.PETS.find((p) => p.id === 'none') || api.PETS[0];
 const canvas = { width: 960, height: 540, getContext: () => fake2d(), classList: { toggle() {}, add() {}, remove() {} } };
 
 function uma(fase, luta, dif) {
   const missao = api.horaMissaoNoDif(luta.missao, dif.id);
+  const ritmo = api.horaRitmo(fase.id, dif.id);
+  if (missao && (missao.tipo === 'semDefender' || missao.tipo === 'semRecuar')) ritmo.taken = Math.round(ritmo.taken * 0.78 * 100) / 100;
+  const curta = missao && (missao.tipo === 'tempoMax' || missao.tipo === 'sobreviver');
   const g = new api.Game(canvas);
+  const rel = { defendeu: false, recuo: 0, parado: 0, pulou: false, poderes: new Set(), respiros: 0, atendeu: 0, respiraHold: 0 };
   g.start({
     mode: 'hora', teams: [['t'], [luta.contra]], stage: fase.mapa || 'treino-dojo', weather: 'clear',
     bossFight: !!luta.chefe, cpu: [true, true], cpuDifficulty: dif.ai, difficulty: dif.ai,
-    horaTaken: dif.taken, roundsToWin: 1, timer: luta.chefe ? 90 : 45, pets: [none, none],
+    horaTaken: ritmo.taken, horaDmg: ritmo.dmg, horaMissao: missao,
+    roundsToWin: luta.chefe ? 2 : (curta ? 1 : 2),
+    timer: missao && missao.tipo === 'sobreviver' ? missao.n + 12 : (luta.chefe ? 180 : (curta ? 99 : 150)),
+    pets: [none, none],
+    horaTick: (game) => api.HoraModo.tick(game, rel, luta),
   });
   if (g.weather) { g.weather.set('clear'); g.weather.pool = ['clear']; }
   const jog = g.teams[0].members[0];
   const foe = g.teams[1].members[0];
   jog.aiLevel = 2;
   foe.aiLevel = dif.ai;
-  jog.tourneyDef = dif.taken;
-  const rel = { defendeu: false, recuo: 0, parado: 0, pulou: false, poderes: new Set(), respiros: 0, atendeu: 0, respiraHold: 0, combo: 0 };
+  jog.tourneyDef = ritmo.taken;
   let guard = 0;
+  const teto = luta.chefe ? 28000 : 20000;
   try {
-    while (g.running && guard < 5000) {
+    while (g.running && guard < teto) {
       g.tick();
       guard++;
-      if (jog.blocking) rel.defendeu = true;
-      if (!jog.onGround) rel.pulou = true;
       if (missao && missao.tipo === 'semUlt') jog.ultimate = 0;
-      if (jog.cast && jog.cast.p) rel.poderes.add(jog.cast.p.id);
-      if ((jog.chain || 0) > rel.combo) rel.combo = jog.chain;
-      const precisa = missao && (missao.tipo === 'respirar' || missao.tipo === 'atender');
-      if (precisa && jog.onGround && jog.hitstun <= 0 && jog.hp / jog.maxHp > 0.4) {
-        rel.respiraHold++;
-        if (rel.respiraHold % 120 === 0) rel.respiros++;
-        if (missao.tipo === 'atender') rel.atendeu++;
-      }
     }
   } catch (e) {
     return { ko: false, missao: false, erro: String(e.message).slice(0, 80), seg: 0, vida: 0 };
   }
   const venceu = g.teamWins[0] > g.teamWins[1] || (g.teamWins[0] === g.teamWins[1] && jog.hp > foe.hp && jog.hp > 0);
   const vida = jog.maxHp ? Math.round(jog.hp / jog.maxHp * 100) : 0;
-  const seg = Math.round(guard / 60);
+  const seg = Math.round((g.fightFrames || guard) / 60);
   const relatorio = {
-    venceu, vida, segundos: seg, combo: rel.combo,
-    defendeu: rel.defendeu, recuo: 0, parado: 0, pulou: rel.pulou,
-    usouUlt: !!(jog._ultsMatch), poderes: rel.poderes.size,
-    respiros: rel.respiros, atendeu: Math.floor(rel.atendeu / 60),
+    venceu, vida, segundos: seg, combo: rel.combo || jog.chain || 0,
+    defendeu: rel.defendeu, recuo: rel.recuo || 0, parado: rel.parado || 0, pulou: rel.pulou,
+    usouUlt: !!(jog._ultsMatch), poderes: rel.poderes ? rel.poderes.size : 0,
+    respiros: rel.respiros || 0, atendeu: Math.floor((rel.atendeu || 0) / 60),
   };
   return { ko: venceu, missao: api.horaMissaoOk(missao, relatorio), seg, vida: venceu ? vida : 0, erro: null };
 }
 
 const t0 = Date.now();
 const linhas = [];
-for (const fase of api.HORA_FASES) {
+const lista = FASES ? api.HORA_FASES.filter((f) => FASES.includes(f.id)) : api.HORA_FASES;
+for (const fase of lista) {
   for (const dif of api.HORA_DIFS) {
-    let ko = 0, ok = 0, seg = 0, vida = 0, erros = 0;
-    for (let r = 0; r < RUNS; r++) {
-      for (const luta of fase.lutas) {
-        const u = uma(fase, luta, dif);
-        if (u.erro) erros++;
-        if (u.ko) ko++;
-        if (u.missao) ok++;
-        seg += u.seg; vida += u.vida;
+    let ko = 0, ok = 0, seg = 0, vida = 0, erros = 0, n = 0;
+    for (const seed of SEEDS) {
+      M.random = rng(seed + fase.id * 17 + dif.id * 101);
+      for (let r = 0; r < RUNS; r++) {
+        for (const luta of fase.lutas) {
+          const u = uma(fase, luta, dif);
+          n++;
+          if (u.erro) erros++;
+          if (u.ko) ko++;
+          if (u.missao) ok++;
+          seg += u.seg; vida += u.vida;
+        }
       }
     }
-    const n = RUNS * fase.lutas.length;
     linhas.push({
       fase: fase.id, nome: fase.nome, dif: dif.nome,
       ko: Math.round(100 * ko / n), missao: Math.round(100 * ok / n),
-      seg: Math.round(seg / n), vida: Math.round(vida / Math.max(1, ko)), erros,
+      seg: Math.round(seg / n), vida: Math.round(vida / Math.max(1, ko)), erros, n,
     });
   }
 }

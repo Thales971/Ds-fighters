@@ -126,10 +126,52 @@ async function sheetBoss(src) {
   return sheet;
 }
 
+/* O peito não pode repetir a máscara sorridente. O relógio da cabeça fica. */
+function tiraMascaraDoPeito(sheet) {
+  const g = sheet.getContext('2d');
+  const W = sheet.width;
+  const H = sheet.height;
+  const img = g.getImageData(0, 0, W, H);
+  const d = img.data;
+  for (let row = 0; row < ROWS; row++) {
+    for (let col = 0; col < COLS; col++) {
+      const ox = col * FW;
+      const oy = row * FH;
+      let x0 = FW, y0 = FH, x1 = 0, y1 = 0;
+      for (let y = 0; y < FH; y++) {
+        for (let x = 0; x < FW; x++) {
+          const a = d[((oy + y) * W + (ox + x)) * 4 + 3];
+          if (a > 40) {
+            if (x < x0) x0 = x; if (x > x1) x1 = x;
+            if (y < y0) y0 = y; if (y > y1) y1 = y;
+          }
+        }
+      }
+      if (y1 <= y0) continue;
+      const top = y0 + (y1 - y0) * 0.2;
+      const bot = y0 + (y1 - y0) * 0.52;
+      const cx = (x0 + x1) / 2;
+      const meio = (x1 - x0) * 0.16;
+      for (let y = 0; y < FH; y++) {
+        if (y < top || y > bot) continue;
+        for (let x = 0; x < FW; x++) {
+          if (Math.abs(x - cx) > meio) continue;
+          const i = ((oy + y) * W + (ox + x)) * 4;
+          if (d[i + 3] > 40 && d[i] > 145 && d[i + 1] > 120) {
+            d[i] = 32; d[i + 1] = 28; d[i + 2] = 34;
+          }
+        }
+      }
+    }
+  }
+  g.putImageData(img, 0, 0);
+}
+
 async function main() {
   const root = path.resolve(__dirname, '..');
   const t = await sheetT(path.join(root, 'arte-fonte/historia/img/t_sprites.jpg'));
   const h = await sheetBoss(path.join(root, 'arte-fonte/historia/img/vilao_hora_morta.jpg'));
+  tiraMascaraDoPeito(h);
   const dir = path.join(root, 'assets/sprites');
   fs.writeFileSync(path.join(dir, 't.png'), t.toBuffer('image/png'));
   fs.writeFileSync(path.join(dir, 'hora-morta.png'), h.toBuffer('image/png'));

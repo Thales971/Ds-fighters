@@ -115,6 +115,7 @@ class Game {
     this.paused = false;
     this.applyTourneyBuffs();
     this.applyBossFight();
+    this.applyStoryPace();
     this.shadow = null;
     if (this.applyShadowFight) this.applyShadowFight(); /* luta contra si mesmo (shadow-mode.js) */
     if (typeof AudioSys !== 'undefined') AudioSys.voiceDark = !!this.shadow; /* narrador sombrio */
@@ -291,6 +292,21 @@ class Game {
       p.bossTaken /= this.cfg.horaTaken;
     }
     p.enrage = 0;
+  }
+  /* Capítulo 1: os rounds duram. O versus não usa isto. tempoMax continua curto. */
+  applyStoryPace() {
+    if (this.mode !== 'hora') return;
+    const tipo = this.cfg.horaMissao && this.cfg.horaMissao.tipo;
+    let fator = 0.2;
+    if (tipo === 'tempoMax') fator = 1;
+    if (tipo === 'sobreviver') fator = 0.18;
+    fator *= (this.cfg.horaDmg || 1);
+    this.allFighters().forEach((f) => {
+      if (f.bossDmg) return;
+      let eu = f.team === 0 ? 1.18 : 1;
+      if (this.cfg.bossFight && f.team === 0) eu = Math.max(eu, 3);
+      f.tourneyDmg = (f.tourneyDmg || 1) * fator * eu;
+    });
   }
   startAmbience() {
     const name = typeof stageAmbient === 'function' ? stageAmbient(this.stageDef) : null;
@@ -862,9 +878,34 @@ class Game {
     if (this.cfg.cpu[ti]) {
       const by = this.cfg.difficultyByTeam;
       const diff = f.aiLevel != null ? f.aiLevel : (by && by[ti] != null ? by[ti] : this.cfg.difficulty);
-      return AI.think(f, opp, diff);
+      const input = AI.think(f, opp, diff);
+      return this.storyMissionInput(ti, f, opp, input);
     }
     return Input.read(this.cfg.cpu[0] ? 0 : ti);
+  }
+
+  /* O bot do capítulo cumpre a missão do mesmo jeito que um jogador: sem
+     defender, ele não segura para trás; quatro poderes, ele alterna os botões. */
+  storyMissionInput(ti, f, opp, input) {
+    const m = this.mode === 'hora' && ti === 0 && this.cfg.horaMissao;
+    if (!m || !f || !opp) return input;
+    const costas = () => { if (opp.x > f.x) input.left = true; else input.right = true; };
+    const soltaCostas = () => { if (opp.x > f.x) input.left = false; else input.right = false; };
+    if (m.tipo === 'semDefender' || m.tipo === 'semRecuar') soltaCostas();
+    if (m.tipo === 'semPular' || m.tipo === 'semUlt') input.up = false;
+    if (m.tipo === 'semUlt') input.a4 = false;
+    if (m.tipo === 'usarPoderes' && this.time % 110 === 50) input['a' + ((this.time / 110) | 0) % 5] = true;
+    if ((m.tipo === 'respirar' && f._horaRespirou) || (m.tipo === 'atender' && f._horaAtendeu)) return input;
+    if ((m.tipo === 'respirar' || m.tipo === 'atender') && f.onGround && f.hp / f.maxHp > 0.28) {
+      const ciclo = this.time % 360;
+      if (ciclo < 170) {
+        costas();
+        input.punch = false;
+        input.kick = false;
+        input.up = false;
+      }
+    }
+    return input;
   }
 
   /* ---------- loop ---------- */
