@@ -147,6 +147,9 @@ const AudioSys = {
        musica masterizada muito alta nao estoura perto das antigas */
     if (this.music) this.music.volume = this.safeVol(level * (1 - cross) * this.trackGain(this.musicGain));
     if (this.musicHot) this.musicHot.volume = this.safeVol(level * cross * this.trackGain(this.musicHotGain));
+    if (this._proc && this._proc.setLevel) this._proc.setLevel(this.safeVol(level * (1 - cross)));
+    if (this._proc && this._proc.setHeat) this._proc.setHeat(this.intensity || 0);
+    if (this._sting && this._sting.setLevel) this._sting.setLevel(level);
     setRate(this.music);
     setRate(this.musicHot);
   },
@@ -492,6 +495,106 @@ const AudioSys = {
     this.lastTrack = choice.file;
     return choice;
   },
+  /* Faixa procedural só entra com o áudio já liberado por um gesto e com o
+     motor carregado. O menu segue no mp3 próprio. Sem o motor, fica o caminho antigo. */
+  _useScore(kind) {
+    if (kind === 'menu' || this.usingOwn()) return false;
+    if (typeof Score === 'undefined' || !Score.forFight || !this.ctx) return false;
+    if (kind === 'boss' || kind === 'shadow') return true;
+    if (kind !== 'battle') return false;
+    this._scoreRoll = (this._scoreRoll || 0) + 1;
+    return this._scoreRoll % 5 !== 0;
+  },
+  _chooseScore(kind) {
+    const avoid = this._scoreId;
+    if (kind === 'boss') return Score.forBoss(this.historiaId === 'nucleo' ? 'nucleo' : 'kernor', avoid);
+    if (kind === 'shadow') {
+      const list = Score.byStyle('sombrio');
+      const pool = avoid ? list.filter((t) => t.id !== avoid) : list;
+      const src = pool.length ? pool : list;
+      return src[Math.floor(Math.random() * src.length)] || null;
+    }
+    const fav = (typeof Profile !== 'undefined' && Profile.setting) ? Profile.setting('musicFav') : null;
+    if (Array.isArray(fav) && fav.length && Math.random() < 0.5) {
+      const id = fav[Math.floor(Math.random() * fav.length)];
+      const liked = Score.get(id);
+      if (liked && liked.style !== 'vitoria' && liked.style !== 'derrota') return liked;
+    }
+    return Score.forFight(this.stageHint, this.modeHint, avoid);
+  },
+  _scoreEl(track) {
+    return {
+      paused: false, ended: false, currentTime: 1, loop: true, volume: 1, playbackRate: 1,
+      src: 'score:' + track.id,
+      pause() { this.paused = true; },
+      play() { this.paused = false; return { catch() {} }; },
+      addEventListener() {},
+      removeAttribute() {},
+      load() {},
+    };
+  },
+  _releaseProc(seconds) {
+    const old = this._proc;
+    if (!old) return;
+    this._proc = null;
+    if (seconds && old.setLevel) old.setLevel(0);
+    try { old.stop(seconds || 0.08); } catch (e) { /* já parou */ }
+  },
+  _stopSting() {
+    if (!this._sting) return;
+    try { this._sting.stop(0.12); } catch (e) { /* já parou */ }
+    this._sting = null;
+  },
+  _startScore(track, kind) {
+    if (!this.ctx || !track) return false;
+    const lite = typeof document !== 'undefined' && document.body && document.body.classList.contains('mobile');
+    const handle = Score.start(this.ctx, track, { lite });
+    handle.gain.connect(this.ctx.destination);
+    this._proc = handle;
+    this._scoreId = track.id;
+    this.musicKind = kind;
+    this.musicGain = 1;
+    this.music = this._scoreEl(track);
+    this.nowPlaying = track.name;
+    this.applyMusicVolumes();
+    if (typeof UI !== 'undefined' && UI.toast && kind !== 'menu') UI.toast('♪ ' + track.name, 2600);
+    return true;
+  },
+  /* Vitória e derrota: um tema curto por cima, sem cortar no seco. */
+  sting(kind) {
+    if (!this.unlocked || !this.ctx || typeof Score === 'undefined' || !Score.forSting) return;
+    const track = Score.forSting(kind);
+    if (!track) return;
+    if (this._sting) { try { this._sting.stop(0.2); } catch (e) {} }
+    this._sting = Score.start(this.ctx, track, { lite: true });
+    this._sting.gain.connect(this.ctx.destination);
+    this._sting.setLevel(this.musicVolume());
+    const done = this._sting;
+    setTimeout(() => { if (this._sting === done) { try { done.stop(0.4); } catch (e) {} this._sting = null; } }, 6500);
+  },
+  previewScore(id) {
+    this.ensure();
+    if (!this.ctx || typeof Score === 'undefined') return null;
+    const track = Score.get(id);
+    if (!track) return null;
+    if (this.musicKind !== 'preview') this._previewRestore = { kind: this.musicKind, scoreId: this._scoreId };
+    this._releaseProc(0.3);
+    if (this.music && this.music.pause) { try { this.music.pause(); } catch (e) {} }
+    return this._startScore(track, 'preview');
+  },
+  stopPreview() {
+    if (this.musicKind !== 'preview') return;
+    const restore = this._previewRestore;
+    this._previewRestore = null;
+    this._releaseProc(0.25);
+    this.stopMusic();
+    if (!restore || !restore.kind || restore.kind === 'preview') return;
+    if (restore.scoreId && typeof Score !== 'undefined' && this.ctx) {
+      const back = Score.get(restore.scoreId);
+      if (back && this._startScore(back, restore.kind)) return;
+    }
+    this.playMusic(restore.kind, true);
+  },
   playMusic(kind, force) {
     if (!this.unlocked && !force) { this.pending = kind; return; }
     if ((kind === 'menu' || kind === 'boss' || kind === 'shadow') && this.musicKind === kind && this.music && !this.music.paused) return this.music;
@@ -510,7 +613,13 @@ const AudioSys = {
       this._hitMarks = [];
       this._ultUntil = 0;
     }
+    this._stopSting();
+    this._releaseProc(1.1);
     this.stopMusic();
+    if (this._useScore(kind)) {
+      const chosen = this._chooseScore(kind);
+      if (chosen && this._startScore(chosen, kind)) return this.music;
+    }
     const track = kind === 'menu' ? this.nextMenuTrack() : this.pickBattleTrack(kind);
     this.musicKind = kind;
     if (!track || !track.file) return;
@@ -561,6 +670,8 @@ const AudioSys = {
   },
   stopMusic() {
     this._stopHot();
+    this._stopSting();
+    this._releaseProc(0.08);
     this.musicCross = 0;
     this.hotWanted = false;
     if (this.music) { this._kill(this.music); this.music = null; }
@@ -625,6 +736,7 @@ const AudioSys = {
     this.applyVolumes();
   },
   _advanceCrossfade() {
+    if (this._proc) return;
     if (this.musicKind !== 'battle') return;
     if (this.intensity <= 0.32) this._hotMiss = false;
     /* FIX: UMA hot track por faixa principal — antes, com a luta quente,

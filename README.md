@@ -101,7 +101,7 @@ Cada suite imprime `TUDO OK (N checks)`. Algumas suites legadas exigem `jsdom` (
 
 ## 🤫 Códigos secretos
 
- Existem códigos que desbloqueiam lutadores e mascotes secretos. Este README não lista os códigos. Eles estão na lógica de resgate do jogo, então quem lê o código-fonte consegue achá-los. A trilha do jogo são três faixas próprias (tema do menu e duas de luta). Música extra fica no aparelho, em Opções.
+ Existem códigos que desbloqueiam lutadores e mascotes secretos. Este README não lista os códigos. Eles estão na lógica de resgate do jogo, então quem lê o código-fonte consegue achá-los. A trilha do menu e duas de luta continuam em mp3. As outras faixas (cerca de cem, com nome em português) nascem no jogo a partir de tom, ritmo e BPM, sem arquivo pesado. Em Opções dá para ouvir e favoritar. Música do aparelho continua tendo prioridade.
 
 ## 🌐 Online, torneio e login
 

@@ -1952,6 +1952,97 @@ const UI = {
         reader.readAsText(file);
       });
     }
+    this.bindJukebox();
+  },
+  favTracks() {
+    const raw = Profile.setting('musicFav');
+    return Array.isArray(raw) ? raw.slice() : [];
+  },
+  toggleFav(id) {
+    const fresh = Profile._read && Profile.DEVICE_SETTINGS_KEY ? Profile._read(Profile.DEVICE_SETTINGS_KEY) : null;
+    if (fresh && Array.isArray(fresh.musicFav) && Profile.data && Profile.data.settings) {
+      Profile.data.settings.musicFav = fresh.musicFav.slice();
+    }
+    const cur = this.favTracks();
+    const i = cur.indexOf(id);
+    if (i >= 0) cur.splice(i, 1);
+    else cur.push(id);
+    Profile.setting('musicFav', cur);
+    return cur;
+  },
+  bindJukebox() {
+    const btn = document.getElementById('btn-jukebox');
+    const box = document.getElementById('jukebox');
+    if (!btn || !box || btn.dataset.wired) return;
+    btn.dataset.wired = '1';
+    if (typeof Score === 'undefined') { btn.hidden = true; return; }
+    const styles = [
+      ['metal', 'Rock e metal'], ['rock', 'Rock de luta'], ['chip', 'Arcade'], ['synth', 'Synthwave'],
+      ['sombrio', 'História'], ['menu', 'Menu'], ['vitoria', 'Vitória'], ['derrota', 'Derrota'],
+      ['chefe-kernor', 'Chefe Kernor'], ['chefe-nucleo', 'Vilão da história'], ['fav', 'Favoritas'],
+    ];
+    const draw = () => {
+      const keep = box.querySelector('select');
+      const value = keep ? keep.value : 'metal';
+      const fav = this.favTracks();
+      const list = value === 'fav' ? Score.tracks.filter((t) => fav.includes(t.id)) : Score.byStyle(value);
+      box.replaceChildren();
+      const select = document.createElement('select');
+      select.setAttribute('aria-label', 'Estilo');
+      styles.forEach(([id, label]) => {
+        const opt = document.createElement('option');
+        opt.value = id;
+        opt.textContent = label;
+        if (id === value) opt.selected = true;
+        select.appendChild(opt);
+      });
+      box.appendChild(select);
+      const note = document.createElement('p');
+      note.className = 'sub small';
+      note.textContent = 'Favoritas neste aparelho.';
+      box.appendChild(note);
+      if (!list.length) {
+        const empty = document.createElement('p');
+        empty.className = 'sub small';
+        empty.textContent = 'Nenhuma faixa favorita ainda.';
+        box.appendChild(empty);
+        return;
+      }
+      list.forEach((t) => {
+        const row = document.createElement('div');
+        row.className = 'jk-row';
+        const play = document.createElement('button');
+        play.type = 'button';
+        play.dataset.play = t.id;
+        play.textContent = 'OUVIR';
+        const star = document.createElement('button');
+        star.type = 'button';
+        star.dataset.fav = t.id;
+        star.textContent = '★';
+        if (fav.includes(t.id)) star.className = 'jk-on';
+        const name = document.createElement('span');
+        name.className = 'jk-name';
+        name.textContent = t.name + ' · ' + t.bpm + ' BPM · ' + t.key + ' ' + t.mode;
+        row.append(play, star, name);
+        box.appendChild(row);
+      });
+    };
+    btn.addEventListener('click', () => {
+      box.hidden = !box.hidden;
+      if (box.hidden) {
+        if (typeof AudioSys !== 'undefined' && AudioSys.stopPreview) AudioSys.stopPreview();
+      } else draw();
+    });
+    box.addEventListener('change', (event) => { if (event.target.tagName === 'SELECT') draw(); });
+    box.addEventListener('click', (event) => {
+      const play = event.target.closest('[data-play]');
+      const star = event.target.closest('[data-fav]');
+      if (star) { this.toggleFav(star.getAttribute('data-fav')); draw(); return; }
+      if (!play || typeof AudioSys === 'undefined' || !AudioSys.previewScore) return;
+      AudioSys.ensure();
+      AudioSys.previewScore(play.getAttribute('data-play'));
+    });
+    draw();
   },
   updateTouch() {
     const t = Profile.setting('touch');

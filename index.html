@@ -21,7 +21,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DS Fighters" />
   <link rel="icon" type="image/png" href="assets/share/favicon.png?v=1ec932d5" />
-  <link rel="stylesheet" href="css/style.css?v=6be1fdac" />
+  <link rel="stylesheet" href="css/style.css?v=ccedc1af" />
   <link rel="stylesheet" href="css/account.css?v=51d3dc8d" />
   <link rel="stylesheet" href="css/mobile.css?v=b920591a" />
 </head>
@@ -376,7 +376,9 @@
           <label>Servidor online <input type="text" data-set="serverUrl" placeholder="wss://seu-servidor.exemplo.com" /></label>
         </div>
         <button class="btn" id="btn-controles" type="button">CONTROLES: TECLAS, COMANDOS NA TELA E DADOS DO GOLPE</button>
-        <p class="sub small">Trilha atual: <span id="now-playing">—</span> · O jogo toca as três faixas próprias. Para usar outras, escolha arquivos deste aparelho acima.</p>
+        <button class="btn" id="btn-jukebox" type="button">OUVIR AS FAIXAS</button>
+        <div id="jukebox" hidden></div>
+        <p class="sub small">Trilha atual: <span id="now-playing">—</span> · As três faixas em mp3 continuam. O resto da música nasce no jogo, na hora. A playlist do aparelho, acima, tem prioridade.</p>
         <button class="nav btn" data-back>VOLTAR</button>
       </div>
     </section>
@@ -583,7 +585,7 @@
     <div class="turn-phone"><b>GIRE O CELULAR</b><p>A luta é na horizontal. A arena fica no meio e os botões nos cantos.</p></div>
   </div>
 
-  <script src="js/asset-hashes.js?v=70e19000"></script>
+  <script src="js/asset-hashes.js?v=d7fbfab1"></script>
   <script src="assets/sprites/layout.js?v=d3c76a53"></script>
   <script>
     /* Blindagem contra layout.js velho em cache: os arquivos de dados
@@ -644,7 +646,8 @@
   <script src="js/engine/sprites.js?v=753f33b2"></script>
   <script src="js/engine/fx.js?v=9021b244"></script>
   <script src="js/data/voice-book.js?v=5288509c"></script>
-  <script src="js/engine/audio.js?v=83a450f0"></script>
+  <script src="js/engine/score.js?v=e03b279d"></script>
+  <script src="js/engine/audio.js?v=8c1ac019"></script>
   <script src="js/engine/input.js?v=8d80d4e1"></script>
   <script src="js/ui/viewport.js?v=cf841ea8"></script>
   <script src="js/engine/projectile.js?v=74d33b17"></script>
@@ -659,7 +662,7 @@
   <script src="js/engine/stage-vibe.js?v=2e7b5e6d"></script>
   <script src="js/engine/stage-urban.js?v=bbd82462"></script>
   <script src="js/engine/ai.js?v=50db958b"></script>
-  <script src="js/engine/game.js?v=8403b834"></script>
+  <script src="js/engine/game.js?v=5a0662d1"></script>
   <script src="js/engine/impact-fx.js?v=f0c026f2"></script>
   <script src="js/engine/weather-react.js?v=bd55179a"></script>
   <script src="js/engine/shadow-mode.js?v=2ef718ad"></script>
@@ -677,7 +680,7 @@
   <script src="js/data/devvet-v2.js?v=e7544b79"></script>
   <script src="js/data/kits-final.js?v=1bf95561"></script>
   <script src="js/data/iniciantes.js?v=a109612c"></script>
-  <script src="js/ui/ui.js?v=a32e872e"></script>
+  <script src="js/ui/ui.js?v=50891b7d"></script>
   <script src="js/ui/controles.js?v=d07e8e9e"></script>
   <script src="js/ui/desafios.js?v=42b0dd57"></script>
   <script src="js/data/historia.js?v=8704f839"></script>
