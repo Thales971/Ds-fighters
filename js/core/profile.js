@@ -295,6 +295,12 @@ const Profile = {
     if (this.LOGIN_IDS.includes(id)) return this.loggedIn();
     return !this.SECRET_IDS.includes(id) || (this.data && Array.isArray(this.data.unlocked) && this.data.unlocked.includes(id));
   },
+  /* Personagem de código fica fora do torneio. O T liberado é a exceção:
+     a Hora Morta e os outros códigos continuam de fora. */
+  foraDoTorneio(id) {
+    if (id === 't' && this.isUnlocked('t')) return false;
+    return this.SECRET_IDS.includes(id);
+  },
 
   /* Retorna { ok, msg, ids } — o código é verificado sem diferenciar maiúsculas. */
   redeem(code) {

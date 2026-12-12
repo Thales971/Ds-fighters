@@ -1,6 +1,6 @@
 /* T e Hora Morta. Entram no versus como secretos (código ou, no caso do T,
-   o fim do capítulo). O torneio ignora quem tem secret: true. A luta de
-   chefe sobe a vida da Hora Morta para 2000; no versus ela usa a vida normal. */
+   o fim do capítulo). O T liberado também entra no torneio. A Hora Morta não.
+   A luta de chefe sobe a vida dela para 2000; no versus ela usa a vida normal. */
 const STORY_CAST = [
   {
     id: 't',

@@ -1,5 +1,5 @@
-/* T entra no versus ao terminar o capítulo ou com código. Hora Morta só com código.
-   Os dois são secretos: o torneio não os sorteia. A vida da Hora Morta no versus
+/* T entra no versus ao terminar o capítulo ou com código, e também no torneio.
+   Hora Morta só com código, e continua fora do torneio. A vida dela no versus
    não é a barra de 2000 do chefe. */
 const fs = require('fs');
 const vm = require('vm');
@@ -37,16 +37,20 @@ check('código da Hora Morta libera ela', rh.ok === true && vm.runInContext('Pro
 check('código repetido avisa', vm.runInContext('Profile.redeem("hmrt").already === true', ctx));
 const ruim = vm.runInContext('Profile.redeem("nao-existe")', ctx);
 check('erro não revela os códigos novos', ruim.ok === false && !/hmrt/i.test(ruim.msg));
-check('o torneio marca os dois como código', vm.runInContext('Profile.SECRET_IDS.includes("t") && Profile.SECRET_IDS.includes("hora-morta")', ctx));
+check('os dois continuam na lista de código', vm.runInContext('Profile.SECRET_IDS.includes("t") && Profile.SECRET_IDS.includes("hora-morta")', ctx));
+vm.runInContext('Profile.data.unlocked = Profile.data.unlocked.filter((id) => id !== "t"); this.__tFora = Profile.foraDoTorneio("t"); Profile.redeem("T"); this.__tDentro = Profile.foraDoTorneio("t") === false; this.__hmFora = Profile.foraDoTorneio("hora-morta") === true; this.__duFora = Profile.foraDoTorneio("du") === true;', ctx);
+check('T trancado não entra no torneio', vm.runInContext('__tFora', ctx) === true);
+check('T liberado entra no torneio', vm.runInContext('__tDentro', ctx) === true);
+check('Hora Morta liberada continua fora do torneio', vm.runInContext('__hmFora', ctx) === true);
+check('os outros códigos continuam fora do torneio', vm.runInContext('__duFora', ctx) === true);
+const ui = fs.readFileSync('js/ui/ui.js', 'utf8');
+check('a seleção do torneio usa essa regra', ui.includes('Profile.foraDoTorneio(id)') && ui.includes('Profile.foraDoTorneio(d.id)'));
 
 vm.runInContext(fs.readFileSync('js/story/fases.js', 'utf8'), ctx);
 vm.runInContext(fs.readFileSync('js/story/modo.js', 'utf8'), ctx);
 vm.runInContext('Profile.data.unlocked = Profile.data.unlocked.filter((id) => id !== "t");', ctx);
 vm.runInContext('HoraModo.gravar({ feitos: [30], aviso: true, final: "mascara" })', ctx);
-check('terminar o capítulo libera o T no versus', vm.runInContext('Profile.isUnlocked("t")', ctx));
-
-const ui = fs.readFileSync('js/ui/ui.js', 'utf8');
-check('o sorteio do torneio pula secretos', ui.includes('!d.secret'));
+check('terminar o capítulo libera o T no versus e no torneio', vm.runInContext('Profile.isUnlocked("t") && Profile.foraDoTorneio("t") === false', ctx));
 
 console.log(fails ? 'UNLOCK HISTÓRIA: ' + fails + ' FALHAS de ' + n : 'UNLOCK HISTÓRIA: TUDO OK (' + n + ')');
 process.exit(fails ? 1 : 0);

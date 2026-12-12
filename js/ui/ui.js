@@ -536,7 +536,7 @@ const UI = {
   modeBanned(id, mode) {
     if (mode === 'online') return this.onlineBanned(id);
     if (id === 'iales' && mode !== 'versus') return true;
-    if (mode === 'arcade' && typeof Profile !== 'undefined' && Profile.SECRET_IDS.includes(id)) return true;
+    if (mode === 'arcade' && typeof Profile !== 'undefined' && typeof Profile.foraDoTorneio === 'function' && Profile.foraDoTorneio(id)) return true;
     return false;
   },
   startDemo() {
@@ -803,7 +803,7 @@ const UI = {
       }
       const d = FIGHTERS[i];
       const offline = UI.modeBanned(d.id, f.mode);
-      const tourneyCode = f.mode === 'arcade' && typeof Profile !== 'undefined' && Profile.SECRET_IDS.includes(d.id);
+      const tourneyCode = f.mode === 'arcade' && typeof Profile !== 'undefined' && typeof Profile.foraDoTorneio === 'function' && Profile.foraDoTorneio(d.id);
       const lock = f.mode === 'training' ? false : (offline || !Profile.isUnlocked(d.id));
       /* Foto SO aparece para lutadores desbloqueados — travado e silhueta de
          interrogacao, sem vazar nem a cara nem o sprite (pedido do dono).
@@ -1017,7 +1017,7 @@ const UI = {
       el.innerHTML = `<div class="card-empty"><b>${ti === 0 ? 'JOGADOR 1' : 'CPU / JOGADOR 2'}</b><p>Escolha um lutador.</p></div>`;
       return;
     }
-    const tourneyCode = !!(d && f.mode === 'arcade' && Profile.SECRET_IDS.includes(d.id));
+    const tourneyCode = !!(d && f.mode === 'arcade' && typeof Profile.foraDoTorneio === 'function' && Profile.foraDoTorneio(d.id));
     const lock = d && (tourneyCode || !Profile.isUnlocked(d.id));
     const isRandom = idx >= FIGHTERS.length;
     const kit = d ? POWERS[d.id] : null;
@@ -1108,7 +1108,7 @@ const UI = {
     const d = FIGHTERS[i];
     if (this.modeBanned(d.id, f.mode)) {
       AudioSys.back();
-      const msg = f.mode === 'arcade' && Profile.SECRET_IDS.includes(d.id)
+      const msg = f.mode === 'arcade' && typeof Profile.foraDoTorneio === 'function' && Profile.foraDoTorneio(d.id)
         ? 'Personagem de código não entra no torneio. O Kernor segue como chefe.'
         : d.name + (f.mode === 'online' ? ' não pode ser usado no online.' : ' só pode ser usado no modo Versus.');
       this.toast(msg);

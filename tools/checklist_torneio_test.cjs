@@ -11,7 +11,7 @@ const fighter = read('js/engine/fighter.js');
 const room = read('js/net/room-core.js');
 const acc = read('js/data/accessories.js');
 const html = read('index.html');
-check('torneio barra personagem de código', /mode === 'arcade' && typeof Profile !== 'undefined' && Profile\.SECRET_IDS\.includes\(id\)/.test(ui));
+check('torneio barra personagem de código', /mode === 'arcade' && typeof Profile !== 'undefined' && typeof Profile\.foraDoTorneio === 'function' && Profile\.foraDoTorneio\(id\)/.test(ui));
 check('nota em PT-BR no cartão do torneio', ui.includes('Personagem de código. Não pode ser escolhido no torneio'));
 check('Iales só no Versus', /id === 'iales' && mode !== 'versus'/.test(ui));
 check('Kernor e Iales fora do online', /ONLINE_BANNED = \['iales', 'kernor'\]/.test(room));
