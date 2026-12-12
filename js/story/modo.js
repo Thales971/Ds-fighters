@@ -5,16 +5,31 @@ const HoraModo = {
   lutaI: 0,
   fase: null,
 
+  conta() {
+    return (typeof Profile !== 'undefined' && Profile.accountUid) ? String(Profile.accountUid) : '';
+  },
+  completo(p) {
+    return !!(p && (p.final || (p.feitos || []).includes(30)));
+  },
   ler() {
+    const vazio = { feitos: [], aviso: false, final: null, uid: this.conta() };
     try {
       const j = JSON.parse(localStorage.getItem(this.KEY) || '');
-      if (j && Array.isArray(j.feitos)) return j;
+      if (!j || !Array.isArray(j.feitos)) return vazio;
+      const uid = this.conta();
+      if (j.uid && uid && j.uid !== uid) return vazio;
+      if (this.completo(j)) this.liberarT();
+      return j;
     } catch (e) { /* save vazio */ }
-    return { feitos: [], aviso: false, final: null };
+    return vazio;
   },
   gravar(p) {
+    if (!p) return;
+    const uid = this.conta();
+    if (p.uid && uid && p.uid !== uid) return;
+    if (uid) p.uid = uid;
     try { localStorage.setItem(this.KEY, JSON.stringify(p)); } catch (e) { /* modo privado */ }
-    if (p && (p.final || (p.feitos || []).includes(30))) this.liberarT();
+    if (this.completo(p)) this.liberarT();
   },
 
   liberarT() {

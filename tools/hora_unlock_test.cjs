@@ -49,8 +49,14 @@ check('a seleção do torneio usa essa regra', ui.includes('Profile.foraDoTornei
 vm.runInContext(fs.readFileSync('js/story/fases.js', 'utf8'), ctx);
 vm.runInContext(fs.readFileSync('js/story/modo.js', 'utf8'), ctx);
 vm.runInContext('Profile.data.unlocked = Profile.data.unlocked.filter((id) => id !== "t");', ctx);
-vm.runInContext('HoraModo.gravar({ feitos: [30], aviso: true, final: "mascara" })', ctx);
-check('terminar o capítulo libera o T no versus e no torneio', vm.runInContext('Profile.isUnlocked("t") && Profile.foraDoTorneio("t") === false', ctx));
+vm.runInContext('HoraModo.gravar({ feitos: [29], aviso: true, final: "ficar" })', ctx);
+check('o final Ficar libera o T', vm.runInContext('Profile.isUnlocked("t")', ctx));
+vm.runInContext('Profile.data.unlocked = Profile.data.unlocked.filter((id) => id !== "t"); Profile.accountUid = "conta-a"; HoraModo.gravar({ feitos: [30], aviso: true, final: "mascara" });', ctx);
+check('o final Tirar a máscara libera o T', vm.runInContext('Profile.isUnlocked("t")', ctx));
+vm.runInContext('Profile.accountUid = "conta-b"; Profile.data.unlocked = Profile.data.unlocked.filter((id) => id !== "t"); this.__outra = HoraModo.ler();', ctx);
+check('outra conta não herda o capítulo nem o T', vm.runInContext('__outra.feitos.length === 0 && Profile.isUnlocked("t") === false', ctx));
+vm.runInContext('Profile.accountUid = "conta-a"; Profile.data.unlocked = Profile.data.unlocked.filter((id) => id !== "t"); HoraModo.ler();', ctx);
+check('abrir o save da mesma conta libera o T de novo', vm.runInContext('Profile.isUnlocked("t")', ctx));
 
 console.log(fails ? 'UNLOCK HISTÓRIA: ' + fails + ' FALHAS de ' + n : 'UNLOCK HISTÓRIA: TUDO OK (' + n + ')');
 process.exit(fails ? 1 : 0);
