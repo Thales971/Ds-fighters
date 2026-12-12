@@ -784,7 +784,7 @@ body.mobile .install-btn { top: max(8px, env(safe-area-inset-top)); right: max(8
 .login-nudge { position: absolute; inset: 0; z-index: 85; display: grid; place-items: center; background: rgba(5, 2, 14, .78); animation: lnFade .25s ease-out; }
 .ln-card { width: 720px; max-width: calc(100% - 32px); padding: 18px 22px 16px; background: var(--panel); border: 3px solid var(--cyan); box-shadow: 0 0 0 3px #10203a, 0 0 28px rgba(63, 208, 255, .35); text-align: center; }
 .ln-talk { display: flex; align-items: flex-end; gap: 14px; text-align: left; }
-.ln-lyra { flex: 0 0 120px; height: 135px; background: url(../assets/ui/portrait-lyra.png?v=322897c2) center bottom / contain no-repeat; animation: lnBob 1.6s ease-in-out infinite; }
+.ln-lyra { flex: 0 0 120px; height: 135px; background: url(../assets/ui/portrait-lyra.png?v=5eda8c4c) center bottom / contain no-repeat; animation: lnBob 1.6s ease-in-out infinite; }
 .ln-bubble { position: relative; flex: 1; margin-bottom: 26px; padding: 12px 14px; background: #fff; color: #1a1030; border: 3px solid #1a1030; border-radius: 10px; font-size: 9px; line-height: 1.7; }
 .ln-bubble::before { content: ''; position: absolute; left: -16px; bottom: 14px; border: 8px solid transparent; border-right-color: #1a1030; }
 .ln-bubble::after { content: ''; position: absolute; left: -10px; bottom: 16px; border: 6px solid transparent; border-right-color: #fff; }
