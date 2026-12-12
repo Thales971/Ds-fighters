@@ -114,7 +114,8 @@
     ctx.fillRect(W / 2 - 78, 16, 156, 58);
     ctx.strokeStyle = sec <= 3 ? '#ff3355' : '#6fe0ff';
     ctx.strokeRect(W / 2 - 78, 16, 156, 58);
-    ctx.fillStyle = sec <= 3 ? '#ff3355' : '#eeeae0';
+    const suave = this.reduced || (typeof Profile !== 'undefined' && Profile.data && Profile.data.settings && Profile.data.settings.shake === false);
+    ctx.fillStyle = sec <= 3 && !suave ? '#ff3355' : '#eeeae0';
     ctx.font = 'bold 28px sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(String(sec), W / 2, 46);

@@ -29,6 +29,10 @@ check('vencer exige a vitória', ok({ tipo: 'vencer' }, { venceu: true }) && !ok
 check('vida mínima', ok({ tipo: 'vidaMin', n: 50 }, { venceu: true, vida: 50 }) && !ok({ tipo: 'vidaMin', n: 50 }, { venceu: true, vida: 49 }));
 check('atender conta os segundos', ok({ tipo: 'atender', n: 3 }, { venceu: true, atendeu: 3 }) && !ok({ tipo: 'atender', n: 3 }, { venceu: true, atendeu: 2 }));
 check('missão desconhecida não passa', ok({ tipo: 'inventar' }, { venceu: true }) === false);
+const aj = vm.runInContext('horaMissaoNoDif', ctx);
+check('fácil afrouxa a vida mínima', aj({ tipo: 'vidaMin', n: 50 }, 0).n < 50);
+check('pesadelo aperta a vida mínima', aj({ tipo: 'vidaMin', n: 50 }, 3).n > 50);
+check('quatro dificuldades', vm.runInContext('HORA_DIFS.map((d) => d.nome).join(",")', ctx) === 'Fácil,Normal,Difícil,Pesadelo');
 
 vm.runInContext('HoraModo.gravar({ feitos: [1, 2], aviso: true, final: null })', ctx);
 const lido = vm.runInContext('HoraModo.ler()', ctx);

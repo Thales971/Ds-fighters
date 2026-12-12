@@ -108,6 +108,16 @@ const StoryMap = {
     if (this.keys.ArrowRight || this.keys.d || this.keys.D) dx += 1;
     if (this.keys.ArrowUp || this.keys.w || this.keys.W) dy -= 1;
     if (this.keys.ArrowDown || this.keys.s || this.keys.S) dy += 1;
+    const gp = (typeof navigator !== 'undefined' && navigator.getGamepads) ? navigator.getGamepads()[0] : null;
+    if (gp) {
+      if (gp.axes[0] < -0.45 || (gp.buttons[14] && gp.buttons[14].pressed)) dx -= 1;
+      if (gp.axes[0] > 0.45 || (gp.buttons[15] && gp.buttons[15].pressed)) dx += 1;
+      if (gp.axes[1] < -0.45 || (gp.buttons[12] && gp.buttons[12].pressed)) dy -= 1;
+      if (gp.axes[1] > 0.45 || (gp.buttons[13] && gp.buttons[13].pressed)) dy += 1;
+      const ok = gp.buttons[0] && gp.buttons[0].pressed;
+      if (ok && !this._padOk) this.enterNode();
+      this._padOk = ok;
+    }
     if (dx || dy) {
       const len = Math.hypot(dx, dy) || 1;
       this.x += (dx / len) * 3.2;

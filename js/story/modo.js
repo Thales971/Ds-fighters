@@ -49,8 +49,68 @@ const HoraModo = {
     }
     this.fase = f;
     this.lutaI = 0;
-    if (!p.aviso) this.aviso(() => this.cena(f.antes, () => this.lutar()));
-    else this.cena(f.antes, () => this.lutar());
+    const seguir = () => this.escolherDif(() => this.cena(f.antes, () => this.lutar()));
+    if (!p.aviso) this.aviso(seguir);
+    else seguir();
+  },
+
+  difSalva() {
+    const n = Number(localStorage.getItem('dsfighters.hora.dif'));
+    return n === 0 || n === 1 || n === 2 || n === 3 ? n : 1;
+  },
+
+  escolherDif(depois) {
+    const box = document.createElement('div');
+    box.id = 'hora-dif';
+    box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:40;display:flex;align-items:center;justify-content:center;';
+    const card = document.createElement('div');
+    card.style.cssText = 'max-width:560px;background:#12141c;color:#eeeae0;padding:22px;border:2px solid #6fe0ff;';
+    const h = document.createElement('h2');
+    h.textContent = 'Dificuldade — ' + this.fase.nome;
+    h.style.margin = '0 0 8px';
+    const sub = document.createElement('p');
+    sub.textContent = 'Vale só nesta fase. A última escolha fica neste aparelho. Fácil alivia o dano e a missão. Pesadelo aperta os dois.';
+    card.appendChild(h);
+    card.appendChild(sub);
+    const atual = this.difSalva();
+    HORA_DIFS.forEach((d) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = d.nome + (d.id === atual ? ' (última)' : '');
+      b.style.cssText = 'display:block;width:100%;margin:6px 0;padding:10px;background:#1c2433;color:#eeeae0;border:1px solid #6fe0ff;font-size:16px;';
+      b.onclick = () => {
+        this.dif = d.id;
+        try { localStorage.setItem('dsfighters.hora.dif', String(d.id)); } catch (e) { /* privado */ }
+        box.remove();
+        depois();
+      };
+      card.appendChild(b);
+    });
+    box.appendChild(card);
+    document.body.appendChild(box);
+    const primeiro = card.querySelector('button');
+    if (primeiro) primeiro.focus();
+    this._difPad(box, card);
+  },
+
+  _difPad(box, card) {
+    const ler = () => {
+      if (!box.isConnected) return;
+      const gp = navigator.getGamepads && navigator.getGamepads()[0];
+      if (gp) {
+        const up = gp.buttons[12] && gp.buttons[12].pressed || gp.axes[1] < -0.6;
+        const down = gp.buttons[13] && gp.buttons[13].pressed || gp.axes[1] > 0.6;
+        const ok = gp.buttons[0] && gp.buttons[0].pressed;
+        const btns = card.querySelectorAll('button');
+        const i = [...btns].indexOf(document.activeElement);
+        if (down && !this._padDown) { const n = btns[Math.min(btns.length - 1, (i < 0 ? 0 : i + 1))]; if (n) n.focus(); }
+        if (up && !this._padUp) { const n = btns[Math.max(0, (i < 0 ? 0 : i - 1))]; if (n) n.focus(); }
+        if (ok && !this._padOk && document.activeElement && card.contains(document.activeElement)) document.activeElement.click();
+        this._padDown = down; this._padUp = up; this._padOk = ok;
+      }
+      requestAnimationFrame(ler);
+    };
+    ler();
   },
 
   aviso(depois) {
@@ -99,6 +159,9 @@ const HoraModo = {
     const L = f.lutas[this.lutaI];
     if (!L || typeof UI === 'undefined') return;
     const rel = { defendeu: false, recuo: 0, parado: 0, pulou: false, poderes: new Set(), respiros: 0, atendeu: 0, respiraHold: 0 };
+    const dif = HORA_DIFS[this.dif == null ? this.difSalva() : this.dif] || HORA_DIFS[1];
+    const missao = horaMissaoNoDif(L.missao, dif.id);
+    this.missaoAtual = missao;
     const cfg = {
       mode: 'hora',
       teams: [['t'], [L.contra]],
@@ -106,8 +169,10 @@ const HoraModo = {
       weather: 'clear',
       bossFight: !!L.chefe,
       cpu: [false, true],
-      cpuDifficulty: f.dif,
-      difficulty: f.dif,
+      cpuDifficulty: dif.ai,
+      difficulty: dif.ai,
+      horaTaken: dif.taken,
+      horaMissao: missao,
       pets: [(typeof PETS !== 'undefined' ? PETS[0] : null), (typeof PETS !== 'undefined' ? PETS[0] : null)],
       roundsToWin: L.chefe ? 2 : 1,
       timer: L.missao && L.missao.tipo === 'sobreviver' ? L.missao.n + 5 : (L.chefe ? 180 : 99),
@@ -115,7 +180,6 @@ const HoraModo = {
       historia: 'hora-' + f.id,
       storyCue: L.chefe ? 'chefe' : (L.po ? 'poeira' : (f.id >= 30 ? 'final' : (f.id >= 25 ? 'ato4' : (f.id >= 16 ? 'ato3' : (f.id >= 7 ? 'ato2' : 'ato1'))))),
       horaPo: !!L.po,
-      horaMissao: L.missao,
       horaTick: (g) => this.tick(g, rel, L),
       _horaRel: rel,
     };
@@ -163,7 +227,7 @@ const HoraModo = {
     const L = f && f.lutas[this.lutaI];
     if (!f || !L) return;
     const rel = this.relatorio(res, game);
-    const ok = horaMissaoOk(L.missao, rel);
+    const ok = horaMissaoOk(this.missaoAtual || L.missao, rel);
     if (!ok) {
       this.caixa('A missão não fechou. Tentar de novo.', 'DE NOVO', () => this.lutar());
       return;

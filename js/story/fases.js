@@ -216,6 +216,26 @@ function luta(contra, missao, bonus, chefe, po) {
 }
 function linhas(arr) { return arr.map(([quem, fala]) => ({ quem, fala })); }
 
+const HORA_DIFS = [
+  { id: 0, nome: 'Fácil', ai: 0, taken: 0.72, vida: -20, tempo: 30, combo: -1 },
+  { id: 1, nome: 'Normal', ai: 1, taken: 1, vida: 0, tempo: 0, combo: 0 },
+  { id: 2, nome: 'Difícil', ai: 2, taken: 1.18, vida: 8, tempo: -10, combo: 0 },
+  { id: 3, nome: 'Pesadelo', ai: 3, taken: 1.4, vida: 15, tempo: -18, combo: 1 },
+];
+
+function horaMissaoNoDif(missao, difId) {
+  if (!missao) return missao;
+  const d = HORA_DIFS[difId] || HORA_DIFS[1];
+  const m = Object.assign({}, missao);
+  if (m.tipo === 'vidaMin') m.n = Math.max(10, Math.min(95, (m.n || 50) + d.vida));
+  if (m.tipo === 'tempoMax') m.n = Math.max(20, (m.n || 60) + d.tempo);
+  if (m.tipo === 'combo') m.n = Math.max(2, (m.n || 3) + d.combo);
+  if (m.tipo === 'sobreviver' && difId === 0) m.n = Math.max(20, (m.n || 40) - 15);
+  if (m.tipo === 'atender' && difId === 0) m.n = Math.max(1, (m.n || 3) - 1);
+  if (m.tipo === 'atender' && difId === 3) m.n = (m.n || 3) + 1;
+  return m;
+}
+
 const HORA_AVISO = 'Este capítulo fala sobre ansiedade, luto e memória. Se algo pesar, pausa, respira e conversa com alguém de confiança. Se precisar conversar agora: CVV — 188 (ligação gratuita, 24h) ou cvv.org.br.';
 const HORA_FIM = 'CAPÍTULO 1 COMPLETO — NOVOS CAPÍTULOS EM BREVE';
 const HORA_CAP2 = 'Capítulo 2 — em breve';

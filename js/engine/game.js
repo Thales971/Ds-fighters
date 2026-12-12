@@ -240,6 +240,9 @@ class Game {
     const body = this.mode === 'arcade' && AI.tourneyBody ? AI.tourneyBody(level) : null;
     for (const f of this.teams[1].members) {
       f.aiLevel = level;
+      if (this.mode === 'hora' && this.cfg.horaTaken && this.teams[0] && this.teams[0].members[0]) {
+        this.teams[0].members[0].tourneyDef = this.cfg.horaTaken;
+      }
       if (tune) f.aiTune = tune;
       /* O chefe usa bossDmg/bossTaken. Os outros degraus escalam aqui. */
       if (body && !f.bossDmg) {
@@ -283,6 +286,10 @@ class Game {
        não toma dano extra. A fase 2 ainda aumenta o golpe. */
     p.bossDmg = 0.42;
     p.bossTaken = 2.05;
+    if (this.mode === 'hora' && this.cfg.horaTaken) {
+      p.bossDmg *= this.cfg.horaTaken;
+      p.bossTaken /= this.cfg.horaTaken;
+    }
     p.enrage = 0;
   }
   startAmbience() {
