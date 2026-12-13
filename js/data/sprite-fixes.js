@@ -50,12 +50,7 @@
       frames: { ckick: 1, jkick: 2 },
       poseScale: { crouch: 1.15, cpunch: 1.15, ckick: 0.68, block: 1.38 },
     },
-    /* TITAN: igual ao Kael (mesma familia de folha) e agachado pequeno */
-    backend: {
-      rows: { cpunch: R.crouch, ko: R.hit }, koFall: true,
-      frames: { ckick: 1 },
-      poseScale: { crouch: 1.2, cpunch: 1.2, ckick: 0.7, block: 1.4 },
-    },
+    /* TITAN: folha redesenhada (dez/2026) ja vem com todas as poses */
     /* MIRA: mesma familia de folha da Ada */
     frontend: {
       rows: { cpunch: R.crouch, ko: R.hit }, koFall: true,
