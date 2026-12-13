@@ -2,6 +2,7 @@
    Uso: node tools/skins_vitrine.cjs */
 const fs = require('fs');
 const path = require('path');
+const vm = require('vm');
 const { createCanvas, loadImage } = require('canvas');
 const { SKINS, Skins } = require(path.join(__dirname, '..', 'js', 'data', 'skins.js'));
 
@@ -21,7 +22,63 @@ function celula(img, skinId) {
   return out;
 }
 
-function grade(titulo, skins, img, cols) {
+function accApi() {
+  const ctx = { console, Math, Image: function Image() { this.complete = false; }, assetUrl: (u) => u };
+  ctx.globalThis = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/data/accessories.js'), 'utf8') + '\n;globalThis.ACC_LIST=ACC_LIST;globalThis.accPlacement=accPlacement;globalThis.ACC_DRAW_ORDER=ACC_DRAW_ORDER;', ctx);
+  return ctx;
+}
+
+function caixaCabeca(canvas) {
+  const W = 320, H = 260;
+  const d = canvas.getContext('2d').getImageData(0, 0, W, H).data;
+  let top = -1;
+  const rows = [];
+  for (let y = 0; y < H; y++) {
+    let mn = -1, mx = -1, cnt = 0;
+    for (let x = 0; x < W; x++) {
+      if (d[(y * W + x) * 4 + 3] > 40) { if (mn < 0) mn = x; mx = x; cnt++; }
+    }
+    if (top < 0 && cnt >= 4) top = y;
+    if (top >= 0) rows.push(cnt ? { w: mx - mn + 1, c: (mn + mx) / 2 } : null);
+    if (top >= 0 && y > top + 30) break;
+  }
+  const band = rows.slice(6, 26).filter(Boolean);
+  if (top < 0 || band.length < 4) return { x: 160, y: 40, w: 46, h: 53 };
+  const ws = band.map((r) => r.w).sort((a, b) => a - b);
+  const w = Math.max(18, Math.min(90, ws[Math.floor(ws.length * 0.25)]));
+  const narrow = band.filter((r) => r.w <= w * 1.25).map((r) => r.c).sort((a, b) => a - b);
+  const cx = narrow.length ? narrow[Math.floor(narrow.length / 2)] : 160;
+  return { x: cx, y: top, w, h: w * 1.15 };
+}
+
+function compor(img, skinId, api, pngs) {
+  const cell = celula(img, skinId);
+  const sk = Skins.get(skinId);
+  const accs = (sk.acc || []).map((id) => api.ACC_LIST.find((a) => a.id === id)).filter(Boolean);
+  if (!accs.length) return cell;
+  const order = api.ACC_DRAW_ORDER || [];
+  accs.sort((p, q) => order.indexOf(p.fit) - order.indexOf(q.fit));
+  const box = caixaCabeca(cell);
+  const out = createCanvas(cell.width, cell.height);
+  const g = out.getContext('2d');
+  g.imageSmoothingEnabled = false;
+  const paint = (lista) => {
+    for (const acc of lista) {
+      const im = pngs[acc.id];
+      if (!im) continue;
+      const pl = api.accPlacement(acc, box, 1, im.width, im.height);
+      g.drawImage(im, Math.round(pl.x), Math.round(pl.y), Math.round(pl.w), Math.round(pl.h));
+    }
+  };
+  paint(accs.filter((a) => a.fit === 'back'));
+  g.drawImage(cell, 0, 0);
+  paint(accs.filter((a) => a.fit !== 'back'));
+  return out;
+}
+
+function grade(titulo, skins, img, cols, api, pngs) {
   const cw = 150, ch = 168, pad = 16;
   const rows = Math.ceil(skins.length / cols);
   const c = createCanvas(pad * 2 + cols * cw, 48 + pad + rows * ch);
@@ -36,10 +93,28 @@ function grade(titulo, skins, img, cols) {
     const x = pad + col * cw, y = 48 + row * ch;
     g.fillStyle = '#1c2030';
     g.fillRect(x, y, cw - 8, ch - 8);
-    const cell = celula(img, sk.id);
+    const cell = compor(img, sk.id, api, pngs);
     g.imageSmoothingEnabled = false;
-    g.drawImage(cell, 70, 8, 180, 146, x + 8, y + 4, 120, 98);
+    g.drawImage(cell, 24, 0, 272, 230, x + 4, y + 2, cw - 16, 112);
     const rar = Skins.rarity(sk.id);
+    if (rar && rar.fx >= 3) {
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      g.fillStyle = (sk.fx && sk.fx[0]) || rar.color;
+      g.globalAlpha = rar.fx >= 4 ? 0.55 : 0.32;
+      g.beginPath();
+      g.ellipse(x + (cw - 8) / 2, y + 108, rar.fx >= 4 ? 40 : 28, 8, 0, 0, Math.PI * 2);
+      g.fill();
+      if (rar.fx >= 4) {
+        g.globalAlpha = 0.95;
+        g.fillStyle = (sk.fx && sk.fx[1]) || '#fff';
+        for (let k = 0; k < 6; k++) {
+          const a = (k / 6) * Math.PI * 2;
+          g.fillRect(x + (cw - 8) / 2 + Math.cos(a) * 34 - 1, y + 48 + Math.sin(a) * 26 - 1, 3, 3);
+        }
+      }
+      g.restore();
+    }
     g.fillStyle = rar ? rar.color : '#9aa4b2';
     g.font = 'bold 13px sans-serif';
     g.fillText(sk.name, x + 8, y + ch - 28);
@@ -80,17 +155,23 @@ function luta(fundo, a, b, nomeA, nomeB) {
   pg.drawImage(rua, 0, 0);
   pg.drawImage(ruaM, 0, 0);
 
-  const por = (rar) => SKINS.filter((s) => s.rar === rar);
+  const api = accApi();
+  const pngs = {};
+  for (const a of api.ACC_LIST) {
+    const p = path.join(ROOT, a.src);
+    if (fs.existsSync(p)) pngs[a.id] = await loadImage(p);
+  }
+  const por = (rar) => SKINS.filter((s) => s.rar === rar && !s.only);
   const salvar = (c, nome) => {
     const buf = c.toBuffer('image/jpeg', { quality: 0.86 });
     fs.writeFileSync(path.join(OUT, nome), buf);
     fs.writeFileSync(path.join(ART, nome.replace('.jpg', '.png')), c.toBuffer('image/png'));
   };
-  salvar(grade('Comuns — só a cor', por('comum'), jess, 5), 'vitrine-comum.jpg');
-  salvar(grade('Super-comuns — cor e habilidade', por('super-comum'), jess, 4), 'vitrine-super.jpg');
-  salvar(grade('Raras — traje de ficção', por('rara'), jess, 4), 'vitrine-rara.jpg');
-  salvar(grade('Ultra raras — duas cores de efeito', por('ultra-rara').filter((s) => s.id !== 'presidente'), jess, 5), 'vitrine-ultra.jpg');
-  salvar(grade('Míticas — textura, fala e efeito', por('mitica'), jess, 4), 'miticas-vitrine.jpg');
+  salvar(grade('Comuns — só a cor', por('comum'), jess, 5, api, pngs), 'vitrine-comum.jpg');
+  salvar(grade('Super-comuns — cor e habilidade', por('super-comum'), jess, 4, api, pngs), 'vitrine-super.jpg');
+  salvar(grade('Raras — chapéu, elmo e capuz', por('rara'), jess, 4, api, pngs), 'vitrine-rara.jpg');
+  salvar(grade('Ultra raras — brilho e duas cores', por('ultra-rara').filter((s) => s.id !== 'presidente'), jess, 5, api, pngs), 'vitrine-ultra.jpg');
+  salvar(grade('Míticas — silhueta, aura e nocaute', por('mitica'), jess, 4, api, pngs), 'miticas-vitrine.jpg');
 
   const elenco = createCanvas(960, 420);
   const eg = elenco.getContext('2d');
@@ -105,7 +186,7 @@ function luta(fundo, a, b, nomeA, nomeB) {
     [kernor, 'Kernor'],
   ];
   trio.forEach(([img, nome], i) => {
-    const cell = celula(img, 'dragao');
+    const cell = compor(img, 'dragao', api, pngs);
     eg.imageSmoothingEnabled = false;
     eg.drawImage(cell, 40, 10, 240, 195, 40 + i * 310, 60, 240, 195);
     eg.fillStyle = '#ffb020';
@@ -126,7 +207,7 @@ function luta(fundo, a, b, nomeA, nomeB) {
   ];
   demos.forEach(([id, tier, x]) => {
     const sk = Skins.get(id);
-    const cell = celula(jess, id);
+    const cell = compor(jess, id, api, pngs);
     fg.drawImage(cell, 0, 0, 320, 260, x - 70, 458 - 200, 160, 130);
     fg.save();
     fg.globalCompositeOperation = 'lighter';
@@ -162,7 +243,7 @@ function luta(fundo, a, b, nomeA, nomeB) {
   fg.textAlign = 'left';
   salvar(efeitos, 'efeitos-raridade.jpg');
 
-  const lutaCv = luta(palco, celula(t, 'dragao'), celula(hora, 'original'), 'T · Dragão', 'Hora Morta · original');
+  const lutaCv = luta(palco, compor(t, 'dragao', api, pngs), compor(hora, 'original', api, pngs), 'T · Dragão', 'Hora Morta · original');
   const lg = lutaCv.getContext('2d');
   lg.save();
   lg.globalCompositeOperation = 'lighter';

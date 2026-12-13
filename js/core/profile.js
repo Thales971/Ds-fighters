@@ -146,6 +146,7 @@ const Profile = {
       coinsWelcome: true,
       skinsOwned,
       skinsAll: source.skinsAll === true,
+      skinDaily: typeof source.skinDaily === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(source.skinDaily) ? source.skinDaily : '',
       achievements,
       unlocked,
       pets,
@@ -442,6 +443,18 @@ const Profile = {
   },
   /* ---------- moedas e loja de skins ---------- */
   coins() { return (this.data && Math.floor(this._number(this.data.coins, 0))) || 0; },
+  /* primeira vitoria do dia: devolve o bonus (sem somar). A segunda no mesmo dia devolve 0. */
+  claimDailyWin(hoje) {
+    this.data = this._normalize(this.data || this.load());
+    const d = hoje ? new Date(hoje + 'T12:00:00') : new Date();
+    if (Number.isNaN(d.getTime())) return 0;
+    const day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    if (this.data.skinDaily === day) return 0;
+    const antes = this.data.skinDaily;
+    this.data.skinDaily = day;
+    if (this.save() === false) { this.data.skinDaily = antes; return 0; }
+    return (typeof SkinFx !== 'undefined' && SkinFx.COINS && SkinFx.COINS.daily) || 100;
+  },
   addCoins(n) {
     this.data = this._normalize(this.data || this.load());
     const v = Math.floor(Number(n) || 0);

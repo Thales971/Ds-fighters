@@ -15,13 +15,17 @@ Cada lutador do elenco tem pelo menos duas skins em cada raridade (as globais) e
 
 ## Raridades
 
-| Raridade | Preço | O que muda |
+| Raridade | Faixa | O que muda |
 |---|---|---|
-| Comum | 150 🪙 | Só a cor da roupa. |
-| Super-comum | 400 🪙 | Cor + habilidades recoloridas na cor da skin. |
-| Rara | 900 🪙 | Traje com referência de ficção (roupa repintada + acessório) + habilidades recoloridas, brilho nos projéteis e anel no acerto. |
-| Ultra rara | 1.800 🪙 | Tudo da rara, com habilidades em **duas cores**, rastro de partículas nos projéteis, segundo anel no acerto e aura no chão. |
-| Mítica | 4.000 🪙 | **Troca de visual** (textura própria na roupa), **falas extras** na entrada e na vitória, aura com partículas em órbita, explosão no nocaute e todos os efeitos da ultra rara. |
+| Comum | 100–250 🪙 | Só a cor da roupa. |
+| Super-comum | 300–600 🪙 | Cor + habilidades recoloridas na cor da skin. |
+| Rara | 700–1.200 🪙 | Traje com a referência visível (chapéu, elmo, capuz) + brilho nos projéteis e anel no acerto. |
+| Ultra rara | 1.500–2.500 🪙 | Tudo da rara, com brilho extra na roupa, habilidades em **duas cores**, rastro, segundo anel e aura no chão. |
+| Mítica | 3.000–5.000 🪙 | **Silhueta própria** (asas, cauda, capuz, orelhas ou máscara), textura, falas extras, aura animada no parado e explosão de nocaute daquela skin. |
+
+Cada skin tem o próprio `price` dentro da faixa. Peça com mais acessório ou textura custa mais. Se o campo faltar, a loja usa o meio da faixa (175, 450, 950, 2.000, 4.000). O card da seleção, o botão de compra e o Guarda-roupa mostram o preço daquela skin. A lista de raridades do Guarda-roupa mostra a faixa.
+
+Uma mítica no meio da tabela (cerca de 3.550 🪙, entre Faraó e Guardião Cósmico) sai em 60 vitórias. Com a primeira vitória do dia e uma luta perfeita, fica mais perto de 40.
 
 ## Lista atual
 
@@ -31,7 +35,7 @@ Cada lutador do elenco tem pelo menos duas skins em cada raridade (as globais) e
 | Super-comum (8) | Dourada, Gelo, Lava, Tóxico, Rosa Choque, Aurora, Rubi, Elétrica |
 | Rara (12) | Cavaleiro, Pirata, Ninja, Caubói, Samurai, Viking, Detetive, Monge, Druida, Gladiador, Cangaceiro, Zumbi |
 | Ultra rara (20) | Mago, Ciborgue, Anjo, Demônio, Mágico, Vampiro, Astronauta, Super-herói, Pirata Fantasma, Cavaleiro Sombrio, Robô Gigante, Alienígena, Cyberpunk, Ninja de Gelo, Realeza, Cientista Maluco, Múmia, Palhaço Sinistro, Saci, Presidente (só Tremor Urbano) |
-| Mítica (8) | Guardião Cósmico, Fênix, Espectro, Holograma, Faraó, Dragão, Sereia, Lobisomem |
+| Mítica (8) | Guardião Cósmico (aura de estrelas), Fênix (asas de fogo), Espectro (capuz de névoa), Holograma (scanlines), Faraó (nemes e máscara), Dragão (chifres e cauda), Sereia (cauda), Lobisomem (orelhas e pelo) |
 
 Todas as referências são **arquétipos genéricos** de ficção (samurai, viking, detetive, astronauta...). Nenhuma copia um personagem existente, e a Presidente não lembra nenhum presidente real.
 
@@ -79,14 +83,17 @@ Os IDs não mudaram: quem já comprou continua com a mesma skin. Mudou a cor, o 
 | Evento | Moedas |
 |---|---|
 | Bônus de boas-vindas (uma vez por perfil) | 300 |
-| Vitória | 50 |
-| Empate | 25 |
-| Derrota | 15 |
-| Luta perfeita (sem tomar dano) | +25 |
-| Combo de 10 ou mais | +10 |
-| Campeão do torneio | +300 |
+| Vitória | 60 |
+| Empate | 30 |
+| Derrota | 20 |
+| Luta perfeita (sem tomar dano) | +30 |
+| Combo de 10 ou mais | +15 |
+| Primeira vitória do dia | +100 |
+| Campeão do torneio (uma vez por torneio) | +400 |
+| Desistência em menos de 20 segundos | 0 |
+| Luta em que o jogador não causou dano | 0 |
 
-Treino, demo e online não dão moedas. Saldo e compras ficam no perfil local (`Profile.data.coins` e `Profile.data.skinsOwned`); ainda não vão para a nuvem.
+Treino, demo e online não dão moedas. Uma vitória rápida por nocaute, com dano, continua pagando. Saldo, compras e o dia da última vitória premiada ficam no perfil local (`Profile.data.coins`, `Profile.data.skinsOwned`, `Profile.data.skinDaily`); ainda não vão para a nuvem.
 
 **Código secreto:** existe um código, resgatado em *Resgatar código*, que libera todas as skins. Como os outros códigos do jogo, ele não aparece em lugar nenhum do repositório: `js/core/profile.js` guarda só o hash (`SKINS_ALL_HASH`).
 

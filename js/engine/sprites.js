@@ -234,20 +234,31 @@ const SpriteGen = {
     x.putImageData(d, 0, 0);
     const accs = (Skins.accFor(skinId) || []).map((a) => typeof ACC_LIST !== 'undefined' && ACC_LIST.find((q) => q.id === a)).filter(Boolean);
     if (accs.length && typeof ACC_IMAGES !== 'undefined' && typeof accPlacement === 'function') {
-      x.imageSmoothingEnabled = false;
       const order = (typeof ACC_DRAW_ORDER !== 'undefined') ? ACC_DRAW_ORDER : ['top'];
       accs.sort((p, q) => order.indexOf(p.fit) - order.indexOf(q.fit));
-      ['idle', 'win'].forEach((pose, k) => {
-        for (let col = 0; col < Math.round(w / fw); col++) {
-          const box = this.headBox(id, pose, col);
-          for (const acc of accs) {
-            const im = ACC_IMAGES[acc.id];
-            if (!im || !(im.complete && (im.naturalWidth || im.width))) continue;
-            const pl = accPlacement(acc, box, 1, im.naturalWidth || im.width, im.naturalHeight || im.height);
-            x.drawImage(im, Math.round(col * fw + pl.x), Math.round(k * fh + pl.y), Math.round(pl.w), Math.round(pl.h));
+      const backs = accs.filter((a) => a.fit === 'back');
+      const fronts = accs.filter((a) => a.fit !== 'back');
+      const out = document.createElement('canvas');
+      out.width = w; out.height = fh * 2;
+      const g = out.getContext('2d');
+      g.imageSmoothingEnabled = false;
+      const paint = (lista) => {
+        ['idle', 'win'].forEach((pose, k) => {
+          for (let col = 0; col < Math.round(w / fw); col++) {
+            const box = this.headBox(id, pose, col);
+            for (const acc of lista) {
+              const im = ACC_IMAGES[acc.id];
+              if (!im || !(im.complete && (im.naturalWidth || im.width))) continue;
+              const pl = accPlacement(acc, box, 1, im.naturalWidth || im.width, im.naturalHeight || im.height);
+              g.drawImage(im, Math.round(col * fw + pl.x), Math.round(k * fh + pl.y), Math.round(pl.w), Math.round(pl.h));
+            }
           }
-        }
-      });
+        });
+      };
+      paint(backs);
+      g.drawImage(c, 0, 0);
+      paint(fronts);
+      return out;
     }
     return c;
   },

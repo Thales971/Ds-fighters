@@ -98,6 +98,27 @@ const ACC_LIST = [
   { id: 'nemes', icon: '🏺', name: 'Nemes de Faraó', slot: 'cabeca', fit: 'top', wMul: 1.5, seat: 0.98, xOff: -0.04,
     desc: 'Toucado listrado de ouro e lápis-lazúli.', src: 'assets/acc/nemes.png' },
 
+  /* SILHUETA DAS SKINS (dez/2026): asas, cauda e capuz ficam maiores que um
+     chapéu, para a mítica e a rara mudarem o contorno e não só a cor. */
+  { id: 'asas-fenix', icon: '🔥', name: 'Asas de Fênix', slot: 'costas', fit: 'back', wMul: 5.1, seat: 0.35, hang: 0.22, xOff: 0.02,
+    desc: 'Duas asas de fogo abertas atrás do corpo.', src: 'assets/acc/asas-fenix.png' },
+  { id: 'cauda-dragao', icon: '🐉', name: 'Cauda de Dragão', slot: 'cauda', fit: 'back', wMul: 3.1, seat: 2.35, hang: 0.15, xOff: -1.05,
+    desc: 'Cauda escamada com ponta dourada.', src: 'assets/acc/cauda-dragao.png' },
+  { id: 'cauda-sereia', icon: '🧜', name: 'Cauda de Sereia', slot: 'cauda', fit: 'back', wMul: 2.9, seat: 2.5, hang: 0.2, xOff: -0.85,
+    desc: 'Barbatana que fecha o corpo em vez das pernas.', src: 'assets/acc/cauda-sereia.png' },
+  { id: 'orelhas-lobo', icon: '🐺', name: 'Orelhas de Lobo', slot: 'orelhas', fit: 'top', wMul: 1.55, seat: -0.02, xOff: 0,
+    desc: 'Duas orelhas altas, com pelo por dentro.', src: 'assets/acc/orelhas-lobo.png' },
+  { id: 'mascara-farao', icon: '🎭', name: 'Máscara de Faraó', slot: 'olhos', fit: 'eyes', wMul: 1.12, at: 0.52, xOff: 0.04,
+    desc: 'Máscara de ouro com olhos de lápis-lazúli.', src: 'assets/acc/mascara-farao.png' },
+  { id: 'capuz-nevoa', icon: '🌫️', name: 'Capuz de Névoa', slot: 'cabeca', fit: 'top', wMul: 1.85, seat: 1.02, xOff: -0.04,
+    desc: 'Capuz roxo que desce em névoa pelos ombros.', src: 'assets/acc/capuz-nevoa.png' },
+  { id: 'barras-holo', icon: '📺', name: 'Scanlines', slot: 'corpo', fit: 'over', wMul: 2.5, at: 1.85, xOff: 0,
+    desc: 'Faixas de projeção e um corte de glitch no tronco.', src: 'assets/acc/barras-holo.png' },
+  { id: 'capuz-ninja', icon: '🥷', name: 'Capuz Ninja', slot: 'cabeca', fit: 'top', wMul: 1.62, seat: 0.92, xOff: -0.02,
+    desc: 'Capuz preto com a fresta dos olhos.', src: 'assets/acc/capuz-ninja.png' },
+  { id: 'chapeu-canga', icon: '⭐', name: 'Chapéu de Couro', slot: 'cabeca', fit: 'top', wMul: 1.58, seat: 0.4, xOff: 0,
+    desc: 'Chapéu de couro do cangaço, com estrela na copa.', src: 'assets/acc/chapeu-canga.png' },
+
   /* PREMIOS DOS DESAFIOS DIARIOS (js/ui/desafios.js): trancados ate ganhar;
      cada dia com os 3 desafios completos libera o proximo desta lista.
      Arte: versoes recoloridas (tools/build_acessorios_desafio.py). */
@@ -115,7 +136,7 @@ const ACC_LIST = [
     desc: 'Prêmio dos desafios do dia. O gorro da noite.', src: 'assets/acc/gorro-roxo.png' },
 ];
 /* ordem de desenho: o que fica mais "pra dentro" primeiro, chapéu por último */
-const ACC_DRAW_ORDER = ['ears', 'eyes', 'forehead', 'top'];
+const ACC_DRAW_ORDER = ['back', 'ears', 'eyes', 'forehead', 'top', 'over'];
 const ACC_IMAGES = {};
 for (const a of ACC_LIST) {
   try {
@@ -159,7 +180,9 @@ function accPlacement(acc, box, sc, imgW, imgH) {
   const cx = (box.x + (acc.xOff || 0) * box.w) * s;
   const top = box.y * s, hh = box.h * s;
   let y;
-  if (acc.fit === 'top') y = top + hh * (acc.seat == null ? 0.35 : acc.seat) - h;
+  if (acc.fit === 'back') y = top + hh * (acc.seat == null ? 1 : acc.seat) - h * (acc.hang == null ? 0.25 : acc.hang);
+  else if (acc.fit === 'over') y = top + hh * (acc.at == null ? 1.5 : acc.at) - h / 2;
+  else if (acc.fit === 'top') y = top + hh * (acc.seat == null ? 0.35 : acc.seat) - h;
   else if (acc.fit === 'ears') y = top + hh * (acc.at == null ? 0.68 : acc.at) - h;
   else y = top + hh * (acc.at == null ? 0.4 : acc.at) - h / 2;
   return { x: cx - w / 2, y, w, h };
