@@ -76,6 +76,10 @@ body.reduced .press-start { animation: blink 1.6s steps(2) infinite; } /* pisca 
 .stats-card { background: var(--panel); border: 3px solid var(--line); box-shadow: 0 0 0 3px #000, 6px 6px 0 #000; padding: 12px; font-size: 8px; }
 .stats-card h3 { margin: 0 0 10px; font-size: 10px; color: var(--gold); }
 .stats-card div { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed #3a2766; }
+.stats-card .sk-menu-btn { display: block; width: 100%; margin-top: 10px; padding: 8px 10px; text-align: left; font: inherit; cursor: pointer; color: var(--gold); background: linear-gradient(90deg, #3a2208, #2a1550); border: 3px solid var(--gold); box-shadow: 0 0 0 2px #000; }
+.stats-card .sk-menu-btn span { display: block; font-size: 10px; }
+.stats-card .sk-menu-btn small { display: block; margin-top: 4px; font-size: 7px; color: #ffe2a0; }
+.stats-card .sk-menu-btn:hover, .stats-card .sk-menu-btn:focus-visible { border-color: #fff; outline: none; }
 .stats-card b { color: var(--cyan); }
 
 /* ---------- painéis genéricos ---------- */

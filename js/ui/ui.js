@@ -495,7 +495,10 @@ const UI = {
       <div><span>Arcade (melhor)</span><b>${s.bestArcade}/7</b></div>
       <div><span>Secretos</span><b>${Profile.data.unlocked.length}/${Profile.SECRET_IDS.length}</b></div>
       <div><span>Medalhas</span><b>${(Profile.data.achievements || []).length}/${typeof ACHIEVEMENTS !== 'undefined' ? ACHIEVEMENTS.length : 0}</b></div>
-      <div><span>Mascote P1</span><b>${Profile.petFor(0).name}</b></div>`;
+      <div><span>Mascote P1</span><b>${Profile.petFor(0).name}</b></div>
+      <button class="nav sk-menu-btn" id="btn-menu-skins" type="button"><span>GUARDA-ROUPA</span><small>🪙 ${Profile.coins ? Profile.coins() : 0} moedas · skins comum a mítica</small></button>`;
+    const skBtn = this.$('btn-menu-skins');
+    if (skBtn) skBtn.addEventListener('click', () => this.menuGo('skins'));
     this.applyRelease();
     if (typeof Events !== 'undefined') this.applyEventSkin();
   },
