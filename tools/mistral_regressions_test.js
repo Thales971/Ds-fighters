@@ -8,6 +8,7 @@ const vm = require('node:vm');
 const ROOT = path.resolve(__dirname, '..');
 const profileSource = fs.readFileSync(path.join(ROOT, 'js/core/profile.js'), 'utf8');
 const petsSource = fs.readFileSync(path.join(ROOT, 'js/data/pets.js'), 'utf8');
+const skinsSource = fs.readFileSync(path.join(ROOT, 'js/data/skins.js'), 'utf8');
 const spriteSource = fs.readFileSync(path.join(ROOT, 'js/engine/sprites.js'), 'utf8');
 
 function makeStorage(initial) {
@@ -35,6 +36,7 @@ function bootProfile(initial) {
     localStorage: storage,
     PETS: vm.runInNewContext(petsSource + '\nPETS', { console }),
   });
+  vm.runInContext(skinsSource.replace('const SKINS', 'var SKINS').replace('const Skins', 'var Skins'), context, { filename: 'js/data/skins.js' });
   vm.runInContext(profileSource, context, { filename: 'js/core/profile.js' });
   return { Profile: vm.runInContext('Profile', context), storage };
 }
@@ -61,6 +63,8 @@ function testProfileShapeAndCloudMerge() {
 
   assert.equal(Profile.setSkin('stack', 'rival'), true, 'palette skins are saved');
   assert.equal(Profile.skinFor('stack'), 'rival', 'local skin update remains readable after save normalization');
+  assert.equal(Profile.setSkin('stack', 'nao-existe'), false, 'unknown skin ids are refused');
+  assert.equal(Profile.setSkin('stack', 'presidente'), true, 'exclusive skins are saved (the selection checks who may use them)');
   assert.equal(Profile.petFor(0).id, 'mistral', 'existing/new pet save IDs remain usable');
 }
 

@@ -138,6 +138,8 @@ body.reduced .big-sprite, body.reduced .vs-sprite, body.reduced .win-sprite { an
 .skin-tag .sk-row { display: flex; align-items: center; gap: 4px; }
 .skin-tag .sk-btn { font: inherit; font-size: 8px; width: 20px; height: 20px; padding: 0; cursor: pointer; color: #fff; background: #2a1f4a; border: 2px solid var(--line); box-shadow: 2px 2px 0 #000; }
 .skin-tag .sk-btn:hover, .skin-tag .sk-btn:focus-visible { background: #4b3590; border-color: var(--gold); outline: none; }
+.big-sprite.skin-strip, .vs-sprite.skin-strip { background-size: 1280px 520px; }
+.big-sprite.skin-strip.ready { background-position-y: -260px; }
 .skin-tag { position: absolute; z-index: 3; top: 6px; right: 8px; display: grid; justify-items: end; gap: 2px; text-align: right; }
 .sel-card.p2 .skin-tag { right: auto; left: 8px; justify-items: start; text-align: left; }
 .skin-tag small { font-size: 6px; color: #c9b8ff; letter-spacing: 1px; }

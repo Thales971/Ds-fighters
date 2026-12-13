@@ -23,17 +23,46 @@ const SKINS = [
   { id: 'sombria', name: 'Sombria', hue: 0, sat: 0.35, light: 0.62, tint: { h: 235, s: 0.22 } },
   /* ouro: tudo que não é pele puxa para o dourado */
   { id: 'dourada', name: 'Dourada', gold: true },
+
+  /* ---------- TRAJES (arquetipos de ficcao, genericos) ----------
+     ramp = cores da roupa do escuro ao claro: a roupa inteira (abaixo da
+     cabeca) e repintada por luminosidade com essa rampa, entao muda de
+     verdade mesmo em roupa preta/cinza. acc = acessorios que o traje veste
+     (js/data/accessories.js), por cima do que o jogador ligou. */
+  { id: 'cavaleiro', name: 'Cavaleiro', traje: true, ramp: ['#1d2230', '#4d5868', '#8f9cad', '#dfe7f0'], acc: ['elmo'] },
+  { id: 'pirata', name: 'Pirata', traje: true, ramp: ['#1f0d0c', '#5a1a16', '#9a3a26', '#e0b36a'], acc: ['chapeu-pirata', 'tapa-olho'] },
+  { id: 'mago', name: 'Mago', traje: true, ramp: ['#120c2e', '#33207a', '#6a48c8', '#c9b6ff'], acc: ['chapeu-mago'] },
+  { id: 'ninja', name: 'Ninja', traje: true, ramp: ['#08080d', '#1b1d2a', '#353a52', '#7d86a8'], acc: ['mascara-ninja'] },
+  { id: 'cauboi', name: 'Caubói', traje: true, ramp: ['#24140a', '#5e3818', '#a8733d', '#ecd3a0'], acc: ['chapeu-cauboi'] },
+  { id: 'ciborgue', name: 'Ciborgue', traje: true, ramp: ['#0a1620', '#1c4054', '#3fa0c0', '#c8f6ff'], acc: ['visor'] },
+  { id: 'anjo', name: 'Anjo', traje: true, ramp: ['#7a6a48', '#c9bfa6', '#f1ead8', '#ffffff'], acc: ['aureola'] },
+  { id: 'demonio', name: 'Demônio', traje: true, ramp: ['#120406', '#4a0a12', '#a31b24', '#ff7a4a'], acc: ['chifres'] },
+  { id: 'magico', name: 'Mágico', traje: true, ramp: ['#0b0b12', '#20202e', '#5a1530', '#e8e2d6'], acc: ['cartola', 'monoculo'] },
+
+  /* ---------- SO DE UM LUTADOR ---------- */
+  /* Presidente (Tremor Urbano): terno escuro e faixa verde e amarela no peito.
+     Generico: nenhum presidente real. */
+  { id: 'presidente', name: 'Presidente', traje: true, only: ['urbano'], ramp: ['#07090f', '#141a28', '#2b3550', '#6a7898'], keepWhite: true, faixa: ['#0b8a3c', '#ffd21f'], acc: [] },
 ];
 
 const Skins = {
   list: SKINS,
   ids() { return SKINS.map((s) => s.id); },
   get(id) { return SKINS.find((s) => s.id === id) || SKINS[0]; },
-  valid(id) { return typeof id === 'string' && SKINS.some((s) => s.id === id); },
-  /* skin seguinte/anterior na lista (setas da seleção) */
-  step(id, dir) {
-    const i = Math.max(0, SKINS.findIndex((s) => s.id === id));
-    return SKINS[(i + (dir < 0 ? SKINS.length - 1 : 1)) % SKINS.length].id;
+  /* skins que o lutador pode usar (as "only" sao exclusivas de alguem) */
+  listFor(fid) { return SKINS.filter((s) => !s.only || (fid && s.only.includes(fid))); },
+  valid(id, fid) {
+    const sk = typeof id === 'string' && SKINS.find((s) => s.id === id);
+    if (!sk) return false;
+    return !sk.only || !fid || sk.only.includes(fid);
+  },
+  /* acessorios que o traje veste (fighter.js desenha junto com os ligados) */
+  accFor(id) { const sk = Skins.get(id); return (sk && sk.acc) || []; },
+  /* skin seguinte/anterior na lista do lutador (setas da seleção) */
+  step(id, dir, fid) {
+    const L = Skins.listFor(fid);
+    const i = Math.max(0, L.findIndex((s) => s.id === id));
+    return L[(i + (dir < 0 ? L.length - 1 : 1)) % L.length].id;
   },
   /* espelho (mesmo lutador dos dois lados): o lado 2 troca para outra skin */
   mirror(id) { return id === 'original' ? 'rival' : 'original'; },
@@ -114,8 +143,9 @@ const Skins = {
   recolor(px, skinId, def, W) {
     const sk = Skins.get(skinId);
     if (!sk || sk.id === 'original') return px;
-    const ah = Skins.accentHue(def);
     const fh = W ? Skins.faceHue(px, W) : null;
+    if (sk.traje) return Skins._traje(px, sk, W, fh);
+    const ah = Skins.accentHue(def);
     const cache = new Map(); /* folha indexada: poucas cores, cache por cor */
     for (let i = 0; i < px.length; i += 4) {
       if (px[i + 3] < 8) continue;
@@ -127,6 +157,81 @@ const Skins = {
       }
       if (out < 0) continue;
       px[i] = (out >> 16) & 255; px[i + 1] = (out >> 8) & 255; px[i + 2] = out & 255;
+    }
+    return px;
+  },
+  _hex(h) { const v = parseInt(h.replace('#', ''), 16); return [(v >> 16) & 255, (v >> 8) & 255, v & 255]; },
+  /* pixel de pele (mesmas regras dos recolors; o contorno mais escuro da
+     pele fica de fora para a roupa preta tambem ganhar a cor do traje) */
+  _isSkinPx(r, g, b, fh) {
+    const [h, s, l] = Skins._hsl(r / 255, g / 255, b / 255);
+    /* couro/tecido marrom escuro nao e pele: pele escura ainda e saturada */
+    if (l < 0.3 && !(l >= 0.16 && s >= 0.42)) return false;
+    if (Skins.isSkinTone(r, g, b)) return true;
+    if (fh != null && Math.abs(h - fh) <= 7 && s > 0.2 && l > 0.18 && l < 0.88) return true;
+    return (h <= 50 || h >= 335) && s >= 0.12 && s <= 0.62 && l >= 0.2 && l <= 0.62 && r > b + 6;
+  },
+  /* TRAJE: celula por celula (320x260), acha o corpo, deixa a cabeca como
+     esta (cabelo e rosto) e repinta a roupa pela luminosidade com a rampa. */
+  _traje(px, sk, W, fh) {
+    const FW = 320, FH = 260;
+    if (!W) W = FW;
+    const H = Math.floor(px.length / 4 / W);
+    const ramp = sk.ramp.map(Skins._hex);
+    const faixa = sk.faixa ? sk.faixa.map(Skins._hex) : null;
+    const rampAt = (t) => {
+      const x = Math.max(0, Math.min(1, t)) * (ramp.length - 1);
+      const i = Math.min(ramp.length - 2, Math.floor(x)), f = x - i;
+      const a = ramp[i], b = ramp[i + 1];
+      return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+    };
+    const skinCache = new Map();
+    const isSkin = (r, g, b) => {
+      const k = (r << 16) | (g << 8) | b;
+      let v = skinCache.get(k);
+      if (v === undefined) { v = Skins._isSkinPx(r, g, b, fh); skinCache.set(k, v); }
+      return v;
+    };
+    for (let cy = 0; cy + FH <= H; cy += FH) {
+      for (let cx = 0; cx + FW <= W; cx += FW) {
+        /* caixa do corpo na celula */
+        let x0 = FW, x1 = -1, y0 = FH, y1 = -1;
+        for (let y = 0; y < FH; y++) {
+          const row = ((cy + y) * W + cx) * 4;
+          for (let x = 0; x < FW; x++) {
+            if (px[row + x * 4 + 3] > 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+          }
+        }
+        if (x1 < 0) continue;
+        const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+        /* em pe: a cabeca e o topo do corpo; deitado/de lado: sem corte */
+        const headCut = bh > bw * 0.9 ? y0 + bh * 0.17 : -1;
+        for (let y = 0; y < FH; y++) {
+          for (let x = 0; x < FW; x++) {
+            const i = ((cy + y) * W + cx + x) * 4;
+            if (px[i + 3] < 8) continue;
+            const r = px[i], g = px[i + 1], b = px[i + 2];
+            if (isSkin(r, g, b)) continue;
+            if (y < headCut) continue;
+            const l = (Math.max(r, g, b) + Math.min(r, g, b)) / 510;
+            if (l < 0.035) continue; /* contorno */
+            if (sk.keepWhite && l > 0.8 && (Math.max(r, g, b) - Math.min(r, g, b)) < 40) continue; /* camisa branca */
+            let c = rampAt(Math.pow(l, 0.8) * 1.12);
+            if (faixa && y > y0 + bh * 0.2 && y < y0 + bh * 0.62 && bh > bw * 0.9) {
+              /* faixa presidencial: do ombro ao quadril, na diagonal */
+              const u = (x - x0) / bw, v = (y - y0) / bh;
+              const d = v - (0.2 + (u - 0.3) * 0.85);
+              const ad = Math.abs(d);
+              if (ad < 0.06) {
+                const base = ad > 0.042 ? faixa[1] : faixa[0];
+                const k = 0.55 + l * 0.9;
+                c = [base[0] * k, base[1] * k, base[2] * k];
+              }
+            }
+            px[i] = Math.min(255, c[0]); px[i + 1] = Math.min(255, c[1]); px[i + 2] = Math.min(255, c[2]);
+          }
+        }
+      }
     }
     return px;
   },

@@ -67,7 +67,7 @@ class Fighter {
     this.ultimate = 0;
     this.skinHue = (opts && opts.skinHue) || 0;
     /* skin escolhida na selecao (js/data/skins.js): folha recolorida */
-    this.skin = (opts && typeof opts.skin === 'string' && typeof Skins !== 'undefined' && Skins.valid(opts.skin)) ? opts.skin : 'original';
+    this.skin = (opts && typeof opts.skin === 'string' && typeof Skins !== 'undefined' && Skins.valid(opts.skin, def && def.id)) ? opts.skin : 'original';
     if (this.skin !== 'original' && !this.skinHue) this.skinHue = 'skin:' + this.skin;
     this.kit = (typeof POWERS !== 'undefined' && POWERS[def.id]) || null;
     this.element = this.kit ? this.kit.element : 'arcano';
@@ -2640,9 +2640,10 @@ class Fighter {
     if (ghost && !game.reduced) {
       ctx.save();
       ctx.globalAlpha = 0.25;
-      SpriteGen.blit(ctx, this.spriteKey(), pose, frame, this.dir, this.x - this.dir * 22, this.y, false, null, xf);
+      const gSkin = typeof this.skinHue === 'string' && this.skinHue.indexOf('skin:') === 0 ? this.skinHue : 0;
+      SpriteGen.blit(ctx, this.spriteKey(), pose, frame, this.dir, this.x - this.dir * 22, this.y, false, null, xf, gSkin);
       ctx.globalAlpha = 0.12;
-      SpriteGen.blit(ctx, this.spriteKey(), pose, frame, this.dir, this.x - this.dir * 44, this.y, false, null, xf);
+      SpriteGen.blit(ctx, this.spriteKey(), pose, frame, this.dir, this.x - this.dir * 44, this.y, false, null, xf, gSkin);
       ctx.restore();
       if (this.dashHit) Art.ability(ctx, this.kitOwnerId(this.dashHit.p), this.dashHit.p.row, Math.floor(this.frame / 3), this.x, this.y - 100, { scale: 1.2, dir: this.dir });
     }
@@ -2727,7 +2728,7 @@ class Fighter {
       ctx.beginPath(); ctx.arc(this.x, this.y - 90, 56, 0, 6.3); ctx.fill();
       ctx.globalAlpha = Math.min(0.45, 0.28 * qRim);
       for (const [ox, oy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
-        SpriteGen.blit(ctx, this.spriteKey(), pose, frame, this.dir, this.x + ox, this.y + oy, false, null, null, 0);
+        SpriteGen.blit(ctx, this.spriteKey(), pose, frame, this.dir, this.x + ox, this.y + oy, false, null, null, typeof skinHue === 'string' && skinHue.indexOf('skin:') === 0 ? skinHue : 0);
       }
       ctx.restore();
     }
@@ -2766,20 +2767,25 @@ class Fighter {
     const accHide = SPRITE_LAYOUT.perFighter && SPRITE_LAYOUT.perFighter[this.spriteKey()] && SPRITE_LAYOUT.perFighter[this.spriteKey()].accHide;
     /* accHide: poses em que a cabeca nao da pra achar (de ponta-cabeca, deitado,
        cajado/elefante colado em cima da cabeca) — melhor sem chapeu que flutuando */
-    if (typeof ACC_LIST !== 'undefined' && typeof accAnyOn === 'function' && accAnyOn() && !(accHide && accHide.includes(pose))) {
+    /* traje da skin (js/data/skins.js) veste os acessorios dele por cima dos
+       ligados pelo jogador; no mesmo lugar (slot), o do traje vence */
+    const skinAcc = (this.skin && this.skin !== 'original' && typeof Skins !== 'undefined' && !this.shadowSelf) ? Skins.accFor(this.skin) : [];
+    if (typeof ACC_LIST !== 'undefined' && typeof accAnyOn === 'function' && (skinAcc.length || accAnyOn()) && !(accHide && accHide.includes(pose))) {
       const L = SPRITE_LAYOUT;
       const ownL = L.perFighter && L.perFighter[this.spriteKey()];
       const sc = (ownL && ownL.poseScale && ownL.poseScale[pose]) || L.drawScale || 1;
       /* cabeça MEDIDA no sprite (SpriteGen.headBox): cada acessório encaixa no
          lugar dele (chapéu sentado, óculos nos olhos...) e no tamanho da cabeça */
-      const box = SpriteGen.headBox(this.spriteKey(), pose);
+      const box = SpriteGen.headBox(this.spriteKey(), pose, frame);
       const cellLeft = this.x - (L.frameW / 2) * sc * this.dir;
       const cellTop = this.y - L.baseline * sc;
       const bob = Math.sin(this.frame * 0.12) * 1.2;
       const order = (typeof ACC_DRAW_ORDER !== 'undefined') ? ACC_DRAW_ORDER : ['top'];
       const list = ACC_LIST.slice().sort((p, q) => order.indexOf(p.fit) - order.indexOf(q.fit));
+      const skinSlots = skinAcc.map((id) => { const a = ACC_LIST.find((x) => x.id === id); return a && a.slot; });
       for (const acc of list) {
-        if (typeof accOn === 'function' && !accOn(acc.id)) continue;
+        const mine = skinAcc.includes(acc.id);
+        if (!mine && (skinSlots.includes(acc.slot) || (typeof accOn === 'function' && !accOn(acc.id)))) continue;
         const img = (typeof ACC_IMAGES !== 'undefined') && ACC_IMAGES[acc.id];
         if (!img || !(img.complete && (img.naturalWidth || img.width))) continue;
         const pl = accPlacement(acc, box, sc, img.naturalWidth || img.width, img.naturalHeight || img.height);
