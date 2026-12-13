@@ -446,8 +446,9 @@ const Profile = {
     this.data = this._normalize(this.data || this.load());
     const v = Math.floor(Number(n) || 0);
     if (v <= 0) return this.data.coins;
-    this.data.coins = Math.min(9999999, this.coins() + v);
-    this.save();
+    const before = this.coins();
+    this.data.coins = Math.min(9999999, before + v);
+    if (this.save() === false) this.data.coins = before; /* nao salvou: nao finge que ganhou */
     return this.data.coins;
   },
   /* a Original e sempre do jogador; o codigo libera todas */

@@ -52,7 +52,8 @@ check('mitica comprada com moedas ganhas', r.ok && Profile.ownsSkin('fenix'));
 Profile.load();
 check('compras e saldo ficam salvos', Profile.ownsSkin('fenix') && Profile.ownsSkin('rival') && Profile.coins() === Profile.COINS_WELCOME - Skins.price('rival') + 5000 - Skins.price('fenix'));
 check('skin desconhecida nao e vendida', !Profile.buySkin('nao-existe').ok);
-check('addCoins ignora valor negativo', Profile.addCoins(-999) === Profile.coins());
+const saldo = Profile.coins();
+check('addCoins ignora valor negativo', Profile.addCoins(-999) === saldo && Profile.coins() === saldo);
 
 /* ---------- codigo que libera todas (so o hash no codigo-fonte) ---------- */
 const src = fs.readFileSync(path.join(ROOT, 'js/core/profile.js'), 'utf8');
@@ -67,7 +68,8 @@ const sp = Skins.fxOf('lava');
 const px = new Uint8ClampedArray([40, 120, 255, 255, 255, 255, 255, 255, 0, 0, 0, 255, 60, 200, 255, 0]);
 SkinFx.recolorPixels(px, sp);
 const [h] = Skins._hsl(px[0] / 255, px[1] / 255, px[2] / 255);
-check('habilidade azul vira a cor da skin (Lava ~ laranja)', h < 40 || h > 340, 'matiz ' + Math.round(h));
+const hLava = SkinFx._hue(sp.c1);
+check('habilidade azul vira a cor da skin (Lava ~ laranja)', Math.abs(h - hLava) < 6, 'matiz ' + Math.round(h) + ' / esperado ' + Math.round(hLava));
 check('nucleo branco, contorno preto e pixel transparente ficam', px[4] === 255 && px[5] === 255 && px[8] === 0 && px[12] === 60);
 const two = Skins.fxOf('mago');
 const dark = new Uint8ClampedArray([30, 120, 30, 255]), light = new Uint8ClampedArray([150, 240, 150, 255]);
@@ -81,6 +83,8 @@ check('lutador com mitica tem efeito nivel 4', SkinFx.spec({ skin: 'cosmico' }).
 const fake = (mode, wins, extra) => Object.assign({ mode, teamWins: wins, cfg: { cpu: [false, true] }, teams: [{ members: [{ stats: { maxCombo: 3 }, tookDamage: 5 }] }] }, extra || {});
 check('vitoria paga 50, derrota 15, empate 25', SkinFx.reward(fake('versus', [2, 0])) === 50 && SkinFx.reward(fake('versus', [0, 2])) === 15 && SkinFx.reward(fake('versus', [1, 1])) === 25);
 check('treino, demo e online nao pagam', ['training', 'demo', 'online'].every((m) => SkinFx.reward(fake(m, [2, 0])) === 0));
+check('versus entre dois jogadores: derrota do P1 paga derrota', SkinFx.reward(fake('versus', [0, 2], { cfg: { cpu: [false, false] } })) === 15);
+check('perfeita so se ninguem do time tomou dano', SkinFx.reward(fake('tag', [2, 0], { teams: [{ members: [{ stats: { maxCombo: 1 }, tookDamage: 0 }, { stats: { maxCombo: 1 }, tookDamage: 9 }] }] })) === 50);
 check('bonus de luta perfeita e combo de 10', SkinFx.reward(fake('arcade', [2, 0], { teams: [{ members: [{ stats: { maxCombo: 12 }, tookDamage: 0 }] }] })) === 50 + 25 + 10);
 
 /* ---------- ligacoes ---------- */

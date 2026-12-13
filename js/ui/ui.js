@@ -2000,8 +2000,9 @@ const UI = {
     const fid = this._wrFid;
     if (!fid) return;
     const L = Skins.listFor(fid);
-    const cur = Profile.skinFor(fid);
-    const pick = this._wrSkin && L.some((s) => s.id === this._wrSkin) ? this._wrSkin : cur;
+    const saved = Profile.skinFor(fid);
+    const cur = Profile.ownsSkin(saved) ? saved : 'original'; /* salva de antes e ainda nao comprada: oferece a compra */
+    const pick = this._wrSkin && L.some((s) => s.id === this._wrSkin) ? this._wrSkin : saved;
     this._wrSkin = pick;
     this.$('wr-coins').textContent = Profile.coins();
     const groups = [{ id: null, name: 'Original', color: '#e8e8f0' }].concat(Skins.raridades);

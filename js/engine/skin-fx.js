@@ -45,8 +45,10 @@ const SkinFx = {
     const k = key + '|' + spec.id;
     const got = this._sheets.get(k);
     if (got) {
-      if (got !== 'wait') { this._sheets.delete(k); this._sheets.set(k, got); return got; }
-      return null;
+      /* 'wait' = ainda montando; 'fail' = falhou: usa a folha original */
+      if (got === 'wait' || got === 'fail') return null;
+      this._sheets.delete(k); this._sheets.set(k, got);
+      return got;
     }
     this._sheets.set(k, 'wait');
     this._queue.push([k, img, spec]);
@@ -160,11 +162,11 @@ const SkinFx = {
     if (!game || this.NO_COINS.includes(game.mode) || game.netRole) return 0;
     const t = game.teamWins || [0, 0];
     const winner = t[0] === t[1] ? -1 : t[0] > t[1] ? 0 : 1;
-    const vsHuman = game.mode === 'versus' && game.cfg && game.cfg.cpu && !game.cfg.cpu[1];
     const C = this.COINS;
-    let n = winner < 0 ? C.draw : (winner === 0 || vsHuman) ? C.win : C.lose;
+    /* as moedas vao pro perfil do jogador 1 (time 0) */
+    let n = winner < 0 ? C.draw : winner === 0 ? C.win : C.lose;
     const mine = (game.teams && game.teams[0] && game.teams[0].members) || [];
-    if (winner === 0 && mine.some((m) => m.tookDamage === 0 || (m.stats && m.stats.dmgTaken === 0))) n += C.perfect;
+    if (winner === 0 && mine.length && mine.every((m) => m.tookDamage === 0 || (m.stats && m.stats.dmgTaken === 0))) n += C.perfect;
     if (mine.some((m) => m.stats && m.stats.maxCombo >= 10)) n += C.combo10;
     return n;
   },
@@ -391,6 +393,10 @@ const SkinFx = {
     const oClear = Profile.grantTournamentClear;
     Profile.grantTournamentClear = function () {
       const r = oClear.apply(this, arguments);
+      /* uma vez por torneio (a luta extra contra a sombra passa aqui de novo) */
+      const flow = typeof UI !== 'undefined' && UI.flow;
+      if (flow && flow._coinsTorneio) return r;
+      if (flow) flow._coinsTorneio = true;
       if (this.addCoins) {
         this.addCoins(SkinFx.COINS.torneio);
         if (typeof UI !== 'undefined' && UI.toast) setTimeout(() => UI.toast('🏆 Campeão do torneio: +' + SkinFx.COINS.torneio + ' moedas!', 3600), 900);
