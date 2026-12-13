@@ -156,7 +156,9 @@ class Fighter {
   addStatus(s, frames, source = null) {
     if (this.def && this.def.id === 'iales' && IALES_IMMUNE.has(s)) return;
     /* RESISTENCIA (chefe KERNOR): debuffs duram menos (def.statusResist 0..1) */
-    if (this.def && this.def.statusResist && IALES_IMMUNE.has(s) && frames > 0) frames = Math.max(1, Math.round(frames * (1 - this.def.statusResist)));
+    /* (ou a luta dá a resistência só para esta instância: Hora Morta como chefe) */
+    const resist = this.statusResist || (this.def && this.def.statusResist) || 0;
+    if (resist && IALES_IMMUNE.has(s) && frames > 0) frames = Math.max(1, Math.round(frames * (1 - resist)));
     this.syncControlMemory();
     if (s === 'resonance' || s === 'veil') {
       let window = this.statusCapWindows[s];

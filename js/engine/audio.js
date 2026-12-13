@@ -100,9 +100,12 @@ const AudioSys = {
     const t = this.safeVol(intensity, 0);
     return calm + (hot - calm) * t;
   },
+  /* ganho da faixa: a playlist só abaixa (ate 1); a trilha da historia
+     (js/story/trilha.js) sobe faixa baixa ate 2.5x. O volume final continua
+     preso em 0..1 por safeVol. */
   trackGain(g) {
     const n = Number(g);
-    return Number.isFinite(n) && n > 0 ? Math.min(1, n) : 1;
+    return Number.isFinite(n) && n > 0 ? Math.min(2.5, n) : 1;
   },
   musicVolume() {
     const mix = this.musicMixAt(this.intensity || 0);
