@@ -30,6 +30,15 @@ const bad = (m) => problems.push(m);
 
 /* ---------- 1..5: as folhas ---------- */
 const ids = layoutIds();
+/* quadros que o jogo usa de verdade (frameMap de js/data/sprite-fixes.js):
+   um quadro quebrado que a correcao ja pula nao conta como "boneco pulsando" */
+const FIXCTX = vm.createContext({ console });
+vm.runInContext(fs.readFileSync(path.join(SPR, 'layout.js'), 'utf8') + '\n;globalThis.__L = SPRITE_LAYOUT;', FIXCTX);
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/data/sprite-fixes.js'), 'utf8'), FIXCTX);
+const usedCols = (id, pose) => {
+  const own = (FIXCTX.__L.perFighter || {})[id] || {};
+  return own.frameMap && own.frameMap[pose] ? new Set(own.frameMap[pose]) : null;
+};
 for (const id of ids) {
   const file = path.join(SPR, `${id}.png`);
   if (!fs.existsSync(file)) { bad(`${id}: folha ausente`); continue; }
@@ -50,8 +59,11 @@ for (const id of ids) {
       // aí o desenho flutuou e a cabeça foi cortada de verdade
       if (b.y0 <= 0 && b.y1 < BASE - 4) bad(`${id}.${POSES[r]}#${k}: conteúdo cortado no topo (pé em y=${b.y1})`);
     });
-    if (used.length > 1) {
-      const hs = used.map((b) => b.h);
+    const cols = usedCols(id, POSES[r]);
+    const anim = cols ? boxes.filter((b, c) => !b.empty && cols.has(c)) : used;
+    // especial costuma ter quadro com efeito (bola de fogo, aura): tamanho varia de proposito
+    if (anim.length > 1 && POSES[r] !== 'special') {
+      const hs = anim.map((b) => b.h);
       const mn = Math.min(...hs), mx = Math.max(...hs);
       if (mx / mn > 1.18) bad(`${id}.${POSES[r]}: frames de ${mn} a ${mx}px (${(mx / mn).toFixed(2)}x) — boneco pulando de tamanho`);
     }
@@ -61,9 +73,12 @@ if (!QUIET) console.log(`${ids.length} folhas lidas`);
 
 /* ---------- 6: token de cache único ---------- */
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const tokens = [...html.matchAll(/\?v=([A-Za-z0-9._-]+)/g)].map((m) => m[1]);
+/* desde o carimbo por conteudo (tools/stamp.cjs) cada arquivo tem o proprio
+   ?v=<hash>: o stamp_test confere isso, aqui so vale o modo antigo de token unico */
+const HASHED = fs.existsSync(path.join(ROOT, 'js/asset-hashes.js'));
+const tokens = HASHED ? [] : [...html.matchAll(/\?v=([A-Za-z0-9._-]+)/g)].map((m) => m[1]);
 const uniq = [...new Set(tokens)];
-if (uniq.length !== 1) bad(`index.html usa ${uniq.length} tokens de cache diferentes: ${uniq.join(', ')}`);
+if (!HASHED && uniq.length !== 1) bad(`index.html usa ${uniq.length} tokens de cache diferentes: ${uniq.join(', ')}`);
 const sprjs = fs.readFileSync(path.join(ROOT, 'js/engine/sprites.js'), 'utf8');
 const fxjs = fs.readFileSync(path.join(ROOT, 'js/engine/fx.js'), 'utf8');
 const sprToken = (sprjs.match(/\?v=([A-Za-z0-9._-]+)/) || [])[1];
