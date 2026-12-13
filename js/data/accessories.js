@@ -73,6 +73,31 @@ const ACC_LIST = [
   { id: 'bigode', icon: '👨', name: 'Bigodão', slot: 'rosto', fit: 'eyes', wMul: 0.46, at: 0.8, xOff: 0.16,
     desc: 'Bigode de respeito.', src: 'assets/acc/bigode.png' },
 
+  /* SKINS POR RARIDADE (dez/2026): vestidos pelos trajes novos, e tambem
+     ligaveis aqui. Arte: tools/build_acessorios_v2.py */
+  { id: 'kabuto', icon: '⛩️', name: 'Kabuto', slot: 'cabeca', fit: 'top', wMul: 1.3, seat: 0.48, xOff: 0.02,
+    desc: 'Elmo de samurai laqueado com crista dourada.', src: 'assets/acc/kabuto.png' },
+  { id: 'elmo-viking', icon: '🪓', name: 'Elmo Viking', slot: 'cabeca', fit: 'top', wMul: 1.55, seat: 0.46, xOff: 0,
+    desc: 'Aço, couro e dois chifres. Frio do norte.', src: 'assets/acc/elmo-viking.png' },
+  { id: 'chapeu-detetive', icon: '🕵️', name: 'Chapéu de Detetive', slot: 'cabeca', fit: 'top', wMul: 1.4, seat: 0.36, xOff: 0.02,
+    desc: 'Chapéu de feltro com fita. Elementar.', src: 'assets/acc/chapeu-detetive.png' },
+  { id: 'capacete-astronauta', icon: '👩‍🚀', name: 'Capacete Espacial', slot: 'cabeca', fit: 'top', wMul: 1.6, seat: 1.12, xOff: 0.02,
+    desc: 'Bolha de vidro com luz de sinal. Respira fundo.', src: 'assets/acc/capacete-astronauta.png' },
+  { id: 'mascara-heroi', icon: '🦸', name: 'Máscara de Herói', slot: 'olhos', fit: 'eyes', wMul: 1.0, at: 0.46, xOff: 0.06,
+    desc: 'Máscara de olhos. Identidade secreta garantida.', src: 'assets/acc/mascara-heroi.png' },
+  { id: 'presas', icon: '🧛', name: 'Presas', slot: 'rosto', fit: 'eyes', wMul: 0.3, at: 0.82, xOff: 0.18,
+    desc: 'Dois caninos afiados. Não sorria demais.', src: 'assets/acc/presas.png' },
+  { id: 'coroa-estelar', icon: '🌌', name: 'Coroa Estelar', slot: 'cabeca', fit: 'top', wMul: 1.05, seat: 0.18, xOff: 0,
+    desc: 'Três estrelas presas numa tiara do cosmos.', src: 'assets/acc/coroa-estelar.png' },
+  { id: 'coroa-chamas', icon: '🔥', name: 'Coroa de Chamas', slot: 'cabeca', fit: 'top', wMul: 1.1, seat: 0.22, xOff: 0,
+    desc: 'Fogo que nunca apaga, em cima da cabeça.', src: 'assets/acc/coroa-chamas.png' },
+  { id: 'capuz-espectral', icon: '👻', name: 'Capuz Espectral', slot: 'cabeca', fit: 'top', wMul: 1.4, seat: 0.82, xOff: -0.06,
+    desc: 'Capuz translúcido de fantasma.', src: 'assets/acc/capuz-espectral.png' },
+  { id: 'antena-holo', icon: '📡', name: 'Antenas Holográficas', slot: 'aura', fit: 'top', wMul: 1.1, seat: 0.12, xOff: 0,
+    desc: 'Anel de luz e duas antenas de projeção.', src: 'assets/acc/antena-holo.png' },
+  { id: 'nemes', icon: '🏺', name: 'Nemes de Faraó', slot: 'cabeca', fit: 'top', wMul: 1.5, seat: 0.98, xOff: -0.04,
+    desc: 'Toucado listrado de ouro e lápis-lazúli.', src: 'assets/acc/nemes.png' },
+
   /* PREMIOS DOS DESAFIOS DIARIOS (js/ui/desafios.js): trancados ate ganhar;
      cada dia com os 3 desafios completos libera o proximo desta lista.
      Arte: versoes recoloridas (tools/build_acessorios_desafio.py). */

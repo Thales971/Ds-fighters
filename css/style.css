@@ -145,6 +145,40 @@ body.reduced .big-sprite, body.reduced .vs-sprite, body.reduced .win-sprite { an
 .skin-tag small { font-size: 6px; color: #c9b8ff; letter-spacing: 1px; }
 .skin-tag b { font-size: 9px; color: var(--gold); text-shadow: 2px 2px 0 #000; }
 .skin-tag kbd { font-size: 6px; color: #aaa; }
+.skin-tag .sk-rar { font-style: normal; font-size: 6px; letter-spacing: 1px; padding: 1px 3px; margin-right: 4px; color: #0b0614; background: var(--rc, #9aa4b2); }
+.skin-tag small { display: flex; align-items: center; gap: 3px; }
+.skin-tag small kbd { font-size: 6px; padding: 0 2px; min-width: 0; border: 0; box-shadow: none; background: none; color: #aaa; }
+.skin-tag[style*="--rc"] b { color: var(--rc); }
+.skin-tag.locked b { opacity: .8; }
+.skin-tag .sk-buy { font: inherit; font-size: 7px; padding: 3px 5px; cursor: pointer; color: #1a1000; background: var(--gold); border: 2px solid #000; box-shadow: 2px 2px 0 #000; }
+.skin-tag .sk-buy.poor { background: #5a5468; color: #ddd; }
+.skin-tag .sk-buy kbd { color: #3a2a00; }
+.skin-tag .sk-buy.poor kbd { color: #ccc; }
+.skin-tag .sk-try { font-style: normal; font-size: 6px; color: #9ff7c0; }
+/* GUARDA-ROUPA (loja de skins) */
+.wardrobe .wr-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; margin: 8px 0; font-size: 9px; }
+.wardrobe .wr-coins b { color: var(--gold); font-size: 12px; }
+.wardrobe select { font: inherit; font-size: 9px; background: #1a1330; color: #fff; border: 2px solid var(--line); padding: 3px; }
+.wardrobe .wr-main { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 12px; align-items: start; }
+.wardrobe .wr-preview { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 8px; background: rgba(10, 6, 24, .7); border: 2px solid var(--line); }
+.wardrobe .wr-preview .big-sprite { width: 320px; height: 260px; max-width: 100%; background-repeat: no-repeat; background-position: 0 0; image-rendering: pixelated; }
+.wardrobe .wr-preview .big-sprite:not(.skin-strip) { background-size: 1280px auto; }
+.wardrobe .wr-name { font-size: 12px; color: var(--rc, var(--gold)); text-shadow: 2px 2px 0 #000; }
+.wardrobe .wr-preview small { font-size: 7px; color: #c9b8ff; line-height: 1.5; }
+.wardrobe .wr-fala { color: #ffe9a8 !important; font-style: italic; }
+.wardrobe .wr-using { font-size: 8px; color: #9ff7c0; }
+.wardrobe .btn.poor { filter: grayscale(.8); }
+.wardrobe .wr-list { display: grid; gap: 8px; max-height: 52vh; overflow: auto; padding-right: 4px; }
+.wardrobe .wr-group h4 { margin: 0 0 4px; font-size: 8px; color: var(--rc); letter-spacing: 2px; }
+.wardrobe .wr-items { display: flex; flex-wrap: wrap; gap: 4px; }
+.wardrobe .wr-item { font: inherit; display: grid; gap: 2px; min-width: 92px; padding: 5px 6px; cursor: pointer; text-align: left; color: #fff; background: #1a1330; border: 2px solid color-mix(in srgb, var(--rc) 45%, #000); box-shadow: 2px 2px 0 #000; }
+.wardrobe .wr-item b { font-size: 8px; }
+.wardrobe .wr-item small { font-size: 6px; color: #c9b8ff; }
+.wardrobe .wr-item.own small { color: #9ff7c0; }
+.wardrobe .wr-item.on, .wardrobe .wr-item:hover, .wardrobe .wr-item:focus-visible { border-color: var(--rc); background: #2a1f4a; outline: none; }
+.wardrobe .wr-rarities { list-style: none; padding: 0; margin: 10px 0 4px; display: grid; gap: 3px; font-size: 7px; text-align: left; }
+.wardrobe .wr-rarities b { color: var(--rc); }
+@media (max-width: 760px) { .wardrobe .wr-main { grid-template-columns: 1fr; } }
 .sel-card h3 { position: relative; z-index: 2; margin: 0; font-size: 12px; color: var(--c, var(--gold)); text-shadow: 2px 2px 0 #000; text-align: center; }
 .sel-card .ttl { font-size: 7px; color: #c9b8ff; text-align: center; margin: 4px 0; }
 .sel-card .bio { font-size: 6px; line-height: 1.5; max-height: 38px; overflow: hidden; color: #b9aedb; margin: 4px 0; font-family: 'Press Start 2P'; }

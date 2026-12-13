@@ -1715,11 +1715,15 @@ class Game {
     this.drawInferno(ctx);
     for (const fx of this.imgFx || []) {
       if (fx.dark && this.darkDraw) { this.darkDraw(ctx, fx, () => Fx.blit(ctx, fx.sheet, fx.clip, fx.frame, fx.x, fx.y, { scale: fx.scale, dir: fx.dir, alpha: fx.alpha * Math.max(0.15, fx.life / fx.max) })); continue; }
+      if (fx.sfx) Art.fxSkin = fx.sfx; /* skin com efeito (js/engine/skin-fx.js) */
       Fx.blit(ctx, fx.sheet, fx.clip, fx.frame, fx.x, fx.y, { scale: fx.scale, dir: fx.dir, alpha: fx.alpha * Math.max(0.15, fx.life / fx.max) });
+      if (fx.sfx) Art.fxSkin = null;
     }
     for (const bu of this.bursts) {
       if (bu.dark && this.darkDraw) { this.darkDraw(ctx, bu, () => Art.cell(ctx, bu.key, bu.row, Math.min(3, Math.floor((bu.age / bu.dur) * 4)), bu.x, bu.y, { scale: bu.scale, dir: bu.dir, add: false })); continue; }
+      if (bu.sfx) Art.fxSkin = bu.sfx; /* skin com efeito (js/engine/skin-fx.js) */
       Art.cell(ctx, bu.key, bu.row, Math.min(3, Math.floor((bu.age / bu.dur) * 4)), bu.x, bu.y, { scale: bu.scale, dir: bu.dir, add: bu.key.startsWith('fx2') });
+      if (bu.sfx) Art.fxSkin = null;
     }
     /* FAISCAS COM GLOW: pontos aditivos com halo (antes eram quadradinhos) */
     if (!this.reduced && this.sparks.length) {
