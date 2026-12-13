@@ -156,19 +156,135 @@ const SkinFx = {
   },
 
   /* ---------- moedas por luta ---------- */
-  COINS: { win: 50, draw: 25, lose: 15, perfect: 25, combo10: 10, torneio: 300 },
+  COINS: { win: 60, draw: 30, lose: 20, perfect: 30, combo10: 15, daily: 100, torneio: 400 },
   NO_COINS: ['demo', 'training', 'online'],
+  /* segundos de luta: o fim manda seconds; o motor manda fightFrames a 60 fps */
+  seconds(game) {
+    if (!game) return 0;
+    if (game.seconds != null) return Number(game.seconds) || 0;
+    return Math.round((game.fightFrames || 0) / 60);
+  },
   reward(game) {
     if (!game || this.NO_COINS.includes(game.mode) || game.netRole) return 0;
+    const mine = (game.teams && game.teams[0] && game.teams[0].members) || [];
+    const dealt = mine.reduce((s, m) => s + ((m.stats && m.stats.dmg) || 0), 0);
+    /* desistiu antes de 20s, ou nao encostou no adversario: nao farmar moeda */
+    if (game.forfeit && this.seconds(game) < 20) return 0;
+    if (dealt <= 0) return 0;
     const t = game.teamWins || [0, 0];
     const winner = t[0] === t[1] ? -1 : t[0] > t[1] ? 0 : 1;
     const C = this.COINS;
     /* as moedas vao pro perfil do jogador 1 (time 0) */
     let n = winner < 0 ? C.draw : winner === 0 ? C.win : C.lose;
-    const mine = (game.teams && game.teams[0] && game.teams[0].members) || [];
     if (winner === 0 && mine.length && mine.every((m) => m.tookDamage === 0 || (m.stats && m.stats.dmgTaken === 0))) n += C.perfect;
     if (mine.some((m) => m.stats && m.stats.maxCombo >= 10)) n += C.combo10;
     return n;
+  },
+  /* aura e nocaute da mitica, pela textura (cada uma se mexe de um jeito) */
+  estilo(id) {
+    const sk = (typeof Skins !== 'undefined' && Skins.get) ? Skins.get(id) : null;
+    const tex = sk && sk.tex;
+    if (tex === 'chamas') return 'chamas';
+    if (tex === 'escamas') return 'escamas';
+    if (tex === 'mares') return 'ondas';
+    if (tex === 'pelagem') return 'pelo';
+    if (tex === 'espectro') return 'nevoa';
+    if (tex === 'holo') return 'glitch';
+    if (tex === 'farao') return 'ouro';
+    return 'estrelas';
+  },
+  /* Desenho tematico EM CIMA do golpe (nao um anel em volta do lutador).
+     age congela num print; na luta acompanha o projetil. */
+  drawTema(ctx, x, y, vx, age, sp, estilo) {
+    if (!ctx || !sp) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.imageSmoothingEnabled = false;
+    const dir = vx < 0 ? -1 : 1;
+    const estrela = (px, py, r) => {
+      ctx.beginPath();
+      ctx.moveTo(px, py - r);
+      ctx.lineTo(px + r * 0.35, py - r * 0.35);
+      ctx.lineTo(px + r, py);
+      ctx.lineTo(px + r * 0.35, py + r * 0.35);
+      ctx.lineTo(px, py + r);
+      ctx.lineTo(px - r * 0.35, py + r * 0.35);
+      ctx.lineTo(px - r, py);
+      ctx.lineTo(px - r * 0.35, py - r * 0.35);
+      ctx.closePath();
+      ctx.fill();
+    };
+    if (estilo === 'chamas') {
+      for (let k = 0; k < 5; k++) {
+        const px = x - dir * (16 + k * 13);
+        const py = y - 6 - k * 9;
+        ctx.fillStyle = k % 2 ? sp.c2 : sp.c1;
+        ctx.globalAlpha = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(px - dir * 12, py - 16);
+        ctx.lineTo(px - dir * 3, py + 5);
+        ctx.fill();
+      }
+    } else if (estilo === 'escamas') {
+      for (let k = 0; k < 5; k++) {
+        const px = x - dir * (10 + k * 15);
+        const py = y + (k % 2 ? 10 : -10);
+        ctx.fillStyle = k % 2 ? sp.c2 : sp.c1;
+        ctx.globalAlpha = 0.92;
+        ctx.beginPath();
+        ctx.moveTo(px, py - 9); ctx.lineTo(px + 8, py); ctx.lineTo(px, py + 9); ctx.lineTo(px - 8, py);
+        ctx.closePath(); ctx.fill();
+      }
+    } else if (estilo === 'ondas') {
+      for (let k = 0; k < 6; k++) {
+        ctx.globalAlpha = 0.7;
+        ctx.strokeStyle = k % 2 ? sp.c2 : sp.c1;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(x - dir * k * 11, y - 4 - k * 7, 4 + k * 0.6, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    } else if (estilo === 'glitch') {
+      for (let k = 0; k < 4; k++) {
+        const j = ((age + k) % 2) ? 12 : -10;
+        ctx.globalAlpha = 0.75;
+        ctx.fillStyle = k % 2 ? sp.c2 : sp.c1;
+        ctx.fillRect(x - 22 + j, y - 14 + k * 7, 40, 2);
+      }
+    } else if (estilo === 'ouro') {
+      for (let k = 0; k < 8; k++) {
+        ctx.globalAlpha = 0.85;
+        ctx.fillStyle = k % 3 ? sp.c1 : '#e8d2a0';
+        ctx.fillRect(x - dir * (6 + k * 7), y + 4 + (k * 7) % 20, 3, 3);
+      }
+    } else if (estilo === 'nevoa') {
+      for (let k = 0; k < 4; k++) {
+        ctx.globalAlpha = 0.32;
+        ctx.fillStyle = sp.c1;
+        ctx.beginPath();
+        ctx.ellipse(x - dir * k * 14, y - k * 5, 18, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (estilo === 'pelo') {
+      ctx.globalAlpha = 0.95;
+      ctx.strokeStyle = sp.c1;
+      ctx.lineWidth = 3;
+      for (let k = 0; k < 3; k++) {
+        ctx.beginPath();
+        ctx.moveTo(x - 8 + k * 9, y - 16);
+        ctx.lineTo(x + dir * 22 + k * 7, y + 18);
+        ctx.stroke();
+      }
+    } else {
+      for (let k = 0; k < 6; k++) {
+        const a = age * 0.4 + (k / 6) * Math.PI * 2;
+        ctx.fillStyle = k % 2 ? sp.c2 : '#ffffff';
+        ctx.globalAlpha = 0.95;
+        estrela(x + Math.cos(a) * (14 + k * 5), y + Math.sin(a) * 16, 6);
+      }
+    }
+    ctx.restore();
   },
 };
 
@@ -197,6 +313,22 @@ const SkinFx = {
         if (sp.tier >= 3 && ((this.age | 0) % 2 === 0)) {
           SkinFx.part(game, this.x - (this.vx || 0) * 1.5, this.y + (Math.random() - 0.5) * 14, -(this.vx || 0) * 0.08, (Math.random() - 0.5) * 0.8, (this.age | 0) % 4 ? sp.c1 : sp.c2, 18, sp.tier >= 4 ? 4 : 3);
         }
+        /* rastro desenhado no proprio golpe, para a rara nao ser so um halo */
+        if (sp.tier >= 2 && sp.tier < 4) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          const n = sp.tier >= 3 ? 6 : 3;
+          for (let k = 1; k <= n; k++) {
+            ctx.globalAlpha = 0.75 - k * 0.08;
+            ctx.fillStyle = sp.tier >= 3 && k % 2 ? sp.c2 : sp.c1;
+            const s = sp.tier >= 3 ? 5 : 3;
+            ctx.fillRect(this.x - (this.vx || 4) * 0.7 * k - s / 2, this.y - s / 2 + (k % 2 ? 4 : -4), s, s);
+          }
+          ctx.restore();
+        }
+      }
+      if (sp.tier >= 4 && this.type === 'proj') {
+        SkinFx.drawTema(ctx, this.x, this.y, this.vx || 4, this.age || 0, sp, SkinFx.estilo(this.owner && this.owner.skin));
       }
       return SkinFx.with(sp, () => o.apply(this, arguments));
     };
@@ -238,10 +370,15 @@ const SkinFx = {
       let r;
       try { r = oImpact.apply(this, arguments); } finally { this._skinSpark = null; this._fxOwnerSpec = prevOwner; }
       if (sp.tier >= 2) SkinFx.ring(this, x, y, sp.c1, 60, 16);
-      if (sp.tier >= 3) SkinFx.ring(this, x, y, sp.c2, 90, 20, 4);
+      if (sp.tier >= 3) {
+        SkinFx.ring(this, x, y, sp.c2, 90, 20, 4);
+        /* ultra: faiscas nas duas cores, acima do anel único da rara */
+        if (!this.reduced) for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2; SkinFx.part(this, x, y, Math.cos(a) * 2.4, Math.sin(a) * 2.4 - 0.5, k % 2 ? sp.c1 : sp.c2, 20, 3); }
+      }
       if (sp.tier >= 4) {
         SkinFx.ring(this, x, y, '#ffffff', 120, 24, 8);
-        if (!this.reduced) for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2; SkinFx.part(this, x, y, Math.cos(a) * 3.2, Math.sin(a) * 3.2 - 1, k % 2 ? sp.c1 : sp.c2, 26, 4); }
+        SkinFx.ring(this, x, y, sp.c1, 150, 30, 12);
+        if (!this.reduced) for (let k = 0; k < 16; k++) { const a = (k / 16) * Math.PI * 2; SkinFx.part(this, x, y, Math.cos(a) * 3.6, Math.sin(a) * 3.6 - 1.2, k % 2 ? sp.c1 : sp.c2, 30, 4); }
       }
       return r;
     };
@@ -312,22 +449,62 @@ const SkinFx = {
       const r = SkinFx.with(sp, () => oDraw.apply(this, arguments));
       const game = this.game;
       if (sp.tier >= 4 && this.alive !== false && !(game && game.reduced)) {
-        /* mitica: faiscas em orbita em volta do corpo */
         const t = (game && game.time) || 0;
+        const estilo = SkinFx.estilo(this.skin);
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
-        for (let k = 0; k < 6; k++) {
-          const a = t * 0.05 + (k / 6) * Math.PI * 2;
-          const x = this.x + Math.cos(a) * 46, y = this.y - 90 + Math.sin(a) * 70 * 0.45 + Math.sin(t * 0.03 + k) * 18;
-          const c = k % 2 ? sp.c1 : sp.c2;
-          ctx.globalAlpha = 0.85;
-          ctx.fillStyle = c;
-          ctx.fillRect(Math.round(x - 2), Math.round(y - 2), 4, 4);
-          ctx.globalAlpha = 0.22;
-          ctx.fillRect(Math.round(x - 6), Math.round(y - 6), 12, 12);
+        if (estilo === 'glitch') {
+          const j = (t % 10) < 5 ? 8 : -6;
+          ctx.globalAlpha = 0.7;
+          ctx.fillStyle = sp.c1;
+          ctx.fillRect(this.x - 36, this.y - 130 + ((t * 4) % 50), 72, 3);
+          ctx.fillStyle = sp.c2;
+          ctx.fillRect(this.x - 30 + j, this.y - 86, 60, 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.globalAlpha = 0.45;
+          ctx.fillRect(this.x - 22 - j, this.y - 60, 18, 2);
+        } else if (estilo === 'chamas') {
+          for (let k = 0; k < 6; k++) {
+            const y = this.y - 16 - ((t * 1.6 + k * 22) % 120);
+            const x = this.x + Math.sin(t * 0.09 + k) * 26;
+            ctx.globalAlpha = 0.8;
+            ctx.fillStyle = k % 2 ? sp.c2 : sp.c1;
+            ctx.fillRect(Math.round(x - 2), Math.round(y), 4, 6);
+          }
+        } else if (estilo === 'nevoa') {
+          for (let k = 0; k < 5; k++) {
+            const a = t * 0.02 + k;
+            ctx.globalAlpha = 0.35 + 0.2 * Math.sin(t * 0.05 + k);
+            ctx.fillStyle = sp.c1;
+            ctx.fillRect(Math.round(this.x + Math.cos(a) * 30 - 8), Math.round(this.y - 70 + Math.sin(a) * 24), 16, 10);
+          }
+        } else if (estilo === 'ondas') {
+          for (let k = 0; k < 5; k++) {
+            const y = this.y - 10 - ((t * 0.8 + k * 28) % 100);
+            ctx.globalAlpha = 0.65;
+            ctx.fillStyle = k % 2 ? sp.c2 : sp.c1;
+            ctx.beginPath();
+            ctx.arc(this.x + Math.sin(t * 0.05 + k) * 18, y, 3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else {
+          const raio = estilo === 'escamas' ? 34 : estilo === 'pelo' ? 28 : 46;
+          const n = estilo === 'estrelas' ? 8 : 6;
+          for (let k = 0; k < n; k++) {
+            const a = t * (estilo === 'ouro' ? 0.03 : 0.05) + (k / n) * Math.PI * 2;
+            const x = this.x + Math.cos(a) * raio;
+            const y = this.y - (estilo === 'escamas' ? 40 : 90) + Math.sin(a) * (estilo === 'estrelas' ? 36 : 22);
+            const c = k % 2 ? sp.c1 : sp.c2;
+            ctx.globalAlpha = 0.9;
+            ctx.fillStyle = c;
+            if (estilo === 'estrelas') {
+              ctx.beginPath();
+              ctx.moveTo(x, y - 5); ctx.lineTo(x + 2, y); ctx.lineTo(x, y + 5); ctx.lineTo(x - 2, y); ctx.fill();
+            } else ctx.fillRect(Math.round(x - 2), Math.round(y - 2), 4, 4);
+          }
         }
         ctx.restore();
-        if (game && (t % 6) === 0) SkinFx.part(game, this.x + (Math.random() - 0.5) * 60, this.y - 10, 0, -0.9 - Math.random(), Math.random() < 0.5 ? sp.c1 : sp.c2, 40, 3);
+        if (game && (t % 6) === 0) SkinFx.part(game, this.x + (Math.random() - 0.5) * 60, this.y - 10, 0, estilo === 'ondas' || estilo === 'chamas' ? -1.3 : -0.7, Math.random() < 0.5 ? sp.c1 : sp.c2, 40, 3);
       }
       return r;
     };
@@ -362,9 +539,33 @@ const SkinFx = {
       const w = typeof this.activeOf === 'function' ? this.activeOf(wt) : null;
       const sp = SkinFx.spec(w);
       if (sp && sp.tier >= 4) {
-        SkinFx.ring(this, loser.x, loser.y - 80, sp.c1, 160, 28);
-        SkinFx.ring(this, loser.x, loser.y - 80, sp.c2, 220, 34, 6);
-        if (!this.reduced) for (let k = 0; k < 24; k++) { const a = (k / 24) * Math.PI * 2; SkinFx.part(this, loser.x, loser.y - 80, Math.cos(a) * 4.5, Math.sin(a) * 4.5, k % 2 ? sp.c1 : sp.c2, 40, 4); }
+        const estilo = SkinFx.estilo(w.skin);
+        const x = loser.x, y = loser.y - 80;
+        if (estilo === 'chamas') {
+          SkinFx.ring(this, x, y + 20, sp.c1, 150, 26);
+          if (!this.reduced) for (let k = 0; k < 24; k++) SkinFx.part(this, x + (k - 12) * 6, y + 30, (k - 12) * 0.3, -2.2 - (k % 4) * 0.4, k % 2 ? sp.c2 : sp.c1, 40, 5);
+        } else if (estilo === 'ondas') {
+          SkinFx.ring(this, x, y + 40, sp.c1, 180, 30);
+          SkinFx.ring(this, x, y + 40, sp.c2, 120, 22, 4);
+          if (!this.reduced) for (let k = 0; k < 16; k++) SkinFx.part(this, x, y + 20, Math.cos(k) * 2, -1.2 - Math.random(), sp.c1, 36, 4);
+        } else if (estilo === 'glitch') {
+          if (!this.reduced) for (let k = 0; k < 8; k++) SkinFx.part(this, x - 40, y - 40 + k * 12, (k % 2 ? 6 : -6), 0, k % 2 ? sp.c1 : sp.c2, 18, 8);
+        } else if (estilo === 'nevoa') {
+          SkinFx.ring(this, x, y, sp.c1, 200, 40);
+          if (!this.reduced) for (let k = 0; k < 18; k++) SkinFx.part(this, x, y, (Math.random() - 0.5) * 1.2, -0.4 - Math.random() * 0.4, sp.c2, 50, 6);
+        } else if (estilo === 'pelo') {
+          if (!this.reduced) for (let k = 0; k < 10; k++) SkinFx.part(this, x - 20, y, 4 + k * 0.2, (k - 5) * 0.8, sp.c1, 16, 3);
+        } else if (estilo === 'ouro') {
+          SkinFx.ring(this, x, y, sp.c1, 140, 28);
+          SkinFx.ring(this, x, y, sp.c2, 200, 34, 6);
+        } else if (estilo === 'escamas') {
+          SkinFx.ring(this, x, loser.y - 20, sp.c1, 190, 24);
+          if (!this.reduced) for (let k = 0; k < 14; k++) { const a = (k / 14) * Math.PI; SkinFx.part(this, x, loser.y - 20, Math.cos(a) * 4, -Math.sin(a) * 2, k % 2 ? sp.c2 : sp.c1, 28, 4); }
+        } else {
+          SkinFx.ring(this, x, y, '#ffffff', 120, 22);
+          SkinFx.ring(this, x, y, sp.c1, 180, 30, 4);
+          if (!this.reduced) for (let k = 0; k < 16; k++) { const a = (k / 16) * Math.PI * 2; SkinFx.part(this, x, y, Math.cos(a) * 4.2, Math.sin(a) * 4.2, k % 2 ? sp.c2 : '#ffffff', 36, 3); }
+        }
         const need = (this.cfg && this.cfg.roundsToWin) || 2;
         const txt = (this.teamWins && this.teamWins[wt] >= need) ? fala(w.skin, 'win', giro++) : null;
         if (txt && typeof this.depoisDaFala === 'function') this.depoisDaFala(w, { text: txt }, 420);
@@ -380,7 +581,9 @@ const SkinFx = {
       const was = this.matchOver;
       const r = oFinish.apply(this, arguments);
       if (was || typeof Profile === 'undefined' || !Profile.addCoins) return r;
-      const n = SkinFx.reward(this);
+      let n = SkinFx.reward(this);
+      const won = this.teamWins && this.teamWins[0] > this.teamWins[1];
+      if (n > 0 && won && Profile.claimDailyWin) n += Profile.claimDailyWin();
       if (n > 0) {
         const total = Profile.addCoins(n);
         this.coinsEarned = n;
