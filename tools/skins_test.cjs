@@ -57,8 +57,13 @@ ok(SKINS.filter((s) => s.traje).every((s) => Array.isArray(s.ramp) && s.ramp.len
   ok(at(170, 200) !== '30,30,36', 'traje: roupa preta ganha a cor do traje');
 }
 const acc = require('fs').readFileSync(path.join(__dirname, '..', 'js', 'data', 'accessories.js'), 'utf8');
+const accVm = { Image: function Image() { this.complete = false; }, assetUrl: (u) => u };
+accVm.globalThis = accVm;
+require('vm').createContext(accVm);
+require('vm').runInContext(acc + '\n;globalThis.ACC_LIST = ACC_LIST;', accVm);
+const accIds = new Set(accVm.ACC_LIST.map((a) => a.id)); /* lista que o jogo monta de verdade, com os lacos */
 for (const sk of SKINS) for (const id of (sk.acc || [])) {
-  ok(acc.includes(`id: '${id}'`), `acessorio ${id} do traje ${sk.id} existe`);
+  ok(accIds.has(id), `acessorio ${id} do traje ${sk.id} existe`);
   ok(require('fs').existsSync(path.join(__dirname, '..', 'assets', 'acc', id + '.png')), `arte assets/acc/${id}.png existe`);
 }
 

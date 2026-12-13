@@ -145,6 +145,31 @@ const ACC_LIST = [
   { id: 'gorro-roxo', icon: '🎅', name: 'Gorro Roxo', slot: 'cabeca', fit: 'top', wMul: 1.3, seat: 0.42, xOff: 0, premio: true,
     desc: 'Prêmio dos desafios do dia. O gorro da noite.', src: 'assets/acc/gorro-roxo.png' },
 ];
+/* PRAIA (tools/build_praia_acc.py): dois chapeus de sol e um colar havaiano
+   no pescoco, em seis combinacoes de flor. O oculos escuro ja existe. */
+ACC_LIST.push(
+  { id: 'chapeu-palha', icon: '👒', name: 'Chapéu de Palha', slot: 'cabeca', fit: 'top', wMul: 1.5, seat: 0.4, xOff: 0.04,
+    desc: 'Palha trançada e fita vermelha. Sombra garantida.', src: 'assets/acc/chapeu-palha.png' },
+  { id: 'bone-virado', icon: '🧢', name: 'Boné Virado', slot: 'cabeca', fit: 'top', wMul: 1.32, seat: 0.36, xOff: -0.06,
+    desc: 'A aba fica para trás. Clássico de verão.', src: 'assets/acc/bone-virado.png' },
+);
+/* Verão Lendário (mítica de praia): coroa de hibisco e prancha nas costas. */
+ACC_LIST.push(
+  { id: 'coroa-hibisco', icon: '🌺', name: 'Coroa de Hibisco', slot: 'cabeca', fit: 'top', wMul: 1.36, seat: 0.4, xOff: 0.02,
+    desc: 'Coroa de hibiscos com folha de palmeira.', src: 'assets/acc/coroa-hibisco.png' },
+);
+for (let n = 1; n <= 3; n++) {
+  ACC_LIST.push({
+    id: 'prancha-surf-' + n, icon: '🏄', name: 'Prancha de Surfe', slot: 'costas', fit: 'back', wMul: 1.25, maxW: 54, seat: 1.55, hang: 0.5, xOff: -0.5,
+    desc: 'Prancha presa nas costas. Só a ponta passa do ombro.', src: 'assets/acc/prancha-surf-' + n + '.png',
+  });
+}
+for (let n = 1; n <= 6; n++) {
+  ACC_LIST.push({
+    id: 'colar-flores-' + n, icon: '🌺', name: 'Colar de Flores', slot: 'pescoco', fit: 'over', wMul: 1.05, at: 1.08, xOff: 0.06,
+    desc: 'Colar havaiano. Cada lutador ganha uma combinação de flores.', src: 'assets/acc/colar-flores-' + n + '.png',
+  });
+}
 /* ordem de desenho: o que fica mais "pra dentro" primeiro, chapéu por último */
 const ACC_DRAW_ORDER = ['back', 'ears', 'eyes', 'forehead', 'top', 'over'];
 const ACC_IMAGES = {};

@@ -186,7 +186,7 @@ const SkinFx = {
     const tex = sk && sk.tex;
     if (tex === 'chamas') return 'chamas';
     if (tex === 'escamas') return 'escamas';
-    if (tex === 'mares') return 'ondas';
+    if (tex === 'mares' || tex === 'verao') return 'ondas';
     if (tex === 'pelagem') return 'pelo';
     if (tex === 'espectro') return 'nevoa';
     if (tex === 'holo') return 'glitch';
@@ -286,6 +286,34 @@ const SkinFx = {
     }
     ctx.restore();
   },
+  /* Golpe de praia: respingo, onda, areia e bolhas. Poucas marcas, para nao pesar. */
+  drawPraia(ctx, x, y, vx, age, sp) {
+    if (!ctx || !sp) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.imageSmoothingEnabled = false;
+    const dir = vx < 0 ? -1 : 1;
+    ctx.globalAlpha = 0.55;
+    ctx.strokeStyle = '#9ad8ff';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(x - dir * 10, y + 6, 22, 8, 0, 0, Math.PI, true);
+    ctx.stroke();
+    for (let k = 0; k < 4; k++) {
+      ctx.globalAlpha = 0.7;
+      ctx.strokeStyle = k % 2 ? sp.c2 : '#dff4ff';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(x - dir * (8 + k * 10), y - 6 - k * 5, 3 + (k % 2), 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 0.85;
+    ctx.fillStyle = '#e2c48a';
+    for (let k = 0; k < 3; k++) ctx.fillRect(x - dir * (6 + k * 9), y + 8 + (k % 2) * 4, 2, 2);
+    ctx.fillStyle = sp.c1;
+    for (let k = 0; k < 3; k++) ctx.fillRect(x + dir * 6, y - 10 - k * 4, 2, 3);
+    ctx.restore();
+  },
 };
 
 /* ---------- ganchos no motor ---------- */
@@ -329,6 +357,9 @@ const SkinFx = {
       }
       if (sp.tier >= 4 && this.type === 'proj') {
         SkinFx.drawTema(ctx, this.x, this.y, this.vx || 4, this.age || 0, sp, SkinFx.estilo(this.owner && this.owner.skin));
+      }
+      if (this.type === 'proj' && this.owner && !(game && game.reduced) && typeof Skins !== 'undefined' && Skins.get(this.owner.skin).praia) {
+        SkinFx.drawPraia(ctx, this.x, this.y, this.vx || 4, this.age || 0, sp);
       }
       return SkinFx.with(sp, () => o.apply(this, arguments));
     };
@@ -379,6 +410,12 @@ const SkinFx = {
         SkinFx.ring(this, x, y, '#ffffff', 120, 24, 8);
         SkinFx.ring(this, x, y, sp.c1, 150, 30, 12);
         if (!this.reduced) for (let k = 0; k < 16; k++) { const a = (k / 16) * Math.PI * 2; SkinFx.part(this, x, y, Math.cos(a) * 3.6, Math.sin(a) * 3.6 - 1.2, k % 2 ? sp.c1 : sp.c2, 30, 4); }
+      }
+      if (owner && typeof Skins !== 'undefined' && Skins.get(owner.skin).praia && !this.reduced) {
+        for (let k = 0; k < 6; k++) {
+          const a = -1.2 + k * 0.45;
+          SkinFx.part(this, x, y, Math.cos(a) * 1.4, -2.1, k % 2 ? '#dff6ff' : sp.c1, 16, 3);
+        }
       }
       return r;
     };
@@ -531,6 +568,20 @@ const SkinFx = {
         ctx.restore();
         if (game && (t % 6) === 0) SkinFx.part(game, this.x + (Math.random() - 0.5) * 60, this.y - 10, 0, estilo === 'ondas' || estilo === 'chamas' ? -1.3 : -0.7, Math.random() < 0.5 ? sp.c1 : sp.c2, 40, 3);
       }
+      if (sp && typeof Skins !== 'undefined' && Skins.get(this.skin).praia && this.alive !== false && !(game && game.reduced) && ctx.createRadialGradient) {
+        const t = (game && game.time) || 0;
+        const a = 0.1 + 0.04 * Math.sin(t * 0.05);
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        const g = ctx.createRadialGradient(this.x, this.y - 150, 2, this.x, this.y - 130, 64);
+        g.addColorStop(0, 'rgba(255,214,110,' + a.toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(255,214,110,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y - 136, 64, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
       return r;
     };
   }
@@ -591,6 +642,10 @@ const SkinFx = {
           SkinFx.ring(this, x, y, sp.c1, 180, 30, 4);
           if (!this.reduced) for (let k = 0; k < 16; k++) { const a = (k / 16) * Math.PI * 2; SkinFx.part(this, x, y, Math.cos(a) * 4.2, Math.sin(a) * 4.2, k % 2 ? sp.c2 : '#ffffff', 36, 3); }
         }
+        const need = (this.cfg && this.cfg.roundsToWin) || 2;
+        const txt = (this.teamWins && this.teamWins[wt] >= need) ? fala(w.skin, 'win', giro++) : null;
+        if (txt && typeof this.depoisDaFala === 'function') this.depoisDaFala(w, { text: txt }, 420);
+      } else if (w && SkinFx.spec(w) && Skins.get(w.skin).praia) {
         const need = (this.cfg && this.cfg.roundsToWin) || 2;
         const txt = (this.teamWins && this.teamWins[wt] >= need) ? fala(w.skin, 'win', giro++) : null;
         if (txt && typeof this.depoisDaFala === 'function') this.depoisDaFala(w, { text: txt }, 420);
