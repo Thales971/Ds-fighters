@@ -479,7 +479,7 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
 /* Exclusivas: 2 por lutador (rara + ultra, ou rara + mítica nos chefes).
    A folha só é pintada quando a skin entra em cena (cache de 8). */
 (function skinsExclusivas() {
-  const FORMAS = { icaro: ['icaro-trans'], qwen: ['qwen-astra'], 'dev-senior': ['dev-senior-nano'] };
+  const FORMAS = { icaro: ['icaro-trans'], qwen: ['qwen-astra'], 'dev-senior': ['dev-senior-nano'], tomba: ['tomba-caveira'] };
   const usados = new Set();
   for (const s of SKINS) for (const c of s.fx || []) usados.add(String(c).toLowerCase());
   const hex = (h, s, l) => {
@@ -578,6 +578,7 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
     ['ponteiro', 'Cursor', 178, 'monoculo', 'Seta', 126, 'visor', ''],
     ['rafael', 'Portador', 358, 'elmo', 'Rachado', 8, 'chifres', ''],
     ['stella', 'Estrela', 50, 'coroa-estelar', 'Constelação Menor', 234, 'aureola', ''],
+    ['tomba', 'Estrada Molhada', 212, 'bone', 'Brasa da Encruzilhada', 18, 'coroa-chamas', ''],
   ];
   for (const [fid, n1, h1, a1, n2, h2, a2, tex] of temas) {
     const only = [fid].concat(FORMAS[fid] || []);
