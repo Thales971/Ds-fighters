@@ -18,7 +18,9 @@
      nova ja tem todas as poses no tamanho certo; os remendos antigos do
      layout.js (escala geral, poseScale, linhas trocadas) nao valem mais */
   for (const id of ['qa', 'devops', 'java', 'gitmaster', 'scrum', 'meta', 'frontend',
-    'fullstack', 'hacker', 'bughunter', 'xeon', 'kotlin']) delete SPRITE_LAYOUT.perFighter[id];
+    'fullstack', 'hacker', 'bughunter', 'xeon', 'kotlin',
+    /* revisao dez/2026 (revisao_cfg): folhas refeitas da arte reformulada */
+    'guarda-digital', 'winx-exe', 'hana']) delete SPRITE_LAYOUT.perFighter[id];
   const FIX = {
     /* NINA: bloqueio/vitoria eram close-ups cortados na borda, KO era a vitoria
        cortada pela metade, 3o quadro do dano cortado */
@@ -76,7 +78,6 @@
     'dev-senior': { frameMap: { hit: [0, 1] }, poseScale: { jump: 0.83 } },
     mis: { frameMap: { hit: [0, 1, 2], ko: [1, 3] } },
     ponteiro: { rows: { ko: R.hit }, koFall: true, frameMap: { crouch: [0, 2], win: [1, 3] }, poseScale: { crouch: 1.35, cpunch: 1.35, ckick: 1.3 } }, /* comemorava deitado */
-    'guarda-digital': { rows: { punch: 10, jpunch: 10, ko: R.hit }, koFall: true }, /* soco com 2 bonecos por celula */
     'boneco-treino': { koFall: true }, /* folha refeita por tools/build_boneco.py; KO tomba o boneco de madeira */
     /* KIRA: folha regerada com o agachado de verdade (estocada baixa); a
        escala antiga do agachado (0.78) era pra pose em pe encolhida */
@@ -100,7 +101,7 @@
     'stack': { ko: 0.8 },
     'thl': { ko: 0.79 },
     'urbano': { ko: 0.72 },
-    'winx-exe': { ko: 0.82, crouch: 1.45 }, /* antes eram 2 chaves iguais e o KO se perdia */ grika: { crouch: 1.45 }, odette: { crouch: 1.45 },
+    grika: { crouch: 1.45 }, odette: { crouch: 1.45 },
     'john-vibe': { crouch: 1.12 }, nimbo: { crouch: 1.45 }, icaro: { crouch: 1.12 }, /* 1.45 deixava o agachado maior que o boneco em pe */
     du: { block: 1.45 }, iales: { block: 1.5 },
     'dev-virado': { '*': 1.18, block: 0.97 }, milena: { '*': 1.18 }, /* defesa do Dev Virado e um close-up: menor */
@@ -125,7 +126,8 @@
   }
   /* folhas regeradas (tools/integrate_fighter.py) nesta revisao: baixar de novo */
   SPRITE_LAYOUT.ver = SPRITE_LAYOUT.ver || {};
-  for (const id of ['rafael', 'hana', 'kira']) SPRITE_LAYOUT.ver[id] = 'v98-sprites';
+  for (const id of ['rafael', 'kira']) SPRITE_LAYOUT.ver[id] = 'v98-sprites';
+  for (const id of ['hana', 'winx-exe', 'guarda-digital']) SPRITE_LAYOUT.ver[id] = 'v100-revisao';
   SPRITE_LAYOUT.ver.kaue = 'v99-kaue';
   for (const id of Object.keys(FIX)) {
     const f = FIX[id];
