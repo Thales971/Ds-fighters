@@ -153,9 +153,36 @@ const SpriteGen = {
     }
     return out;
   },
+  /* ATLAS DE POSE fora da folha (TOMBA: moto e especiais, celula quadrada)
+     recolorido pela skin. Skin de traje recorta por celula 320x260 e nao
+     serve pra esse atlas: devolve null e quem desenha usa a folha normal. */
+  _skinAtlas: {},
+  skinAtlas(key, img, skinId, id) {
+    if (!img || !(img.naturalWidth || img.width) || !skinId || skinId === 'original' || typeof Skins === 'undefined' || !Skins.valid(skinId) || typeof document === 'undefined') return null;
+    const sk = Skins.get(skinId);
+    if (!sk || sk.traje) return null;
+    const k = key + '|' + skinId;
+    if (this._skinAtlas[k] !== undefined) return this._skinAtlas[k];
+    let out = null;
+    try {
+      const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(img, 0, 0);
+      const d = x.getImageData(0, 0, w, h);
+      Skins.recolor(d.data, skinId, this._recolorDef(id), 0);
+      x.putImageData(d, 0, 0);
+      out = c;
+    } catch (e) { out = null; }
+    const keys = Object.keys(this._skinAtlas);
+    if (keys.length >= 6) delete this._skinAtlas[keys[0]];
+    this._skinAtlas[k] = out;
+    return out;
+  },
   /* Gera de antemao as folhas recoloridas de quem vai lutar (inclusive as
      formas transformadas), para nao travar um quadro no meio da luta. */
-  SKIN_FORMS: { qwen: ['qwen-astra'], 'dev-senior': ['dev-senior-nano'], icaro: ['icaro-trans'] },
+  SKIN_FORMS: { qwen: ['qwen-astra'], 'dev-senior': ['dev-senior-nano'], icaro: ['icaro-trans'], tomba: ['tomba-caveira'] },
   warmSkins(list) {
     const want = [];
     (list || []).forEach(([id, skin]) => {

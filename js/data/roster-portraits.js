@@ -4,7 +4,7 @@ const ROSTER_PORTRAITS = {
   "cell": 96,
   "cols": 7,
   "file": "assets/ui/roster-portraits.png",
-  "version": "v83-lzinn",
+  "version": "v84-tomba",
   "order": [
     "du",
     "iales",
@@ -67,7 +67,8 @@ const ROSTER_PORTRAITS = {
     "stella",
     "kernor",
     "captcha-guard",
-    "lzinn"
+    "lzinn",
+    "tomba"
   ],
   "crops": {
     "du": {
@@ -502,6 +503,13 @@ const ROSTER_PORTRAITS = {
       "y": 42,
       "side": 136,
       "source": "assets/sprites/lzinn.png",
+      "frame": "idle-0"
+    },
+    "tomba": {
+      "x": 82,
+      "y": 47,
+      "side": 136,
+      "source": "assets/sprites/tomba.png",
       "frame": "idle-0"
     }
   }

@@ -7,7 +7,9 @@ function req(name) { return require(name); }
 const { createCanvas } = req('canvas');
 /* Math.random com semente fixa: as lutas IA x IA ficam reproduziveis (sem flake) */
 const SEEDED_MATH = Object.create(Math);
-{ let a = 20261120 >>> 0; SEEDED_MATH.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+/* reseed(n): cada partida IA x IA comeca da sua propria semente, entao um lutador novo
+   no elenco (que muda a sequencia de sorteios de outra partida) nao embaralha as demais */
+{ let a = 20261120 >>> 0; SEEDED_MATH.reseed = (s) => { a = s >>> 0; }; SEEDED_MATH.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const ctx = { console, Math: SEEDED_MATH, Date, Image: class { set src(v) {} }, createCanvas,
   Profile: { SECRET_IDS: [], data: { settings: { reducedMotion: false }, unlocked: [] }, isUnlocked: () => true, petFor: () => null, setting: () => null, reducedMotion: () => false, record() {}, grantAchievement: () => true, hasAchievement: () => false, recordSurvivalBy() {}, recordWinBy() {}, skinFor: () => 0 },
   EMPTY_INPUT: Object.freeze({ left: false, right: false, down: false, up: false, punch: false, kick: false }),
@@ -122,6 +124,7 @@ check('fauna FOGE em todos os palcos com animal terrestre', fogeOk >= 10, fogeOk
 let partidasOk = 0, usouDJ = 0, crashes = 0;
 const pares = [['du','stack'], ['kaue','dante'], ['lia','nexo'], ['maximilian','ponteiro'], ['meta','bhm'], ['cyber-psicopata','urbano'], ['engenheira-prompt','qwen'], ['iales','felipinho']];
 for (const [a, b] of pares) {
+  Math.reseed(20261120 + pares.findIndex((p) => p[0] === a));
   try {
     const g6 = mk(a, b, 'versus', 'parque-lago');
     g6.cfg.cpu[0] = true; g6.cfg.cpu[1] = true;

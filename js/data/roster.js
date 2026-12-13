@@ -3046,3 +3046,74 @@ try {
   });
 })();
 } catch (e) { if (typeof console !== 'undefined') console.error('[roster] fighters-lzinn.js falhou:', e); }
+
+/* ================================================================
+   TOMBA O TREVOSO — isolado: um erro aqui nao derruba os outros lutadores
+   ================================================================ */
+try {
+/* DS Fighters — TOMBA O TREVOSO, o Motoqueiro da Brasa (dez/2026).
+   Arte do dono em arte-fonte/tomba-trevoso/ (ficha em FICHA.md). Montagem:
+     tools/build_tomba.py -> assets/sprites/tomba.png e tomba-caveira.png (15 poses),
+       assets/fx/tomba-esp.png (poses dos especiais, celula 320: 0 corrente,
+       1 olhar, 2 teleporte, 3 bafo), assets/fx/tomba-moto.png (celula 400:
+       0 rastro da moto, 1 noite do trevoso) e assets/abilities/tomba.png
+       (9 linhas: 0 corrente, 1 olhar, 2 pilar de fogo, 3 bafo, 4 roda em chamas,
+       5 caveira flamejante, 6 moto espectral, 7 anel de caveirinhas, 8 brasa com elos).
+   O motor desenha as poses dos especiais e a moto pelo poseArt (fighter.js):
+   p.castArt na conjuracao e p.ride no dash/rush. A ult liga a forma caveira
+   (def.formSprite) por p.form.time quadros. Fica fora do modo historia. */
+(() => {
+  const id = 'tomba';
+  for (const k of [id, id + '-caveira']) {
+    SPRITE_LAYOUT.files[k] = `assets/sprites/${k}.png`;
+    SPRITE_LAYOUT.perFighter[k] = Object.assign(SPRITE_LAYOUT.perFighter[k] || {}, {
+      frames: Object.fromEntries(SPRITE_LAYOUT.poses.map((pose) => [pose, 4])),
+    });
+  }
+  FIGHTERS.push({
+    id,
+    name: 'TOMBA O TREVOSO',
+    title: 'O Motoqueiro da Brasa',
+    bio: 'Era só o cara do rolê que chegava atrasado de fone e camiseta de banda. Numa noite de chuva a moto morreu numa encruzilhada e voltou a ligar pegando fogo. Quando alguém trapaceia, a cabeça vira caveira em chamas e a corrente vai buscar o culpado.',
+    colors: { skin: '#9A6A4C', hair: '#16110F', shirt: '#1C1B1F', pants: '#6E7078', shoes: '#E6E6E6', accent: '#FF6A1A' },
+    traits: { curlyHair: true, glasses: true, chain: true },
+    stats: { power: 2.912, speed: 1.12, weight: 1.05, hp: 154, meterRate: 1.3 },
+    formSprite: 'tomba-caveira',
+    formMult: 1.2,
+    secret: false,
+    quotes: {
+      intro: ['VEM CÁ!', 'Cheguei atrasado, mas cheguei pegando fogo.'],
+      win: ['Trapaça aqui não passa.', 'Volta pro rolê, foi mal aí.'],
+      lose: ['A moto morreu de novo...', 'Nem o inferno segura essa.'],
+      taunt: ['Tá com medo da corrente?'],
+      special: ['VEM CÁ!', 'Sente o bafo!', 'Brasa!', 'Acelera!'],
+      super: ['NOITE DO TREVOSO!'],
+    },
+    moves: {
+      punch: { dmg: 7, range: 54, startup: 5, active: 4, recovery: 10 },
+      kick: { dmg: 10, range: 66, startup: 8, active: 4, recovery: 13 },
+    },
+    special: {
+      name: 'Corrente Infernal', type: 'projectile', cost: 25,
+      proj: { row: 0, speed: 13, dmg: 12, w: 30, h: 18, color: '#FF6A1A', shape: 'orb', visualSheet: id, visualRow: 0 },
+    },
+    super: { name: 'NOITE DO TREVOSO', type: 'rush', visualSheet: id, visualRow: 5 },
+  });
+
+  /* os 5 poderes moram em js/data/kits-final.js; forca/vida em balance-final.js */
+
+  Object.assign(ELEMENT_FX, {
+    brasa: { sheet: 'fire', color: '#FF6A1A' },
+    [id]: { sheet: id, color: '#FF6A1A' },
+  });
+
+  Object.assign(SIGNATURES, {
+    [id]: {
+      trait: 'MOTOQUEIRO DA BRASA',
+      desc: 'Corrente que puxa o rival, bafo de fogo, teleporte num pilar de brasa e a moto que deixa fogo no chão. Na ultimate vira a caveira flamejante com +20% de dano.',
+      basic: {},
+      ability: {},
+    },
+  });
+})();
+} catch (e) { if (typeof console !== 'undefined') console.error('[roster] tomba falhou:', e); }
