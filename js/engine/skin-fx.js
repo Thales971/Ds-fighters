@@ -238,10 +238,15 @@ const SkinFx = {
       let r;
       try { r = oImpact.apply(this, arguments); } finally { this._skinSpark = null; this._fxOwnerSpec = prevOwner; }
       if (sp.tier >= 2) SkinFx.ring(this, x, y, sp.c1, 60, 16);
-      if (sp.tier >= 3) SkinFx.ring(this, x, y, sp.c2, 90, 20, 4);
+      if (sp.tier >= 3) {
+        SkinFx.ring(this, x, y, sp.c2, 90, 20, 4);
+        /* ultra: faiscas nas duas cores, acima do anel único da rara */
+        if (!this.reduced) for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2; SkinFx.part(this, x, y, Math.cos(a) * 2.4, Math.sin(a) * 2.4 - 0.5, k % 2 ? sp.c1 : sp.c2, 20, 3); }
+      }
       if (sp.tier >= 4) {
         SkinFx.ring(this, x, y, '#ffffff', 120, 24, 8);
-        if (!this.reduced) for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2; SkinFx.part(this, x, y, Math.cos(a) * 3.2, Math.sin(a) * 3.2 - 1, k % 2 ? sp.c1 : sp.c2, 26, 4); }
+        SkinFx.ring(this, x, y, sp.c1, 150, 30, 12);
+        if (!this.reduced) for (let k = 0; k < 16; k++) { const a = (k / 16) * Math.PI * 2; SkinFx.part(this, x, y, Math.cos(a) * 3.6, Math.sin(a) * 3.6 - 1.2, k % 2 ? sp.c1 : sp.c2, 30, 4); }
       }
       return r;
     };
@@ -316,8 +321,8 @@ const SkinFx = {
         const t = (game && game.time) || 0;
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
-        for (let k = 0; k < 6; k++) {
-          const a = t * 0.05 + (k / 6) * Math.PI * 2;
+        for (let k = 0; k < 8; k++) {
+          const a = t * 0.05 + (k / 8) * Math.PI * 2;
           const x = this.x + Math.cos(a) * 46, y = this.y - 90 + Math.sin(a) * 70 * 0.45 + Math.sin(t * 0.03 + k) * 18;
           const c = k % 2 ? sp.c1 : sp.c2;
           ctx.globalAlpha = 0.85;
@@ -364,7 +369,7 @@ const SkinFx = {
       if (sp && sp.tier >= 4) {
         SkinFx.ring(this, loser.x, loser.y - 80, sp.c1, 160, 28);
         SkinFx.ring(this, loser.x, loser.y - 80, sp.c2, 220, 34, 6);
-        if (!this.reduced) for (let k = 0; k < 24; k++) { const a = (k / 24) * Math.PI * 2; SkinFx.part(this, loser.x, loser.y - 80, Math.cos(a) * 4.5, Math.sin(a) * 4.5, k % 2 ? sp.c1 : sp.c2, 40, 4); }
+        if (!this.reduced) for (let k = 0; k < 32; k++) { const a = (k / 32) * Math.PI * 2; SkinFx.part(this, loser.x, loser.y - 80, Math.cos(a) * 5.2, Math.sin(a) * 5.2 - 0.4, k % 2 ? sp.c1 : sp.c2, 44, 5); }
         const need = (this.cfg && this.cfg.roundsToWin) || 2;
         const txt = (this.teamWins && this.teamWins[wt] >= need) ? fala(w.skin, 'win', giro++) : null;
         if (txt && typeof this.depoisDaFala === 'function') this.depoisDaFala(w, { text: txt }, 420);

@@ -28,6 +28,18 @@ check('precos sobem com a raridade', RARIDADES.every((r, i) => !i || r.price > R
 check('toda skin (menos a Original) tem raridade', SKINS.every((s) => s.id === 'original' ? !s.rar : !!Skins.rarity(s.id)));
 const by = (id) => SKINS.filter((s) => s.rar === id);
 check('ha skins em todas as raridades', RARIDADES.every((r) => by(r.id).length >= 4), RARIDADES.map((r) => r.id + ':' + by(r.id).length).join(' '));
+check('meta de quantidade por raridade', by('comum').length >= 10 && by('super-comum').length >= 8 && by('rara').length >= 12 && by('ultra-rara').length >= 10 && by('mitica').length >= 8, RARIDADES.map((r) => r.id + ':' + by(r.id).length).join(' '));
+{
+  const visto = new Map();
+  const repetidas = [];
+  for (const s of SKINS) for (const c of s.fx || []) {
+    const k = c.toLowerCase();
+    if (visto.has(k) && visto.get(k) !== s.id) repetidas.push(k + ' ' + visto.get(k) + '/' + s.id);
+    else visto.set(k, s.id);
+  }
+  const soOuro = repetidas.filter((x) => x.indexOf('#ffd21f') < 0);
+  check('cada skin nova tem cor de habilidade propria', soOuro.length === 0, soOuro.join(', ') || 'ouro do heroi e da presidente ja era compartilhado');
+}
 check('comum: so cor (sem traje, sem efeito)', by('comum').every((s) => !s.traje && !Skins.fxOf(s.id)));
 check('super-comum: cor + efeito de habilidade nivel 1', by('super-comum').every((s) => !s.traje && Skins.fxOf(s.id) && Skins.fxOf(s.id).tier === 1));
 check('rara: traje com acessorio + efeito nivel 2', by('rara').every((s) => s.traje && s.acc.length && Skins.fxOf(s.id).tier === 2));

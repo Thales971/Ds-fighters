@@ -1057,7 +1057,7 @@ const UI = {
   /* ---------- skins na selecao (js/data/skins.js) ----------
      Valem nos modos de luta locais. Historia e online: sempre o original. */
   skinsOn(mode) {
-    return typeof Skins !== 'undefined' && Profile.SKINS_ENABLED && !['online', 'hora', 'demo'].includes(mode);
+    return typeof Skins !== 'undefined' && Profile.SKINS_ENABLED && !['online', 'hora', 'historia', 'demo'].includes(mode);
   },
   skinAllowedFor(id) { return !!id && id !== 'boneco-treino'; },
   /* skin mostrada no card do lado ti (lutador sob o cursor) */

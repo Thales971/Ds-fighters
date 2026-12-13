@@ -25,11 +25,11 @@ Imagens de exemplo ficam em `docs/skins/`.
 
 | Raridade | Skins |
 |---|---|
-| Comum | Rival, Neon, Sombria, Oceano, Floresta, Vinho |
-| Super-comum | Dourada, Gelo, Lava, Tóxico, Rosa Choque |
-| Rara | Cavaleiro, Pirata, Ninja, Caubói, Samurai, Viking, Detetive |
-| Ultra rara | Mago, Ciborgue, Anjo, Demônio, Mágico, Vampiro, Astronauta, Super-herói, Presidente (só Tremor Urbano) |
-| Mítica | Guardião Cósmico, Fênix, Espectro, Holograma, Faraó |
+| Comum (10) | Rival, Neon, Sombria, Oceano, Floresta, Vinho, Areia, Ametista, Coral, Menta |
+| Super-comum (8) | Dourada, Gelo, Lava, Tóxico, Rosa Choque, Aurora, Rubi, Elétrica |
+| Rara (12) | Cavaleiro, Pirata, Ninja, Caubói, Samurai, Viking, Detetive, Monge, Druida, Gladiador, Cangaceiro, Zumbi |
+| Ultra rara (20) | Mago, Ciborgue, Anjo, Demônio, Mágico, Vampiro, Astronauta, Super-herói, Pirata Fantasma, Cavaleiro Sombrio, Robô Gigante, Alienígena, Cyberpunk, Ninja de Gelo, Realeza, Cientista Maluco, Múmia, Palhaço Sinistro, Saci, Presidente (só Tremor Urbano) |
+| Mítica (8) | Guardião Cósmico, Fênix, Espectro, Holograma, Faraó, Dragão, Sereia, Lobisomem |
 
 Todas as referências são **arquétipos genéricos** de ficção (samurai, viking, detetive, astronauta...). Nenhuma copia um personagem existente, e a Presidente não lembra nenhum presidente real.
 
@@ -37,8 +37,11 @@ Todas as referências são **arquétipos genéricos** de ficção (samurai, viki
 
 - Cores: `docs/skins/cores.jpg`
 - Trajes novos: `docs/skins/trajes-3.jpg` (e `trajes-1.jpg`, `trajes-2.jpg`)
-- Míticas: `docs/skins/miticas.jpg`
-- Habilidades por raridade: `docs/skins/habilidades.jpg` e numa luta: `docs/skins/efeitos-luta.jpg`
+- Míticas: `docs/skins/miticas.jpg` e as oito juntas em `docs/skins/miticas-vitrine.jpg`
+- Vitrine por raridade: `docs/skins/vitrine-comum.jpg`, `vitrine-super.jpg`, `vitrine-rara.jpg`, `vitrine-ultra.jpg`
+- Habilidades por raridade: `docs/skins/habilidades.jpg`, `docs/skins/efeitos-raridade.jpg` e numa luta: `docs/skins/efeitos-luta.jpg`
+- Lutadores novos com traje: `docs/skins/elenco-novo.jpg` (T, Hora Morta e Kernor)
+- Luta com a mítica Dragão: `docs/skins/efeitos-luta-nova.jpg`
 - Loja e seleção: `docs/skins/guarda-roupa.jpg`, `docs/skins/selecao-raridade.jpg`
 
 ## Moedas
@@ -59,7 +62,7 @@ Treino, demo e online não dão moedas. Saldo e compras ficam no perfil local (`
 
 ## Como funciona por dentro
 
-- `js/data/skins.js`: lista `SKINS`, tabela `RARIDADES` e a recoloração das folhas de sprite. Cores trocam a paleta e preservam a pele. Trajes acham o corpo em cada quadro, deixam a cabeça e repintam a roupa pela luminosidade com a rampa `ramp`. Míticas usam `tex` (`galaxia`, `chamas`, `espectro`, `holo`, `farao`).
+- `js/data/skins.js`: lista `SKINS`, tabela `RARIDADES` e a recoloração das folhas de sprite. Cores trocam a paleta e preservam a pele. Trajes acham o corpo em cada quadro, deixam a cabeça e repintam a roupa pela luminosidade com a rampa `ramp`. Míticas usam `tex` (`galaxia`, `chamas`, `espectro`, `holo`, `farao`, `escamas`, `mares`, `pelagem`).
 - `js/engine/sprites.js`: folha recolorida em cache (`SpriteGen.skinSheet`) e tiras de prévia (`SpriteGen.skinUrl`).
 - `js/engine/skin-fx.js`: efeitos por raridade (folhas de habilidade recoloridas em cache, brilho, anéis, partículas, aura), falas extras das míticas e moedas por luta.
 - `js/core/profile.js`: moedas, compra (`buySkin`), posse (`ownsSkin`) e o código.

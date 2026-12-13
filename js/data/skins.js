@@ -47,6 +47,10 @@ const SKINS = [
   { id: 'oceano', name: 'Oceano', rar: 'comum', abs: 205, sat: 1.1, light: 1, tint: { h: 205, s: 0.32 } },
   { id: 'floresta', name: 'Floresta', rar: 'comum', abs: 128, sat: 0.9, light: 0.92, tint: { h: 128, s: 0.28 } },
   { id: 'vinho', name: 'Vinho', rar: 'comum', abs: 342, sat: 0.95, light: 0.8, tint: { h: 342, s: 0.3 } },
+  { id: 'areia', name: 'Areia', rar: 'comum', abs: 42, sat: 0.55, light: 1.08, tint: { h: 42, s: 0.22 } },
+  { id: 'ametista', name: 'Ametista', rar: 'comum', abs: 282, sat: 0.85, light: 0.96, tint: { h: 282, s: 0.32 } },
+  { id: 'coral', name: 'Coral', rar: 'comum', abs: 8, sat: 0.9, light: 1.02, tint: { h: 8, s: 0.34 } },
+  { id: 'menta', name: 'Menta', rar: 'comum', abs: 158, sat: 0.7, light: 1.1, tint: { h: 158, s: 0.26 } },
 
   /* ---------- SUPER-COMUNS: cor + habilidades na cor da skin ---------- */
   /* ouro: tudo que não é pele puxa para o dourado */
@@ -55,6 +59,9 @@ const SKINS = [
   { id: 'lava', name: 'Lava', rar: 'super-comum', abs: 14, sat: 1.3, light: 0.95, tint: { h: 14, s: 0.42 }, fx: ['#ff5a1f'] },
   { id: 'toxico', name: 'Tóxico', rar: 'super-comum', abs: 96, sat: 1.35, light: 1.02, tint: { h: 96, s: 0.45 }, fx: ['#7dff3a'] },
   { id: 'choque', name: 'Rosa Choque', rar: 'super-comum', abs: 318, sat: 1.3, light: 1.05, tint: { h: 318, s: 0.42 }, fx: ['#ff4fd8'] },
+  { id: 'aurora', name: 'Aurora', rar: 'super-comum', abs: 168, sat: 0.9, light: 1.12, tint: { h: 168, s: 0.34 }, fx: ['#14f0c8'] },
+  { id: 'rubi', name: 'Rubi', rar: 'super-comum', abs: 352, sat: 1.25, light: 0.9, tint: { h: 352, s: 0.4 }, fx: ['#e20b45'] },
+  { id: 'eletrica', name: 'Elétrica', rar: 'super-comum', abs: 232, sat: 1.15, light: 1.04, tint: { h: 232, s: 0.38 }, fx: ['#3d5bff'] },
 
   /* ---------- TRAJES (arquetipos de ficcao, genericos) ----------
      ramp = cores da roupa do escuro ao claro: a roupa inteira (abaixo da
@@ -70,6 +77,11 @@ const SKINS = [
   { id: 'samurai', name: 'Samurai', rar: 'rara', traje: true, ramp: ['#1a0606', '#5e0f12', '#b0262a', '#f0d9a8'], acc: ['kabuto'], fx: ['#ff3b3b'] },
   { id: 'viking', name: 'Viking', rar: 'rara', traje: true, ramp: ['#1c140e', '#4a3a2c', '#8a7a66', '#d8cfc0'], acc: ['elmo-viking'], fx: ['#7fd0ff'] },
   { id: 'detetive', name: 'Detetive', rar: 'rara', traje: true, ramp: ['#2a2018', '#6a5536', '#b89a68', '#efe0bf'], acc: ['chapeu-detetive'], fx: ['#ffd98a'] },
+  { id: 'monge', name: 'Monge', rar: 'rara', traje: true, ramp: ['#3a1804', '#8a4010', '#e8892a', '#ffe0a8'], acc: ['faixa'], fx: ['#c45a12'] },
+  { id: 'druida', name: 'Druida', rar: 'rara', traje: true, ramp: ['#0c2414', '#1d5a32', '#3d9a58', '#c8f0c0'], acc: ['coroa'], fx: ['#2ecc71'] },
+  { id: 'gladiador', name: 'Gladiador', rar: 'rara', traje: true, ramp: ['#2a1a0c', '#6a4420', '#c48848', '#f0d8b0'], acc: ['elmo'], fx: ['#c9843a'] },
+  { id: 'cangaceiro', name: 'Cangaceiro', rar: 'rara', traje: true, ramp: ['#2a1008', '#6a2010', '#c44828', '#f0c8a0'], acc: ['chapeu-cauboi'], fx: ['#a32018'] },
+  { id: 'zumbi', name: 'Zumbi', rar: 'rara', traje: true, ramp: ['#1a2410', '#3a4a22', '#6a8a40', '#c8d8a0'], acc: ['presas'], fx: ['#6a8f20'] },
 
   /* ULTRA RARAS */
   { id: 'mago', name: 'Mago', rar: 'ultra-rara', traje: true, ramp: ['#120c2e', '#33207a', '#6a48c8', '#c9b6ff'], acc: ['chapeu-mago'], fx: ['#a07bff', '#ffe066'] },
@@ -80,6 +92,17 @@ const SKINS = [
   { id: 'vampiro', name: 'Vampiro', rar: 'ultra-rara', traje: true, ramp: ['#06040a', '#1a0a14', '#6a0e22', '#d8263a'], acc: ['presas'], fx: ['#d0002e', '#7a2aff'] },
   { id: 'astronauta', name: 'Astronauta', rar: 'ultra-rara', traje: true, ramp: ['#4a5260', '#9aa4b4', '#dfe5ee', '#ffffff'], acc: ['capacete-astronauta'], fx: ['#ff8a1a', '#4aa8ff'] },
   { id: 'heroi', name: 'Super-herói', rar: 'ultra-rara', traje: true, ramp: ['#0a1440', '#1a3aa8', '#3f7aff', '#bfe0ff'], acc: ['mascara-heroi'], fx: ['#ffd21f', '#ff2a2a'] },
+  { id: 'pirata-fantasma', name: 'Pirata Fantasma', rar: 'ultra-rara', traje: true, ramp: ['#041820', '#0a4050', '#3a90a0', '#d0f0f0'], acc: ['chapeu-pirata', 'tapa-olho'], fx: ['#2ad0c0', '#e8d8ff'] },
+  { id: 'cavaleiro-sombrio', name: 'Cavaleiro Sombrio', rar: 'ultra-rara', traje: true, ramp: ['#0a0608', '#2a1018', '#6a1828', '#c0a0a8'], acc: ['elmo'], fx: ['#ff2040', '#6a0a18'] },
+  { id: 'robo', name: 'Robô Gigante', rar: 'ultra-rara', traje: true, ramp: ['#101418', '#2a3848', '#6a8098', '#d0e0f0'], acc: ['visor'], fx: ['#40e0ff', '#ffb020'] },
+  { id: 'alienigena', name: 'Alienígena', rar: 'ultra-rara', traje: true, ramp: ['#06140c', '#123020', '#3a8a40', '#c0f0a0'], acc: ['antena-holo'], fx: ['#39ff6a', '#b06bff'] },
+  { id: 'cyberpunk', name: 'Cyberpunk', rar: 'ultra-rara', traje: true, ramp: ['#120818', '#3a1040', '#c02080', '#40e8f0'], acc: ['oculos-neon'], fx: ['#ff4d9a', '#7af0ff'] },
+  { id: 'ninja-gelo', name: 'Ninja de Gelo', rar: 'ultra-rara', traje: true, ramp: ['#061018', '#103040', '#4aa0c8', '#e8f6ff'], acc: ['mascara-ninja'], fx: ['#3ec8ff', '#a0ffe8'] },
+  { id: 'realeza', name: 'Realeza', rar: 'ultra-rara', traje: true, ramp: ['#2a1808', '#6a4010', '#d4a017', '#fff0c0'], acc: ['coroa'], fx: ['#e8b000', '#5b2ad6'] },
+  { id: 'cientista', name: 'Cientista Maluco', rar: 'ultra-rara', traje: true, ramp: ['#101418', '#2a3038', '#8a9098', '#e8ffe0'], acc: ['monoculo'], fx: ['#b6ff4a', '#4ad0ff'] },
+  { id: 'mumia', name: 'Múmia', rar: 'ultra-rara', traje: true, ramp: ['#3a2a14', '#8a7040', '#d8c090', '#f4efe0'], acc: ['nemes'], fx: ['#e8d2a0', '#2a6a4a'] },
+  { id: 'palhaco', name: 'Palhaço Sinistro', rar: 'ultra-rara', traje: true, ramp: ['#1a0610', '#6a1020', '#e02040', '#f0e8d0'], acc: ['cartola'], fx: ['#ff4d6a', '#39d64a'] },
+  { id: 'saci', name: 'Saci', rar: 'ultra-rara', traje: true, ramp: ['#2a0606', '#8a1010', '#e03020', '#f0c060'], acc: ['gorro-natal'], fx: ['#ff7a18', '#1f8a3a'] },
 
   /* MITICAS: troca de visual (tex = textura propria na roupa), falas extras */
   { id: 'cosmico', name: 'Guardião Cósmico', rar: 'mitica', traje: true, tex: 'galaxia', ramp: ['#05031a', '#1a0e52', '#4a2aa8', '#c6a8ff'], acc: ['coroa-estelar'], fx: ['#7a5cff', '#ff7ae0'],
@@ -92,6 +115,12 @@ const SKINS = [
     falas: { intro: ['Projeção carregada. Chance de vitória: cem por cento.', 'Você está lutando contra luz. Boa sorte.'], win: ['Fim da simulação. Resultado salvo.', 'Erro seu. Nenhum erro meu.'] } },
   { id: 'farao', name: 'Faraó', rar: 'mitica', traje: true, tex: 'farao', ramp: ['#2a1a04', '#8a5a0a', '#e0a81a', '#fff0a0'], ramp2: ['#040a2a', '#0a2070', '#2a5cff', '#9ab8ff'], acc: ['nemes'], fx: ['#ffcc33', '#2a5cff'],
     falas: { intro: ['Curve-se diante da areia eterna.', 'Meu reino tem mil anos. Sua luta, três rounds.'], win: ['Mais um nome gravado na pirâmide.', 'A areia guarda quem perde.'] } },
+  { id: 'dragao', name: 'Dragão', rar: 'mitica', traje: true, tex: 'escamas', ramp: ['#1a0804', '#6a1808', '#c04010', '#f0c060'], acc: ['coroa-chamas'], fx: ['#e23a12', '#7ad0ff'],
+    falas: { intro: ['O chão treme quando eu acordo.', 'Escama, fogo e paciência. Você tem pouco dos três.'], win: ['Mais um tesouro: a sua derrota.', 'O dragão não divide o céu.'] } },
+  { id: 'sereia', name: 'Sereia', rar: 'mitica', traje: true, tex: 'mares', ramp: ['#042030', '#0a6080', '#20c0d0', '#d8fff8'], acc: ['coroa'], fx: ['#14d8c8', '#ff6ec7'],
+    falas: { intro: ['A maré entrou no ringue.', 'Cante baixo. A onda canta mais alto.'], win: ['A corrente levou quem hesitou.', 'De volta para o fundo, com calma.'] } },
+  { id: 'lobisomem', name: 'Lobisomem', rar: 'mitica', traje: true, tex: 'pelagem', ramp: ['#1a140c', '#4a3828', '#8a6848', '#d0b090'], acc: ['presas'], fx: ['#a86838', '#4a2018'],
+    falas: { intro: ['A lua não pediu licença.', 'Hoje o instinto joga no meu lugar.'], win: ['A matilha fica com o round.', 'Uivo curto. Vitória longa.'] } },
 
   /* ---------- SO DE UM LUTADOR ---------- */
   /* Presidente (Tremor Urbano): terno escuro e faixa verde e amarela no peito.
@@ -357,6 +386,26 @@ const Skins = {
       if (v < 0.3) return at(l * 0.8 + 0.25);
       const band = Math.floor((y - y0) / 7) % 2;
       return band ? ramp2At(l * 0.9 + 0.15) : at(l * 0.8 + 0.25);
+    }
+    if (sk.tex === 'escamas') {
+      /* escamas: xadrez de brilho por cima da rampa de fogo */
+      const scale = (Math.floor(u * 14) + Math.floor(v * 18)) % 2;
+      const out = at(l * 0.7 + (scale ? 0.24 : 0.04));
+      if (hash % 19 === 0) return [Math.min(255, out[0] + 80), Math.min(255, out[1] + 40), out[2] * 0.6];
+      return out;
+    }
+    if (sk.tex === 'mares') {
+      /* água: faixas de onda e um pouco de transparência na barra */
+      const wave = 0.5 + 0.5 * Math.sin(u * 16 + v * 5);
+      px[i + 3] = Math.round(px[i + 3] * (v > 0.72 ? 0.7 : 0.92));
+      const out = at(l * 0.62 + wave * 0.3);
+      if (hash % 37 === 0) return [210, 255, 255];
+      return out;
+    }
+    if (sk.tex === 'pelagem') {
+      /* pelo: listras escuras e claras no sentido do corpo */
+      const streak = Math.sin(x * 0.85 + y * 0.12) > 0.15 ? 0.2 : -0.1;
+      return at(Math.max(0, Math.min(1, l * 0.82 + streak)));
     }
     return c;
   },
