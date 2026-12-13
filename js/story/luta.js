@@ -14,7 +14,9 @@ const HoraLuta = {
     eu: 0.31, euRapido: 0.5, eles: 0.215, elesSobrev: 0.18,
     podePerderEu: 0.8, podePerderEles: 1.8,
     chefeEu: 1,
-    chefeDano: [0.1, 0.15, 0.17, 0.21], chefeToma: [2.5, 2, 1.9, 1.75],
+    /* chefe (2 rounds de 180 s): bot vence ~98% / 65% / 20% / 0% e leva ~5 min */
+    chefeDano: [0.18, 0.185, 0.19, 0.21], chefeToma: [2.1, 1.85, 2.05, 1.75],
+    chefeResiste: 0.5, chefeRecarga: 3, chefeVeloz: 1.08,
     semGuarda: 0.8, aiAcima: 0.75,
   },
 
@@ -143,6 +145,8 @@ const HoraLuta = {
       if (eu) eu.x = s.npc.x + 120;
       if (ele) ele.x = n.canto ? 820 : 760;
     }
+    /* chefe: "efeitos duram 50% menos" (texto da Hora Morta) vale de verdade na luta final */
+    if (L.chefe && ele) ele.statusResist = this.RITMO.chefeResiste;
     this.vigiar(g, eu, ele);
     this.botaoAtender(false);
     if (this.tem(L, 'hudOculto') && typeof document !== 'undefined' && document.body) document.body.classList.add('hora-hud-oculto');
@@ -469,6 +473,11 @@ const HoraLuta = {
       }
     }
     if (s.fase !== 'C') this.botaoAtender(false);
+    /* FASE 2 (abaixo da metade): "o relógio acelera" — poderes recarregam mais rápido e ela anda mais */
+    if (e.enrage) {
+      if (s.t % this.RITMO.chefeRecarga === 0 && e.cd) for (let i = 0; i < e.cd.length; i++) if (e.cd[i] > 0) e.cd[i] -= 1;
+      if (s.fase !== 'C') e.tourneySpd = this.RITMO.chefeVeloz;
+    }
     /* fase B: o pó vira fragmento; pegar = 55 de dano direto */
     if (s.fase === 'B') {
       if (s.t % 150 === 0 && s.graos.length < 5) s.graos.push({ x: 120 + Math.random() * 720, y: -330, vy: 0.6 + Math.random() * 0.4, t: 0 });
@@ -489,7 +498,7 @@ const HoraLuta = {
     if (s.fase === 'C') {
       const seg = this.segurandoAtender();
       if (seg && p.alive) s.atender += 1;
-      e.tourneySpd = seg ? 1.22 : 1;
+      e.tourneySpd = seg ? 1.22 : (e.enrage ? this.RITMO.chefeVeloz : 1);
       if (e.cast && e.cast.p && e.cast.p.id === 'caixa-postal' && e.cast.t === 1 && Math.abs(e.x - p.x) < 220 && s.atender > 0) {
         s.atender = 0;
         s.caixaPostal += 1;
