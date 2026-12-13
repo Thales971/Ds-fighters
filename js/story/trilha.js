@@ -31,9 +31,12 @@ const HORA_TRILHA = {
     const info = HORA_TRILHA[cue];
     if (!this.unlocked && !force) { this.pending = 'story'; this.storyCue = cue; return; }
     if (this.musicKind === 'story' && this._storyCueOn === cue && this.music && !this.music.paused) return this.music;
+    const swap = !!this._proc || !!(this.music && !this.music.paused);
     this._stopSting && this._stopSting();
-    this._releaseProc && this._releaseProc(0.4);
-    this.stopMusic();
+    this._releaseProc && this._releaseProc(1.1);
+    /* troca de cena (mapa, luta, chefe, cena do pó): fade em vez de corte seco */
+    if (this._fadeAway) this._fadeAway(this.FADE_OUT);
+    if (this._stopMusicKeepFades) this._stopMusicKeepFades(); else this.stopMusic();
     const a = new Audio();
     a.preload = 'none';
     a.loop = true;
@@ -46,6 +49,7 @@ const HORA_TRILHA = {
     this._storyCueOn = cue;
     this.storyCue = cue;
     this.nowPlaying = info.titulo + ' — ' + info.autor;
+    if (swap && this._fadeInMusic) this._fadeInMusic(a, this.FADE_IN);
     if (this.applyMusicVolumes) this.applyMusicVolumes();
     try {
       const pb = a.play();
