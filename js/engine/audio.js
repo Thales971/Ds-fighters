@@ -152,7 +152,8 @@ const AudioSys = {
     };
     /* gain da faixa (playlist.json, medido em LUFS por tools/music_playlist.py):
        musica masterizada muito alta nao estoura perto das antigas */
-    if (this.music) this.music.volume = this.safeVol(level * (1 - cross) * this.trackGain(this.musicGain));
+    const fadeIn = this.music && Number.isFinite(this.music._fadeK) ? this.safeVol(this.music._fadeK, 1) : 1;
+    if (this.music) this.music.volume = this.safeVol(level * (1 - cross) * this.trackGain(this.musicGain) * fadeIn);
     if (this.musicHot) this.musicHot.volume = this.safeVol(level * cross * this.trackGain(this.musicHotGain));
     if (this._proc && this._proc.setLevel) this._proc.setLevel(this.safeVol(level * (1 - cross)));
     if (this._proc && this._proc.setHeat) this._proc.setHeat(this.intensity || 0);
@@ -706,9 +707,11 @@ const AudioSys = {
       this._hitMarks = [];
       this._ultUntil = 0;
     }
+    const swap = !!this._proc || !!(this.music && !this.music.paused);
     this._stopSting();
     this._releaseProc(1.1);
-    this.stopMusic();
+    this._fadeAway(this.FADE_OUT);
+    this._stopMusicKeepFades();
     if (this._useScore(kind)) {
       const chosen = this._chooseScore(kind);
       if (chosen && this._startScore(chosen, kind)) return this.music;
@@ -747,6 +750,7 @@ const AudioSys = {
     this.music = a;
     this.musicGain = track.gain;
     this.musicCross = 0;
+    if (swap) this._fadeInMusic(a, this.FADE_IN);
     this._hotDone = false; /* nova faixa principal: libera UMA hot */
     this.hotWanted = false;
     this._hotMiss = false;
@@ -761,7 +765,53 @@ const AudioSys = {
     if (typeof UI !== 'undefined' && UI.toast && kind !== 'menu') UI.toast('♪ ' + this.nowPlaying, 2600);
     return a;
   },
+  /* TROCA SEM CORTE SECO: a faixa que estava tocando some em FADE_OUT s
+     enquanto a nova sobe em FADE_IN s. Musica gerada (score.js) ja tem o
+     proprio fade em _releaseProc. stopMusic() direto continua cortando na hora. */
+  FADE_OUT: 1.2,
+  FADE_IN: 1.0,
+  _fading: [],
+  _fadeAway(seconds) {
+    const a = this.music;
+    if (!a || typeof setInterval !== 'function' || typeof Audio === 'undefined' || !(a instanceof Audio) || a.paused || a.ended) return;
+    this.music = null;
+    const from = this.safeVol(a.volume, 0);
+    const ms = Math.max(50, (seconds || this.FADE_OUT) * 1000);
+    const t0 = Date.now();
+    const f = { a, timer: null };
+    const done = () => { clearInterval(f.timer); this._kill(a); this._fading = this._fading.filter((x) => x !== f); };
+    f.timer = setInterval(() => {
+      const k = 1 - (Date.now() - t0) / ms;
+      if (k <= 0) return done();
+      try { a.volume = this.safeVol(from * k * k); } catch (e) { done(); }
+    }, 50);
+    this._fading.push(f);
+  },
+  _stopMusicKeepFades() {
+    const keep = this._fading;
+    this._fading = [];
+    this.stopMusic();
+    this._fading = keep.concat(this._fading);
+  },
+  _killFading() {
+    (this._fading || []).forEach((f) => { clearInterval(f.timer); this._kill(f.a); });
+    this._fading = [];
+  },
+  _fadeInMusic(a, seconds) {
+    if (!a || typeof setInterval !== 'function') return;
+    const ms = Math.max(50, (seconds || this.FADE_IN) * 1000);
+    const t0 = Date.now();
+    a._fadeK = 0;
+    clearInterval(a._fadeTimer);
+    a._fadeTimer = setInterval(() => {
+      const k = Math.min(1, (Date.now() - t0) / ms);
+      a._fadeK = k;
+      if (this.music === a) this.applyMusicVolumes();
+      if (k >= 1 || this.music !== a) clearInterval(a._fadeTimer);
+    }, 50);
+  },
   stopMusic() {
+    this._killFading();
     this._stopHot();
     this._stopSting();
     this._releaseProc(0.08);
