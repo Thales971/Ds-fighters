@@ -448,4 +448,114 @@ const Skins = {
   },
 };
 
+/* Exclusivas: 2 por lutador (rara + ultra, ou rara + mítica nos chefes).
+   A folha só é pintada quando a skin entra em cena (cache de 8). */
+(function skinsExclusivas() {
+  const FORMAS = { icaro: ['icaro-trans'], qwen: ['qwen-astra'], 'dev-senior': ['dev-senior-nano'] };
+  const usados = new Set();
+  for (const s of SKINS) for (const c of s.fx || []) usados.add(String(c).toLowerCase());
+  const hex = (h, s, l) => {
+    const [r, g, b] = Skins._rgb(((h % 360) + 360) % 360, s, l);
+    const n = (v) => Math.round(v * 255).toString(16).padStart(2, '0');
+    return '#' + n(r) + n(g) + n(b);
+  };
+  const livre = (h, s, l) => {
+    for (let n = 0; n < 48; n++) {
+      const c = hex(h + n * 5, s, l);
+      if (!usados.has(c)) { usados.add(c); return c; }
+    }
+    return hex(h, s, l);
+  };
+  const rampa = (h) => [0.14, 0.32, 0.52, 0.78].map((l, i) => hex(h + (i === 3 ? 16 : 0), i === 0 ? 0.4 : 0.72, l));
+  /* fid, nome rara, matiz, acessório, nome da lenda, matiz 2, acessório 2, textura (mítica) ou '' */
+  const temas = [
+    ['du', 'Barão do Magma', 16, 'elmo', 'Apocalipse PHP', 8, 'chifres', 'chamas'],
+    ['iales', 'Trono das IAs', 272, 'coroa-estelar', 'Enxame Soberano', 280, 'antena-holo', 'galaxia'],
+    ['felipinho', 'Maré React', 196, 'aureola', 'Rei das Águas', 188, 'coroa', 'mares'],
+    ['stack', 'Visitante da Lata', 92, 'capacete-astronauta', 'Imperador 1155', 84, 'visor', ''],
+    ['gitmaster', 'Sombra do Commit', 248, 'mascara-ninja', 'Ninja sem Rastro', 258, 'kabuto', ''],
+    ['bughunter', 'Caçadora Noturna', 330, 'chapeu-detetive', 'Lupa Carmesim', 348, 'monoculo', ''],
+    ['frontend', 'Paleta Viva', 300, 'oculos-neon', 'Musa do Pixel', 312, 'coroa', ''],
+    ['backend', 'Servidor Negro', 210, 'elmo', 'Colosso de Aço', 200, 'visor', ''],
+    ['devops', 'Mestre do Cano', 36, 'chapeu-detetive', 'Engenheiro a Vapor', 28, 'cartola', ''],
+    ['qa', 'Fiscal Dourado', 48, 'monoculo', 'Selo Vermelho', 4, 'chapeu-detetive', ''],
+    ['scrum', 'Facilitador Lunar', 220, 'aureola', 'Sprint Eterna', 230, 'coroa', ''],
+    ['fullstack', 'Arco de Stacks', 128, 'visor', 'Quem Veste Tudo', 150, 'cartola', ''],
+    ['kotlin', 'Lambda de Gelo', 176, 'chapeu-mago', 'Dev da Neve', 184, 'elmo', ''],
+    ['hacker', 'Fantasma Root', 268, 'capuz-espectral', 'Rei do Terminal', 290, 'visor', ''],
+    ['java', 'Café Eterno', 24, 'cartola', 'Mestre da JVM', 32, 'monoculo', ''],
+    ['merc', 'Contrato Negro', 340, 'elmo', 'Mercenário Cromado', 180, 'visor', ''],
+    ['bhm', 'Raio Violeta', 262, 'aureola', 'Noir Elétrico', 250, 'oculos', ''],
+    ['gemini', 'Duas Frequências', 168, 'antena-holo', 'Gêmea Eclipse', 300, 'mascara-heroi', ''],
+    ['meta', 'Rede Dourada', 44, 'coroa', 'Conectora Estelar', 200, 'antena-holo', ''],
+    ['mis', 'Brasa Mistral', 18, 'coroa-chamas', 'Nerd em Chamas', 40, 'chapeu-mago', 'chamas'],
+    ['dev-senior', 'Último Plantão', 30, 'chapeu-detetive', 'Mentor de Ouro', 46, 'coroa', 'farao'],
+    ['dolynho', 'Amiguinho Foguete', 14, 'gorro-natal', 'Festa Explosiva', 55, 'coroa-chamas', ''],
+    ['urbano', 'Rei do Concreto', 22, 'elmo', 'Rachador', 6, 'chifres', 'escamas'],
+    ['xeon', 'Coroa de Plasma', 320, 'coroa', 'Rainha Térmica', 12, 'coroa-chamas', 'chamas'],
+    ['qwen', 'Constelação', 270, 'coroa-estelar', 'Deusa Astra', 286, 'aureola', 'galaxia'],
+    ['thl', 'Sentinela', 140, 'elmo', 'Vigia do Lockdown', 210, 'capacete-astronauta', ''],
+    ['lobao', 'Lobo da Lua', 26, 'presas', 'Alfa da Matilha', 34, 'chifres', 'pelagem'],
+    ['winx-exe', 'Fada do Sistema', 292, 'aureola', 'Guardiã do Desktop', 190, 'antena-holo', 'holo'],
+    ['dandara-query', 'Oráculo SQL', 160, 'chapeu-mago', 'Guardiã dos Dados', 205, 'monoculo', ''],
+    ['nina-vector', 'Lança Estelar', 214, 'elmo', 'Pilota do Kestrel', 226, 'capacete-astronauta', ''],
+    ['hana', 'Jardim Vivo', 118, 'coroa', 'Druida de Código', 136, 'chapeu-mago', ''],
+    ['cyber-psicopata', 'SLA Carmesim', 354, 'visor', 'Enforcement', 0, 'mascara-ninja', ''],
+    ['grika', 'Debaixo da Cama', 236, 'capuz-espectral', 'Sonhadora Sombria', 252, 'chapeu-mago', 'espectro'],
+    ['guarda-digital', 'Muralha', 208, 'elmo', 'Sentinela do Perímetro', 198, 'visor', ''],
+    ['engenheira-prompt', 'Arquiteta', 306, 'monoculo', 'Prompt Supremo', 276, 'chapeu-mago', ''],
+    ['lia', 'Motoboy da Noite', 64, 'bone', 'Entregadora', 80, 'chapeu-cauboi', ''],
+    ['nexo', 'Voz da Antena', 100, 'antena-holo', 'Rádio do Morro', 52, 'bone', ''],
+    ['maximilian', 'Relógio de Ouro', 42, 'coroa', 'Mago da Hora', 50, 'chapeu-mago', 'farao'],
+    ['t', 'Sem Máscara', 200, 'mascara-heroi', 'Guardião das 3:34', 188, 'capuz-espectral', 'holo'],
+    ['hora-morta', 'Relógio Partido', 332, 'coroa-estelar', 'Minuto Eterno', 260, 'nemes', 'espectro'],
+    ['jess', 'Bug Crítico', 328, 'oculos', 'Reabertura', 310, 'chapeu-detetive', ''],
+    ['dante', 'Cinzas do 2:17', 20, 'elmo', 'Fênix do Incêndio', 38, 'coroa-chamas', 'chamas'],
+    ['kaue', 'Luvas de Ouro', 40, 'faixa', 'Campeão da Quadra', 58, 'coroa', ''],
+    ['lyra', 'Laço Encerrado', 156, 'chapeu-mago', 'Bibliotecária', 172, 'monoculo', ''],
+    ['lzinn', 'Fora do Ar', 294, 'fone', 'Estrela da Live', 318, 'oculos-neon', ''],
+    ['cracker', 'Exploit', 2, 'visor', 'Rachadura', 346, 'mascara-ninja', ''],
+    ['captcha-guard', 'Prova Humana', 122, 'elmo', 'Muralha Captcha', 142, 'visor', ''],
+    ['dev-veterano', 'Plantão Eterno', 28, 'chapeu-detetive', 'Veterano de Ferro', 206, 'elmo', ''],
+    ['dev-virado', 'Código Quebrado', 288, 'oculos-neon', 'Bug Vivo', 334, 'capuz-espectral', ''],
+    ['domador', 'Domador', 70, 'chapeu-cauboi', 'Fera Solta', 86, 'chifres', ''],
+    ['icaro', 'Asas de Cera', 54, 'aureola', 'Queda do Sol', 10, 'coroa-chamas', ''],
+    ['jester', 'Bobo Sinistro', 336, 'cartola', 'Corte do Rei', 48, 'coroa', ''],
+    ['john-vibe', 'Onda', 164, 'oculos', 'Vibe Noturna', 244, 'fone', ''],
+    ['kernor', 'Olho do Núcleo', 356, 'aureola', 'Colosso', 12, 'chifres', 'escamas'],
+    ['kira', 'Martelo Azul', 216, 'elmo', 'Muralha', 204, 'elmo-viking', ''],
+    ['kuno', 'Lâmina da Noite', 254, 'mascara-ninja', 'Kunoichi', 266, 'kabuto', ''],
+    ['larper', 'Cosplay Real', 74, 'chapeu-pirata', 'Personagem Vivo', 110, 'elmo', ''],
+    ['miko', 'Santuário', 4, 'nemes', 'Sacerdotisa', 338, 'aureola', ''],
+    ['milena', 'Passo de Moda', 324, 'cartola', 'Desfile', 60, 'coroa', ''],
+    ['nimbo', 'Nuvem', 194, 'aureola', 'Tempestade', 222, 'elmo', ''],
+    ['odette', 'Lago', 186, 'coroa', 'Cisne Negro', 308, 'capuz-espectral', ''],
+    ['ponteiro', 'Cursor', 178, 'monoculo', 'Seta', 126, 'visor', ''],
+    ['rafael', 'Portador', 358, 'elmo', 'Rachado', 8, 'chifres', ''],
+    ['stella', 'Estrela', 50, 'coroa-estelar', 'Constelação Menor', 234, 'aureola', ''],
+  ];
+  for (const [fid, n1, h1, a1, n2, h2, a2, tex] of temas) {
+    const only = [fid].concat(FORMAS[fid] || []);
+    const idR = (fid + '-alfa').slice(0, 24);
+    const idL = (fid + '-lenda').slice(0, 24);
+    SKINS.push({
+      id: idR, name: n1, rar: 'rara', traje: true, only, ramp: rampa(h1), acc: [a1], fx: [livre(h1, 0.78, 0.52)],
+    });
+    const fx2 = [livre(h2, 0.8, 0.48), livre(h2 + 42, 0.7, 0.62)];
+    if (tex) {
+      SKINS.push({
+        id: idL, name: n2, rar: 'mitica', traje: true, tex, only, ramp: rampa(h2), acc: [a2], fx: fx2,
+        falas: {
+          intro: [n2 + ' não é figurino. É o round.', 'Entra quem aguenta ' + n1.toLowerCase() + '.'],
+          win: [n2 + ' fica com a história.', 'Volta quando o visual não for o bastante.'],
+        },
+      });
+    } else {
+      SKINS.push({
+        id: idL, name: n2, rar: 'ultra-rara', traje: true, only, ramp: rampa(h2), acc: [a2], fx: fx2,
+      });
+    }
+  }
+})();
+
 if (typeof module !== 'undefined' && module.exports) module.exports = { SKINS, Skins };

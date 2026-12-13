@@ -11,6 +11,8 @@ Imagens de exemplo ficam em `docs/skins/`.
 - Valem no Versus, Torneio, Survival e Tag. **Modo história, online e Hora Morta usam sempre o visual original**, para as cenas e as partidas online ficarem iguais para todo mundo.
 - A compra vale para **todos** os lutadores. A skin escolhida fica salva por lutador.
 
+Cada lutador do elenco tem pelo menos duas skins em cada raridade (as globais) e mais **duas exclusivas** temáticas (`id` terminado em `-alfa` e `-lenda`), de rara e ultra rara, ou rara e mítica nos chefes. A folha recolorida só é gerada quando a skin entra em cena, e o cache continua em 8 folhas, para a loja e a luta não carregarem o elenco inteiro.
+
 ## Raridades
 
 | Raridade | Preço | O que muda |
@@ -69,6 +71,7 @@ Os IDs não mudaram: quem já comprou continua com a mesma skin. Mudou a cor, o 
 - Habilidades por raridade: `docs/skins/habilidades.jpg`, `docs/skins/efeitos-raridade.jpg` e numa luta: `docs/skins/efeitos-luta.jpg`
 - Lutadores novos com traje: `docs/skins/elenco-novo.jpg` (T, Hora Morta e Kernor)
 - Luta com a mítica Dragão: `docs/skins/efeitos-luta-nova.jpg`
+- Teste de todas as skins em todos os lutadores (idle e especial): `docs/skins/teste/` (uma folha por lutador) e `docs/skins/teste/RESULTADO.txt`
 - Loja e seleção: `docs/skins/guarda-roupa.jpg`, `docs/skins/selecao-raridade.jpg`
 
 ## Moedas
