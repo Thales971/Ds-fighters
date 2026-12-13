@@ -99,78 +99,78 @@ const ROSTER_PORTRAITS = {
       "frame": "idle-0"
     },
     "gitmaster": {
-      "x": 91,
-      "y": 36,
+      "x": 101,
+      "y": 39,
       "side": 136,
       "source": "assets/sprites/gitmaster.png",
       "frame": "idle-0"
     },
     "bughunter": {
-      "x": 83,
-      "y": 36,
+      "x": 101,
+      "y": 37,
       "side": 136,
       "source": "assets/sprites/bughunter.png",
       "frame": "idle-0"
     },
     "frontend": {
-      "x": 85,
-      "y": 36,
+      "x": 91,
+      "y": 37,
       "side": 136,
       "source": "assets/sprites/frontend.png",
       "frame": "idle-0"
     },
     "backend": {
-      "x": 91,
-      "y": 36,
+      "x": 102,
+      "y": 37,
       "side": 136,
       "source": "assets/sprites/backend.png",
       "frame": "idle-0"
     },
     "devops": {
-      "x": 89,
-      "y": 36,
+      "x": 106,
+      "y": 38,
       "side": 136,
       "source": "assets/sprites/devops.png",
       "frame": "idle-0"
     },
     "qa": {
-      "x": 88,
-      "y": 36,
+      "x": 99,
+      "y": 37,
       "side": 136,
       "source": "assets/sprites/qa.png",
       "frame": "idle-0"
     },
     "scrum": {
-      "x": 90,
-      "y": 36,
+      "x": 102,
+      "y": 37,
       "side": 136,
       "source": "assets/sprites/scrum.png",
       "frame": "idle-0"
     },
     "fullstack": {
-      "x": 90,
-      "y": 36,
+      "x": 99,
+      "y": 37,
       "side": 136,
       "source": "assets/sprites/fullstack.png",
       "frame": "idle-0"
     },
     "kotlin": {
-      "x": 87,
-      "y": 60,
+      "x": 95,
+      "y": 39,
       "side": 136,
       "source": "assets/sprites/kotlin.png",
       "frame": "idle-0"
     },
     "hacker": {
-      "x": 89,
-      "y": 38,
+      "x": 104,
+      "y": 37,
       "side": 136,
       "source": "assets/sprites/hacker.png",
       "frame": "idle-0"
     },
     "java": {
-      "x": 89,
-      "y": 29,
+      "x": 94,
+      "y": 30,
       "side": 136,
       "source": "assets/sprites/java.png",
       "frame": "idle-0"
@@ -197,8 +197,8 @@ const ROSTER_PORTRAITS = {
       "frame": "idle-0"
     },
     "meta": {
-      "x": 94,
-      "y": 38,
+      "x": 91,
+      "y": 37,
       "side": 136,
       "source": "assets/sprites/meta.png",
       "frame": "idle-0"
@@ -225,8 +225,8 @@ const ROSTER_PORTRAITS = {
       "frame": "idle-0"
     },
     "xeon": {
-      "x": 87,
-      "y": 36,
+      "x": 90,
+      "y": 37,
       "side": 136,
       "source": "assets/sprites/xeon.png",
       "frame": "idle-0"
@@ -324,7 +324,7 @@ const ROSTER_PORTRAITS = {
     },
     "odette": {
       "x": 93,
-      "y": 42,
+      "y": 41,
       "side": 136,
       "source": "assets/sprites/odette.png",
       "frame": "idle-0"
