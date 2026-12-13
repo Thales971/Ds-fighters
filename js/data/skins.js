@@ -423,14 +423,47 @@ const Skins = {
       const streak = Math.sin(x * 0.85 + y * 0.12) > 0.15 ? 0.2 : -0.1;
       return at(Math.max(0, Math.min(1, l * 0.82 + streak)));
     }
-    if (sk.tex === 'praia') {
-      /* camisa florida em cima, bermuda mais escura embaixo. Sem furar o sprite. */
-      const bermuda = v > 0.58;
-      let out = at(Math.max(0, Math.min(1, bermuda ? l * 0.62 : l * 0.88 + 0.06)));
-      if (!bermuda && (Math.floor(u * 9) + Math.floor(v * 11)) % 5 === 0 && hash % 2 === 0) {
-        out = ramp2At(0.72);
+    if (sk.tex === 'verao') {
+      /* Verao Lendario: camisa em por do sol (dourado no ombro, coral, roxo
+         na barra) com hibisco branco e brilho de sol; bermuda de onda. */
+      if (v >= 0.56) {
+        const wave = 0.5 + 0.5 * Math.sin(u * 18 + v * 6 + Math.sin(y * 0.2) * 1.2);
+        if (v < 0.575) return [255 * (0.6 + l * 0.4), 214 * (0.6 + l * 0.4), 90 * (0.6 + l * 0.4)];
+        if (wave > 0.9 && hash % 3 === 0) return [235, 255, 255];
+        return ramp2At(l * 0.55 + wave * 0.38);
       }
-      return out;
+      const t = Math.max(0, Math.min(1, (v - 0.17) / 0.39));
+      const row = Math.floor(y / 16);
+      const dx = ((x + (row % 2) * 9) % 18) - 9, dy = (y % 16) - 8;
+      const d2 = dx * dx + dy * dy;
+      if (d2 <= 1) return [255, 226, 120];
+      if (d2 <= 8) return [255 * (0.75 + l * 0.3), 246 * (0.75 + l * 0.3), 236 * (0.75 + l * 0.3)];
+      if (hash % 53 === 0) return [255, 250, 210];
+      return at(Math.max(0, Math.min(1, (1 - t) * 0.78 + l * 0.32)));
+    }
+    if (sk.tex === 'praia') {
+      /* camisa havaiana: hibiscos numa grade fixa da celula; bermuda lisa de
+         outra cor, com o cos claro. Sem furar o sprite. */
+      if (v >= 0.56) {
+        if (!sk._bAt) {
+          const br = (sk.bermuda || sk.ramp).map(Skins._hex);
+          sk._bAt = (t) => {
+            const q = Math.max(0, Math.min(1, t)) * (br.length - 1);
+            const k = Math.min(br.length - 2, Math.floor(q)), f = q - k;
+            return [0, 1, 2].map((j) => br[k][j] + (br[k + 1][j] - br[k][j]) * f);
+          };
+        }
+        if (v < 0.575) return [236, 232, 220].map((j) => j * (0.6 + l * 0.5));
+        return sk._bAt(l * 0.9 + 0.08);
+      }
+      const row = Math.floor(y / 12);
+      const dx = ((x + (row % 2) * 7) % 14) - 7, dy = (y % 12) - 6;
+      const d2 = dx * dx + dy * dy;
+      const k = 0.62 + l * 0.55;
+      if (d2 <= 1) return [255 * k, 214 * k, 80 * k];
+      if (d2 <= 6) return ramp2At(0.5 + l * 0.45 - (d2 >= 5 ? 0.14 : 0));
+      if ((dx === 4 && dy === 3) || (dx === 5 && dy === 3) || (dx === 4 && dy === 4)) return [60 * k, 168 * k, 92 * k];
+      return at(l * 0.85 + 0.14);
     }
     return c;
   },
@@ -683,11 +716,40 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
     ['A estrela caiu na espuma.', 'A estrela não afundou.'],
     ['Até o boneco merece um dia de sol.', 'O boneco voltou sem lasca.'],
   ];
-  const rampaClara = (h) => [0.32, 0.48, 0.66, 0.86].map((l, i) => hex(h + (i === 2 ? 20 : 0), i === 0 ? 0.38 : 0.66, l));
+  /* paletas de verao: camisa, flor e bermuda. Nada de neon no corpo todo. */
+  const VERAO = [
+    [8, 48, '#1b3a5c'], [176, 335, '#f0e2c0'], [202, 45, '#2a2a3a'], [34, 330, '#1f6f8b'],
+    [150, 10, '#3b2f5c'], [332, 52, '#f2f0ea'], [24, 190, '#1e4f6e'], [214, 30, '#d8c49a'],
+    [40, 340, '#2a4a6a', 0.1], [272, 160, '#e6e0d0'], [354, 200, '#24324a'], [186, 18, '#5a3a2a'],
+  ];
+  const rampaCamisa = (h, sat) => [0.3, 0.48, 0.66, 0.84].map((l, i) => hex(h + (i === 3 ? 8 : 0), sat != null ? sat : (i === 0 ? 0.45 : 0.68), l + (sat != null ? 0.08 : 0)));
+  const rampaFlor = (h) => [0.42, 0.6, 0.76, 0.9].map((l) => hex(h, 0.82, l));
+  const rampaBermuda = (c) => {
+    const [r, g, b] = Skins._hex(c).map((v) => v / 255);
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), L = (mx + mn) / 2;
+    const S = mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * L - 1));
+    let H = 0;
+    if (mx !== mn) H = mx === r ? 60 * (((g - b) / (mx - mn)) % 6) : mx === g ? 60 * ((b - r) / (mx - mn) + 2) : 60 * ((r - g) / (mx - mn) + 4);
+    return [0.45, 0.72, 1, 1.25].map((k) => hex(H, Math.min(0.6, S), Math.max(0.08, Math.min(0.92, L * k))));
+  };
+  const CHAPEUS = ['chapeu-palha', 'bone-virado', 'viseira'];
+  const VERAO_FALA = [
+    ['O sol nasceu do meu lado.', 'Pôr do sol com placar fechado.'],
+    ['Hoje a onda sou eu.', 'A onda passou. Você ficou.'],
+    ['Prancha nas costas, coroa na cabeça.', 'A coroa nem molhou.'],
+    ['Maré alta de poder.', 'Maré baixa pra você.'],
+    ['Até o mar abriu passagem.', 'O mar aplaudiu de pé.'],
+    ['Verão lendário, round lendário.', 'Lenda de verão confirmada.'],
+    ['Traz o protetor fator mil.', 'Nem o protetor te salvou.'],
+    ['O tubo perfeito chegou.', 'Saí do tubo campeão.'],
+    ['Areia quente, golpe mais quente.', 'Queimou mais que o sol do meio-dia.'],
+    ['Hibisco na coroa, raio no punho.', 'Flor no cabelo e vitória na mão.'],
+  ];
   temas.concat([['boneco-treino']]).forEach((row, i) => {
     const fid = row[0];
     const only = [fid].concat(FORMAS[fid] || []);
-    const h = 16 + i * 9;
+    const [hc, hf, bc, sat] = VERAO[i % VERAO.length];
+    const h = hc + Math.floor(i / VERAO.length) * 7;
     const fala = PRAIA_FALA[i];
     SKINS.push({
       id: (fid + '-praia').slice(0, 24),
@@ -697,12 +759,31 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
       tex: 'praia',
       praia: true,
       only,
-      ramp: rampaClara(h),
-      ramp2: rampaClara(h + 150),
-      acc: [i % 2 === 0 ? 'chapeu-palha' : 'bone-virado', 'oculos', 'praia-' + fid],
-      fx: [livre(h + 20, 0.7, 0.56), livre(h + 70, 0.5, 0.74)],
+      ramp: rampaCamisa(h, sat),
+      ramp2: rampaFlor(hf),
+      bermuda: rampaBermuda(bc),
+      acc: [CHAPEUS[i % 3], 'oculos', 'colar-flores-' + ((i % 6) + 1)],
+      fx: [livre(186 + (i % 8) * 3, 0.85, 0.5 + (i % 5) * 0.05), livre(hf, 0.85, 0.6 + (i % 4) * 0.04)],
       price: 1500 + ((i * 37) % 1001),
       falas: { intro: [fala[0]], win: [fala[1]] },
+    });
+    /* Verao Lendario: a mitica da praia, para quem quer apelar. */
+    const VF = VERAO_FALA[i % VERAO_FALA.length], VF2 = VERAO_FALA[(i + 5) % VERAO_FALA.length];
+    SKINS.push({
+      id: (fid + '-verao').slice(0, 24),
+      name: 'Verão Lendário',
+      rar: 'mitica',
+      traje: true,
+      tex: 'verao',
+      praia: true,
+      lendario: true,
+      only,
+      ramp: ['#3a0e4a', '#a0286a', '#ff6a4a', '#ffd25a'],
+      ramp2: ['#05284a', '#0a64a0', '#22b8d8', '#9af2ff'],
+      acc: ['coroa-hibisco', 'oculos-neon', 'colar-flores-' + (((i + 3) % 6) + 1), 'prancha-surf-' + ((i % 3) + 1)],
+      fx: [livre(18 + (i % 6) * 3, 0.95, 0.58 + (i % 4) * 0.03), livre(188 + (i % 7) * 3, 0.9, 0.62 + (i % 3) * 0.04)],
+      price: 3200 + ((i * 53) % 1801),
+      falas: { intro: [fala[0], VF[0], VF2[0]], win: [fala[1], VF[1], VF2[1]] },
     });
   });
 })();

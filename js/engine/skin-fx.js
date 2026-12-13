@@ -186,7 +186,7 @@ const SkinFx = {
     const tex = sk && sk.tex;
     if (tex === 'chamas') return 'chamas';
     if (tex === 'escamas') return 'escamas';
-    if (tex === 'mares') return 'ondas';
+    if (tex === 'mares' || tex === 'verao') return 'ondas';
     if (tex === 'pelagem') return 'pelo';
     if (tex === 'espectro') return 'nevoa';
     if (tex === 'holo') return 'glitch';

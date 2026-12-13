@@ -145,21 +145,31 @@ const ACC_LIST = [
   { id: 'gorro-roxo', icon: '🎅', name: 'Gorro Roxo', slot: 'cabeca', fit: 'top', wMul: 1.3, seat: 0.42, xOff: 0, premio: true,
     desc: 'Prêmio dos desafios do dia. O gorro da noite.', src: 'assets/acc/gorro-roxo.png' },
 ];
-/* PRAIA: chapeu compartilhado e um item ao lado do corpo, um arquivo por lutador
-   (tools/build_praia_acc.py). O oculos escuro ja existe. */
-const PRAIA_LUTADORES = ['du', 'iales', 'felipinho', 'stack', 'gitmaster', 'bughunter', 'frontend', 'backend', 'devops', 'qa', 'scrum', 'fullstack', 'kotlin', 'hacker', 'java', 'merc', 'bhm', 'gemini', 'meta', 'mis', 'dev-senior', 'dolynho', 'urbano', 'xeon', 'qwen', 'thl', 'lobao', 'winx-exe', 'dandara-query', 'nina-vector', 'hana', 'cyber-psicopata', 'grika', 'guarda-digital', 'engenheira-prompt', 'lia', 'nexo', 'maximilian', 't', 'hora-morta', 'jess', 'dante', 'kaue', 'lyra', 'lzinn', 'cracker', 'captcha-guard', 'dev-veterano', 'dev-virado', 'domador', 'icaro', 'jester', 'john-vibe', 'kernor', 'kira', 'kuno', 'larper', 'miko', 'milena', 'nimbo', 'odette', 'ponteiro', 'rafael', 'stella', 'boneco-treino'];
+/* PRAIA (tools/build_praia_acc.py): tres chapeus de sol e um colar havaiano
+   no pescoco, em seis combinacoes de flor. O oculos escuro ja existe. */
 ACC_LIST.push(
-  { id: 'chapeu-palha', icon: '👒', name: 'Chapéu de Palha', slot: 'cabeca', fit: 'top', wMul: 1.55, seat: 0.42, xOff: 0,
-    desc: 'Aba larga de praia. Família inteira cabe embaixo.', src: 'assets/acc/chapeu-palha.png' },
-  { id: 'bone-virado', icon: '🧢', name: 'Boné Virado', slot: 'cabeca', fit: 'top', wMul: 1.28, seat: 0.38, xOff: -0.08,
+  { id: 'chapeu-palha', icon: '👒', name: 'Chapéu de Palha', slot: 'cabeca', fit: 'top', wMul: 1.5, seat: 0.4, xOff: 0.04,
+    desc: 'Palha trançada e fita vermelha. Sombra garantida.', src: 'assets/acc/chapeu-palha.png' },
+  { id: 'bone-virado', icon: '🧢', name: 'Boné Virado', slot: 'cabeca', fit: 'top', wMul: 1.32, seat: 0.36, xOff: -0.06,
     desc: 'A aba fica para trás. Clássico de verão.', src: 'assets/acc/bone-virado.png' },
+  { id: 'viseira', icon: '🎾', name: 'Viseira', slot: 'cabeca', fit: 'top', wMul: 1.22, seat: 0.47, xOff: 0.12,
+    desc: 'Viseira de sol, aba amarela. Cabelo ao vento.', src: 'assets/acc/viseira.png' },
 );
-for (const fid of PRAIA_LUTADORES) {
+/* Verão Lendário (mítica de praia): coroa de hibisco e prancha nas costas. */
+ACC_LIST.push(
+  { id: 'coroa-hibisco', icon: '🌺', name: 'Coroa de Hibisco', slot: 'cabeca', fit: 'top', wMul: 1.36, seat: 0.4, xOff: 0.02,
+    desc: 'Coroa de hibiscos com folha de palmeira.', src: 'assets/acc/coroa-hibisco.png' },
+);
+for (let n = 1; n <= 3; n++) {
   ACC_LIST.push({
-    id: 'praia-' + fid, icon: '🏖️', name: 'Item de praia', slot: 'praia', fit: 'back',
-    wMul: 1.85, seat: 1.85, hang: 0.2, xOff: 1.15,
-    desc: 'Prancha, boia, balde, coco, toalha, guarda-sol ou pé de pato.',
-    src: 'assets/acc/praia-' + fid + '.png',
+    id: 'prancha-surf-' + n, icon: '🏄', name: 'Prancha de Surfe', slot: 'costas', fit: 'back', wMul: 1.25, maxW: 54, seat: 1.55, hang: 0.5, xOff: -0.5,
+    desc: 'Prancha presa nas costas. Só a ponta passa do ombro.', src: 'assets/acc/prancha-surf-' + n + '.png',
+  });
+}
+for (let n = 1; n <= 6; n++) {
+  ACC_LIST.push({
+    id: 'colar-flores-' + n, icon: '🌺', name: 'Colar de Flores', slot: 'pescoco', fit: 'over', wMul: 1.05, at: 1.08, xOff: 0.06,
+    desc: 'Colar havaiano. Cada lutador ganha uma combinação de flores.', src: 'assets/acc/colar-flores-' + n + '.png',
   });
 }
 /* ordem de desenho: o que fica mais "pra dentro" primeiro, chapéu por último */
@@ -202,7 +212,8 @@ function accToggle(settings, id, on) {
    Devolve { x, y, w, h } do retângulo do acessório olhando pra direita. */
 function accPlacement(acc, box, sc, imgW, imgH) {
   const s = sc || 1;
-  const w = box.w * (acc.wMul || 1) * s;
+  /* maxW: teto em px do sprite (a prancha nao cresce quando a cabeca medida fica larga num golpe) */
+  const w = Math.min(box.w * (acc.wMul || 1), acc.maxW || Infinity) * s;
   const h = w * (imgH / Math.max(1, imgW));
   const cx = (box.x + (acc.xOff || 0) * box.w) * s;
   const top = box.y * s, hh = box.h * s;
