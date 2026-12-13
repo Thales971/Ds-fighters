@@ -135,6 +135,7 @@ body.mobile #loader #ld-text { max-width: 88%; text-align: center; line-height: 
   body.mobile #scr-title .credit { display: none; }
   body.mobile #scr-menu .logo.small { width: auto; max-height: calc(var(--viewport-height) * .26); }
   body.mobile .main-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.mobile .main-menu .mm-grupo { grid-column: 1 / -1; } /* titulo do grupo (JOGAR...) ocupa a linha toda, nao uma celula */
   body.mobile .menu-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   body.mobile .sel-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   body.mobile .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
