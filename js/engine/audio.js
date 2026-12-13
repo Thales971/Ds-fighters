@@ -100,9 +100,12 @@ const AudioSys = {
     const t = this.safeVol(intensity, 0);
     return calm + (hot - calm) * t;
   },
+  /* ganho da faixa: a playlist só abaixa (ate 1); a trilha da historia
+     (js/story/trilha.js) sobe faixa baixa ate 2.5x. O volume final continua
+     preso em 0..1 por safeVol. */
   trackGain(g) {
     const n = Number(g);
-    return Number.isFinite(n) && n > 0 ? Math.min(1, n) : 1;
+    return Number.isFinite(n) && n > 0 ? Math.min(2.5, n) : 1;
   },
   musicVolume() {
     const mix = this.musicMixAt(this.intensity || 0);
@@ -137,7 +140,10 @@ const AudioSys = {
     Object.values(this.loops).forEach((l) => { if (l.g) l.g.gain.value = this.ambientGain(l.base); });
   },
   applyMusicVolumes() {
-    const level = this.musicVolume() * (this._storyMute ? 0.05 : 1);
+    const raw = this.musicVolume() * (this._storyMute ? 0.05 : 1);
+    /* tema de vitoria/derrota tocando: a musica da luta abaixa para nao brigar
+       de tom com ele (o tema em si usa raw, sem esse abaixamento) */
+    const level = raw * this.safeVol(this._stingDuck == null ? 1 : this._stingDuck, 1);
     const cross = this.safeVol(this.musicCross, 0);
     const rate = 1 + 0.08 * this.safeVol(this.intensity, 0);
     const setRate = (el) => {
@@ -146,11 +152,12 @@ const AudioSys = {
     };
     /* gain da faixa (playlist.json, medido em LUFS por tools/music_playlist.py):
        musica masterizada muito alta nao estoura perto das antigas */
-    if (this.music) this.music.volume = this.safeVol(level * (1 - cross) * this.trackGain(this.musicGain));
+    const fadeIn = this.music && Number.isFinite(this.music._fadeK) ? this.safeVol(this.music._fadeK, 1) : 1;
+    if (this.music) this.music.volume = this.safeVol(level * (1 - cross) * this.trackGain(this.musicGain) * fadeIn);
     if (this.musicHot) this.musicHot.volume = this.safeVol(level * cross * this.trackGain(this.musicHotGain));
     if (this._proc && this._proc.setLevel) this._proc.setLevel(this.safeVol(level * (1 - cross)));
     if (this._proc && this._proc.setHeat) this._proc.setHeat(this.intensity || 0);
-    if (this._sting && this._sting.setLevel) this._sting.setLevel(level);
+    if (this._sting && this._sting.setLevel) this._sting.setLevel(raw);
     setRate(this.music);
     setRate(this.musicHot);
   },
@@ -600,9 +607,31 @@ const AudioSys = {
     try { old.stop(seconds || 0.08); } catch (e) { /* já parou */ }
   },
   _stopSting() {
+    this._duckForSting(1, 0);
     if (!this._sting) return;
     try { this._sting.stop(0.12); } catch (e) { /* já parou */ }
     this._sting = null;
+  },
+  /* STING_DUCK: quanto a musica fica enquanto o tema curto toca. Rampa curta
+     para a faixa (mp3, ogg da historia ou gerada) descer e voltar sem degrau. */
+  STING_DUCK: 0.25,
+  _duckForSting(target, seconds) {
+    if (this._stingDuckTimer && typeof clearInterval === 'function') clearInterval(this._stingDuckTimer);
+    this._stingDuckTimer = null;
+    const from = this._stingDuck == null ? 1 : this._stingDuck;
+    if (!seconds || typeof setInterval !== 'function') {
+      this._stingDuck = target;
+      if (from !== target) this.applyMusicVolumes();
+      return;
+    }
+    const t0 = Date.now();
+    const ms = seconds * 1000;
+    this._stingDuckTimer = setInterval(() => {
+      const k = Math.min(1, (Date.now() - t0) / ms);
+      this._stingDuck = from + (target - from) * k;
+      this.applyMusicVolumes();
+      if (k >= 1) clearInterval(this._stingDuckTimer);
+    }, 40);
   },
   _startScore(track, kind) {
     if (!this.ctx || !track) return false;
@@ -627,9 +656,15 @@ const AudioSys = {
     if (this._sting) { try { this._sting.stop(0.2); } catch (e) {} }
     this._sting = Score.start(this.ctx, track, { lite: true });
     this._sting.gain.connect(this.ctx.destination);
-    this._sting.setLevel(this.musicVolume());
+    this._sting.setLevel(this.musicVolume() * (this._storyMute ? 0.05 : 1));
+    this._duckForSting(this.STING_DUCK, 0.35);
     const done = this._sting;
-    setTimeout(() => { if (this._sting === done) { try { done.stop(0.4); } catch (e) {} this._sting = null; } }, 6500);
+    setTimeout(() => {
+      if (this._sting !== done) return;
+      try { done.stop(0.4); } catch (e) {}
+      this._sting = null;
+      this._duckForSting(1, 1.5);
+    }, 6500);
   },
   previewScore(id) {
     this.ensure();
@@ -672,9 +707,11 @@ const AudioSys = {
       this._hitMarks = [];
       this._ultUntil = 0;
     }
+    const swap = !!this._proc || !!(this.music && !this.music.paused);
     this._stopSting();
     this._releaseProc(1.1);
-    this.stopMusic();
+    this._fadeAway(this.FADE_OUT);
+    this._stopMusicKeepFades();
     if (this._useScore(kind)) {
       const chosen = this._chooseScore(kind);
       if (chosen && this._startScore(chosen, kind)) return this.music;
@@ -713,6 +750,7 @@ const AudioSys = {
     this.music = a;
     this.musicGain = track.gain;
     this.musicCross = 0;
+    if (swap) this._fadeInMusic(a, this.FADE_IN);
     this._hotDone = false; /* nova faixa principal: libera UMA hot */
     this.hotWanted = false;
     this._hotMiss = false;
@@ -727,7 +765,53 @@ const AudioSys = {
     if (typeof UI !== 'undefined' && UI.toast && kind !== 'menu') UI.toast('♪ ' + this.nowPlaying, 2600);
     return a;
   },
+  /* TROCA SEM CORTE SECO: a faixa que estava tocando some em FADE_OUT s
+     enquanto a nova sobe em FADE_IN s. Musica gerada (score.js) ja tem o
+     proprio fade em _releaseProc. stopMusic() direto continua cortando na hora. */
+  FADE_OUT: 1.2,
+  FADE_IN: 1.0,
+  _fading: [],
+  _fadeAway(seconds) {
+    const a = this.music;
+    if (!a || typeof setInterval !== 'function' || typeof Audio === 'undefined' || !(a instanceof Audio) || a.paused || a.ended) return;
+    this.music = null;
+    const from = this.safeVol(a.volume, 0);
+    const ms = Math.max(50, (seconds || this.FADE_OUT) * 1000);
+    const t0 = Date.now();
+    const f = { a, timer: null };
+    const done = () => { clearInterval(f.timer); this._kill(a); this._fading = this._fading.filter((x) => x !== f); };
+    f.timer = setInterval(() => {
+      const k = 1 - (Date.now() - t0) / ms;
+      if (k <= 0) return done();
+      try { a.volume = this.safeVol(from * k * k); } catch (e) { done(); }
+    }, 50);
+    this._fading.push(f);
+  },
+  _stopMusicKeepFades() {
+    const keep = this._fading;
+    this._fading = [];
+    this.stopMusic();
+    this._fading = keep.concat(this._fading);
+  },
+  _killFading() {
+    (this._fading || []).forEach((f) => { clearInterval(f.timer); this._kill(f.a); });
+    this._fading = [];
+  },
+  _fadeInMusic(a, seconds) {
+    if (!a || typeof setInterval !== 'function') return;
+    const ms = Math.max(50, (seconds || this.FADE_IN) * 1000);
+    const t0 = Date.now();
+    a._fadeK = 0;
+    clearInterval(a._fadeTimer);
+    a._fadeTimer = setInterval(() => {
+      const k = Math.min(1, (Date.now() - t0) / ms);
+      a._fadeK = k;
+      if (this.music === a) this.applyMusicVolumes();
+      if (k >= 1 || this.music !== a) clearInterval(a._fadeTimer);
+    }, 50);
+  },
   stopMusic() {
+    this._killFading();
     this._stopHot();
     this._stopSting();
     this._releaseProc(0.08);
