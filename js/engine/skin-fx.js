@@ -358,7 +358,7 @@ const SkinFx = {
       if (sp.tier >= 4 && this.type === 'proj') {
         SkinFx.drawTema(ctx, this.x, this.y, this.vx || 4, this.age || 0, sp, SkinFx.estilo(this.owner && this.owner.skin));
       }
-      if (this.type === 'proj' && this.owner && typeof Skins !== 'undefined' && Skins.get(this.owner.skin).praia) {
+      if (this.type === 'proj' && this.owner && !(game && game.reduced) && typeof Skins !== 'undefined' && Skins.get(this.owner.skin).praia) {
         SkinFx.drawPraia(ctx, this.x, this.y, this.vx || 4, this.age || 0, sp);
       }
       return SkinFx.with(sp, () => o.apply(this, arguments));

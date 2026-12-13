@@ -138,9 +138,11 @@ const realHash = (/SKINS_ALL_HASH: '([0-9a-f]{8})'/.exec(src) || [])[1];
 const palavras = (guia.toLowerCase().match(/[a-z0-9-]+/g) || []).flatMap((w) => [w, w.replace(/-/g, '')]);
 check('guia nao vaza o codigo das skins', !palavras.some((w) => Profile._hashId(w) === realHash));
 const accSrc = fs.readFileSync(path.join(ROOT, 'js/data/accessories.js'), 'utf8');
-const accIds = new Set([...accSrc.matchAll(/id: '([a-z0-9-]+)'/g)].map((m) => m[1]));
-for (let n = 1; n <= 6; n++) accIds.add('colar-flores-' + n);
-for (let n = 1; n <= 3; n++) accIds.add('prancha-surf-' + n);
+const accVm = { Image: function Image() { this.complete = false; }, assetUrl: (u) => u };
+accVm.globalThis = accVm;
+require('vm').createContext(accVm);
+require('vm').runInContext(accSrc + '\n;globalThis.ACC_LIST = ACC_LIST;', accVm);
+const accIds = new Set(accVm.ACC_LIST.map((a) => a.id)); /* lista que o jogo monta de verdade, com os lacos */
 const faltam = SKINS.flatMap((s) => s.acc || []).filter((a) => !accIds.has(a) || !fs.existsSync(path.join(ROOT, 'assets/acc', a + '.png')));
 check('todo acessorio de traje existe (dados e PNG)', !faltam.length, faltam.join(' '));
 
