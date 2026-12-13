@@ -404,7 +404,7 @@ def tres_folhas_cfg(fid, nome, idle_h=200):
         'auto_scale': {'idle_h': idle_h, 'refs': {0: (0, 0), 1: (3, 1), 2: (0, 0)}},
         'no_shake': tuple(SPRITE_POSES_ALL),
         'poses': tres_folhas_poses(),
-        'ui_cell': (0, 1, 0, False),
+        'ui_cell': (0, 0, 0, False),  # guarda em 3/4: rosto de frente
     }
 
 
