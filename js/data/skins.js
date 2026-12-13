@@ -715,6 +715,7 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
     ['O cursor apontou para o mar.', 'O cursor parou no vencedor.'],
     ['O portador trouxe o balde.', 'O balde voltou cheio.'],
     ['A estrela caiu na espuma.', 'A estrela não afundou.'],
+    ['A moto atolou na areia. Eu não.', 'A corrente secou no varal.'],
     ['Até o boneco merece um dia de sol.', 'O boneco voltou sem lasca.'],
   ];
   /* paletas de verao: camisa, flor e bermuda. Nada de neon no corpo todo. */
