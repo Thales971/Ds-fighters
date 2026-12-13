@@ -37,8 +37,7 @@ check('meta de quantidade por raridade', by('comum').length >= 10 && by('super-c
     if (visto.has(k) && visto.get(k) !== s.id) repetidas.push(k + ' ' + visto.get(k) + '/' + s.id);
     else visto.set(k, s.id);
   }
-  const soOuro = repetidas.filter((x) => x.indexOf('#ffd21f') < 0);
-  check('cada skin nova tem cor de habilidade propria', soOuro.length === 0, soOuro.join(', ') || 'ouro do heroi e da presidente ja era compartilhado');
+  check('cada cor de habilidade aparece numa skin só', repetidas.length === 0, repetidas.join(', '));
 }
 check('comum: so cor (sem traje, sem efeito)', by('comum').every((s) => !s.traje && !Skins.fxOf(s.id)));
 check('super-comum: cor + efeito de habilidade nivel 1', by('super-comum').every((s) => !s.traje && Skins.fxOf(s.id) && Skins.fxOf(s.id).tier === 1));

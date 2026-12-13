@@ -33,6 +33,33 @@ Imagens de exemplo ficam em `docs/skins/`.
 
 Todas as referências são **arquétipos genéricos** de ficção (samurai, viking, detetive, astronauta...). Nenhuma copia um personagem existente, e a Presidente não lembra nenhum presidente real.
 
+## Skins antigas refeitas
+
+Os IDs não mudaram: quem já comprou continua com a mesma skin. Mudou a cor, o traje ou a habilidade, porque a versão antiga era fraca, parecida com outra ou abaixo da raridade. Antes e depois, nos mesmos lutadores: `docs/skins/antigas-antes.jpg`, `docs/skins/antigas-depois.jpg` e o recorte `docs/skins/antigas-antes-depois.png`.
+
+| ID | Por que |
+|---|---|
+| sombria | Na roupa preta quase não aparecia. Agora puxa para azul da meia-noite. |
+| oceano | Estava colada no Gelo. Agora é azul-marinho mais fundo. |
+| floresta | Estava colada no Tóxico e no Druida. Agora é verde-pinho escuro. |
+| cavaleiro | Cinza igual ao Ninja. Agora aço com filete de ouro. |
+| pirata | O vermelho era tímido e a habilidade era outro dourado. Casaco mais vermelho, habilidade laranja. |
+| ninja | Cinza-azulado igual ao Cavaleiro. Agora preto com índigo. |
+| cauboi | Marrom igual ao Viking e ao Detetive. Agora camisa jeans e couro. |
+| samurai | Vermelho chapado, igual ao Demônio. Agora laca vermelha e ouro. |
+| viking | Marrom igual ao Caubói. Agora manto carmesim e pele clara. |
+| detetive | Bege igual ao Caubói. Agora sobretudo verde-oliva. |
+| anjo | Bege lavado, abaixo de ultra rara. Agora manto creme e ouro. |
+| demonio | Vermelho chapado. Agora carvão e brasa, com habilidade própria. |
+| magico | Lia como preto, perto do Ninja. Agora fraque com forro vinho. |
+| vampiro | Vermelho igual ao Samurai. Agora capa preta e forro vinho. |
+| astronauta | Cinza claro, abaixo de ultra rara. Agora macacão branco com painel laranja. |
+| heroi | A habilidade dourada era a mesma da Presidente. Agora azul e ouro próprios. |
+| cosmico | As estrelas eram raras demais e a roupa lia como roxo chapado. A textura ganhou mais estrelas. |
+| fenix | De longe parecia a Lava. As lambidas de fogo ficaram mais claras. |
+| holograma | Ciano igual ao Espectro e ao Ciborgue. Agora violeta com varredura. |
+| farao | As faixas de lápis-lazúli sumiam no corpo fino. As faixas ficaram mais largas. |
+
 ### Exemplos
 
 - Cores: `docs/skins/cores.jpg`
