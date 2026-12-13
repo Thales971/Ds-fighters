@@ -271,27 +271,24 @@ def place(sheet, fig, target_h, foot_y, col, pose_i, dx=0, flip=False):
 # agachar/chute/tiro/block) folha2 (si=1: andar/idle/pulo-ar/vitoria |
 # garra/agachar/KO-deitado/block). Toda virada pra direita, sem flips.
 HANA_POSES = {
-    # (folha, coluna, linha). Folha 1 (si=0): flutuando | passo | avanco | pulo com garra pra cima
-    #                                         agachada | GUARDA garras | garra pra frente | joelhada voadora
-    # folha 2 (si=1): giro de fogo | pulo soltando orbes | chicote de cipo | ajoelhada com petalas
-    #                 investida | levando golpe ajoelhada | NOCAUTE deitada | vitoria
-    # (antes o PARADO alternava com o pulo das orbes, o PULO usava o avanco no chao,
-    #  CHUTE/JPUNCH/JKICK eram poses paradas e a DEFESA alternava com um soco)
-    'idle':    ([(0, 1, 1, False)] * 4, 195, BASE),
-    'walk':    ([(0, 1, 0, False), (0, 2, 0, False)] * 2, 190, BASE),
-    'jump':    ([(0, 0, 0, False)] * 4, 170, AIR),
-    'crouch':  ([(0, 0, 1, False)] * 4, 140, BASE),
-    'punch':   ([(0, 1, 1, False), (0, 2, 1, False), (0, 2, 1, False), (0, 1, 1, False)], 185, BASE),
-    'kick':    ([(1, 0, 1, False)] * 4, 175, BASE),
-    'cpunch':  ([(0, 0, 1, False)] * 4, 140, BASE),
-    'ckick':   ([(1, 3, 0, False)] * 4, 150, BASE),
-    'jpunch':  ([(0, 3, 0, False)] * 4, 180, AIR),
-    'jkick':   ([(0, 3, 1, False)] * 4, 175, AIR),
-    'special': ([(1, 0, 0, False), (1, 2, 0, False)] * 2, 195, BASE),
-    'hit':     ([(1, 1, 1, False)] * 4, 160, BASE),
-    'block':   ([(0, 1, 1, False)] * 4, 190, BASE),
-    'ko':      ([(1, 2, 1, False)] * 4, 90, BASE),
-    'win':     ([(1, 3, 1, False)] * 4, 195, BASE),
+    # Revisao dez/2026: escala automatica (cada folha pela sua pose em pe), sem
+    # buraco preto dentro do giro de fogo e do cipo (cfg 'holes'), rasteira agachada
+    # (antes era a pose ajoelhada com petalas, igual ao dano) e pulo no ar.
+    'idle':    ([(0, 1, 1, False)] * 4, None, BASE),
+    'walk':    ([(0, 1, 0, False), (0, 2, 0, False)] * 2, None, BASE),
+    'jump':    ([(0, 0, 0, False), (0, 3, 0, False)] * 2, None, AIR),
+    'crouch':  ([(0, 0, 1, False)] * 4, None, BASE),
+    'punch':   ([(0, 1, 1, False), (0, 2, 1, False), (0, 2, 1, False), (0, 1, 1, False)], None, BASE),
+    'kick':    ([(1, 0, 1, False)] * 4, None, BASE),
+    'cpunch':  ([(0, 0, 1, False)] * 4, None, BASE),
+    'ckick':   ([(0, 0, 1, False)] * 4, None, BASE),
+    'jpunch':  ([(0, 3, 0, False)] * 4, None, AIR),
+    'jkick':   ([(0, 3, 1, False)] * 4, None, AIR),
+    'special': ([(1, 0, 0, False), (1, 2, 0, False)] * 2, None, BASE),
+    'hit':     ([(1, 1, 1, False)] * 4, None, BASE),
+    'block':   ([(0, 1, 1, False)] * 4, None, BASE),
+    'ko':      ([(1, 2, 1, False)] * 4, None, BASE),
+    'win':     ([(1, 3, 1, False)] * 4, None, BASE),
 }
 
 # Ciber com mais sprites da folha: idle/walk alternam 2 quadros, punch/kick
@@ -318,26 +315,33 @@ CIBER_POSES = {
 SHAKE_DEFAULT = [0, 3, 0, -3]
 SPRITE_POSES_ALL = ['idle', 'walk', 'jump', 'crouch', 'punch', 'kick', 'cpunch', 'ckick', 'jpunch', 'jkick', 'special', 'hit', 'block', 'ko', 'win']
 DEFRINGE = []  # cfg 'defringe': faixa (px) do halo rosado tirado por defringe()
+SOMBRA = []  # cfg 'sem_sombra': tira a sombra pintada no chao (sem_sombra())
 WHITE_SHEETS = set()  # folhas de fundo branco (cfg 'white_bg'): passam por unwhite()
 
 # Winx reformulada: 4x5 (r0 idle/andar/pulo/soco | r1 agachar/andar/soco/block
 # r2 chute/tiro/tiro-ar/tiro | r3 tiro/tiro/pulo/hit | r4 KO/vitoria/andar/idle)
 WINX_POSES = {
-    'idle':    ([(0, 0, False), (3, 4, False), (0, 0, False), (3, 4, False)], 195, BASE),
-    'walk':    ([(1, 0, False), (1, 1, False), (2, 4, False), (1, 0, False)], 190, BASE),
-    'jump':    ([(2, 0, False), (2, 3, False), (2, 0, False), (2, 3, False)], 165, AIR),
-    'crouch':  ([(0, 1, False)] * 4, 125, BASE),
-    'punch':   ([(3, 0, False), (2, 1, False), (3, 0, False), (2, 1, False)], 175, BASE),
-    'kick':    ([(0, 2, False)] * 4, 165, BASE),
-    'cpunch':  ([(0, 1, False)] * 4, 130, BASE),
-    'ckick':   ([(0, 1, False)] * 4, 150, BASE),
-    'jpunch':  ([(2, 1, False)] * 4, 170, AIR),
-    'jkick':   ([(0, 2, False)] * 4, 160, AIR),
-    'special': ([(1, 2, False), (3, 2, False), (0, 3, False), (1, 3, False)], 195, BASE),
-    'hit':     ([(3, 3, False)] * 4, 185, BASE),
-    'block':   ([(3, 1, False)] * 4, 190, BASE),
-    'ko':      ([(0, 4, False)] * 4, 76, BASE),
-    'win':     ([(1, 4, False)] * 4, 195, BASE),
+    # Revisao dez/2026 (grade 4x5 por componente, sombra pintada tirada):
+    # l0 guarda/passo/corrida/pulo com orbe | l1 agachada/guarda alta/soco/soco longo
+    # l2 chute alto/orbe/rajada/orbe ajoelhada | l3 orbe pra cima/2 orbes/investida/dano
+    # l4 KO/ajoelhada/vitoria com orbe/provocacao. Antes: o parado trocava de pose,
+    # o andar tinha a vitoria no meio, defesa era um soco, pulo-soco/pulo-chute em pe
+    # e a vitoria era ela ajoelhada.
+    'idle':    ([(0, 0, 0, False)] * 4, None, BASE),
+    'walk':    ([(0, 1, 0, False), (0, 2, 0, False), (0, 1, 0, False), (0, 2, 0, False)], None, BASE),
+    'jump':    ([(0, 3, 0, False)] * 4, None, AIR),
+    'crouch':  ([(0, 0, 1, False)] * 4, None, BASE),
+    'punch':   ([(0, 2, 1, False), (0, 3, 1, False), (0, 3, 1, False), (0, 2, 1, False)], None, BASE),
+    'kick':    ([(0, 0, 2, False)] * 4, None, BASE),
+    'cpunch':  ([(0, 3, 2, False)] * 4, None, BASE),
+    'ckick':   ([(0, 1, 4, False)] * 4, None, BASE),
+    'jpunch':  ([(0, 2, 3, False)] * 4, None, AIR),
+    'jkick':   ([(0, 0, 2, False)] * 4, None, AIR),
+    'special': ([(0, 1, 2, False), (0, 2, 2, False)] * 2, None, BASE),
+    'hit':     ([(0, 3, 3, False)] * 4, None, BASE),
+    'block':   ([(0, 1, 1, False)] * 4, None, BASE),
+    'ko':      ([(0, 0, 4, False)] * 4, None, BASE),
+    'win':     ([(0, 2, 4, False), (0, 3, 4, False)] * 2, None, BASE),
 }
 
 # DEV VETERANO reformulado (folha 4x5 do dono, fundo magenta). (col, linha, flip):
@@ -391,6 +395,21 @@ def tres_folhas_poses():
         'block':   ([f(1, 0, 1)] * 4, None, BASE),
         'ko':      ([f(0, 3, 1)] * 4, None, BASE),  # deitado (o jogo segura o ultimo quadro)
         'win':     ([f(1, 2, 1), f(1, 2, 1), f(2, 2, 1), f(2, 2, 1)], None, BASE),
+    }
+
+
+def revisao_cfg(grade, refs, idle_h=200):
+    """Revisao dez/2026 das folhas reformuladas (Guarda Digital, Winx, Hana): grade
+    por componente, escala automatica, sem halo, buracos do fundo abertos, paletizada."""
+    return {
+        'holes': True,
+        'kill_magenta': True,
+        'grid_cc': grade,
+        'defringe': 4,
+        'sem_sombra': True,
+        'paletiza': True,
+        'auto_scale': {'idle_h': idle_h, 'refs': refs},
+        'no_shake': tuple(SPRITE_POSES_ALL),
     }
 
 
@@ -485,21 +504,28 @@ GRIKA_POSES = {
 # Guarda Digital: folha1 (si=0: idle-L/andar-L/pulo/pulo-L | agachar-L/tiro-L/tiro/tiro-L)
 # folha2 (si=1, 3x2: chute/rajada/corrida | agachar-energia-L/KO/parado). 4-tuplas.
 GUARDA_POSES = {
-    'idle':    ([(1, 2, 1, False)] * 4, 195, BASE),
-    'walk':    ([(1, 2, 0, False)] * 4, 190, BASE),
-    'jump':    ([(0, 2, 0, False), (0, 3, 0, True), (0, 2, 0, False), (0, 3, 0, True)], 165, AIR),
-    'crouch':  ([(0, 0, 1, True), (1, 0, 1, True), (0, 0, 1, True), (1, 0, 1, True)], 125, BASE),
-    'punch':   ([(1, 1, 0, False)] * 4, 175, BASE),
-    'kick':    ([(1, 0, 0, False)] * 4, 165, BASE),
-    'cpunch':  ([(0, 0, 1, True)] * 4, 130, BASE),
-    'ckick':   ([(1, 0, 1, True)] * 4, 150, BASE),
-    'jpunch':  ([(1, 1, 0, False)] * 4, 170, AIR),
-    'jkick':   ([(1, 0, 0, False)] * 4, 160, AIR),
-    'special': ([(0, 1, 1, True), (0, 2, 1, False), (0, 3, 1, True), (0, 1, 1, True)], 195, BASE),
-    'hit':     ([(1, 2, 1, False)] * 4, 185, BASE),
-    'block':   ([(0, 0, 1, True)] * 4, 190, BASE),
-    'ko':      ([(1, 1, 1, False)] * 4, 76, BASE),
-    'win':     ([(1, 2, 1, False)] * 4, 195, BASE),
+    # Revisao dez/2026 (grade 4x2 por componente nas duas folhas, mesma escala):
+    # folha 1 (si=0): guarda com cassetete | passo | corrida | pulo com cassetete erguido
+    #                 joelhada no ar | guarda com as 2 maos | soco armado | soco esticado
+    # folha 2 (si=1): chute alto | golpe de cassetete | bracos abertos | investida
+    #                 dano ajoelhada | NOCAUTE deitada | ajoelhada | vitoria
+    # Antes a vitoria fazia de parado, dano e KO (KO com giro), o soco tinha 2
+    # bonecos por celula e pulo-soco/pulo-chute eram poses no chao.
+    'idle':    ([(0, 0, 0, False)] * 4, None, BASE),
+    'walk':    ([(0, 1, 0, False), (0, 0, 0, False)] * 2, None, BASE),
+    'jump':    ([(0, 3, 0, False), (0, 0, 1, False)] * 2, None, AIR),
+    'crouch':  ([(1, 2, 1, False)] * 4, None, BASE),
+    'punch':   ([(0, 2, 1, False), (0, 3, 1, False), (0, 3, 1, False), (0, 2, 1, False)], None, BASE),
+    'kick':    ([(1, 0, 0, False)] * 4, None, BASE),
+    'cpunch':  ([(1, 2, 1, False)] * 4, None, BASE),
+    'ckick':   ([(0, 0, 1, False)] * 4, 165, BASE),
+    'jpunch':  ([(0, 3, 0, False)] * 4, None, AIR),
+    'jkick':   ([(1, 3, 0, False)] * 4, None, AIR),
+    'special': ([(0, 1, 1, False), (1, 1, 0, False)] * 2, None, BASE),
+    'hit':     ([(1, 0, 1, False)] * 4, None, BASE),
+    'block':   ([(0, 1, 1, False)] * 4, None, BASE),
+    'ko':      ([(1, 1, 1, False)] * 4, None, BASE),
+    'win':     ([(1, 3, 1, False)] * 4, None, BASE),
 }
 
 # Engenheira de Prompt: folha1 (si=0: idle/andar/soco/pulo | agachar/tiro/chute/vitoria)
@@ -1427,6 +1453,7 @@ FIGHTERS = {
         'abilities_keep': True,
         'poses': WINX_POSES,
         'ui_cell': (0, 0, False),
+        **revisao_cfg((4, 5), {0: (0, 0)}),
     },
     'grika': {
         'sheets': ['Grika sprite.jpg', 'grika sprite 2.jpg'],
@@ -1437,14 +1464,18 @@ FIGHTERS = {
     'guarda-digital': {
         'sheets': ['Guarda digital.jpg', 'guarda digital 2.jpg'],
         'abilities': 'habilidades da guarda digital.jpg',
+        'abilities_keep': True,
         'poses': GUARDA_POSES,
         'ui_cell': (0, 0, 0, False),
+        **revisao_cfg((4, 2), {0: (0, 0), 1: 0}),
     },
     'hana': {
         'sheets': ['Hana reformulada.jpg', 'hana rrefortmulada 2.jpg'],
         'abilities': 'hana abilidades.jpg',
+        'abilities_keep': True,
         'poses': HANA_POSES,
         'ui_cell': (0, 0, 0, False),
+        **revisao_cfg((4, 2), {0: (1, 1), 1: (3, 1)}),
     },
     # CIBER v2 (nov/2026): arte nova do dono. Folha 1 = ataques (chrome lilas,
     # olhos vermelhos), folha 2 = estados (chrome cinza, visor vermelho).
@@ -1478,6 +1509,29 @@ def desat_metal(fig, k):
 
 
 SHEET_POST = {}
+
+
+def sem_sombra(fig):
+    """Folha com SOMBRA pintada no chao (elipse grena embaixo do pe, Winx): o jogo
+    ja desenha a sombra dele. Tira o grena escuro do terco de baixo, as sobras
+    soltas, e recorta a figura (o pe volta a ser o pe, nao a sombra)."""
+    a = np.array(fig)
+    R, G, B = (a[..., i].astype(int) for i in range(3))
+    H = a.shape[0]
+    low = np.zeros(R.shape, bool)
+    low[int(H * 0.7):] = True
+    grena = low & (R > G + 35) & (R > B + 20) & (R < 175) & (G < 85)
+    a[..., 3] = np.where(grena, 0, a[..., 3])
+    al = a[..., 3] > 8
+    lab, n = ndimage.label(al)
+    if n > 1:
+        sizes = ndimage.sum(al, lab, range(1, n + 1))
+        keep = np.zeros(n + 1, bool)
+        keep[1:] = sizes >= max(40, sizes.max() * 0.02)
+        a[..., 3] = np.where(keep[lab], a[..., 3], 0)
+    out = Image.fromarray(a, 'RGBA')
+    bb = out.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()
+    return out.crop(bb) if bb else out
 
 
 def defringe(fig, band=5):
@@ -1530,10 +1584,23 @@ def build_sheet(cells, pose_map, no_idle_shake=False, no_shake=(), auto=None):
     sheet = Image.new('RGBA', (1280, 3900), (0, 0, 0, 0))
     # auto: cada folha tem uma pose de referencia em pe; a escala da folha e
     # idle_h / altura dela, e toda figura sai do tamanho que tem na arte
+    def proc(si, ci, ri):
+        crop, mask, bg = cells[(si, ci, ri)]
+        fig = figure_rgba(crop, mask, bg)
+        if SHEET_POST.get(si):
+            fig = desat_metal(fig, SHEET_POST[si])
+        if si in WHITE_SHEETS:
+            fig = unwhite(fig)
+        if SOMBRA:
+            fig = sem_sombra(fig)
+        if DEFRINGE:
+            fig = defringe(fig, DEFRINGE[0])
+        return fig
     ks = {}
     if auto:
-        for si, ref in auto['refs'].items():
-            ks[si] = auto['idle_h'] / cells[(si,) + tuple(ref)][0].size[1]
+        # ref (col, linha) = pose em pe da folha; ref inteiro = mesma escala da folha N
+        for si, ref in sorted(auto['refs'].items(), key=lambda kv: isinstance(kv[1], int)):
+            ks[si] = ks[ref] if isinstance(ref, int) else auto['idle_h'] / proc(si, *ref).size[1]
     for pose_i, pose in enumerate(POSES_ORDER):
         keys, target_h, foot_y = pose_map[pose]
         for frame in range(4):
@@ -1542,15 +1609,8 @@ def build_sheet(cells, pose_map, no_idle_shake=False, no_shake=(), auto=None):
                 si, ci, ri, flip = 0, key[0], key[1], key[2]
             else:
                 si, ci, ri, flip = key
-            crop, mask, bg = cells[(si, ci, ri)]
-            th = target_h if target_h else min(crop.size[1] * ks[si], foot_y - 2)
-            fig = figure_rgba(crop, mask, bg)
-            if SHEET_POST.get(si):
-                fig = desat_metal(fig, SHEET_POST[si])
-            if si in WHITE_SHEETS:
-                fig = unwhite(fig)
-            if DEFRINGE:
-                fig = defringe(fig, DEFRINGE[0])
+            fig = proc(si, ci, ri)
+            th = target_h if target_h else min(fig.size[1] * ks[si], foot_y - 2)
             shake = SHAKE_DEFAULT if len(set(map(tuple, keys))) == 1 and not (no_idle_shake and pose == 'idle') and pose not in no_shake else 0
             place(sheet, fig, th, foot_y, frame, pose_i,
                   dx=shake[frame] if shake else 0, flip=flip)
@@ -1642,19 +1702,28 @@ def build_abilities(paths, row_bands=None, col_bands=None, ab_map=None, ab_fx=No
     return atlas
 
 
+def fit_box(img, bw, bh):
+    """Cabe na caixa; figura pequena (folha 4x5 da Winx) tambem AMPLIA, ate 2x,
+    pra o retrato do especial e o rosto do HUD nao sairem miudos."""
+    w, h = img.size
+    k = min(bw / w, bh / h, 2.0)
+    return img.resize((max(1, round(w * k)), max(1, round(h * k))), Image.LANCZOS)
+
+
 def build_ui(cells, ui_cell):
     key = tuple(ui_cell[:3]) if len(ui_cell) >= 3 else (0, ui_cell[0], ui_cell[1])
     crop, mask, bg = cells[key]
     fig = figure_rgba(crop, mask, bg)
     if SHEET_POST.get(key[0]):
         fig = desat_metal(fig, SHEET_POST[key[0]])
+    if SOMBRA:
+        fig = sem_sombra(fig)
     if DEFRINGE:
         fig = defringe(fig, DEFRINGE[0])
     if len(ui_cell) >= 4 and ui_cell[3]:
         fig = fig.transpose(Image.FLIP_LEFT_RIGHT)
     port = Image.new('RGBA', (320, 360), (0, 0, 0, 0))
-    f = fig.copy()
-    f.thumbnail((300, 340), Image.LANCZOS)
+    f = fit_box(fig, 300, 340)
     port.paste(f, ((320 - f.size[0]) // 2, 360 - f.size[1]))
     w, h = fig.size
     head = fig.crop((0, 0, w, int(h * 0.42)))
@@ -1662,7 +1731,7 @@ def build_ui(cells, ui_cell):
     if bbox:
         head = head.crop(bbox)
     face = Image.new('RGBA', (168, 168), (0, 0, 0, 0))
-    head.thumbnail((160, 160), Image.LANCZOS)
+    head = fit_box(head, 160, 160)
     face.paste(head, ((168 - head.size[0]) // 2, (168 - head.size[1]) // 2))
     return face, port
 
@@ -1719,6 +1788,9 @@ def main():
         DEFRINGE.clear()
         if cfg.get('defringe'):
             DEFRINGE.append(cfg['defringe'])
+        SOMBRA.clear()
+        if cfg.get('sem_sombra'):
+            SOMBRA.append(True)
         WHITE_SHEETS.clear()
         WHITE_SHEETS.update(cfg.get('white_bg', ()))
         for si, sh in enumerate(sheets):
@@ -1738,7 +1810,7 @@ def main():
         face, port = build_ui(cells, cfg['ui_cell'])
         face.save(ROOT / f'assets/ui/face-{fid}.png')
         port.save(ROOT / f'assets/ui/portrait-{fid}.png')
-        if cfg.get('denoise'):  # folha JPEG: borda magenta que sobrou depois do filtro
+        if cfg.get('denoise') or cfg.get('kill_magenta'):  # folha JPEG: borda magenta que sobrou depois do filtro
             for pth in (ROOT / f'assets/sprites/{fid}.png', ROOT / f'assets/ui/face-{fid}.png', ROOT / f'assets/ui/portrait-{fid}.png'):
                 kill_magenta(pth)
         if cfg.get('paletiza'):
