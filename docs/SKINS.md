@@ -1,0 +1,103 @@
+# Skins do DS Fighters
+
+Guia das skins: o que existe, como funcionam as raridades e as moedas, e como criar uma skin nova.
+Imagens de exemplo ficam em `docs/skins/`.
+
+## Onde aparecem
+
+- **Seleção de lutador:** o card mostra a skin, a raridade e o número (`SKIN 12/33`). Troque com **Q/E** (P2: **U/O**, controle L1/R1). Skin trancada mostra o preço; **B** compra (P2: **Y**) ou clique no botão.
+- **Guarda-roupa (menu):** saldo de moedas, todas as skins separadas por raridade, prévia no lutador escolhido, compra e "usar neste lutador".
+- **Treino:** dá para experimentar qualquer skin sem comprar.
+- Valem no Versus, Torneio, Survival e Tag. **Modo história, online e Hora Morta usam sempre o visual original**, para as cenas e as partidas online ficarem iguais para todo mundo.
+- A compra vale para **todos** os lutadores. A skin escolhida fica salva por lutador.
+
+## Raridades
+
+| Raridade | Preço | O que muda |
+|---|---|---|
+| Comum | 150 🪙 | Só a cor da roupa. |
+| Super-comum | 400 🪙 | Cor + habilidades recoloridas na cor da skin. |
+| Rara | 900 🪙 | Traje com referência de ficção (roupa repintada + acessório) + habilidades recoloridas, brilho nos projéteis e anel no acerto. |
+| Ultra rara | 1.800 🪙 | Tudo da rara, com habilidades em **duas cores**, rastro de partículas nos projéteis, segundo anel no acerto e aura no chão. |
+| Mítica | 4.000 🪙 | **Troca de visual** (textura própria na roupa), **falas extras** na entrada e na vitória, aura com partículas em órbita, explosão no nocaute e todos os efeitos da ultra rara. |
+
+## Lista atual
+
+| Raridade | Skins |
+|---|---|
+| Comum | Rival, Neon, Sombria, Oceano, Floresta, Vinho |
+| Super-comum | Dourada, Gelo, Lava, Tóxico, Rosa Choque |
+| Rara | Cavaleiro, Pirata, Ninja, Caubói, Samurai, Viking, Detetive |
+| Ultra rara | Mago, Ciborgue, Anjo, Demônio, Mágico, Vampiro, Astronauta, Super-herói, Presidente (só Tremor Urbano) |
+| Mítica | Guardião Cósmico, Fênix, Espectro, Holograma, Faraó |
+
+Todas as referências são **arquétipos genéricos** de ficção (samurai, viking, detetive, astronauta...). Nenhuma copia um personagem existente, e a Presidente não lembra nenhum presidente real.
+
+### Exemplos
+
+- Cores: `docs/skins/cores.jpg`
+- Trajes novos: `docs/skins/trajes-3.jpg` (e `trajes-1.jpg`, `trajes-2.jpg`)
+- Míticas: `docs/skins/miticas.jpg`
+- Habilidades por raridade: `docs/skins/habilidades.jpg` e numa luta: `docs/skins/efeitos-luta.jpg`
+- Loja e seleção: `docs/skins/guarda-roupa.jpg`, `docs/skins/selecao-raridade.jpg`
+
+## Moedas
+
+| Evento | Moedas |
+|---|---|
+| Bônus de boas-vindas (uma vez por perfil) | 300 |
+| Vitória | 50 |
+| Empate | 25 |
+| Derrota | 15 |
+| Luta perfeita (sem tomar dano) | +25 |
+| Combo de 10 ou mais | +10 |
+| Campeão do torneio | +300 |
+
+Treino, demo e online não dão moedas. Saldo e compras ficam no perfil local (`Profile.data.coins` e `Profile.data.skinsOwned`); ainda não vão para a nuvem.
+
+**Código secreto:** existe um código, resgatado em *Resgatar código*, que libera todas as skins. Como os outros códigos do jogo, ele não aparece em lugar nenhum do repositório: `js/core/profile.js` guarda só o hash (`SKINS_ALL_HASH`).
+
+## Como funciona por dentro
+
+- `js/data/skins.js`: lista `SKINS`, tabela `RARIDADES` e a recoloração das folhas de sprite. Cores trocam a paleta e preservam a pele. Trajes acham o corpo em cada quadro, deixam a cabeça e repintam a roupa pela luminosidade com a rampa `ramp`. Míticas usam `tex` (`galaxia`, `chamas`, `espectro`, `holo`, `farao`).
+- `js/engine/sprites.js`: folha recolorida em cache (`SpriteGen.skinSheet`) e tiras de prévia (`SpriteGen.skinUrl`).
+- `js/engine/skin-fx.js`: efeitos por raridade (folhas de habilidade recoloridas em cache, brilho, anéis, partículas, aura), falas extras das míticas e moedas por luta.
+- `js/core/profile.js`: moedas, compra (`buySkin`), posse (`ownsSkin`) e o código.
+- `js/ui/ui.js`: card da seleção e tela Guarda-roupa.
+- Acessórios dos trajes: `js/data/accessories.js` + arte em `tools/build_acessorios_v2.py`.
+
+## Como criar uma skin nova
+
+1. Em `js/data/skins.js`, adicione um objeto em `SKINS`:
+
+```js
+// comum: so cor (abs = matiz fixo da roupa)
+{ id: 'areia', name: 'Areia', rar: 'comum', abs: 40, sat: 0.7, light: 1.05, tint: { h: 40, s: 0.25 } },
+
+// super-comum: cor + cor das habilidades
+{ id: 'gelo', name: 'Gelo', rar: 'super-comum', abs: 192, sat: 0.75, light: 1.16, tint: { h: 192, s: 0.3 }, fx: ['#8fe8ff'] },
+
+// rara: traje (rampa do escuro ao claro) + acessorio + uma cor de efeito
+{ id: 'samurai', name: 'Samurai', rar: 'rara', traje: true, ramp: ['#1a0606', '#5e0f12', '#b0262a', '#f0d9a8'], acc: ['kabuto'], fx: ['#ff3b3b'] },
+
+// ultra rara: igual a rara, com duas cores de efeito
+{ id: 'mago', name: 'Mago', rar: 'ultra-rara', traje: true, ramp: [...], acc: ['chapeu-mago'], fx: ['#a07bff', '#ffe066'] },
+
+// mitica: traje + textura + falas extras
+{ id: 'fenix', name: 'Fênix', rar: 'mitica', traje: true, tex: 'chamas', ramp: [...], acc: ['coroa-chamas'], fx: ['#ff6a00', '#ffe14a'],
+  falas: { intro: ['Pode me derrubar. Eu volto das cinzas.'], win: ['Fogo novo, vitória antiga.'] } },
+
+// exclusiva de um lutador
+{ id: 'presidente', ..., only: ['urbano'] },
+```
+
+2. Acessório novo: desenhe em `tools/build_acessorios_v2.py`, rode `python3 tools/build_acessorios_v2.py` e `python3 tools/build_acessorios_desafio.py`, e registre em `ACC_LIST` (`js/data/accessories.js`).
+3. Textura mítica nova: adicione um caso em `Skins._tex`.
+4. Rode `node tools/stamp.cjs`, depois `node tools/skins_test.cjs` e `node tools/skins_loja_test.cjs`.
+5. Confira visualmente em `tools/skins_preview.html` ou no Guarda-roupa.
+
+## Limitações conhecidas
+
+- Os retratos do HUD continuam com o visual original.
+- Em alguns lutadores com cabelo muito alto (ex.: Kira), chapéus e elmos ficam um pouco acima da cabeça, porque a medição da cabeça pega o topo do cabelo.
+- Moedas e skins compradas ficam só neste navegador.

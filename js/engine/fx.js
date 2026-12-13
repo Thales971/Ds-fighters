@@ -134,10 +134,14 @@ const Art = {
   },
   ready(key) { const i = this.images[key]; return !!(i && i.naturalWidth); },
   /* Desenha a célula (row, col) centrada em (x, y). */
+  /* fxSkin: skin com efeito do dono (js/engine/skin-fx.js) — troca a folha
+     pela versao recolorida quando ela ja esta pronta */
+  fxSkin: null,
   cell(ctx, key, row, col, x, y, opts = {}) {
-    const img = this.images[key];
+    let img = this.images[key];
     const s = ART_SHEETS[key];
     if (!img || !s) return false;
+    if (this.fxSkin && typeof SkinFx !== 'undefined') { const t = SkinFx.tinted(img, key, this.fxSkin); if (t) img = t; }
     const n = s.cols;
     const c = ((col % n) + n) % n;
     const rowCount = s.rows || 5;
@@ -210,9 +214,10 @@ const Fx = {
   },
   blit(ctx, sheet, clip, frame, x, y, opts = {}) {
     const L = FX_LAYOUT;
-    const img = this.images[ELEMENT_TO_OLD[sheet] || sheet];
+    let img = this.images[ELEMENT_TO_OLD[sheet] || sheet];
     const spec = L.clips[clip];
     if (!img || !img.naturalWidth || !spec) return;
+    if (typeof Art !== 'undefined' && Art.fxSkin && typeof SkinFx !== 'undefined') { const t = SkinFx.tinted(img, 'old:' + (ELEMENT_TO_OLD[sheet] || sheet), Art.fxSkin); if (t) img = t; }
     const f = ((frame % spec.frames) + spec.frames) % spec.frames;
     const sc = opts.scale || 2;
     const dw = L.frameW * sc;

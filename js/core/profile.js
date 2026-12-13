@@ -7,6 +7,10 @@ const Profile = {
   ACCOUNT_KEY_PREFIX: 'dsfighters.profile.account.v1.',
   DEVICE_SETTINGS_KEY: 'dsfighters.profile.device-settings.v1',
   SKINS_ENABLED: true, /* skins por troca de paleta (js/data/skins.js), dez/2026 */
+  /* SKINS POR MOEDAS: bonus de boas-vindas e o codigo que libera todas
+     (so o hash FNV-1a, nunca o codigo em texto) */
+  COINS_WELCOME: 300,
+  SKINS_ALL_HASH: 'bc9f00b7',
   /* Du, Iales, Felipinho, Maximilian e Dolynho sao SECRETOS: so entram com codigo.
      Os codigos em si ficam so nas comparacoes abaixo — nunca em comentarios,
      README ou mensagens de erro (anti-vazamento, pedido do dono).
@@ -25,6 +29,8 @@ const Profile = {
       unlocked: [],
       pets: ['tux', 'none'],
       skins: {},
+      coins: 0,
+      skinsOwned: [],
       name: 'Jogador',
       settings: { music: 0.35, sfx: 0.8, voice: 0.9, mute: false, reducedMotion: null, shake: true, touch: 'auto', serverUrl: '', quality: 'medium', shareStats: true },
       stats: { fights: 0, wins: 0, bestArcade: 0, bestSurvival: 0, maxCombo: 0 },
@@ -128,7 +134,18 @@ const Profile = {
     const earnedKernor = achievements.includes('trofeu-torneio') || achievements.includes('arcade-campeao');
     this._repairedKernor = earnedKernor && !unlocked.includes('kernor');
     if (this._repairedKernor) unlocked = [...unlocked, 'kernor'].slice(-64);
+    /* MOEDAS E SKINS COMPRADAS (dez/2026). Perfil sem a marca coinsWelcome
+       ganha o bonus de boas-vindas uma vez. */
+    let coins = Math.floor(this._number(source.coins, 0));
+    const coinsWelcome = !!source.coinsWelcome;
+    if (!coinsWelcome) coins += this.COINS_WELCOME;
+    const skinsOwned = [...new Set((Array.isArray(source.skinsOwned) ? source.skinsOwned : [])
+      .filter((id) => typeof id === 'string' && /^[a-z][a-z0-9-]{0,23}$/.test(id)))].slice(-128);
     return Object.assign({}, source, {
+      coins: Math.min(coins, 9999999),
+      coinsWelcome: true,
+      skinsOwned,
+      skinsAll: source.skinsAll === true,
       achievements,
       unlocked,
       pets,
@@ -324,6 +341,13 @@ const Profile = {
     /* Ha um codigo padrao e um apelido legado (nomes so nas comparacoes abaixo);
        o legado ficou como apelido e libera os mesmos secretos (Du, Iales,
        Felipinho). NUNCA escreva os codigos em comentarios/README/msgs. */
+    /* TODAS AS SKINS: compara so o hash (o codigo nao fica no codigo-fonte) */
+    if (this._hashId(c) === this.SKINS_ALL_HASH) {
+      if (this.data.skinsAll) return { ok: true, already: true, msg: 'Todas as skins já estão liberadas.', skins: true };
+      this.data.skinsAll = true;
+      this.save();
+      return { ok: true, msg: 'Desbloqueadas: TODAS as skins, de todas as raridades!', skins: true };
+    }
     /* PITOCO: o unico mascote secreto — so ele pode ser resgatado por codigo */
     if (c === 'pitoco') {
       if (this.hasPitoco()) return { ok: true, already: true, msg: 'PITOCO já está desbloqueado.', pet: true };
@@ -415,6 +439,40 @@ const Profile = {
     if (this.data.skins[id] === skinId) return true;
     this.data.skins[id] = skinId;
     return this.save() !== false;
+  },
+  /* ---------- moedas e loja de skins ---------- */
+  coins() { return (this.data && Math.floor(this._number(this.data.coins, 0))) || 0; },
+  addCoins(n) {
+    this.data = this._normalize(this.data || this.load());
+    const v = Math.floor(Number(n) || 0);
+    if (v <= 0) return this.data.coins;
+    this.data.coins = Math.min(9999999, this.coins() + v);
+    this.save();
+    return this.data.coins;
+  },
+  /* a Original e sempre do jogador; o codigo libera todas */
+  ownsSkin(id) {
+    if (!id || id === 'original') return true;
+    const d = this.data || {};
+    return d.skinsAll === true || (Array.isArray(d.skinsOwned) && d.skinsOwned.includes(id));
+  },
+  /* compra para TODOS os lutadores. Retorna { ok, msg } */
+  buySkin(id) {
+    this.data = this._normalize(this.data || this.load());
+    if (typeof Skins === 'undefined' || !Skins.valid(id)) return { ok: false, msg: 'Skin desconhecida.' };
+    const name = Skins.get(id).name;
+    if (this.ownsSkin(id)) return { ok: true, already: true, msg: name + ' já é sua.' };
+    const price = Skins.price(id);
+    const have = this.coins();
+    if (have < price) return { ok: false, msg: 'Faltam ' + (price - have) + ' moedas para ' + name + '.' };
+    this.data.coins = have - price;
+    this.data.skinsOwned.push(id);
+    if (this.save() === false) {
+      this.data.coins = have;
+      this.data.skinsOwned = this.data.skinsOwned.filter((x) => x !== id);
+      return { ok: false, msg: 'Não consegui salvar a compra neste navegador.' };
+    }
+    return { ok: true, msg: 'Comprou ' + name + ' por ' + price + ' moedas!' };
   },
   petFor(slot) {
     const id = this.data.pets[slot] || 'none';

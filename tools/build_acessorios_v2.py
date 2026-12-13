@@ -296,7 +296,140 @@ def bigode():
     p.finish('bigode')
 
 
+# ---------- skins por raridade (dez/2026) ----------
+def kabuto():
+    p = Peca(30, 22)
+    lac, gold = rgb('7a1216'), rgb('e8b84a')
+    p.ell(3, 4, 27, 26, lac)                       # cupula
+    p.rect(0, 14, 29, 21, shade(lac, 0.8))         # abas laterais (shikoro)
+    for y in (16, 19):
+        p.line([(0, y), (29, y)], shade(lac, 0.6))
+    p.poly([(15, 8), (8, 0), (11, 0), (15, 5), (19, 0), (22, 0)], gold)  # crista em V
+    p.ell(13, 7, 17, 11, gold)
+    p.rect(20, 12, 29, 14, rgb('1a1014'))          # pala
+    p.finish('kabuto')
+
+
+def elmo_viking():
+    p = Peca(36, 22)
+    st, horn = rgb('8a94a4'), rgb('efe4c8')
+    p.ell(8, 4, 28, 26, st)
+    p.rect(8, 15, 28, 21, st)
+    p.rect(8, 14, 28, 16, rgb('8a5a2a'))           # aro de couro
+    p.line([(18, 4), (18, 21)], shade(st, 0.75))
+    p.rect(17, 16, 19, 21, shade(st, 0.7))         # protetor de nariz
+    p.poly([(9, 12), (3, 8), (0, 1), (2, 0), (5, 5), (11, 9)], horn)    # chifre de tras
+    p.poly([(27, 12), (33, 8), (35, 1), (34, 0), (31, 5), (25, 9)], horn)  # chifre da frente
+    p.finish('elmo-viking')
+
+
+def chapeu_detetive():
+    p = Peca(34, 14)
+    c = rgb('6a5a46')
+    p.ell(0, 8, 33, 13, shade(c, 0.85))            # aba
+    p.poly([(7, 10), (8, 3), (13, 1), (17, 3), (21, 1), (26, 3), (27, 10)], c)
+    p.line([(17, 2), (17, 6)], shade(c, 0.7))      # vinco
+    p.rect(7, 7, 27, 9, rgb('241a12'))             # fita
+    p.finish('chapeu-detetive')
+
+
+def capacete_astronauta():
+    p = Peca(32, 32)
+    white, glass = rgb('eef1f6'), rgb('9ad4ff', 64)
+    p.ell(0, 0, 31, 31, white)
+    p.ell(3, 3, 28, 26, glass)
+    p.flat.add(glass[:3])
+    p.line([(8, 7), (13, 5)], rgb('ffffff', 220))   # reflexo
+    p.line([(7, 9), (8, 8)], rgb('ffffff', 220))
+    p.flat.add((255, 255, 255))
+    p.rect(9, 27, 22, 31, rgb('c8ced8'))           # gola
+    p.rect(26, 12, 29, 15, rgb('ff8a1a'))          # luz
+    p.flat.add((255, 138, 26))
+    p.finish('capacete-astronauta', light=False)
+
+
+def mascara_heroi():
+    p = Peca(26, 8)
+    c = rgb('1a1e40')
+    p.poly([(0, 2), (4, 0), (12, 1), (14, 3), (16, 1), (24, 0), (25, 3), (22, 7), (15, 6), (13, 4), (11, 6), (3, 7)], c)
+    p.ell(4, 2, 9, 5, rgb('ffffff'))
+    p.ell(17, 2, 22, 5, rgb('ffffff'))
+    p.flat.add((255, 255, 255))
+    p.finish('mascara-heroi')
+
+
+def presas():
+    p = Peca(12, 6)
+    w = rgb('f6f4ee')
+    p.poly([(1, 0), (4, 0), (3, 5)], w)
+    p.poly([(7, 0), (10, 0), (8, 5)], w)
+    p.finish('presas', light=False)
+
+
+def coroa_estelar():
+    p = Peca(32, 18)
+    band, star = rgb('3a1a8a'), rgb('ffe680')
+    p.flat.add(star[:3])
+    p.rect(2, 11, 29, 17, band)
+    for x in range(4, 29, 4):
+        p.px(x, 14, rgb('ff9af0'))
+    for cx, cy, r in ((6, 6, 3), (16, 3, 4), (26, 6, 3)):
+        p.poly([(cx, cy - r - 1), (cx + 1, cy - 1), (cx + r + 1, cy), (cx + 1, cy + 1), (cx, cy + r + 1), (cx - 1, cy + 1), (cx - r - 1, cy), (cx - 1, cy - 1)], star)
+        p.line([(cx, cy + r + 1), (cx, 11)], rgb('c6a8ff'))
+    p.finish('coroa-estelar')
+
+
+def coroa_chamas():
+    p = Peca(30, 20)
+    o, y, r = rgb('ff7a00'), rgb('ffe14a'), rgb('d42a00')
+    p.flat.update({o[:3], y[:3]})
+    p.poly([(0, 19), (2, 8), (6, 13), (8, 2), (12, 11), (15, 0), (18, 11), (22, 3), (24, 13), (28, 7), (29, 19)], r)
+    p.poly([(4, 19), (6, 12), (9, 15), (12, 6), (15, 13), (18, 6), (21, 15), (24, 11), (26, 19)], o)
+    p.poly([(9, 19), (12, 12), (15, 16), (18, 12), (21, 19)], y)
+    p.finish('coroa-chamas', light=False)
+
+
+def capuz_espectral():
+    p = Peca(34, 32)
+    c = rgb('8ae8e0', 205)
+    p.ell(2, 0, 31, 28, c)
+    p.poly([(2, 14), (0, 31), (12, 31), (10, 16)], c)       # caimento atras
+    p.ell(14, 8, 31, 30, (0, 0, 0, 0))                     # abertura do rosto
+    p.line([(6, 3), (14, 1)], rgb('f0fffc', 220))
+    p.finish('capuz-espectral', light=False)
+
+
+def antena_holo():
+    p = Peca(30, 18)
+    ring, tip = rgb('2af0ff', 200), rgb('ff2ad8')
+    p.flat.update({ring[:3], tip[:3]})
+    p.ell(0, 11, 29, 17, ring)
+    p.ell(3, 13, 26, 15, (0, 0, 0, 0))
+    p.line([(8, 13), (5, 3)], rgb('9ab0c0'))
+    p.line([(22, 13), (25, 3)], rgb('9ab0c0'))
+    p.ell(3, 0, 7, 4, tip)
+    p.ell(23, 0, 27, 4, tip)
+    p.finish('antena-holo', outline=False, light=False)
+
+
+def nemes():
+    p = Peca(36, 32)
+    gold, blue = rgb('e0a81a'), rgb('1a3aa8')
+    p.ell(5, 0, 30, 20, gold)
+    p.poly([(5, 10), (1, 31), (11, 31), (12, 14)], gold)   # aba de tras ate o ombro
+    p.poly([(30, 10), (34, 28), (28, 28), (27, 14)], gold) # aba da frente
+    p.ell(10, 9, 28, 24, (0, 0, 0, 0))                     # rosto
+    for y in range(3, 31, 4):                              # listras so no pano
+        for x in range(36):
+            if p.img.getpixel((x, y))[3] > 0:
+                p.px(x, y, blue)
+    p.rect(16, 0, 19, 3, rgb('2a5cff'))                    # joia
+    p.finish('nemes')
+
+
 if __name__ == '__main__':
     for f in (gorro, bone, coroa, oculos, faixa, fone, elmo, chapeu_pirata, tapa_olho, chapeu_mago,
-              mascara_ninja, chapeu_cauboi, visor, aureola, chifres, cartola, monoculo, bigode):
+              mascara_ninja, chapeu_cauboi, visor, aureola, chifres, cartola, monoculo, bigode,
+              kabuto, elmo_viking, chapeu_detetive, capacete_astronauta, mascara_heroi, presas,
+              coroa_estelar, coroa_chamas, capuz_espectral, antena_holo, nemes):
         f()

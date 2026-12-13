@@ -1,0 +1,403 @@
+/* ============================================================
+   DS FIGHTERS — EFEITOS DAS SKINS POR RARIDADE + MOEDAS POR LUTA.
+   Guia: docs/SKINS.md. Dados: js/data/skins.js (RARIDADES, fx, falas).
+
+   Niveis (Skins.fxOf(id).tier):
+     1 super-comum  folhas de habilidade recoloridas na cor da skin
+     2 rara         + brilho colorido nos projeteis e anel no acerto
+     3 ultra-rara   + habilidades em DUAS cores, rastro nos projeteis,
+                      segundo anel no acerto e aura no chao
+     4 mitica       + aura com particulas em orbita, explosao no nocaute
+                      e falas extras (so legenda) na entrada e na vitoria
+   A recoloracao e feita uma vez por folha+skin num canvas guardado em
+   cache (sem ctx.filter: funciona no Safari). Enquanto o canvas nao fica
+   pronto, desenha a folha original. Online e modo historia nao usam skin,
+   entao nada disso aparece la.
+   ============================================================ */
+const SkinFx = {
+  MAX_SHEETS: 40,
+  _sheets: new Map(),
+  _queue: [],
+  _busy: false,
+
+  /* efeito do lutador (ou do dono do projetil): { tier, c1, c2, id } ou null */
+  spec(f) {
+    if (!f || f.shadowSelf || f.dark || !f.skin || f.skin === 'original' || typeof Skins === 'undefined') return null;
+    if (f._skinFxId !== f.skin) { f._skinFxId = f.skin; f._skinFx = Skins.fxOf(f.skin); }
+    return f._skinFx;
+  },
+
+  /* roda fn com as folhas de habilidade recoloridas pela skin do dono */
+  with(spec, fn) {
+    if (typeof Art === 'undefined') return fn();
+    const prev = Art.fxSkin;
+    Art.fxSkin = spec || null;
+    try { return fn(); } finally { Art.fxSkin = prev; }
+  },
+
+  _rgb(hex) { const v = parseInt(String(hex).replace('#', ''), 16) || 0; return [(v >> 16) & 255, (v >> 8) & 255, v & 255]; },
+  _hue(hex) { const [r, g, b] = this._rgb(hex); return Skins._hsl(r / 255, g / 255, b / 255)[0]; },
+  rgba(hex, a) { const [r, g, b] = this._rgb(hex); return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')'; },
+
+  /* folha recolorida pronta (canvas) ou null (agenda a recoloracao) */
+  tinted(img, key, spec) {
+    if (!img || !spec || !(img.naturalWidth || img.width)) return null;
+    const k = key + '|' + spec.id;
+    const got = this._sheets.get(k);
+    if (got) {
+      if (got !== 'wait') { this._sheets.delete(k); this._sheets.set(k, got); return got; }
+      return null;
+    }
+    this._sheets.set(k, 'wait');
+    this._queue.push([k, img, spec]);
+    this._pump();
+    return null;
+  },
+  _pump() {
+    if (this._busy || !this._queue.length) return;
+    this._busy = true;
+    const run = () => {
+      const job = this._queue.shift();
+      try { if (job) this._sheets.set(job[0], this._build(job[1], job[2]) || 'fail'); } catch (e) { if (job) this._sheets.set(job[0], 'fail'); }
+      /* cache limitado: tira as folhas usadas ha mais tempo */
+      while (this._sheets.size > this.MAX_SHEETS) this._sheets.delete(this._sheets.keys().next().value);
+      if (this._queue.length) setTimeout(run, 0); else this._busy = false;
+    };
+    setTimeout(run, 0);
+  },
+  _build(img, spec) {
+    if (typeof document === 'undefined') return null;
+    const W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return null;
+    ctx.drawImage(img, 0, 0);
+    const data = ctx.getImageData(0, 0, W, H);
+    this.recolorPixels(data.data, spec);
+    ctx.putImageData(data, 0, 0);
+    return cv;
+  },
+  /* recolore pixels RGBA no lugar (exportado para os testes) */
+  recolorPixels(px, spec) {
+    const h1 = this._hue(spec.c1), h2 = this._hue(spec.c2 || spec.c1);
+    const two = spec.tier >= 3 && spec.c2 && spec.c2 !== spec.c1;
+    let dh = h2 - h1;
+    if (dh > 180) dh -= 360; else if (dh < -180) dh += 360;
+    const cache = new Map();
+    for (let i = 0; i < px.length; i += 4) {
+      if (px[i + 3] < 8) continue;
+      const key = (px[i] << 16) | (px[i + 1] << 8) | px[i + 2];
+      let out = cache.get(key);
+      if (out === undefined) {
+        const [, s, l] = Skins._hsl(px[i] / 255, px[i + 1] / 255, px[i + 2] / 255);
+        if (l > 0.93 || l < 0.04) out = -1; /* nucleo branco e contorno ficam */
+        else {
+          /* duas cores: as partes escuras na 1a cor, as claras na 2a */
+          const t = two ? Math.max(0, Math.min(1, (l - 0.3) / 0.45)) : 0;
+          const nh = (((h1 + dh * t) % 360) + 360) % 360;
+          const ns = Math.max(spec.tier >= 3 ? 0.75 : 0.62, s);
+          const [r, g, b] = Skins._rgb(nh, ns, l);
+          out = (Math.round(r * 255) << 16) | (Math.round(g * 255) << 8) | Math.round(b * 255);
+        }
+        cache.set(key, out);
+      }
+      if (out < 0) continue;
+      px[i] = (out >> 16) & 255; px[i + 1] = (out >> 8) & 255; px[i + 2] = out & 255;
+    }
+    return px;
+  },
+
+  /* ---------- particulas e aneis proprios (desenhados com os raios) ---------- */
+  ring(game, x, y, color, r1, life, delay) {
+    const L = game._skinRings || (game._skinRings = []);
+    if (L.length > 40) L.shift();
+    L.push({ x, y, c: color, r1: r1 || 70, life: life || 18, age: -(delay || 0) });
+  },
+  part(game, x, y, vx, vy, color, life, size) {
+    const L = game._skinParts || (game._skinParts = []);
+    if (L.length > 180) L.shift();
+    L.push({ x, y, vx, vy, c: color, life: life || 24, max: life || 24, s: size || 3 });
+  },
+  drawLayer(ctx, game) {
+    const rings = game._skinRings, parts = game._skinParts;
+    if ((!rings || !rings.length) && (!parts || !parts.length)) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    if (rings) {
+      for (const r of rings) {
+        r.age++;
+        if (r.age < 0) continue;
+        const p = r.age / r.life;
+        ctx.globalAlpha = Math.max(0, 0.8 * (1 - p));
+        ctx.strokeStyle = r.c;
+        ctx.lineWidth = Math.max(1, 6 * (1 - p));
+        ctx.beginPath();
+        ctx.ellipse(r.x, r.y, 8 + r.r1 * p, (8 + r.r1 * p) * 0.6, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      game._skinRings = rings.filter((r) => r.age < r.life);
+    }
+    if (parts) {
+      for (const q of parts) {
+        q.x += q.vx; q.y += q.vy; q.vy -= 0.04; q.life--;
+        const a = Math.max(0, q.life / q.max);
+        ctx.globalAlpha = a * 0.9;
+        ctx.fillStyle = q.c;
+        ctx.fillRect(Math.round(q.x - q.s / 2), Math.round(q.y - q.s / 2), q.s, q.s);
+        ctx.globalAlpha = a * 0.25;
+        ctx.fillRect(Math.round(q.x - q.s * 1.5), Math.round(q.y - q.s * 1.5), q.s * 3, q.s * 3);
+      }
+      game._skinParts = parts.filter((q) => q.life > 0);
+    }
+    ctx.restore();
+  },
+
+  /* ---------- moedas por luta ---------- */
+  COINS: { win: 50, draw: 25, lose: 15, perfect: 25, combo10: 10, torneio: 300 },
+  NO_COINS: ['demo', 'training', 'online'],
+  reward(game) {
+    if (!game || this.NO_COINS.includes(game.mode) || game.netRole) return 0;
+    const t = game.teamWins || [0, 0];
+    const winner = t[0] === t[1] ? -1 : t[0] > t[1] ? 0 : 1;
+    const vsHuman = game.mode === 'versus' && game.cfg && game.cfg.cpu && !game.cfg.cpu[1];
+    const C = this.COINS;
+    let n = winner < 0 ? C.draw : (winner === 0 || vsHuman) ? C.win : C.lose;
+    const mine = (game.teams && game.teams[0] && game.teams[0].members) || [];
+    if (winner === 0 && mine.some((m) => m.tookDamage === 0 || (m.stats && m.stats.dmgTaken === 0))) n += C.perfect;
+    if (mine.some((m) => m.stats && m.stats.maxCombo >= 10)) n += C.combo10;
+    return n;
+  },
+};
+
+/* ---------- ganchos no motor ---------- */
+(() => {
+  if (typeof Game === 'undefined' || typeof Skins === 'undefined') return;
+  const G = Game.prototype;
+  const wrapDraw = (Cls) => {
+    if (typeof Cls === 'undefined' || !Cls.prototype.draw) return;
+    const o = Cls.prototype.draw;
+    Cls.prototype.draw = function (ctx, game) {
+      const sp = SkinFx.spec(this.owner);
+      if (!sp) return o.apply(this, arguments);
+      /* rara+: brilho na cor da skin em volta do projetil */
+      if (sp.tier >= 2 && this.type === 'proj' && game && !game.reduced && ctx.createRadialGradient) {
+        const r = 34 * (this.scale || 1);
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        const g = ctx.createRadialGradient(this.x, this.y, 2, this.x, this.y, r);
+        g.addColorStop(0, SkinFx.rgba(sp.c1, 0.55));
+        g.addColorStop(1, SkinFx.rgba(sp.c1, 0));
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(this.x, this.y, r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        /* ultra+: rastro de particulas nas duas cores */
+        if (sp.tier >= 3 && ((this.age | 0) % 2 === 0)) {
+          SkinFx.part(game, this.x - (this.vx || 0) * 1.5, this.y + (Math.random() - 0.5) * 14, -(this.vx || 0) * 0.08, (Math.random() - 0.5) * 0.8, (this.age | 0) % 4 ? sp.c1 : sp.c2, 18, sp.tier >= 4 ? 4 : 3);
+        }
+      }
+      return SkinFx.with(sp, () => o.apply(this, arguments));
+    };
+  };
+  if (typeof Projectile !== 'undefined') wrapDraw(Projectile);
+  if (typeof Strike !== 'undefined') wrapDraw(Strike);
+  if (typeof Zone !== 'undefined') wrapDraw(Zone);
+
+  /* raios: cada raio com a skin do dono; e a camada de aneis/particulas */
+  const oBeams = G.drawBeams;
+  if (oBeams) {
+    G.drawBeams = function (ctx) {
+      const all = this.beams || [];
+      const plain = all.filter((b) => !SkinFx.spec(b.owner));
+      if (plain.length === all.length) oBeams.call(this, ctx);
+      else {
+        this.beams = plain;
+        try { oBeams.call(this, ctx); } finally { this.beams = all; }
+        for (const b of all) {
+          const sp = SkinFx.spec(b.owner);
+          if (!sp) continue;
+          this.beams = [b];
+          try { SkinFx.with(sp, () => oBeams.call(this, ctx)); } finally { this.beams = all; }
+        }
+      }
+      if (!this.reduced) SkinFx.drawLayer(ctx, this);
+    };
+  }
+
+  /* acerto de habilidade: explosoes recoloridas, faiscas na cor da skin e aneis */
+  const oImpact = G.spawnAbilityImpact;
+  if (oImpact) {
+    G.spawnAbilityImpact = function (owner, p, x, y) {
+      const sp = SkinFx.spec(owner);
+      if (!sp) return oImpact.apply(this, arguments);
+      const prevOwner = this._fxOwnerSpec;
+      this._skinSpark = sp;
+      this._fxOwnerSpec = sp;
+      let r;
+      try { r = oImpact.apply(this, arguments); } finally { this._skinSpark = null; this._fxOwnerSpec = prevOwner; }
+      if (sp.tier >= 2) SkinFx.ring(this, x, y, sp.c1, 60, 16);
+      if (sp.tier >= 3) SkinFx.ring(this, x, y, sp.c2, 90, 20, 4);
+      if (sp.tier >= 4) {
+        SkinFx.ring(this, x, y, '#ffffff', 120, 24, 8);
+        if (!this.reduced) for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2; SkinFx.part(this, x, y, Math.cos(a) * 3.2, Math.sin(a) * 3.2 - 1, k % 2 ? sp.c1 : sp.c2, 26, 4); }
+      }
+      return r;
+    };
+  }
+  /* explosoes e flashes criados enquanto o lutador solta um poder (ou no
+     acerto dele) ficam marcados com a skin (bu.sfx / fx.sfx) */
+  for (const name of ['spawnBurst', 'spawnImgFx']) {
+    const o = G[name];
+    if (!o) continue;
+    G[name] = function () {
+      const r = o.apply(this, arguments);
+      const sp = this._fxOwnerSpec;
+      const L = name === 'spawnBurst' ? this.bursts : this.imgFx;
+      if (sp && L && L.length) L[L.length - 1].sfx = sp;
+      return r;
+    };
+  }
+  if (typeof Fighter !== 'undefined' && Fighter.prototype.fire) {
+    const oFire = Fighter.prototype.fire;
+    Fighter.prototype.fire = function () {
+      const sp = SkinFx.spec(this);
+      const g = this.game;
+      if (!sp || !g) return oFire.apply(this, arguments);
+      const prev = g._fxOwnerSpec;
+      g._fxOwnerSpec = sp;
+      try { return oFire.apply(this, arguments); } finally { g._fxOwnerSpec = prev; }
+    };
+  }
+  const oSpark = G.spark;
+  if (oSpark) {
+    G.spark = function (x, y, color, opts) {
+      const sp = this._skinSpark;
+      if (sp) { this._skinSparkN = (this._skinSparkN || 0) + 1; color = this._skinSparkN % 2 ? sp.c1 : sp.c2; }
+      return oSpark.call(this, x, y, color, opts);
+    };
+  }
+
+  /* lutador: aura do proprio poder recolorida; ultra+ aura no chao; mitica orbita */
+  if (typeof Fighter !== 'undefined') {
+    const FP = Fighter.prototype;
+    const oBack = FP.drawBack;
+    if (oBack) {
+      FP.drawBack = function (ctx) {
+        const sp = SkinFx.spec(this);
+        if (sp && sp.tier >= 3 && this.alive !== false && ctx.createRadialGradient) {
+          const t = (this.game && this.game.time) || 0;
+          const pulse = 0.75 + 0.25 * Math.sin(t * 0.08);
+          const rx = (sp.tier >= 4 ? 78 : 62) * pulse;
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.translate(this.x, this.y - 2);
+          ctx.scale(1, 0.28);
+          const g = ctx.createRadialGradient(0, 0, 4, 0, 0, rx);
+          g.addColorStop(0, SkinFx.rgba(sp.c1, 0.5));
+          g.addColorStop(0.6, SkinFx.rgba(sp.c2, 0.22));
+          g.addColorStop(1, SkinFx.rgba(sp.c2, 0));
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+        return SkinFx.with(sp, () => oBack.apply(this, arguments));
+      };
+    }
+    const oDraw = FP.draw;
+    FP.draw = function (ctx) {
+      const sp = SkinFx.spec(this);
+      if (!sp) return oDraw.apply(this, arguments);
+      const r = SkinFx.with(sp, () => oDraw.apply(this, arguments));
+      const game = this.game;
+      if (sp.tier >= 4 && this.alive !== false && !(game && game.reduced)) {
+        /* mitica: faiscas em orbita em volta do corpo */
+        const t = (game && game.time) || 0;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (let k = 0; k < 6; k++) {
+          const a = t * 0.05 + (k / 6) * Math.PI * 2;
+          const x = this.x + Math.cos(a) * 46, y = this.y - 90 + Math.sin(a) * 70 * 0.45 + Math.sin(t * 0.03 + k) * 18;
+          const c = k % 2 ? sp.c1 : sp.c2;
+          ctx.globalAlpha = 0.85;
+          ctx.fillStyle = c;
+          ctx.fillRect(Math.round(x - 2), Math.round(y - 2), 4, 4);
+          ctx.globalAlpha = 0.22;
+          ctx.fillRect(Math.round(x - 6), Math.round(y - 6), 12, 12);
+        }
+        ctx.restore();
+        if (game && (t % 6) === 0) SkinFx.part(game, this.x + (Math.random() - 0.5) * 60, this.y - 10, 0, -0.9 - Math.random(), Math.random() < 0.5 ? sp.c1 : sp.c2, 40, 3);
+      }
+      return r;
+    };
+  }
+
+  /* ---------- miticas: falas extras e explosao no nocaute ---------- */
+  const fala = (sk, kind, i) => {
+    const F = Skins.falas(sk);
+    const L = F && F[kind];
+    return L && L.length ? L[(i || 0) % L.length] : null;
+  };
+  let giro = 0;
+  const oOpening = G.openingLines;
+  if (oOpening) {
+    G.openingLines = function () {
+      const r = oOpening.apply(this, arguments);
+      if (this.mode === 'demo' || typeof this.depoisDaFala !== 'function' || typeof this.fighters !== 'function') return r;
+      for (const f of this.fighters() || []) {
+        const txt = f && SkinFx.spec(f) && fala(f.skin, 'intro', giro++);
+        if (txt) this.depoisDaFala(f, { text: txt }, 520);
+      }
+      return r;
+    };
+  }
+  const oKO = G.onKO;
+  if (oKO) {
+    G.onKO = function (loser) {
+      const antes = this.roundState;
+      const r = oKO.apply(this, arguments);
+      if (!loser || antes !== 'fight' || this.mode === 'demo') return r;
+      const wt = 1 - loser.team;
+      const w = typeof this.activeOf === 'function' ? this.activeOf(wt) : null;
+      const sp = SkinFx.spec(w);
+      if (sp && sp.tier >= 4) {
+        SkinFx.ring(this, loser.x, loser.y - 80, sp.c1, 160, 28);
+        SkinFx.ring(this, loser.x, loser.y - 80, sp.c2, 220, 34, 6);
+        if (!this.reduced) for (let k = 0; k < 24; k++) { const a = (k / 24) * Math.PI * 2; SkinFx.part(this, loser.x, loser.y - 80, Math.cos(a) * 4.5, Math.sin(a) * 4.5, k % 2 ? sp.c1 : sp.c2, 40, 4); }
+        const need = (this.cfg && this.cfg.roundsToWin) || 2;
+        const txt = (this.teamWins && this.teamWins[wt] >= need) ? fala(w.skin, 'win', giro++) : null;
+        if (txt && typeof this.depoisDaFala === 'function') this.depoisDaFala(w, { text: txt }, 420);
+      }
+      return r;
+    };
+  }
+
+  /* ---------- moedas ---------- */
+  const oFinish = G.finishMatch;
+  if (oFinish) {
+    G.finishMatch = function () {
+      const was = this.matchOver;
+      const r = oFinish.apply(this, arguments);
+      if (was || typeof Profile === 'undefined' || !Profile.addCoins) return r;
+      const n = SkinFx.reward(this);
+      if (n > 0) {
+        const total = Profile.addCoins(n);
+        this.coinsEarned = n;
+        if (typeof UI !== 'undefined' && UI.toast) UI.toast('🪙 +' + n + ' moedas · total ' + total, 3200);
+      }
+      return r;
+    };
+  }
+  if (typeof Profile !== 'undefined' && Profile.grantTournamentClear) {
+    const oClear = Profile.grantTournamentClear;
+    Profile.grantTournamentClear = function () {
+      const r = oClear.apply(this, arguments);
+      if (this.addCoins) {
+        this.addCoins(SkinFx.COINS.torneio);
+        if (typeof UI !== 'undefined' && UI.toast) setTimeout(() => UI.toast('🏆 Campeão do torneio: +' + SkinFx.COINS.torneio + ' moedas!', 3600), 900);
+      }
+      return r;
+    };
+  }
+})();
+
+if (typeof module !== 'undefined' && module.exports) module.exports = { SkinFx };

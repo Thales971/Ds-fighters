@@ -978,7 +978,7 @@ const UI = {
     });
     this.scrollSelectCursor(this.selWho());
     [0, 1].forEach((ti) => this.renderCard(ti));
-    const skinKeys = this.skinsOn(f.mode) ? (f.p2Human ? ' · Skin: P1 <b>Q/E</b>, P2 <b>U/O</b>' : ' · <b>Q/E</b> skin') : '';
+    const skinKeys = this.skinsOn(f.mode) ? (f.p2Human ? ' · Skin: P1 <b>Q/E</b> (comprar <b>B</b>), P2 <b>U/O</b> (comprar <b>Y</b>)' : ' · <b>Q/E</b> skin · <b>B</b> compra') : '';
     const keys = (f.p2Human ? 'P1: WASD + Enter confirma, Backspace volta · P2: setas + J confirma, K volta' : 'WASD ou controle movem · Enter confirma · Backspace volta · <b>/</b> busca · <b>F</b> favorito') + skinKeys;
     this.$('sel-help').innerHTML = keys + (f.mode === 'versus' || f.mode === 'tag' ? (f.p2Human ? '' : ' · <b>Jogador 2: aperte J para entrar</b>') : '') + ' · <b>Esc</b> menu';
     if (document.body.classList.contains('mobile')) this.$('sel-help').textContent = 'Toque no lutador para escolher. A próxima escolha será o adversário ou parceiro, conforme o modo.';
@@ -1048,6 +1048,10 @@ const UI = {
       e.preventDefault(); e.stopPropagation();
       this.selSkinStep(ti, +b.dataset.skinStep);
     }));
+    el.querySelectorAll('[data-skin-buy]').forEach((b) => b.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      this.selSkinBuy(ti, b.dataset.skinBuy);
+    }));
   },
 
   /* ---------- skins na selecao (js/data/skins.js) ----------
@@ -1080,7 +1084,30 @@ const UI = {
     const n = L.findIndex((x) => x.id === sk.id) + 1;
     const keys = ti === 1 && f.p2Human ? 'U/O' : 'Q/E';
     const btn = (dir, lbl, aria) => f.done[ti] ? '' : `<button type="button" class="sk-btn" data-skin-step="${dir}" aria-label="${aria}">${lbl}</button>`;
-    return `<div class="skin-tag"><small>SKIN ${n}/${L.length}${sk.traje ? ' · TRAJE' : ''}</small><span class="sk-row">${btn(-1, '◀', 'Skin anterior')}<b>${sk.name}</b>${btn(1, '▶', 'Próxima skin')}</span>${f.done[ti] ? '' : `<kbd>${keys}</kbd>`}</div>`;
+    const rar = Skins.rarity(sk.id);
+    const owned = Profile.ownsSkin(sk.id);
+    const buyKey = ti === 1 && f.p2Human ? 'Y' : 'B';
+    /* trancada: preco e botao de compra (no Treino da pra experimentar) */
+    const lock = owned ? '' : f.mode === 'training'
+      ? '<em class="sk-try">🔓 experimentando no Treino</em>'
+      : `<button type="button" class="sk-buy${Profile.coins() >= Skins.price(sk.id) ? '' : ' poor'}" data-skin-buy="${sk.id}" title="Você tem ${Profile.coins()} moedas">🔒 ${Skins.price(sk.id)} 🪙 <kbd>${buyKey}</kbd></button>`;
+    const badge = rar ? `<i class="sk-rar" style="--rc:${rar.color}">${rar.name.toUpperCase()}</i>` : '';
+    return `<div class="skin-tag${owned ? '' : ' locked'}"${rar ? ` style="--rc:${rar.color}"` : ''}><small>${badge}SKIN ${n}/${L.length}${f.done[ti] ? '' : ` · <kbd>${keys}</kbd>`}</small><span class="sk-row">${btn(-1, '◀', 'Skin anterior')}<b>${sk.name}</b>${btn(1, '▶', 'Próxima skin')}</span>${f.done[ti] ? '' : lock}</div>`;
+  },
+  /* skin pode ir pra luta? (comprada, ou Treino pra experimentar) */
+  skinUsable(id, mode) { return !id || id === 'original' || mode === 'training' || Profile.ownsSkin(id); },
+  /* compra a skin mostrada no card do lado ti */
+  selSkinBuy(ti, id) {
+    const f = this.flow;
+    if (!f || f.done[ti] || !this.skinsOn(f.mode)) return;
+    const d = FIGHTERS[f.cursor[ti]];
+    if (!d || !this.skinAllowedFor(d.id)) return;
+    const sk = id || this.selSkin(ti, d.id);
+    if (Profile.ownsSkin(sk)) return;
+    const r = Profile.buySkin(sk);
+    this.toast(r.msg);
+    if (r.ok) { AudioSys.select(); AudioSys.play('unlock', { vol: 0.6 }); } else AudioSys.back();
+    this.renderCard(0); if (f.p2Human) this.renderCard(1);
   },
   selSkinStep(ti, dir) {
     const f = this.flow;
@@ -1187,10 +1214,14 @@ const UI = {
     f.picks[who].push(i);
     f.skinPicks = f.skinPicks || [[], []];
     const human = who === 0 || f.p2Human;
-    const skin = wasRandom ? (human ? Profile.skinFor(d.id) : 'original') : this.selSkin(who, d.id);
+    let skin = wasRandom ? (human ? Profile.skinFor(d.id) : 'original') : this.selSkin(who, d.id);
+    if (!this.skinUsable(skin, f.mode)) {
+      if (!wasRandom) this.toast(Skins.get(skin).name + ' está trancada: aperte ' + (who === 1 && f.p2Human ? 'Y' : 'B') + ' pra comprar por ' + Skins.price(skin) + ' moedas. Indo de Original.');
+      skin = 'original';
+    }
     f.skinPicks[who].length = f.picks[who].length - 1;
     f.skinPicks[who].push(this.skinsOn(f.mode) && this.skinAllowedFor(d.id) ? skin : 'original');
-    if (human && this.skinsOn(f.mode) && this.skinAllowedFor(d.id) && !wasRandom) Profile.setSkin(d.id, skin);
+    if (human && this.skinsOn(f.mode) && this.skinAllowedFor(d.id) && !wasRandom && Profile.ownsSkin(skin)) Profile.setSkin(d.id, skin);
     AudioSys.select();
     AudioSys.play('whoosh', { vol: 0.5 });
     AudioSys.sayCharacter(d.name, d.id);
@@ -1265,6 +1296,7 @@ const UI = {
       if (Input.hit(['KeyS', 'ArrowDown']) || p0.downHit) this.selMove(p1Who, 0, 1);
       if (Input.hit(['KeyQ']) || p0.a2Hit) this.selSkinStep(p1Who, -1);
       if (Input.hit(['KeyE']) || p0.a3Hit) this.selSkinStep(p1Who, 1);
+      if (Input.hit(['KeyB'])) this.selSkinBuy(p1Who);
       if (Input.hit(['Enter', 'Space']) || p0.kickHit || p0.startHit) this.selConfirm(p1Who);
       else if (Input.hit(['Backspace']) || p0.a0Hit) this.selBack(p1Who);
     }
@@ -1275,6 +1307,7 @@ const UI = {
       if (Input.hit(P.down) || (twoPads && p1.downHit)) this.selMove(1, 0, 1);
       if (Input.hit(['KeyU']) || (twoPads && p1.a2Hit)) this.selSkinStep(1, -1);
       if (Input.hit(['KeyO']) || (twoPads && p1.a3Hit)) this.selSkinStep(1, 1);
+      if (Input.hit(['KeyY'])) this.selSkinBuy(1);
       if (Input.hit(P.punch) || (twoPads && p1.kickHit)) this.selConfirm(1);
       else if (Input.hit(P.kick) || (twoPads && p1.a0Hit)) this.selBack(1);
     }
@@ -1939,8 +1972,70 @@ const UI = {
     ['Original', 0], ['Vermelha', 330], ['Laranja', 25], ['Amarela', 55], ['Verde', 110],
     ['Ciano', 175], ['Azul', 210], ['Roxa', 265], ['Rosa', 300], ['P&B', -1],
   ],
+  /* ---------- GUARDA-ROUPA: loja de skins por raridade ---------- */
+  RARITY_INFO: {
+    'comum': 'só troca a cor da roupa',
+    'super-comum': 'cor + habilidades recoloridas',
+    'rara': 'traje com referência + habilidades recoloridas com brilho e anel no acerto',
+    'ultra-rara': 'tudo da rara, com habilidades em duas cores, rastro e aura no chão',
+    'mitica': 'troca de visual, falas extras, aura com partículas e explosão no nocaute',
+  },
   enter_skins() {
-    // Recurso adiado: esta tela contém apenas o aviso e o botão VOLTAR.
+    const sel = this.$('wr-fighter');
+    if (!sel || typeof Skins === 'undefined') return;
+    const ids = FIGHTERS.filter((d) => this.skinAllowedFor(d.id) && Profile.isUnlocked(d.id) && !Profile.isLoginLocked(d.id));
+    const keep = this._wrFid && ids.some((d) => d.id === this._wrFid) ? this._wrFid : (ids[0] && ids[0].id);
+    sel.innerHTML = ids.map((d) => `<option value="${d.id}"${d.id === keep ? ' selected' : ''}>${d.name}</option>`).join('');
+    if (!sel._wired) {
+      sel._wired = true;
+      sel.addEventListener('change', () => { this._wrFid = sel.value; this._wrSkin = null; this.renderWardrobe(); });
+      const go = document.querySelector('#scr-skins [data-go-redeem]');
+      if (go) go.addEventListener('click', () => { AudioSys.select(); this.show('redeem'); });
+    }
+    this._wrFid = keep;
+    this.$('wr-rarities').innerHTML = Skins.raridades.map((r) => `<li style="--rc:${r.color}"><b>${r.name}</b> · ${r.price} 🪙 — ${this.RARITY_INFO[r.id] || ''}</li>`).join('');
+    this.renderWardrobe();
+  },
+  renderWardrobe() {
+    const fid = this._wrFid;
+    if (!fid) return;
+    const L = Skins.listFor(fid);
+    const cur = Profile.skinFor(fid);
+    const pick = this._wrSkin && L.some((s) => s.id === this._wrSkin) ? this._wrSkin : cur;
+    this._wrSkin = pick;
+    this.$('wr-coins').textContent = Profile.coins();
+    const groups = [{ id: null, name: 'Original', color: '#e8e8f0' }].concat(Skins.raridades);
+    this.$('wr-list').innerHTML = groups.map((r) => {
+      const items = L.filter((s) => (s.rar || null) === r.id);
+      if (!items.length) return '';
+      return `<div class="wr-group" style="--rc:${r.color}"><h4>${r.name.toUpperCase()}</h4><div class="wr-items">${items.map((s) => {
+        const own = Profile.ownsSkin(s.id);
+        const tag = s.id === cur ? 'EM USO' : own ? 'SUA' : Skins.price(s.id) + ' 🪙';
+        return `<button type="button" class="wr-item${s.id === pick ? ' on' : ''}${own ? ' own' : ''}" data-wr-skin="${s.id}"><b>${s.name}</b><small>${tag}</small></button>`;
+      }).join('')}</div></div>`;
+    }).join('');
+    this.$('wr-list').querySelectorAll('[data-wr-skin]').forEach((b) => b.addEventListener('click', () => { AudioSys.cursor(); this._wrSkin = b.dataset.wrSkin; this.renderWardrobe(); }));
+    const sk = Skins.get(pick), rar = Skins.rarity(pick), own = Profile.ownsSkin(pick);
+    const d = FIGHTERS.find((x) => x.id === fid) || {};
+    const u = pick === 'original' ? null : SpriteGen.skinUrl(fid, pick, () => { if (this.screen === 'skins' && this._wrSkin === pick && this._wrFid === fid) this.renderWardrobe(); });
+    const spr = u ? `<div class="big-sprite skin-strip" style="background-image:url(${u})"></div>` : `<div class="big-sprite" style="background-image:url(${SpriteGen.url(fid)})"></div>`;
+    const acc = (sk.acc || []).map((a) => (typeof ACC_LIST !== 'undefined' && ACC_LIST.find((x) => x.id === a) || { name: a }).name).join(', ');
+    const action = pick === cur ? '<span class="wr-using">✔ Em uso neste lutador</span>'
+      : own ? '<button type="button" class="nav btn" data-wr-use>USAR NESTE LUTADOR</button>'
+        : `<button type="button" class="nav btn${Profile.coins() >= Skins.price(pick) ? '' : ' poor'}" data-wr-buy>COMPRAR · ${Skins.price(pick)} 🪙</button>`;
+    this.$('wr-preview').innerHTML = `${spr}<b class="wr-name"${rar ? ` style="--rc:${rar.color}"` : ''}>${sk.name}</b>
+      <small>${rar ? rar.name + ' · ' + (this.RARITY_INFO[rar.id] || '') : 'O visual de sempre.'}</small>
+      ${acc ? `<small>Acessórios: ${acc}</small>` : ''}${sk.only ? `<small>Exclusiva de ${d.name || fid}.</small>` : ''}
+      ${sk.falas ? `<small class="wr-fala">“${sk.falas.intro[0]}”</small>` : ''}${action}`;
+    const use = this.$('wr-preview').querySelector('[data-wr-use]');
+    if (use) use.addEventListener('click', () => { Profile.setSkin(fid, pick); AudioSys.select(); this.toast(sk.name + ' em ' + (d.name || fid) + '!'); this.renderWardrobe(); });
+    const buy = this.$('wr-preview').querySelector('[data-wr-buy]');
+    if (buy) buy.addEventListener('click', () => {
+      const r = Profile.buySkin(pick);
+      this.toast(r.msg);
+      if (r.ok) { AudioSys.play('unlock', { vol: 0.6 }); Profile.setSkin(fid, pick); } else AudioSys.back();
+      this.renderWardrobe();
+    });
   },
   renderSkinPreview(fid, hue) {
     const el = this.$('skin-preview');
