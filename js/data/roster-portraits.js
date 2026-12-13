@@ -261,7 +261,7 @@ const ROSTER_PORTRAITS = {
     },
     "winx-exe": {
       "x": 88,
-      "y": 42,
+      "y": 37,
       "side": 136,
       "source": "assets/sprites/winx-exe.png",
       "frame": "idle-0"
@@ -288,8 +288,8 @@ const ROSTER_PORTRAITS = {
       "frame": "idle-0"
     },
     "hana": {
-      "x": 96,
-      "y": 42,
+      "x": 97,
+      "y": 37,
       "side": 136,
       "source": "assets/sprites/hana.png",
       "frame": "idle-0"
@@ -309,8 +309,8 @@ const ROSTER_PORTRAITS = {
       "frame": "idle-0"
     },
     "guarda-digital": {
-      "x": 83,
-      "y": 42,
+      "x": 98,
+      "y": 37,
       "side": 136,
       "source": "assets/sprites/guarda-digital.png",
       "frame": "idle-0"
