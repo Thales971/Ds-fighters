@@ -75,6 +75,7 @@ Os IDs não mudaram: quem já comprou continua com a mesma skin. Mudou a cor, o 
 - Habilidades por raridade: `docs/skins/habilidades.jpg`, `docs/skins/efeitos-raridade.jpg` e numa luta: `docs/skins/efeitos-luta.jpg`
 - Lutadores novos com traje: `docs/skins/elenco-novo.jpg` (T, Hora Morta e Kernor)
 - Luta com a mítica Dragão: `docs/skins/efeitos-luta-nova.jpg`
+- Especial saindo, por raridade e com o tema de cada mítica: `docs/skins/efeitos-golpe.jpg`
 - Teste de todas as skins em todos os lutadores (idle e especial): `docs/skins/teste/` (uma folha por lutador) e `docs/skins/teste/RESULTADO.txt`
 - Loja e seleção: `docs/skins/guarda-roupa.jpg`, `docs/skins/selecao-raridade.jpg`
 

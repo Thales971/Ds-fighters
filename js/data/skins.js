@@ -79,8 +79,8 @@ const SKINS = [
   { id: 'viking', name: 'Viking', rar: 'rara', traje: true, ramp: ['#16181e', '#3a4250', '#8a9098', '#d8c4a8'], acc: ['elmo-viking'], fx: ['#d4543c'] },
   { id: 'detetive', name: 'Detetive', rar: 'rara', traje: true, ramp: ['#1c2214', '#3d4a28', '#7a8a48', '#e4d7b0'], acc: ['chapeu-detetive'], fx: ['#b7c96a'] },
   { id: 'monge', name: 'Monge', rar: 'rara', traje: true, ramp: ['#3a1804', '#8a4010', '#e8892a', '#ffe0a8'], acc: ['faixa'], fx: ['#c45a12'] },
-  { id: 'druida', name: 'Druida', rar: 'rara', traje: true, ramp: ['#0c2414', '#1d5a32', '#3d9a58', '#c8f0c0'], acc: ['coroa'], fx: ['#2ecc71'] },
-  { id: 'gladiador', name: 'Gladiador', rar: 'rara', traje: true, ramp: ['#2a1a0c', '#6a4420', '#c48848', '#f0d8b0'], acc: ['elmo'], fx: ['#c9843a'] },
+  { id: 'druida', name: 'Druida', rar: 'rara', traje: true, ramp: ['#0c2414', '#1d5a32', '#3d9a58', '#c8f0c0'], acc: ['coroa-folhas'], fx: ['#2ecc71'] },
+  { id: 'gladiador', name: 'Gladiador', rar: 'rara', traje: true, ramp: ['#2a1a0c', '#6a4420', '#c48848', '#f0d8b0'], acc: ['elmo-gladiador'], fx: ['#c9843a'] },
   { id: 'cangaceiro', name: 'Cangaceiro', rar: 'rara', traje: true, ramp: ['#2a1c10', '#6a4a28', '#c4924a', '#f0d8a8'], acc: ['chapeu-canga'], fx: ['#e0a040'] },
   { id: 'zumbi', name: 'Zumbi', rar: 'rara', traje: true, ramp: ['#1a2410', '#3a4a22', '#6a8a40', '#c8d8a0'], acc: ['presas'], fx: ['#6a8f20'] },
 
@@ -93,7 +93,7 @@ const SKINS = [
   { id: 'vampiro', name: 'Vampiro', rar: 'ultra-rara', traje: true, ramp: ['#0a0608', '#1a0810', '#4a1020', '#a81830'], acc: ['presas'], fx: ['#8e1238', '#d070ff'] },
   { id: 'astronauta', name: 'Astronauta', rar: 'ultra-rara', traje: true, ramp: ['#1a2430', '#4a5668', '#e8eef4', '#ff7a1a'], acc: ['capacete-astronauta'], fx: ['#ff9e2a', '#3aa0ff'] },
   { id: 'heroi', name: 'Super-herói', rar: 'ultra-rara', traje: true, ramp: ['#0a1440', '#16308f', '#2f6bff', '#d6e6ff'], acc: ['mascara-heroi'], fx: ['#245bff', '#ffcf33'] },
-  { id: 'pirata-fantasma', name: 'Pirata Fantasma', rar: 'ultra-rara', traje: true, ramp: ['#041820', '#0a4050', '#3a90a0', '#d0f0f0'], acc: ['chapeu-pirata', 'tapa-olho'], fx: ['#2ad0c0', '#e8d8ff'] },
+  { id: 'pirata-fantasma', name: 'Pirata Fantasma', rar: 'ultra-rara', traje: true, ramp: ['#041820', '#0a4050', '#3a90a0', '#d0f0f0'], acc: ['chapeu-pirata-fantasma', 'tapa-olho'], fx: ['#2ad0c0', '#e8d8ff'] },
   { id: 'cavaleiro-sombrio', name: 'Cavaleiro Sombrio', rar: 'ultra-rara', traje: true, ramp: ['#0a0608', '#2a1018', '#6a1828', '#c0a0a8'], acc: ['elmo'], fx: ['#ff2040', '#6a0a18'] },
   { id: 'robo', name: 'Robô Gigante', rar: 'ultra-rara', traje: true, ramp: ['#101418', '#2a3848', '#6a8098', '#d0e0f0'], acc: ['visor'], fx: ['#40e0ff', '#ffb020'] },
   { id: 'alienigena', name: 'Alienígena', rar: 'ultra-rara', traje: true, ramp: ['#06140c', '#123020', '#3a8a40', '#c0f0a0'], acc: ['antena-holo'], fx: ['#39ff6a', '#b06bff'] },
@@ -116,7 +116,7 @@ const SKINS = [
     falas: { intro: ['Projeção carregada. Chance de vitória: cem por cento.', 'Você está lutando contra luz. Boa sorte.'], win: ['Fim da simulação. Resultado salvo.', 'Erro seu. Nenhum erro meu.'] } },
   { id: 'farao', name: 'Faraó', rar: 'mitica', traje: true, tex: 'farao', ramp: ['#2a1a04', '#8a5a0a', '#e0a81a', '#fff0a0'], ramp2: ['#040a2a', '#0a2070', '#2a5cff', '#9ab8ff'], acc: ['nemes', 'mascara-farao'], fx: ['#ffcc33', '#2a5cff'],
     falas: { intro: ['Curve-se diante da areia eterna.', 'Meu reino tem mil anos. Sua luta, três rounds.'], win: ['Mais um nome gravado na pirâmide.', 'A areia guarda quem perde.'] } },
-  { id: 'dragao', name: 'Dragão', rar: 'mitica', traje: true, tex: 'escamas', ramp: ['#08140c', '#143828', '#2e8a48', '#d4e090'], acc: ['chifres', 'cauda-dragao'], fx: ['#3aaa58', '#e8c060'],
+  { id: 'dragao', name: 'Dragão', rar: 'mitica', traje: true, tex: 'escamas', ramp: ['#14080c', '#4a1420', '#a83828', '#e8b060'], acc: ['chifres-dragao', 'asas-dragao', 'cauda-dragao'], fx: ['#d4522a', '#ffc14a'],
     falas: { intro: ['O chão treme quando eu acordo.', 'Escama, fogo e paciência. Você tem pouco dos três.'], win: ['Mais um tesouro: a sua derrota.', 'O dragão não divide o céu.'] } },
   { id: 'sereia', name: 'Sereia', rar: 'mitica', traje: true, tex: 'mares', ramp: ['#042818', '#0c6840', '#18b070', '#d8ffe8'], acc: ['cauda-sereia'], fx: ['#14c888', '#ff6ec7'],
     falas: { intro: ['A maré entrou no ringue.', 'Cante baixo. A onda canta mais alto.'], win: ['A corrente levou quem hesitou.', 'De volta para o fundo, com calma.'] } },
@@ -503,8 +503,14 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
   };
   /* textura mitica ganha a peca que muda a silhueta (asa, cauda, capuz...) */
   const EXTRA = {
-    chamas: 'asas-fenix', escamas: 'cauda-dragao', mares: 'cauda-sereia', pelagem: 'orelhas-lobo',
-    espectro: 'capuz-nevoa', holo: 'barras-holo', farao: 'mascara-farao', galaxia: 'coroa-estelar',
+    chamas: ['asas-fenix'],
+    escamas: ['chifres-dragao', 'asas-dragao', 'cauda-dragao'],
+    mares: ['cauda-sereia'],
+    pelagem: ['orelhas-lobo'],
+    espectro: ['capuz-nevoa'],
+    holo: ['barras-holo'],
+    farao: ['mascara-farao'],
+    galaxia: ['coroa-estelar'],
   };
   /* fid, nome rara, matiz, acessório, nome da lenda, matiz 2, acessório 2, textura (mítica) ou '' */
   const temas = [
@@ -582,7 +588,7 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
       price: precoFaixa('rara', h1, false),
     });
     const fx2 = [livre(h2, 0.8, 0.48), livre(h2 + 42, 0.7, 0.62)];
-    const accL = tex ? [...new Set([a2, EXTRA[tex]].filter(Boolean))] : [a2];
+    const accL = tex ? [...new Set([a2].concat(EXTRA[tex] || []))] : [a2];
     if (tex) {
       SKINS.push({
         id: idL, name: n2, rar: 'mitica', traje: true, tex, only, ramp: rampa(h2), acc: accL, fx: fx2,

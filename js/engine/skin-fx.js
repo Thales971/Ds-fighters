@@ -193,6 +193,99 @@ const SkinFx = {
     if (tex === 'farao') return 'ouro';
     return 'estrelas';
   },
+  /* Desenho tematico EM CIMA do golpe (nao um anel em volta do lutador).
+     age congela num print; na luta acompanha o projetil. */
+  drawTema(ctx, x, y, vx, age, sp, estilo) {
+    if (!ctx || !sp) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.imageSmoothingEnabled = false;
+    const dir = vx < 0 ? -1 : 1;
+    const estrela = (px, py, r) => {
+      ctx.beginPath();
+      ctx.moveTo(px, py - r);
+      ctx.lineTo(px + r * 0.35, py - r * 0.35);
+      ctx.lineTo(px + r, py);
+      ctx.lineTo(px + r * 0.35, py + r * 0.35);
+      ctx.lineTo(px, py + r);
+      ctx.lineTo(px - r * 0.35, py + r * 0.35);
+      ctx.lineTo(px - r, py);
+      ctx.lineTo(px - r * 0.35, py - r * 0.35);
+      ctx.closePath();
+      ctx.fill();
+    };
+    if (estilo === 'chamas') {
+      for (let k = 0; k < 5; k++) {
+        const px = x - dir * (16 + k * 13);
+        const py = y - 6 - k * 9;
+        ctx.fillStyle = k % 2 ? sp.c2 : sp.c1;
+        ctx.globalAlpha = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(px - dir * 12, py - 16);
+        ctx.lineTo(px - dir * 3, py + 5);
+        ctx.fill();
+      }
+    } else if (estilo === 'escamas') {
+      for (let k = 0; k < 5; k++) {
+        const px = x - dir * (10 + k * 15);
+        const py = y + (k % 2 ? 10 : -10);
+        ctx.fillStyle = k % 2 ? sp.c2 : sp.c1;
+        ctx.globalAlpha = 0.92;
+        ctx.beginPath();
+        ctx.moveTo(px, py - 9); ctx.lineTo(px + 8, py); ctx.lineTo(px, py + 9); ctx.lineTo(px - 8, py);
+        ctx.closePath(); ctx.fill();
+      }
+    } else if (estilo === 'ondas') {
+      for (let k = 0; k < 6; k++) {
+        ctx.globalAlpha = 0.7;
+        ctx.strokeStyle = k % 2 ? sp.c2 : sp.c1;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(x - dir * k * 11, y - 4 - k * 7, 4 + k * 0.6, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    } else if (estilo === 'glitch') {
+      for (let k = 0; k < 4; k++) {
+        const j = ((age + k) % 2) ? 12 : -10;
+        ctx.globalAlpha = 0.75;
+        ctx.fillStyle = k % 2 ? sp.c2 : sp.c1;
+        ctx.fillRect(x - 22 + j, y - 14 + k * 7, 40, 2);
+      }
+    } else if (estilo === 'ouro') {
+      for (let k = 0; k < 8; k++) {
+        ctx.globalAlpha = 0.85;
+        ctx.fillStyle = k % 3 ? sp.c1 : '#e8d2a0';
+        ctx.fillRect(x - dir * (6 + k * 7), y + 4 + (k * 7) % 20, 3, 3);
+      }
+    } else if (estilo === 'nevoa') {
+      for (let k = 0; k < 4; k++) {
+        ctx.globalAlpha = 0.32;
+        ctx.fillStyle = sp.c1;
+        ctx.beginPath();
+        ctx.ellipse(x - dir * k * 14, y - k * 5, 18, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (estilo === 'pelo') {
+      ctx.globalAlpha = 0.95;
+      ctx.strokeStyle = sp.c1;
+      ctx.lineWidth = 3;
+      for (let k = 0; k < 3; k++) {
+        ctx.beginPath();
+        ctx.moveTo(x - 8 + k * 9, y - 16);
+        ctx.lineTo(x + dir * 22 + k * 7, y + 18);
+        ctx.stroke();
+      }
+    } else {
+      for (let k = 0; k < 6; k++) {
+        const a = age * 0.4 + (k / 6) * Math.PI * 2;
+        ctx.fillStyle = k % 2 ? sp.c2 : '#ffffff';
+        ctx.globalAlpha = 0.95;
+        estrela(x + Math.cos(a) * (14 + k * 5), y + Math.sin(a) * 16, 6);
+      }
+    }
+    ctx.restore();
+  },
 };
 
 /* ---------- ganchos no motor ---------- */
@@ -220,6 +313,22 @@ const SkinFx = {
         if (sp.tier >= 3 && ((this.age | 0) % 2 === 0)) {
           SkinFx.part(game, this.x - (this.vx || 0) * 1.5, this.y + (Math.random() - 0.5) * 14, -(this.vx || 0) * 0.08, (Math.random() - 0.5) * 0.8, (this.age | 0) % 4 ? sp.c1 : sp.c2, 18, sp.tier >= 4 ? 4 : 3);
         }
+        /* rastro desenhado no proprio golpe, para a rara nao ser so um halo */
+        if (sp.tier >= 2 && sp.tier < 4) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          const n = sp.tier >= 3 ? 6 : 3;
+          for (let k = 1; k <= n; k++) {
+            ctx.globalAlpha = 0.75 - k * 0.08;
+            ctx.fillStyle = sp.tier >= 3 && k % 2 ? sp.c2 : sp.c1;
+            const s = sp.tier >= 3 ? 5 : 3;
+            ctx.fillRect(this.x - (this.vx || 4) * 0.7 * k - s / 2, this.y - s / 2 + (k % 2 ? 4 : -4), s, s);
+          }
+          ctx.restore();
+        }
+      }
+      if (sp.tier >= 4 && this.type === 'proj') {
+        SkinFx.drawTema(ctx, this.x, this.y, this.vx || 4, this.age || 0, sp, SkinFx.estilo(this.owner && this.owner.skin));
       }
       return SkinFx.with(sp, () => o.apply(this, arguments));
     };

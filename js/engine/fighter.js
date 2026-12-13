@@ -2824,12 +2824,14 @@ class Fighter {
         const pl = accPlacement(acc, box, sc, img.naturalWidth || img.width, img.naturalHeight || img.height);
         const w = Math.round(pl.w), h = Math.round(pl.h);
         const ax = cellLeft + (pl.x + pl.w / 2) * this.dir; /* centro do acessório na tela */
-        const ay = cellTop + pl.y + (acc.fit === 'top' ? bob : bob * 0.5);
+        let ay = cellTop + pl.y + (acc.fit === 'top' ? bob : bob * 0.5);
+        if (acc.id === 'barras-holo') ay += (this.frame % 8) - 3;
         ctx.save();
         ctx.translate(Math.round(ax), Math.round(ay));
         if (this.dir < 0) ctx.scale(-1, 1);
         if (acc.fit === 'top') ctx.rotate(Math.sin(this.frame * 0.09) * 0.04);
         ctx.imageSmoothingEnabled = false;
+        if (acc.id === 'barras-holo') ctx.globalAlpha *= 0.55;
         ctx.drawImage(img, -Math.round(w / 2), 0, w, h);
         ctx.restore();
       }
