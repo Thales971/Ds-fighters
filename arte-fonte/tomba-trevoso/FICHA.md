@@ -26,22 +26,26 @@ Golpes normais: soco `dmg 6, range 52, startup 5, active 4, recovery 10` · chut
 
 Comparação: projéteis do elenco ficam em 10–14 de dano com custo 25; supers entre 24 e 34. O kit do Tomba fica dentro dessa faixa. Botão espremido não funciona: todos os especiais têm cooldown e as penalidades acima.
 
-## Formato dos sprites
-Igual ao jogo (`assets/sprites/layout.js` / `js/engine/sprites.js`): células de **320×260**, **4 colunas**, pés na linha **y = 246**, virado pra direita, PNG transparente.
+## Formato dos sprites e efeitos
+**Sprites de personagem** (igual ao jogo: `assets/sprites/layout.js` / `js/engine/sprites.js`): células **320×260**, **4 colunas**, pés na linha **y = 246**, virado pra direita, PNG transparente. Cada pose usa os primeiros quadros da linha; as colunas que sobram são quadros extras.
+- `sprites/tomba.png` (1280×3900): 15 poses na ordem `idle, walk, jump, crouch, punch, kick, cpunch, ckick, jpunch, jkick, special, hit, block, ko, win`. A linha `special` é a Corrente Infernal.
+- `sprites/tomba-caveira.png` (1280×3900): **forma caveira flamejante completa**, as mesmas 15 poses.
+- `sprites/tomba-especiais.png` (1280×1040): uma linha por especial: corrente-infernal, olhar-da-penitencia, teleporte-de-brasa (queima na coluna de fogo, some, reaparece, soco), bafo-do-trevoso.
+- `sprites/tomba-moto.png` (**1600×520, células 400×260**, 4 colunas): célula mais larga para a moto não ser encolhida. Linha 0: rastro-da-moto. Linha 1: noite-do-trevoso (vira caveira, moto, puxada da corrente, pose final).
+- `sprites/quadros/`: cada quadro separado.
 
-- `sprites/tomba.png` (1280×3900): as 15 poses do jogo, na ordem `idle, walk, jump, crouch, punch, kick, cpunch, ckick, jpunch, jkick, special, hit, block, ko, win`. Os primeiros quadros de cada linha são os que o jogo usa (idle 4, walk 4, jump 2, crouch 2, punch 4, kick 4, cpunch 2, ckick 3, jpunch 3, jkick 3, special 2, hit 2, block 2, ko 2, win 2). As colunas que sobram têm quadros extras da mesma animação.
-- `sprites/tomba-especiais.png` (1280×1560): uma linha por especial: corrente-infernal, olhar-da-penitencia, teleporte-de-brasa, bafo-do-trevoso, rastro-da-moto, noite-do-trevoso.
-- `sprites/tomba-caveira.png` (1280×1560): forma caveira flamejante: idle, walk, punch, kick, special, win.
-- `sprites/quadros/`: cada quadro separado em PNG 320×260.
-- `efeitos/`: 12 efeitos transparentes soltos + `tomba-habilidades-128.png` (512×640, grade 4×5 de 128 px, mesmo formato de `assets/abilities/*.png`).
+**Efeitos de habilidade** (mesmo formato de `assets/abilities/*.png`, como Du Magma e Hana: PNG transparente, células 128×128, 4 colunas, **uma linha por habilidade, 4 quadros animados** que crescem/mudam, só efeito, sem personagem). Ficam em `efeitos-jogo/`:
+- `efeitos-jogo/tomba.png` (512×640, 5 linhas, `row` 0 a 4 na mesma ordem do kit): 0 Corrente Infernal (kunai na corrente em brasa que estica pra direita), 1 Olhar da Penitência (olhos, caveira em chamas e raio de fogo pra direita), 2 Teleporte de Brasa (pilar de fogo que sobe e vira brasas), 3 Bafo do Trevoso (cone de fogo que cresce pra direita), 4 Rastro da Moto (roda em chamas com rastro de fogo).
+- `efeitos-jogo/tomba-extra.png` (512×512, 4 linhas, no estilo dos `*-extra.png` de impacto/super): 0 Noite do Trevoso (caveira flamejante com correntes), 1 moto espectral da ultimate, 2 anel de caveirinhas em chamas e correntes (atordoamento), 3 impacto de brasa com elos de corrente.
+- `efeitos-jogo/quadros/`: cada célula 128×128 separada.
 
 ## Arquivos
-- `conceito.jpg`: folha de conceito aprovada (frente, lado, costas e forma caveira)
-- `sprites/tomba.png`, `sprites/tomba-especiais.png`, `sprites/tomba-caveira.png`, `sprites/quadros/*.png`
-- `habilidades/corrente-infernal.png`, `olhar-da-penitencia.png`, `teleporte-de-brasa.png`, `bafo-do-trevoso.png`, `rastro-da-moto.png`, `noite-do-trevoso.png`, `noite-do-trevoso-fundo.png`
-- `efeitos/kunai.png`, `corrente-esticada.png`, `bola-de-fogo.png`, `caveira-projetil.png`, `rastro-no-chao.png`, `olhos-penitencia.png`, `roda-flamejante.png`, `anel-atordoado.png`, `pilar-de-fogo.png`, `brasas-fumaca.png`, `bafo-de-fogo.png`, `impacto-fogo.png`, `tomba-habilidades-128.png`
-- `preview/folha-de-contato.png`: resumo visual
+- `conceito.jpg`: folha de conceito aprovada
+- `sprites/tomba.png`, `tomba-caveira.png`, `tomba-especiais.png`, `tomba-moto.png`, `quadros/*.png`
+- `efeitos-jogo/tomba.png`, `efeitos-jogo/tomba-extra.png`, `efeitos-jogo/quadros/*.png`
+- `habilidades/`: arte conceitual de cada habilidade (corrente-infernal, olhar-da-penitencia, teleporte-de-brasa, bafo-do-trevoso, rastro-da-moto, noite-do-trevoso, noite-do-trevoso-fundo)
+- `preview/folha-de-contato.png` e `preview/comparacao-efeitos.png` (Tomba ao lado de du.png e hana.png)
 
 ## Status
-Só arte. Para colocar no jogo depois, é preciso: copiar `sprites/tomba.png` pra `assets/sprites/`, registrar no `layout.js`, criar a entrada em `js/data/fighters.js`, ligar os efeitos no `js/engine/fx.js` e atualizar o `asset-hashes.js` e o service worker.
+Só arte. Para colocar no jogo depois, é preciso: copiar `sprites/tomba.png` pra `assets/sprites/` e `efeitos-jogo/tomba*.png` pra `assets/abilities/`, registrar no `layout.js`, criar a entrada em `js/data/fighters.js`, ligar `abil:tomba` no `js/engine/fx.js` (size 128, cols 4, rows 5; o extra com rows 4) e atualizar o `asset-hashes.js` e o service worker. A moto (`tomba-moto.png`, célula 400×260) precisa de tratamento próprio no código.
 
