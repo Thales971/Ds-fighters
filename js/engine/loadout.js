@@ -26,12 +26,18 @@ const Loadout = {
     const plain = list.filter((s) => !s.event);
     return plain.length ? plain : list;
   },
+  /* folhas das formas transformadas (SpriteGen.SKIN_FORMS: Qwen Astra, Dev
+     Senior nano, Icaro raposa, Tomba caveira) baixam junto com o lutador */
+  withForms(ids) {
+    const forms = (typeof SpriteGen !== 'undefined' && SpriteGen.SKIN_FORMS) || {};
+    return (ids || []).reduce((acc, id) => acc.concat([id], forms[id] || []), []);
+  },
   sheetsFor(ids) {
     const keys = [];
     const book = (typeof ART_SHEETS !== 'undefined') ? ART_SHEETS : null;
     if (!book) return keys;
     (ids || []).forEach((id) => {
-      ['abil:' + id, 'fx2:' + id, 'fx2:' + id + '-fx', 'fx2:' + id + '-extra', 'fx2:' + id + '-hit', 'fx2:' + id + '-electric'].forEach((k) => {
+      ['abil:' + id, 'fx2:' + id, 'fx2:' + id + '-fx', 'fx2:' + id + '-extra', 'fx2:' + id + '-hit', 'fx2:' + id + '-electric', 'fx2:' + id + '-moto', 'fx2:' + id + '-esp'].forEach((k) => {
         if (book[k]) keys.push(k);
       });
     });
@@ -42,7 +48,7 @@ const Loadout = {
   },
   urlsFor(ids, stage) {
     const urls = [];
-    (ids || []).forEach((id) => {
+    this.withForms(ids).forEach((id) => {
       if (id && typeof SpriteGen !== 'undefined') urls.push(SpriteGen.url(id));
     });
     if (typeof Art !== 'undefined') {
@@ -74,7 +80,7 @@ const Loadout = {
   },
   begin(demo) {
     if (!demo) return;
-    if (typeof SpriteGen !== 'undefined' && SpriteGen.load) SpriteGen.load(demo.ids || []);
+    if (typeof SpriteGen !== 'undefined' && SpriteGen.load) SpriteGen.load(this.withForms(demo.ids || []));
     if (typeof Art !== 'undefined' && Art.load) Art.load(this.sheetsFor(demo.ids || []));
     if (typeof Fx !== 'undefined' && Fx.load) Fx.load();
   },

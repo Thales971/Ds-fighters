@@ -31,6 +31,10 @@
    (50% -> ~60%) e BHM x1.06 (52% -> ~58%), medidos em 3 sementes contra todos os normais. */
 /* dez/2026 (6 sementes x 6 lutas contra todos os normais): Jester x1.06, Gemini x1.025,
    Grika x1.02, Winx x0.985 na forca -> os quatro entre 49% e 50%. */
+/* dez/2026 (Tomba o Trevoso entra; pedido do dono: "mais forte que o BHM e menos forte que a Lyra").
+   10 sementes contra todos os normais, so na forca (a vida segue o tipo de corpo): a Lyra estava
+   em 42% (abaixo do BHM) e levou x1.46 -> 62%; Tomba 57%, BHM 55%. Frente a frente (300 lutas
+   cada): Tomba vence o BHM em 53% e perde da Lyra (48%). */
 const BALANCE_FINAL = {
   'stack': { power: 2.52, hp: 154, speed: 1.24, weight: 1, meterRate: 1.4 }, /* ET 1155 */
   'gitmaster': { power: 1.839, hp: 140, speed: 1.24, weight: 0.92, meterRate: 1.3 }, /* KAGE COMMIT */
@@ -79,7 +83,7 @@ const BALANCE_FINAL = {
   'kira': { power: 2.433, hp: 167, speed: 0.95, weight: 1.25, meterRate: 1 }, /* KIRA */
   'cracker': { power: 2.419, hp: 140, speed: 1.12, weight: 0.95, meterRate: 1.1 }, /* CRACKER */
   'rafael': { power: 2.283, hp: 167, speed: 0.85, weight: 1.3, meterRate: 0.95 }, /* RAFAEL */
-  'lyra': { power: 4.107, hp: 140, speed: 1.08, weight: 0.9, meterRate: 1.25 }, /* LYRA */
+  'lyra': { power: 5.996, hp: 140, speed: 1.08, weight: 0.9, meterRate: 1.25 }, /* LYRA (dez/2026: forca x1.46, estava em 42% e o dono quer ela acima do Tomba) */
   'larper': { power: 4.183, hp: 154, speed: 1.16, weight: 0.98, meterRate: 1.2 }, /* LARPER */
   'jester': { power: 4.791, hp: 140, speed: 1.15, weight: 0.95, meterRate: 1.3 }, /* JESTER */
   'domador': { power: 2.707, hp: 167, speed: 1.02, weight: 1.12, meterRate: 1.15 }, /* DOMADOR */
@@ -88,6 +92,7 @@ const BALANCE_FINAL = {
   'stella': { power: 4.217, hp: 140, speed: 1.15, weight: 0.88, meterRate: 1.3 }, /* STELLA */
   'captcha-guard': { power: 3.633, hp: 154, speed: 1.12, weight: 1.06, meterRate: 1.32 }, /* CAPTCHA GUARD (so com login: acima da media de proposito) */
   'lzinn': { power: 5.832, hp: 140, speed: 1.18, weight: 0.95, meterRate: 1.3 }, /* LZINN (dez/2026): ~59% de vitoria contra todos os normais (1.650 lutas, 5 sementes), alvo do dono 56-60% */
+  'tomba': { power: 2.912, hp: 154, speed: 1.12, weight: 1.05, meterRate: 1.3 }, /* TOMBA O TREVOSO (dez/2026): pedido do dono, mais forte que o BHM e mais fraco que a Lyra */
 };
 /* secretos (fora do equilibrio dos normais de proposito): valores finais que
    antes ficavam espalhados nos remendos powers-balance-v6..v13 */
