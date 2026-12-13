@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Skins — prévia</title>
+<style>body{background:#15121f;color:#eee;font:13px sans-serif;margin:8px}canvas{image-rendering:pixelated}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../assets/sprites/layout.js"></script>
+<script src="../js/data/fighters.js"></script>
+<script src="../js/data/skins.js"></script>
+<script>
+/* Prévia de todas as skins: uma linha por lutador, uma coluna por skin (idle, quadro 0).
+   Uso: tools/skins_preview.html?ids=du,iales  (sem ids = elenco inteiro do layout) */
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const ids = (q.get('ids') || Object.keys(SPRITE_LAYOUT.files).join(',')).split(',').filter(Boolean);
+  const S = +(q.get('s') || 0.5), FW = 320, FH = 260, cw = FW * S, ch = FH * S, lab = 120;
+  const cv = document.getElementById('c');
+  cv.width = lab + cw * SKINS.length; cv.height = 24 + ch * ids.length;
+  const x = cv.getContext('2d');
+  x.fillStyle = '#fff'; x.font = 'bold 14px sans-serif';
+  SKINS.forEach((s, k) => x.fillText(s.name, lab + k * cw + 8, 16));
+  const tmp = document.createElement('canvas'); tmp.width = FW; tmp.height = FH;
+  const t = tmp.getContext('2d', { willReadFrequently: true });
+  for (let r = 0; r < ids.length; r++) {
+    const id = ids[r];
+    const img = new Image(); img.src = '../' + (SPRITE_LAYOUT.files[id] || 'assets/sprites/' + id + '.png');
+    try { await img.decode(); } catch (e) { continue; }
+    const def = (typeof FIGHTERS !== 'undefined' && FIGHTERS.find((f) => f.id === id)) || { colors: {} };
+    x.fillStyle = '#ccc'; x.fillText(id, 4, 24 + r * ch + ch / 2);
+    SKINS.forEach((s, k) => {
+      t.clearRect(0, 0, FW, FH); t.drawImage(img, 0, 0, FW, FH, 0, 0, FW, FH);
+      const d = t.getImageData(0, 0, FW, FH); Skins.recolor(d.data, s.id, def, FW); t.putImageData(d, 0, 0);
+      x.drawImage(tmp, lab + k * cw, 24 + r * ch, cw, ch);
+    });
+  }
+  document.title = 'pronto';
+})();
+</script></body></html>

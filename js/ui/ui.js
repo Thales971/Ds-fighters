@@ -978,7 +978,8 @@ const UI = {
     });
     this.scrollSelectCursor(this.selWho());
     [0, 1].forEach((ti) => this.renderCard(ti));
-    const keys = f.p2Human ? 'P1: WASD + Enter confirma, Backspace volta · P2: setas + J confirma, K volta' : 'WASD ou controle movem · Enter confirma · Backspace volta · <b>/</b> busca · <b>F</b> favorito';
+    const skinKeys = this.skinsOn(f.mode) ? (f.p2Human ? ' · Skin: P1 <b>Q/E</b>, P2 <b>U/O</b>' : ' · <b>Q/E</b> skin') : '';
+    const keys = (f.p2Human ? 'P1: WASD + Enter confirma, Backspace volta · P2: setas + J confirma, K volta' : 'WASD ou controle movem · Enter confirma · Backspace volta · <b>/</b> busca · <b>F</b> favorito') + skinKeys;
     this.$('sel-help').innerHTML = keys + (f.mode === 'versus' || f.mode === 'tag' ? (f.p2Human ? '' : ' · <b>Jogador 2: aperte J para entrar</b>') : '') + ' · <b>Esc</b> menu';
     if (document.body.classList.contains('mobile')) this.$('sel-help').textContent = 'Toque no lutador para escolher. A próxima escolha será o adversário ou parceiro, conforme o modo.';
     /* primeira vez: sugere os lutadores faceis (selo FÁCIL / filtro FÁCEIS) */
@@ -1028,9 +1029,10 @@ const UI = {
       <div class="who">${ti === 0 ? 'P1' : f.p2Human ? 'P2' : f.mode === 'training' ? 'BONECO' : 'CPU'}${f.need > 1 ? ` · ${f.picks[ti].length}/${f.need}` : ''}</div>
       <div class="picked-row">${pickedIds.map((id) => `<span style="background-image:url(${SpriteGen.faceUrl(id)})"></span>`).join('')}</div>
       ${isRandom ? `<div class="big-sprite q">?</div><h3>ALEATÓRIO</h3><p class="bio">Deixe o destino escolher.</p>` : lock && Profile.isLoginLocked(d.id) ? `<div class="big-sprite login-lock" style="background-image:url(${SpriteGen.url(d.id)})"></div><h3 style="--c:${d.colors.accent}">${d.name}</h3><p class="bio"><b>🔒 FAÇA LOGIN PARA LIBERAR.</b> Crie sua conta com email no menu principal e ele é seu (junto com a Raposa do Firefox).</p>` : lock ? `<div class="big-sprite locked"></div><h3>${tourneyCode && Profile.isUnlocked(d.id) ? d.name : '???'}</h3><p class="bio">${tourneyCode ? 'Personagem de código. Não pode ser escolhido no torneio. O Kernor continua só como chefe final.' : 'Lutador secreto. Resgate um código no menu para liberar.'}</p>` : `
-      <div class="big-sprite" style="background-image:url(${SpriteGen.url(d.id)})"></div>
+      <div class="big-sprite" style="background-image:url(${this.selSkinSprite(ti, d.id)})"></div>
       <h3 style="--c:${d.colors.accent}">${d.name}</h3>
       <div class="ttl">${d.title}</div>
+      ${this.skinPickHtml(ti, d)}
       ${SIGNATURES[d.id] ? `<div class="trait" title="${String(SIGNATURES[d.id].desc).replace(/"/g, '&quot;')}"><b>${SIGNATURES[d.id].trait}</b><small>${SIGNATURES[d.id].desc}</small></div>` : ''}
       <p class="bio">${d.bio}</p>
       ${d.quotes && d.quotes.intro && d.quotes.intro.length ? `<div class="quotes">“${d.quotes.intro[0]}”</div>` : ''}
@@ -1042,6 +1044,67 @@ const UI = {
           <kbd>${Input.label(keyFor, 'a' + i)}</kbd></li>`).join('')}</ul>`}`;
     const spr = el.querySelector('.big-sprite:not(.q):not(.locked)');
     if (spr) spr.classList.toggle('ready', f.done[ti]);
+    el.querySelectorAll('[data-skin-step]').forEach((b) => b.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      this.selSkinStep(ti, +b.dataset.skinStep);
+    }));
+  },
+
+  /* ---------- skins na selecao (js/data/skins.js) ----------
+     Valem nos modos de luta locais. Historia e online: sempre o original. */
+  skinsOn(mode) {
+    return typeof Skins !== 'undefined' && Profile.SKINS_ENABLED && !['online', 'hora', 'demo'].includes(mode);
+  },
+  skinAllowedFor(id) { return !!id && id !== 'boneco-treino'; },
+  /* skin mostrada no card do lado ti (lutador sob o cursor) */
+  selSkin(ti, id) {
+    const f = this.flow;
+    if (!f || !this.skinsOn(f.mode) || !this.skinAllowedFor(id)) return 'original';
+    f.skinSel = f.skinSel || [{}, {}];
+    if (f.skinSel[ti][id]) return f.skinSel[ti][id];
+    return (ti === 0 || f.p2Human) ? Profile.skinFor(id) : 'original';
+  },
+  selSkinSprite(ti, id) {
+    const sk = this.selSkin(ti, id);
+    if (sk === 'original') return SpriteGen.url(id);
+    const u = SpriteGen.skinUrl(id, sk, () => { if (this.screen === 'select' && this.flow) this.renderCard(ti); });
+    return u || SpriteGen.url(id);
+  },
+  skinPickHtml(ti, d) {
+    const f = this.flow;
+    if (!this.skinsOn(f.mode) || !this.skinAllowedFor(d.id)) return '';
+    const sk = Skins.get(this.selSkin(ti, d.id));
+    const n = Skins.list.findIndex((x) => x.id === sk.id) + 1;
+    const keys = ti === 1 && f.p2Human ? 'U/O' : 'Q/E';
+    const btn = (dir, lbl, aria) => f.done[ti] ? '' : `<button type="button" class="sk-btn" data-skin-step="${dir}" aria-label="${aria}">${lbl}</button>`;
+    return `<div class="skin-tag"><small>SKIN ${n}/${Skins.list.length}</small><span class="sk-row">${btn(-1, '◀', 'Skin anterior')}<b>${sk.name}</b>${btn(1, '▶', 'Próxima skin')}</span>${f.done[ti] ? '' : `<kbd>${keys}</kbd>`}</div>`;
+  },
+  selSkinStep(ti, dir) {
+    const f = this.flow;
+    if (!f || f.done[ti] || !this.skinsOn(f.mode)) return;
+    const d = FIGHTERS[f.cursor[ti]];
+    if (!d || !this.skinAllowedFor(d.id) || !Profile.isUnlocked(d.id)) return;
+    f.skinSel = f.skinSel || [{}, {}];
+    f.skinSel[ti][d.id] = Skins.step(this.selSkin(ti, d.id), dir);
+    AudioSys.cursor();
+    this.renderCard(ti);
+  },
+  /* skins de cada time para a luta (cfg.skins), a partir das escolhas */
+  matchSkins(cfg) {
+    const f = this.flow;
+    if (!cfg || !f || !this.skinsOn(cfg.mode) || !Array.isArray(cfg.teams)) return null;
+    const out = [0, 1].map((ti) => (cfg.teams[ti] || []).map((id) => {
+      const picks = f.picks[ti] || [];
+      const j = picks.findIndex((k) => FIGHTERS[k] && FIGHTERS[k].id === id);
+      return j >= 0 && f.skinPicks && f.skinPicks[ti] && f.skinPicks[ti][j] || 'original';
+    }));
+    /* espelho: mesmo lutador e mesma skin dos dois lados, o lado 2 troca */
+    out[1] = out[1].map((sk, k) => {
+      const id = cfg.teams[1][k];
+      const j = cfg.teams[0].indexOf(id);
+      return j >= 0 && out[0][j] === sk && this.skinAllowedFor(id) ? Skins.mirror(sk) : sk;
+    });
+    return out;
   },
   /* Índice gravado no cursor e em picks: posição em FIGHTERS, ou
      FIGHTERS.length para a célula ALEATÓRIO. A grade esconde o boneco,
@@ -1101,6 +1164,7 @@ const UI = {
     const f = this.flow;
     if (f.done[who]) return;
     let i = f.cursor[who];
+    const wasRandom = i >= FIGHTERS.length;
     if (i >= FIGHTERS.length) {
       const pool = FIGHTERS.map((d, k) => k).filter((k) => FIGHTERS[k].id !== 'boneco-treino' && !this.modeBanned(FIGHTERS[k].id, f.mode) && (f.mode === 'training' || Profile.isUnlocked(FIGHTERS[k].id)) && !f.picks[who].includes(k));
       i = pool[(Math.random() * pool.length) | 0];
@@ -1118,6 +1182,12 @@ const UI = {
     if (f.mode !== 'training' && !Profile.isUnlocked(d.id)) { AudioSys.back(); this.toast('Lutador secreto — resgate um código no menu!'); return; }
     if (f.picks[who].includes(i)) { AudioSys.back(); return; }
     f.picks[who].push(i);
+    f.skinPicks = f.skinPicks || [[], []];
+    const human = who === 0 || f.p2Human;
+    const skin = wasRandom ? (human ? Profile.skinFor(d.id) : 'original') : this.selSkin(who, d.id);
+    f.skinPicks[who].length = f.picks[who].length - 1;
+    f.skinPicks[who].push(this.skinsOn(f.mode) && this.skinAllowedFor(d.id) ? skin : 'original');
+    if (human && this.skinsOn(f.mode) && this.skinAllowedFor(d.id) && !wasRandom) Profile.setSkin(d.id, skin);
     AudioSys.select();
     AudioSys.play('whoosh', { vol: 0.5 });
     AudioSys.sayCharacter(d.name, d.id);
@@ -1150,8 +1220,9 @@ const UI = {
   },
   selBack(who) {
     const f = this.flow;
-    if (f.picks[who].length) { f.picks[who].pop(); f.done[who] = false; AudioSys.back(); this.renderSelect(); return; }
-    if (!f.p2Human && who === 1 && f.picks[0].length) { f.picks[0].pop(); f.done[0] = false; AudioSys.back(); this.renderSelect(); return; }
+    const popSkin = (t) => { if (f.skinPicks && f.skinPicks[t]) f.skinPicks[t].length = f.picks[t].length; };
+    if (f.picks[who].length) { f.picks[who].pop(); popSkin(who); f.done[who] = false; AudioSys.back(); this.renderSelect(); return; }
+    if (!f.p2Human && who === 1 && f.picks[0].length) { f.picks[0].pop(); popSkin(0); f.done[0] = false; AudioSys.back(); this.renderSelect(); return; }
     if (f.mode === 'online') { this.show('online'); return; }
     this.toMenu();
   },
@@ -1189,6 +1260,8 @@ const UI = {
       if (Input.hit(['KeyD', 'ArrowRight']) || p0.rightHit) this.selMove(p1Who, 1, 0);
       if (Input.hit(['KeyW', 'ArrowUp']) || p0.upHit) this.selMove(p1Who, 0, -1);
       if (Input.hit(['KeyS', 'ArrowDown']) || p0.downHit) this.selMove(p1Who, 0, 1);
+      if (Input.hit(['KeyQ']) || p0.a2Hit) this.selSkinStep(p1Who, -1);
+      if (Input.hit(['KeyE']) || p0.a3Hit) this.selSkinStep(p1Who, 1);
       if (Input.hit(['Enter', 'Space']) || p0.kickHit || p0.startHit) this.selConfirm(p1Who);
       else if (Input.hit(['Backspace']) || p0.a0Hit) this.selBack(p1Who);
     }
@@ -1197,6 +1270,8 @@ const UI = {
       if (Input.hit(P.right) || (twoPads && p1.rightHit)) this.selMove(1, 1, 0);
       if (Input.hit(P.up) || (twoPads && p1.upHit)) this.selMove(1, 0, -1);
       if (Input.hit(P.down) || (twoPads && p1.downHit)) this.selMove(1, 0, 1);
+      if (Input.hit(['KeyU']) || (twoPads && p1.a2Hit)) this.selSkinStep(1, -1);
+      if (Input.hit(['KeyO']) || (twoPads && p1.a3Hit)) this.selSkinStep(1, 1);
       if (Input.hit(P.punch) || (twoPads && p1.kickHit)) this.selConfirm(1);
       else if (Input.hit(P.kick) || (twoPads && p1.a0Hit)) this.selBack(1);
     }
@@ -1339,6 +1414,7 @@ const UI = {
   },
   launch(cfgOverride) {
     const cfg = cfgOverride || this.matchConfig();
+    if (!cfg.skins) { const sk = this.matchSkins(cfg); if (sk) cfg.skins = sk; }
     this.lastCfg = cfg;
     this.showVs(cfg, () => {
       this.$('stage-wrap').classList.remove('demo');
@@ -1353,10 +1429,12 @@ const UI = {
     });
   },
   showVs(cfg, then) {
-    const side = (ti) => cfg.teams[ti].map((id) => {
+    const side = (ti) => cfg.teams[ti].map((id, k) => {
       const d = FIGHTERS.find((x) => x.id === id) || (typeof STORY_CAST !== 'undefined' && STORY_CAST.find((x) => x.id === id)) || FIGHTERS[3];
       const sheetClass = ROSTER_4X8_SPRITES.has(id) ? ' sprite-4x8' : '';
-      return `<div class="vs-f"><div class="vs-sprite${sheetClass}" style="background-image:url(${SpriteGen.url(id)})"></div><b style="--c:${d.colors.accent}">${d.name}</b><small>${d.title}</small></div>`;
+      const sk = cfg.skins && cfg.skins[ti] && cfg.skins[ti][k];
+      const src = (sk && sk !== 'original' && SpriteGen.skinUrl(id, sk)) || SpriteGen.url(id);
+      return `<div class="vs-f"><div class="vs-sprite${sheetClass}" style="background-image:url(${src})"></div><b style="--c:${d.colors.accent}">${d.name}</b><small>${d.title}</small></div>`;
     }).join('');
     this.$('vs-0').innerHTML = side(0);
     this.$('vs-1').innerHTML = side(1);

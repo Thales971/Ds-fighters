@@ -16,15 +16,14 @@ with sync_playwright() as pw:
     page.goto(args.url)
     page.wait_for_function("window.DSGame && !document.getElementById('loader') && SpriteGen.images.lobao && Art.images.pets && Art.images['abil:iales']")
     page.locator('#btn-start').click()
-    page.locator('[data-go="skins"]').click()
-    assert 'EM BREVE' in page.locator('#scr-skins h2').inner_text()
-    assert page.locator('#skin-fighter, #btn-skin-save').count()==0
+    page.evaluate("UI.show('skins')")
+    assert 'SKINS' in page.locator('#scr-skins h2').inner_text()
     result=page.evaluate("""()=>{
       const g=DSGame,results=[];
       const run=(name,fn)=>{try{results.push({name,ok:true,value:fn()})}catch(e){results.push({name,ok:false,error:e.message})}finally{g.running=false}};
       const start=(mode='versus',pets=[PETS[1],PETS[PETS.length-1]])=>{g.start({teams:[['iales'],['lobao']],pets,stage:'japan',cpu:[false,false],mode,timer:180});UI.show('fight');g.roundState='fight'};
       const setup=(block=false)=>{start('training');g.cfg.dummy=block?'block':'stand';const f=g.activeOf(0),t=g.activeOf(1);f.x=400;t.x=650;t.status={};for(let i=0;i<2;i++)g.tick();return [f,t]};
-      run('skins-desativadas',()=>{Profile.data.skins.lobao=120;if(Profile.skinFor('lobao')!==0||Profile.setSkin('lobao',210)!==false||Profile.data.skins.lobao!==120)throw Error('skin aplicada ou preferência apagada');start();if(g.activeOf(1).skinHue!==0)throw Error('skin em combate');return 'EM BREVE, visual original, dados preservados'});
+      run('skins-paleta',()=>{Profile.data.skins.lobao=120;if(Profile.skinFor('lobao')!=='original'||Profile.setSkin('lobao',210)!==false||Profile.data.skins.lobao!==120)throw Error('matiz antigo aplicado ou apagado');start();if(g.activeOf(1).skinHue!==0)throw Error('skin sem escolha em combate');g.start({teams:[['iales'],['lobao']],skins:[['rival'],['original']],stage:'japan',cpu:[false,false],mode:'versus',timer:180});if(g.activeOf(0).skinHue!=='skin:rival')throw Error('skin escolhida não chegou na luta');return 'paleta só quando escolhida'});
       run('replay-removido',()=>{if(typeof UI.playReplay!=='undefined'||document.querySelector('[data-go=replays]')||('rec' in g)||('replayFrames' in g))throw Error('replay continua disponível');const old=Object.keys(localStorage).filter(k=>k.startsWith('dsfighters.replay.')).length;start();for(let i=0;i<20;i++)g.tick();if(Object.keys(localStorage).filter(k=>k.startsWith('dsfighters.replay.')).length!==old)throw Error('gravação continua');return 'menu, reprodução e gravação removidos'});
       run('partida-local',()=>{start();for(let i=0;i<180;i++)g.tick();g.render(1);if(g.time<180)throw Error('tempo parado');return g.time});
       run('roubo-remoto-acerta',()=>{const[f,t]=setup();f.fire(POWERS.iales.powers.find(p=>p.id==='remotesteal'));for(let i=0;i<55;i++)g.tick();if(!f.stolen||f.stolen.powers.length!==5)throw Error('roubo remoto não copia cinco poderes');return f.stolen.from});
