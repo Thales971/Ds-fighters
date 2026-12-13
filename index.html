@@ -21,7 +21,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DS Fighters" />
   <link rel="icon" type="image/png" href="assets/share/favicon.png?v=1ec932d5" />
-  <link rel="stylesheet" href="css/style.css?v=278507d6" />
+  <link rel="stylesheet" href="css/style.css?v=c933622c" />
   <link rel="stylesheet" href="css/account.css?v=51d3dc8d" />
   <link rel="stylesheet" href="css/mobile.css?v=b920591a" />
 </head>
@@ -109,13 +109,13 @@
         <button class="nav mm" data-go="online"><span>ONLINE</span><small>Salas com código de convite</small></button>
         <p class="mm-grupo">EXTRAS</p>
         <button class="nav mm" data-go="custom"><span>MASCOTES</span><small>Equipe companheiros com bônus</small></button>
-        <button class="nav mm" data-go="skins" hidden><span>SKINS</span><small>EM BREVE</small></button>
+        <button class="nav mm" data-go="skins"><span>GUARDA-ROUPA</span><small>Skins por raridade e moedas</small></button>
         <button class="nav mm" data-go="desafios"><span>DESAFIOS</span><small>3 por dia + combos no treino</small></button>
         <button class="nav mm" data-go="acc"><span>ACESSÓRIOS</span><small>🎅 para todos os lutadores</small></button>
         <button class="nav mm" data-go="ranking"><span>RANKING</span><small>Mais vitórias e torneio mais rápido</small></button>
         <button class="nav mm" data-go="conquistas"><span>CONQUISTAS</span><small>Medalhas e recordes</small></button>
         <p class="mm-grupo">CONTA</p>
-        <button class="nav mm" data-go="redeem"><span>RESGATAR CÓDIGO</span><small>Libere lutadores secretos</small></button>
+        <button class="nav mm" data-go="redeem"><span>RESGATAR CÓDIGO</span><small>Lutadores secretos e skins</small></button>
         <button class="nav mm" data-go="moves"><span>LISTA DE GOLPES</span><small>Controles e habilidades</small></button>
         <button class="nav mm" data-go="options"><span>OPÇÕES</span><small>Áudio, vídeo e controles</small></button>
       </nav>
@@ -284,10 +284,21 @@
     </section>
 
     <section class="screen" id="scr-skins" data-screen="skins">
-      <div class="panel wide">
-        <h2>SKINS</h2>
-        <p class="sub">Todo lutador tem 14 visuais: 5 de cor (Original, Rival, Neon, Sombria, Dourada) e 9 trajes com acessório (Cavaleiro, Pirata, Mago, Ninja, Caubói, Ciborgue, Anjo, Demônio, Mágico). Alguns lutadores têm traje exclusivo. Escolha na seleção de lutador, com as setas do card, <b>Q/E</b> (P2: <b>U/O</b>) ou L1/R1 no controle.</p>
-        <p class="sub small">A skin vale no Versus, Torneio, Survival e Treino e fica salva por lutador. O modo história e o online usam sempre o visual original.</p>
+      <div class="select-bg"></div>
+      <div class="panel wide wardrobe">
+        <h2>GUARDA-ROUPA</h2>
+        <p class="sub">Compre skins com <b>moedas</b> e use em qualquer lutador. Moedas vêm de cada luta: vitória 50, derrota 15, empate 25, mais bônus por luta perfeita e combo de 10. Campeão do torneio ganha 300.</p>
+        <div class="wr-top">
+          <span class="wr-coins">🪙 <b id="wr-coins">0</b> moedas</span>
+          <label>Lutador <select id="wr-fighter"></select></label>
+          <button class="nav btn small" data-go-redeem type="button">TENHO UM CÓDIGO</button>
+        </div>
+        <div class="wr-main">
+          <div class="wr-preview" id="wr-preview"></div>
+          <div class="wr-list" id="wr-list"></div>
+        </div>
+        <ul class="wr-rarities" id="wr-rarities"></ul>
+        <p class="sub small">A skin vale no Versus, Torneio, Survival e Tag. No Treino dá para experimentar qualquer uma sem comprar. O modo história e o online usam sempre o visual original.</p>
         <button class="nav btn" data-back>VOLTAR</button>
       </div>
     </section>
@@ -601,7 +612,7 @@
     <div class="turn-phone"><b>GIRE O CELULAR</b><p>A luta é na horizontal. A arena fica no meio e os botões nos cantos.</p></div>
   </div>
 
-  <script src="js/asset-hashes.js?v=3220d530"></script>
+  <script src="js/asset-hashes.js?v=c49c4567"></script>
   <script src="assets/sprites/layout.js?v=d3c76a53"></script>
   <script>
     /* Blindagem contra layout.js velho em cache: os arquivos de dados
@@ -629,7 +640,7 @@
   <script src="assets/stages/sheets.js?v=32937ba4"></script>
   <script src="assets/maps/anim.js?v=1ba9a59d"></script>
   <script src="js/data/achievements.js?v=44792762"></script>
-  <script src="js/core/profile.js?v=5c80fd0e"></script>
+  <script src="js/core/profile.js?v=cdf394e4"></script>
   <script src="js/config/firebase-config.js?v=c312e2aa"></script>
   <script src="js/core/cloud.js?v=35706385"></script>
   <script src="js/config/supabase-config.js?v=c4eb2739"></script>
@@ -652,16 +663,16 @@
   <script src="js/data/balance-final.js?v=4f77ea93"></script>
   <script src="js/data/balance.js?v=cd509721"></script>
   <script src="js/data/pets.js?v=e59776b6"></script>
-  <script src="js/data/accessories.js?v=dfc7e9d7"></script>
+  <script src="js/data/accessories.js?v=f240104f"></script>
   <script src="js/data/desafios-combo.js?v=ec787cc7"></script>
   <script src="js/data/stages.js?v=807fa8ef"></script>
   <script src="js/data/stages-v21.js?v=5fb95cc7"></script>
   <script src="js/data/events.js?v=e21e7371"></script>
   <script src="js/data/stages-events.js?v=437bf603"></script>
   <script src="js/data/stages-brasil.js?v=2ff975df"></script>
-  <script src="js/data/skins.js?v=a19ab62b"></script>
+  <script src="js/data/skins.js?v=38a36d06"></script>
   <script src="js/engine/sprites.js?v=d11a74e3"></script>
-  <script src="js/engine/fx.js?v=4f6da1f6"></script>
+  <script src="js/engine/fx.js?v=8e3cb42b"></script>
   <script src="js/data/voice-book.js?v=5288509c"></script>
   <script src="js/engine/score.js?v=32540201"></script>
   <script src="js/engine/audio.js?v=b19fec08"></script>
@@ -679,12 +690,13 @@
   <script src="js/engine/stage-vibe.js?v=2e7b5e6d"></script>
   <script src="js/engine/stage-urban.js?v=bbd82462"></script>
   <script src="js/engine/ai.js?v=50db958b"></script>
-  <script src="js/engine/game.js?v=06a32abd"></script>
+  <script src="js/engine/game.js?v=871ccfc0"></script>
   <script src="js/engine/impact-fx.js?v=f0c026f2"></script>
   <script src="js/engine/weather-react.js?v=bd55179a"></script>
   <script src="js/engine/shadow-mode.js?v=9e1bae1e"></script>
   <script src="js/engine/narrador.js?v=8a31bf4a"></script>
   <script src="js/engine/falas.js?v=7307d3f0"></script>
+  <script src="js/engine/skin-fx.js?v=8d96a4c9"></script>
   <script src="js/engine/trilha.js?v=17d33625"></script>
   <script src="js/engine/touch-assist.js?v=60861312"></script>
   <script src="js/vendor/peerjs.min.js?v=7e60515a"></script>
@@ -699,7 +711,7 @@
   <script src="js/story/elenco.js?v=6b336c5d"></script>
   <script src="js/story/vazio.js?v=088f4a73"></script>
   <script src="js/data/iniciantes.js?v=a109612c"></script>
-  <script src="js/ui/ui.js?v=2f084771"></script>
+  <script src="js/ui/ui.js?v=dbc304cf"></script>
   <script src="js/story/mapa.js?v=e5c2c6b3"></script>
   <script src="js/story/fases.js?v=0f5011ba"></script>
   <script src="js/story/roteiro.js?v=31f25123"></script>
