@@ -145,6 +145,23 @@ const ACC_LIST = [
   { id: 'gorro-roxo', icon: '🎅', name: 'Gorro Roxo', slot: 'cabeca', fit: 'top', wMul: 1.3, seat: 0.42, xOff: 0, premio: true,
     desc: 'Prêmio dos desafios do dia. O gorro da noite.', src: 'assets/acc/gorro-roxo.png' },
 ];
+/* PRAIA: chapeu compartilhado e um item ao lado do corpo, um arquivo por lutador
+   (tools/build_praia_acc.py). O oculos escuro ja existe. */
+const PRAIA_LUTADORES = ['du', 'iales', 'felipinho', 'stack', 'gitmaster', 'bughunter', 'frontend', 'backend', 'devops', 'qa', 'scrum', 'fullstack', 'kotlin', 'hacker', 'java', 'merc', 'bhm', 'gemini', 'meta', 'mis', 'dev-senior', 'dolynho', 'urbano', 'xeon', 'qwen', 'thl', 'lobao', 'winx-exe', 'dandara-query', 'nina-vector', 'hana', 'cyber-psicopata', 'grika', 'guarda-digital', 'engenheira-prompt', 'lia', 'nexo', 'maximilian', 't', 'hora-morta', 'jess', 'dante', 'kaue', 'lyra', 'lzinn', 'cracker', 'captcha-guard', 'dev-veterano', 'dev-virado', 'domador', 'icaro', 'jester', 'john-vibe', 'kernor', 'kira', 'kuno', 'larper', 'miko', 'milena', 'nimbo', 'odette', 'ponteiro', 'rafael', 'stella', 'boneco-treino'];
+ACC_LIST.push(
+  { id: 'chapeu-palha', icon: '👒', name: 'Chapéu de Palha', slot: 'cabeca', fit: 'top', wMul: 1.55, seat: 0.42, xOff: 0,
+    desc: 'Aba larga de praia. Família inteira cabe embaixo.', src: 'assets/acc/chapeu-palha.png' },
+  { id: 'bone-virado', icon: '🧢', name: 'Boné Virado', slot: 'cabeca', fit: 'top', wMul: 1.28, seat: 0.38, xOff: -0.08,
+    desc: 'A aba fica para trás. Clássico de verão.', src: 'assets/acc/bone-virado.png' },
+);
+for (const fid of PRAIA_LUTADORES) {
+  ACC_LIST.push({
+    id: 'praia-' + fid, icon: '🏖️', name: 'Item de praia', slot: 'praia', fit: 'back',
+    wMul: 1.85, seat: 1.85, hang: 0.2, xOff: 1.15,
+    desc: 'Prancha, boia, balde, coco, toalha, guarda-sol ou pé de pato.',
+    src: 'assets/acc/praia-' + fid + '.png',
+  });
+}
 /* ordem de desenho: o que fica mais "pra dentro" primeiro, chapéu por último */
 const ACC_DRAW_ORDER = ['back', 'ears', 'eyes', 'forehead', 'top', 'over'];
 const ACC_IMAGES = {};

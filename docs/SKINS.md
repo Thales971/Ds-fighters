@@ -11,7 +11,7 @@ Imagens de exemplo ficam em `docs/skins/`.
 - Valem no Versus, Torneio, Survival e Tag. **Modo história, online e Hora Morta usam sempre o visual original**, para as cenas e as partidas online ficarem iguais para todo mundo.
 - A compra vale para **todos** os lutadores. A skin escolhida fica salva por lutador.
 
-Cada lutador do elenco tem pelo menos duas skins em cada raridade (as globais) e mais **duas exclusivas** temáticas (`id` terminado em `-alfa` e `-lenda`), de rara e ultra rara, ou rara e mítica nos chefes. A folha recolorida só é gerada quando a skin entra em cena, e o cache continua em 8 folhas, para a loja e a luta não carregarem o elenco inteiro.
+Cada lutador do elenco tem pelo menos duas skins em cada raridade (as globais) e mais **duas exclusivas** temáticas (`id` terminado em `-alfa` e `-lenda`), de rara e ultra rara, ou rara e mítica nos chefes. Além disso, cada lutador tem a exclusiva **Praia** (ultra rara, 1.500–2.500 🪙): camisa florida, bermuda, óculos, chapéu de palha ou boné virado, e um item de praia próprio. O especial ganha respingo, onda, areia e bolhas, e o parado ganha um brilho de sol baixo. A vitrine está em `docs/skins/praia.jpg` e uma luta em `docs/skins/praia-luta.jpg`. A folha recolorida só é gerada quando a skin entra em cena, e o cache continua em 8 folhas, para a loja e a luta não carregarem o elenco inteiro.
 
 ## Raridades
 

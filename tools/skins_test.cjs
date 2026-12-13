@@ -57,8 +57,11 @@ ok(SKINS.filter((s) => s.traje).every((s) => Array.isArray(s.ramp) && s.ramp.len
   ok(at(170, 200) !== '30,30,36', 'traje: roupa preta ganha a cor do traje');
 }
 const acc = require('fs').readFileSync(path.join(__dirname, '..', 'js', 'data', 'accessories.js'), 'utf8');
+const blocoPraia = (acc.split('PRAIA_LUTADORES = [')[1] || '').split(']')[0];
+const accIds = new Set([...acc.matchAll(/id: '([a-z0-9-]+)'/g)].map((m) => m[1]));
+for (const m of blocoPraia.matchAll(/'([a-z0-9-]+)'/g)) accIds.add('praia-' + m[1]);
 for (const sk of SKINS) for (const id of (sk.acc || [])) {
-  ok(acc.includes(`id: '${id}'`), `acessorio ${id} do traje ${sk.id} existe`);
+  ok(accIds.has(id), `acessorio ${id} do traje ${sk.id} existe`);
   ok(require('fs').existsSync(path.join(__dirname, '..', 'assets', 'acc', id + '.png')), `arte assets/acc/${id}.png existe`);
 }
 

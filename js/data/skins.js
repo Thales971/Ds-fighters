@@ -423,6 +423,15 @@ const Skins = {
       const streak = Math.sin(x * 0.85 + y * 0.12) > 0.15 ? 0.2 : -0.1;
       return at(Math.max(0, Math.min(1, l * 0.82 + streak)));
     }
+    if (sk.tex === 'praia') {
+      /* camisa florida em cima, bermuda mais escura embaixo. Sem furar o sprite. */
+      const bermuda = v > 0.58;
+      let out = at(Math.max(0, Math.min(1, bermuda ? l * 0.62 : l * 0.88 + 0.06)));
+      if (!bermuda && (Math.floor(u * 9) + Math.floor(v * 11)) % 5 === 0 && hash % 2 === 0) {
+        out = ramp2At(0.72);
+      }
+      return out;
+    }
     return c;
   },
   /* -1 = mantém a cor; senão 0xRRGGBB */
@@ -605,6 +614,97 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
       });
     }
   }
+  /* Praia: uma ultra rara por lutador. Camisa florida, bermuda, oculos,
+     chapeu de palha ou bone, e um item que nao repete o desenho do vizinho. */
+  const PRAIA_FALA = [
+    ['Bora pro mar!', 'A maré levou o round.'],
+    ['A maré escolheu o meu lado.', 'Volta quando a água baixar.'],
+    ['A prancha já está na água.', 'A prancha ficou com a vitória.'],
+    ['O balde encheu de areia.', 'Balde cheio, round ganho.'],
+    ['A toalha é o meu ringue.', 'A toalha continua no lugar.'],
+    ['Sombra boa, soco melhor.', 'Na sombra eu ganho também.'],
+    ['A estampa é mais forte que o golpe.', 'A estampa não desbotou.'],
+    ['O servidor esfriou na água.', 'Servidor online, rival offline.'],
+    ['O cano virou chuveiro.', 'O chuveiro fechou o round.'],
+    ['Aprovado: dia de praia.', 'Selo de verão: aprovado.'],
+    ['A sprint acaba na areia.', 'A sprint acabou na areia.'],
+    ['Levo a stack e o protetor.', 'A stack sobreviveu ao sal.'],
+    ['O gelo virou picolé.', 'O picolé derreteu. Eu não.'],
+    ['Root na areia molhada.', 'Acesso root à vitória.'],
+    ['O café agora é água de coco.', 'O coco ficou para o vencedor.'],
+    ['Contrato assinado no quiosque.', 'Contrato cumprido na areia.'],
+    ['O raio também gosta de verão.', 'O raio acertou a onda, não a mim.'],
+    ['Duas boias, um round.', 'Uma boia sobrou. A minha.'],
+    ['A rede pega onda, não só dado.', 'A rede segurou o round.'],
+    ['A brasa apagou na espuma.', 'A brasa secou na vitória.'],
+    ['O plantão hoje é no calçadão.', 'O plantão rendeu um pôr do sol.'],
+    ['O foguete virou balde.', 'O balde do foguete transbordou.'],
+    ['O concreto também toma sol.', 'O concreto aguentou a maré.'],
+    ['Plasma não, protetor solar.', 'Protetor solar: fator vitória.'],
+    ['A constelação refletiu na água.', 'A constelação ficou no céu. O round, comigo.'],
+    ['A sentinela vigia a maré.', 'A sentinela não piscou.'],
+    ['O lobo trocou a lua pelo sol.', 'O lobo voltou seco.'],
+    ['A fada foi de chinelo.', 'Chinelo no lugar, vitória também.'],
+    ['A consulta hoje é na areia.', 'Consulta encerrada na areia.'],
+    ['A lança virou remo.', 'O remo chegou primeiro.'],
+    ['O jardim desceu para a praia.', 'O jardim floresceu na praia.'],
+    ['Até o SLA tira folga.', 'Folga concedida. Para mim.'],
+    ['Debaixo do guarda-sol, não da cama.', 'O guarda-sol ficou de pé.'],
+    ['A muralha hoje é de areia.', 'Muralha de areia, vitória sólida.'],
+    ['O prompt pede protetor.', 'O prompt devolveu: você ganhou.'],
+    ['A entrega é na beira da água.', 'Entrega feita antes da maré.'],
+    ['O rádio toca moda de verão.', 'O rádio anunciou o vencedor.'],
+    ['O relógio marcou meio-dia na areia.', 'Meio-dia. E o round é meu.'],
+    ['Primeira vez no mar. Vamos.', 'A primeira praia já valeu.'],
+    ['O relógio parou no horário da praia.', 'O relógio marca a minha vitória.'],
+    ['Bug encontrado: areia no teclado.', 'Bug fechado. Praia aberta.'],
+    ['As cinzas viraram areia quente.', 'A areia cobriu quem perdeu.'],
+    ['A quadra hoje é a beira-mar.', 'Beira-mar, placar fechado.'],
+    ['O laço ficou na canga.', 'A canga ficou comigo.'],
+    ['A live é direto da areia.', 'A live acabou no meu nome.'],
+    ['Exploit na onda. Falhou.', 'A onda não explorou nada.'],
+    ['Prove que você é humano: entra na água.', 'Humano confirmado. Vitória também.'],
+    ['O veterano trouxe a cadeira.', 'A cadeira nem balançou.'],
+    ['O código quebrou foi o do guarda-sol.', 'O guarda-sol sobreviveu.'],
+    ['A fera também quer o mar.', 'A fera volta para a sombra.'],
+    ['As asas secaram no sol.', 'As asas secaram a tempo.'],
+    ['O bobo trouxe o balde.', 'O balde do bobo ganhou.'],
+    ['A onda é a minha doutrina.', 'A doutrina da onda fechou.'],
+    ['Até o núcleo tira o dia.', 'O núcleo tirou o dia. E o round.'],
+    ['O martelo ficou na toalha.', 'O martelo descansou na vitória.'],
+    ['A lâmina hoje corta água.', 'A água não cortou o meu round.'],
+    ['Vim de bermuda. O round também.', 'Bermuda no lugar. Vitória também.'],
+    ['O santuário hoje é a maré.', 'A maré abençoou este round.'],
+    ['O desfile é descalço.', 'Descalço e campeão.'],
+    ['A nuvem fez sombra na areia.', 'A sombra da nuvem ficou para o outro.'],
+    ['O lago inteiro veio junto.', 'O lago comemorou baixo.'],
+    ['O cursor apontou para o mar.', 'O cursor parou no vencedor.'],
+    ['O portador trouxe o balde.', 'O balde voltou cheio.'],
+    ['A estrela caiu na espuma.', 'A estrela não afundou.'],
+    ['Até o boneco merece um dia de sol.', 'O boneco voltou sem lasca.'],
+  ];
+  const rampaClara = (h) => [0.32, 0.48, 0.66, 0.86].map((l, i) => hex(h + (i === 2 ? 20 : 0), i === 0 ? 0.38 : 0.66, l));
+  temas.concat([['boneco-treino']]).forEach((row, i) => {
+    const fid = row[0];
+    const only = [fid].concat(FORMAS[fid] || []);
+    const h = 16 + i * 9;
+    const fala = PRAIA_FALA[i];
+    SKINS.push({
+      id: (fid + '-praia').slice(0, 24),
+      name: 'Praia',
+      rar: 'ultra-rara',
+      traje: true,
+      tex: 'praia',
+      praia: true,
+      only,
+      ramp: rampaClara(h),
+      ramp2: rampaClara(h + 150),
+      acc: [i % 2 === 0 ? 'chapeu-palha' : 'bone-virado', 'oculos', 'praia-' + fid],
+      fx: [livre(h + 20, 0.7, 0.56), livre(h + 70, 0.5, 0.74)],
+      price: 1500 + ((i * 37) % 1001),
+      falas: { intro: [fala[0]], win: [fala[1]] },
+    });
+  });
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = { SKINS, Skins };
