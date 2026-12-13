@@ -229,10 +229,21 @@
     return live < cap;
   }
 
-  function start(ctx, track, opt) {
-    const options = opt || {};
-    const lite = !!options.lite;
-    const cap = lite ? MAX_VOICES_LITE : MAX_VOICES;
+  /* Volume por estilo (tools/score_loudness.cjs mede no Chromium): sem isto as
+     faixas geradas saíam 11 a 18 dB abaixo dos mp3 de luta (-12 LUFS) e o som
+     pulava quando a luta sorteava um rock. Alvo: -14 LUFS (2 dB abaixo do rock,
+     diferença que não se nota na troca). O compressor e o limitador seguram os
+     picos depois do ganho, então o volume sobe sem estourar. */
+  const STYLE_GAIN = {
+    metal: 3.34, rock: 4.32, chip: 3.32, synth: 3.9, sombrio: 2.8,
+    menu: 3.74, vitoria: 4.09, derrota: 4.08, 'chefe-kernor': 2.57, 'chefe-nucleo': 4.26,
+  };
+  function styleGain(track) {
+    const g = track && STYLE_GAIN[track.style];
+    return Number.isFinite(g) && g > 0 ? g : 1;
+  }
+  /* master -> filtro -> compressor -> ganho do estilo -> limitador -> out (volume do jogador) */
+  function chain(ctx, track, lite) {
     const master = ctx.createGain();
     master.gain.value = 1;
     const filter = ctx.createBiquadFilter();
@@ -240,9 +251,30 @@
     filter.frequency.value = lite ? 2200 : 3200;
     filter.Q.value = 0.7;
     master.connect(filter);
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -26;
+    comp.knee.value = 10;
+    comp.ratio.value = 6;
+    comp.attack.value = 0.004;
+    comp.release.value = 0.15;
+    filter.connect(comp);
+    const makeup = ctx.createGain();
+    makeup.gain.value = styleGain(track);
+    comp.connect(makeup);
+    /* limitador: com o volume no maximo o pico fica abaixo de 0 dBFS, como nos mp3 */
+    const limit = ctx.createDynamicsCompressor();
+    limit.threshold.value = -3;
+    limit.knee.value = 0;
+    limit.ratio.value = 20;
+    limit.attack.value = 0.001;
+    limit.release.value = 0.08;
+    makeup.connect(limit);
     const out = ctx.createGain();
     out.gain.value = 0;
-    filter.connect(out);
+    limit.connect(out);
+    return { master, filter, comp, makeup, limit, out };
+  }
+  function noiseBuffer(ctx) {
     if (!ctx._scoreNoise) {
       const frames = Math.max(1, ctx.sampleRate);
       const buf = ctx.createBuffer(1, frames, ctx.sampleRate);
@@ -250,6 +282,44 @@
       for (let i = 0; i < frames; i++) data[i] = waveAt('noise', 900, i / ctx.sampleRate, i);
       ctx._scoreNoise = buf;
     }
+    return ctx._scoreNoise;
+  }
+  /* uma nota: devolve true se tocou (onEnd avisa quando a voz libera) */
+  function voice(audio, dest, ev, origin, onEnd) {
+    const when = origin + ev.t;
+    if (when < audio.currentTime - 0.02) return false;
+    const osc = ev.wave === 'noise' ? null : audio.createOscillator();
+    const gain = audio.createGain();
+    gain.gain.setValueAtTime(0.0001, when);
+    const peak = Math.max(0.0001, ev.gain * (ev.kind === 'guitar' ? 0.45 : 0.7));
+    gain.gain.exponentialRampToValueAtTime(peak, when + Math.min(0.03, ev.dur * 0.2));
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + ev.dur);
+    if (osc) {
+      osc.type = ev.wave === 'sawtooth' || ev.wave === 'square' || ev.wave === 'triangle' ? ev.wave : 'sine';
+      osc.frequency.setValueAtTime(ev.kind === 'kick' ? 140 : ev.freq, when);
+      if (ev.kind === 'kick') osc.frequency.exponentialRampToValueAtTime(48, when + Math.max(0.05, ev.dur));
+      osc.connect(gain);
+      osc.start(when);
+      osc.stop(when + ev.dur + 0.02);
+      if (onEnd) osc.onended = onEnd;
+    } else {
+      const src = audio.createBufferSource();
+      src.buffer = noiseBuffer(audio);
+      src.connect(gain);
+      src.start(when);
+      src.stop(when + ev.dur);
+      if (onEnd) src.onended = onEnd;
+    }
+    gain.connect(dest);
+    return true;
+  }
+
+  function start(ctx, track, opt) {
+    const options = opt || {};
+    const lite = !!options.lite;
+    const cap = lite ? MAX_VOICES_LITE : MAX_VOICES;
+    const { master, filter, comp, makeup, limit, out } = chain(ctx, track, lite);
+    noiseBuffer(ctx);
     const events = compose(track, 240, lite);
     const span = events.length ? events[events.length - 1].t + events[events.length - 1].dur : 240;
     let origin = ctx.currentTime + 0.05;
@@ -274,32 +344,7 @@
       out.gain.value = cur + (level - cur) * 0.18;
     }, 40);
     function schedule(audio, dest, ev, origin) {
-      const when = origin + ev.t;
-      if (when < audio.currentTime - 0.02) return;
-      live++;
-      const osc = ev.wave === 'noise' ? null : audio.createOscillator();
-      const gain = audio.createGain();
-      gain.gain.setValueAtTime(0.0001, when);
-      const peak = Math.max(0.0001, ev.gain * (ev.kind === 'guitar' ? 0.45 : 0.7));
-      gain.gain.exponentialRampToValueAtTime(peak, when + Math.min(0.03, ev.dur * 0.2));
-      gain.gain.exponentialRampToValueAtTime(0.0001, when + ev.dur);
-      if (osc) {
-        osc.type = ev.wave === 'sawtooth' || ev.wave === 'square' || ev.wave === 'triangle' ? ev.wave : 'sine';
-        osc.frequency.setValueAtTime(ev.kind === 'kick' ? 140 : ev.freq, when);
-        if (ev.kind === 'kick') osc.frequency.exponentialRampToValueAtTime(48, when + Math.max(0.05, ev.dur));
-        osc.connect(gain);
-        osc.start(when);
-        osc.stop(when + ev.dur + 0.02);
-        osc.onended = () => { live = Math.max(0, live - 1); };
-      } else {
-        const src = audio.createBufferSource();
-        src.buffer = audio._scoreNoise;
-        src.connect(gain);
-        src.start(when);
-        src.stop(when + ev.dur);
-        src.onended = () => { live = Math.max(0, live - 1); };
-      }
-      gain.connect(dest);
+      if (voice(audio, dest, ev, origin, () => { live = Math.max(0, live - 1); })) live++;
     }
     return {
       id: track.id,
@@ -323,7 +368,7 @@
           out.gain.setValueAtTime(Math.max(0.0001, out.gain.value), now);
           out.gain.linearRampToValueAtTime(0.0001, now + fade);
         } catch (e) { /* contexto já fechado */ }
-        setTimeout(() => { try { out.disconnect(); filter.disconnect(); master.disconnect(); } catch (err) {} }, Math.ceil(fade * 1000) + 40);
+        setTimeout(() => { try { out.disconnect(); limit.disconnect(); makeup.disconnect(); comp.disconnect(); filter.disconnect(); master.disconnect(); } catch (err) {} }, Math.ceil(fade * 1000) + 40);
       },
     };
   }
@@ -355,6 +400,10 @@
     compose,
     renderPcm,
     start,
+    chain,
+    voice,
+    STYLE_GAIN,
+    styleGain,
     byStyle,
     get(id) { return tracks.find((t) => t.id === id) || null; },
     styleForStage,
