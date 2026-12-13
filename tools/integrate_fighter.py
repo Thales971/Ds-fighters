@@ -272,6 +272,7 @@ CIBER_POSES = {
 }
 
 SHAKE_DEFAULT = [0, 3, 0, -3]
+WHITE_SHEETS = set()  # folhas de fundo branco (cfg 'white_bg'): passam por unwhite()
 
 # Winx reformulada: 4x5 (r0 idle/andar/pulo/soco | r1 agachar/andar/soco/block
 # r2 chute/tiro/tiro-ar/tiro | r3 tiro/tiro/pulo/hit | r4 KO/vitoria/andar/idle)
@@ -318,6 +319,31 @@ DEVVET_POSES = {
     'ko':      ([(2, c, 4, False) for c in range(4)], 44, BASE),  # deitado ~205px (altura de um boneco em pe)
     'win':     ([(0, c, 4, False) for c in range(4)], 200, BASE),
 }
+
+TITAN2_POSES = {
+    # TITAN 500 redesenhado (dez/2026, arte-fonte/personagens/redesenho): folhas 4x2
+    # geradas no Canva, olhando pra DIREITA. Mesma escala nas duas (parado ~601px -> 200).
+    # si0 = titan-1.png (magenta): parado | andando | pulo encolhido | agachado na guarda
+    #                              soco reto | chute alto | dano | nocaute deitado
+    # si1 = titan-2.png (branco):  soco agachado | rasteira | soco no ar | voadora
+    #                              guarda | uppercut vermelho | vitoria | passo na guarda
+    'idle':    ([(0, 0, 0, False)] * 4, 200, BASE),
+    'walk':    ([(0, 1, 0, False), (1, 3, 1, False), (0, 1, 0, False), (1, 3, 1, False)], 203, BASE),
+    'jump':    ([(0, 2, 0, False)] * 4, 165, AIR),
+    'crouch':  ([(0, 3, 0, False)] * 4, 145, BASE),
+    'punch':   ([(0, 0, 0, False), (0, 0, 1, False), (0, 0, 1, False), (0, 0, 1, False)], 198, BASE),
+    'kick':    ([(0, 1, 1, False)] * 4, 205, BASE),
+    'cpunch':  ([(1, 0, 0, False)] * 4, 126, BASE),
+    'ckick':   ([(1, 1, 0, False)] * 4, 120, BASE),
+    'jpunch':  ([(1, 2, 0, False)] * 4, 182, AIR),
+    'jkick':   ([(1, 3, 0, False)] * 4, 144, AIR),
+    'special': ([(1, 1, 1, False)] * 4, 262, BASE),  # brilho do punho passa do topo
+    'hit':     ([(0, 2, 1, False)] * 4, 205, BASE),
+    'block':   ([(1, 0, 1, False)] * 4, 206, BASE),
+    'ko':      ([(0, 3, 1, False)] * 4, 78, BASE),
+    'win':     ([(1, 2, 1, False)] * 4, 246, BASE),
+}
+
 
 LZINN_POSES = {
     # LZINN (dez/2026, arte-fonte/personagens/lzinn): 4 folhas 1184x896, olhando pra DIREITA.
@@ -1255,6 +1281,16 @@ FIGHTERS = {
         'poses': DEVVET_POSES,
         'ui_cell': (0, 0, 0, False),
     },
+    'backend': {
+        'src_dir': 'arte-fonte/personagens/redesenho',
+        'sheets': ['titan-1.png', 'titan-2.png'],
+        'abilities_keep': True,  # habilidades antigas continuam
+        'holes': True,
+        'white_bg': (1,),  # titan-2 veio com fundo branco
+        'no_shake': ('punch', 'kick', 'cpunch', 'ckick', 'jpunch', 'jkick', 'special', 'hit', 'block', 'ko', 'win', 'jump', 'crouch'),
+        'poses': TITAN2_POSES,
+        'ui_cell': (0, 1, 0, False),  # andando: rosto livre das luvas
+    },
     'lzinn': {
         'src_dir': 'arte-fonte/personagens/lzinn',
         # a 1a folha entra duas vezes (si0 = linha de cima com 6 bonecos, si1 = de baixo com 4)
@@ -1337,7 +1373,35 @@ def desat_metal(fig, k):
 SHEET_POST = {}
 
 
-def build_sheet(cells, pose_map, no_idle_shake=False):
+def unwhite(fig, band=3):
+    """Folha de fundo BRANCO: tira o halo claro da borda e deixa o brilho
+    (rosado/branco, G ~ B) translucido, com 'color to alpha' contra o branco."""
+    a = np.array(fig).astype('float32')
+    al = a[..., 3] > 8
+    inner = ndimage.binary_erosion(al, structure=np.ones((3, 3)), iterations=band)
+    rgb = a[..., :3]
+    R, G, B = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    glow = al & (np.abs(G - B) < 28) & (G > 110) & (R > G + 20)
+    halo = al & ~inner & (np.minimum(np.minimum(R, G), B) > 150)
+    # buracos de fundo branco presos entre as pernas/bracos
+    wh = al & (np.minimum(np.minimum(R, G), B) > 232)
+    lab, n = ndimage.label(wh)
+    if n:
+        sizes = ndimage.sum(wh, lab, range(1, n + 1))
+        big = np.zeros(n + 1, bool)
+        big[1:] = sizes > 40
+        a[..., 3] = np.where(big[lab], 0, a[..., 3])
+    sel = glow | halo
+    k = np.max((255 - rgb) / 255.0, axis=2)
+    k = np.clip(k, 0.0, 1.0)
+    safe = np.maximum(k, 1e-3)[..., None]
+    col = (rgb - 255 * (1 - safe)) / safe
+    a[..., :3] = np.where(sel[..., None], np.clip(col, 0, 255), rgb)
+    a[..., 3] = np.where(sel, a[..., 3] * k, a[..., 3])
+    return Image.fromarray(a.astype('uint8'), 'RGBA')
+
+
+def build_sheet(cells, pose_map, no_idle_shake=False, no_shake=()):
     sheet = Image.new('RGBA', (1280, 3900), (0, 0, 0, 0))
     for pose_i, pose in enumerate(POSES_ORDER):
         keys, target_h, foot_y = pose_map[pose]
@@ -1351,7 +1415,9 @@ def build_sheet(cells, pose_map, no_idle_shake=False):
             fig = figure_rgba(crop, mask, bg)
             if SHEET_POST.get(si):
                 fig = desat_metal(fig, SHEET_POST[si])
-            shake = SHAKE_DEFAULT if len(set(map(tuple, keys))) == 1 and not (no_idle_shake and pose == 'idle') else 0
+            if si in WHITE_SHEETS:
+                fig = unwhite(fig)
+            shake = SHAKE_DEFAULT if len(set(map(tuple, keys))) == 1 and not (no_idle_shake and pose == 'idle') and pose not in no_shake else 0
             place(sheet, fig, target_h, foot_y, frame, pose_i,
                   dx=shake[frame] if shake else 0, flip=flip)
     return sheet
@@ -1486,6 +1552,8 @@ def main():
         load_sheet._magfix_red = cfg.get('magfix_red', False)
         SHEET_POST.clear()
         SHEET_POST.update(cfg.get('desat', {}))
+        WHITE_SHEETS.clear()
+        WHITE_SHEETS.update(cfg.get('white_bg', ()))
         for si, sh in enumerate(sheets):
             cb = (cfg.get('col_bands_per') or {}).get(si, cfg.get('col_bands'))
             rb = (cfg.get('row_bands_per') or {}).get(si, cfg.get('row_bands'))
@@ -1493,7 +1561,7 @@ def main():
             for k, v in sc.items():
                 cells[(si, k[0], k[1])] = v
         print(fid, '->', len(cells), 'figuras')
-        sheet = build_sheet(cells, cfg['poses'], cfg.get('no_idle_shake', False))
+        sheet = build_sheet(cells, cfg['poses'], cfg.get('no_idle_shake', False), cfg.get('no_shake', ()))
         sheet.save(ROOT / f'assets/sprites/{fid}.png')
         if not cfg.get('abilities_keep'):
             ab = cfg['abilities']
