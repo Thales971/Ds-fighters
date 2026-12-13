@@ -12,6 +12,8 @@ Gera, por lutador:
 
 Uso: python3 tools/integrate_fighter.py hana cyber-psicopata
 """
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -100,6 +102,11 @@ def load_sheet(path, min_sz=350, row_bands=None, col_bands=None, flood=True, den
     # mesmo pelos vaos entre os fios.
     if flood:
         bg_like = magenta_like | (d <= 60)
+        if getattr(load_sheet, '_hotpink', False):
+            # fundo ROSA-CHOQUE (~250,0,130), folhas de dez/2026: so ele e o que
+            # e quase igual ao fundo inundam. Cabelo rosa (G alto) e moletom roxo
+            # (R baixo) nunca viram fundo.
+            bg_like = ((G < 55) & (R > 195) & (B > 85) & (B < 200)) | (d <= 80)
         if getattr(load_sheet, '_strict_mag', False):
             # fundo magenta PURO (G ~ 0, R ~ B): punho rosa/vermelho brilhando
             # (Ciber v2) tem G alto ou B baixo e nunca vira fundo
@@ -121,11 +128,46 @@ def load_sheet(path, min_sz=350, row_bands=None, col_bands=None, flood=True, den
                 big = np.zeros(n + 1, bool)
                 big[1:] = sizes > 300
                 flooded = flooded | big[lab]
+        if getattr(load_sheet, '_hotpink', False):
+            # buracos de rosa-choque cercados pela figura (entre as pernas)
+            lab, n = ndimage.label(bg_like & ~flooded)
+            if n:
+                sizes = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
+                big = np.zeros(n + 1, bool)
+                big[1:] = sizes > 30
+                flooded = flooded | big[lab]
         fg = ndimage.binary_closing(~flooded, structure=np.ones((3, 3)))
     else:
         # folhas de habilidade: FX rosa/petala sao magenta-like e seriam
         # inundados pelo flood — nelas a distancia de cor basta.
         fg = ndimage.binary_closing(d > 120, structure=np.ones((3, 3)))
+    grid = getattr(load_sheet, '_grid_cc', None)
+    if grid:
+        # GRADE POR COMPONENTE: cada pedaco da figura vai para a celula do seu
+        # centro (chute que invade a celula vizinha continua inteiro; efeito
+        # solto, como o X da Ada, fica com o boneco da propria celula)
+        gc, gr = grid
+        H, W = fg.shape
+        lab, n = ndimage.label(fg)
+        cells = {}
+        if n:
+            sizes = ndimage.sum(fg, lab, range(1, n + 1))
+            cents = ndimage.center_of_mass(fg, lab, range(1, n + 1))
+            owner = {}
+            for i in range(n):
+                if sizes[i] < max(60, min_sz // 6):
+                    continue
+                cy, cx = cents[i]
+                key = (min(gc - 1, int(cx * gc / W)), min(gr - 1, int(cy * gr / H)))
+                owner.setdefault(key, []).append(i + 1)
+            for key, comps in owner.items():
+                m = np.isin(lab, comps)
+                if m.sum() < min_sz:
+                    continue
+                yy, xx = np.where(m)
+                bx0, by0, bx1, by1 = int(xx.min()), int(yy.min()), int(xx.max()) + 1, int(yy.max()) + 1
+                cells[key] = (im.crop((bx0, by0, bx1, by1)), m[by0:by1, bx0:bx1], bg)
+        return cells
     rb = row_bands or [b for b in bands(fg.sum(axis=1), 30) if b[1] - b[0] > 40]
     cb = col_bands or [b for b in bands(fg.sum(axis=0), 20) if b[1] - b[0] > 40]
     cells = {}
@@ -162,6 +204,8 @@ def figure_rgba(crop, mask, bg):
     mag = (R > G + 40) & (B > G + 25) & (alpha > 0.99) & (d < 260)
     if getattr(load_sheet, '_strict_mag', False):
         mag &= G < 60  # so respingo de magenta puro; punho rosa brilhando fica
+    if getattr(load_sheet, '_hotpink', False):
+        mag &= d < 110  # so respingo do fundo; roupa roxa/cabelo rosa ficam
     if getattr(load_sheet, '_no_magfix', False):
         mag &= False  # figurino vinho/arroxeado (Jester) virava mancha preta
     if getattr(load_sheet, '_magfix_red', False) and mag.any():
@@ -272,6 +316,8 @@ CIBER_POSES = {
 }
 
 SHAKE_DEFAULT = [0, 3, 0, -3]
+SPRITE_POSES_ALL = ['idle', 'walk', 'jump', 'crouch', 'punch', 'kick', 'cpunch', 'ckick', 'jpunch', 'jkick', 'special', 'hit', 'block', 'ko', 'win']
+DEFRINGE = []  # cfg 'defringe': faixa (px) do halo rosado tirado por defringe()
 WHITE_SHEETS = set()  # folhas de fundo branco (cfg 'white_bg'): passam por unwhite()
 
 # Winx reformulada: 4x5 (r0 idle/andar/pulo/soco | r1 agachar/andar/soco/block
@@ -319,6 +365,51 @@ DEVVET_POSES = {
     'ko':      ([(2, c, 4, False) for c in range(4)], 44, BASE),  # deitado ~205px (altura de um boneco em pe)
     'win':     ([(0, c, 4, False) for c in range(4)], 200, BASE),
 }
+
+def tres_folhas_poses():
+    """Folhas de dez/2026 dos personagens antigos (3 folhas 4x2 por lutador,
+    mesmos prompts para todos, ver arte-fonte/personagens/redesenho/PROMPTS.md):
+    si0: parado | andando | pulo | agachado  /  soco | chute alto | dano | nocaute
+    si1: soco agachado | rasteira | soco no ar | voadora  /  guarda | especial | vitoria | passo
+    si2: parado respirando | preparo do soco | preparo do chute | caindo  /
+         dano curvado | especial 2 | vitoria 2 | guarda agachada
+    Altura None = tamanho da propria arte (auto_scale)."""
+    f = lambda si, c, r: (si, c, r, False)
+    return {
+        'idle':    ([f(0, 0, 0), f(0, 0, 0), f(2, 0, 0), f(2, 0, 0)], None, BASE),
+        'walk':    ([f(0, 1, 0), f(1, 3, 1), f(0, 1, 0), f(1, 3, 1)], None, BASE),
+        'jump':    ([f(0, 2, 0)] * 4, None, AIR),
+        'crouch':  ([f(0, 3, 0)] * 4, None, BASE),
+        'punch':   ([f(2, 1, 0), f(0, 0, 1), f(0, 0, 1), f(2, 1, 0)], None, BASE),
+        'kick':    ([f(2, 2, 0), f(0, 1, 1), f(0, 1, 1), f(2, 2, 0)], None, BASE),
+        'cpunch':  ([f(1, 0, 0)] * 4, None, BASE),
+        'ckick':   ([f(1, 1, 0)] * 4, None, BASE),
+        'jpunch':  ([f(1, 2, 0)] * 4, None, AIR),
+        'jkick':   ([f(1, 3, 0)] * 4, None, AIR),
+        'special': ([f(1, 1, 1), f(1, 1, 1), f(2, 1, 1), f(2, 1, 1)], None, BASE),
+        'hit':     ([f(0, 2, 1), f(2, 0, 1), f(0, 2, 1), f(2, 0, 1)], None, BASE),
+        'block':   ([f(1, 0, 1)] * 4, None, BASE),
+        'ko':      ([f(0, 3, 1)] * 4, None, BASE),  # deitado (o jogo segura o ultimo quadro)
+        'win':     ([f(1, 2, 1), f(1, 2, 1), f(2, 2, 1), f(2, 2, 1)], None, BASE),
+    }
+
+
+def tres_folhas_cfg(fid, nome, idle_h=200):
+    return {
+        'src_dir': 'arte-fonte/folhas-novas',
+        'sheets': [f'{nome} folha {k}.jpg' for k in (1, 2, 3)],
+        'abilities_keep': True,  # habilidades antigas continuam
+        'hotpink': True,
+        'denoise': True,  # JPEG 1152x864
+        'grid_cc': (4, 2),
+        'defringe': 5,
+        'paletiza': True,
+        'auto_scale': {'idle_h': idle_h, 'refs': {0: (0, 0), 1: (3, 1), 2: (0, 0)}},
+        'no_shake': tuple(SPRITE_POSES_ALL),
+        'poses': tres_folhas_poses(),
+        'ui_cell': (0, 0, 0, False),  # guarda em 3/4: rosto de frente
+    }
+
 
 TITAN2_POSES = {
     # TITAN 500 redesenhado (dez/2026, arte-fonte/personagens/redesenho): folhas 4x2
@@ -1281,12 +1372,28 @@ FIGHTERS = {
         'poses': DEVVET_POSES,
         'ui_cell': (0, 0, 0, False),
     },
+    # personagens antigos redesenhados (dez/2026, PR 187): 3 folhas JPEG 1152x864
+    # cada em arte-fonte/folhas-novas, fundo rosa-choque. Cromo VX ficou de fora
+    # a pedido do Thales; o Titan usa as folhas de arte-fonte/personagens/redesenho.
+    'qa': tres_folhas_cfg('qa', 'Ada Assert'),
+    'devops': tres_folhas_cfg('devops', 'Cid Pipe'),
+    'java': tres_folhas_cfg('java', 'Kael JVM', 207),
+    'gitmaster': tres_folhas_cfg('gitmaster', 'Kage Commit'),
+    'scrum': tres_folhas_cfg('scrum', 'Kairo Sprint'),
+    'meta': tres_folhas_cfg('meta', 'Meta'),
+    'frontend': tres_folhas_cfg('frontend', 'Mira Pixel'),
+    'fullstack': tres_folhas_cfg('fullstack', 'Omni Stack'),
+    'hacker': tres_folhas_cfg('hacker', 'Root Phantom'),
+    'bughunter': tres_folhas_cfg('bughunter', 'Tracy'),
+    'xeon': tres_folhas_cfg('xeon', 'Xeon'),
+    'kotlin': tres_folhas_cfg('kotlin', 'Yumi Lambda', 195),
     'backend': {
         'src_dir': 'arte-fonte/personagens/redesenho',
         'sheets': ['titan-1.png', 'titan-2.png'],
         'abilities_keep': True,  # habilidades antigas continuam
         'holes': True,
         'white_bg': (1,),  # titan-2 veio com fundo branco
+        'paletiza': True,
         'no_shake': ('punch', 'kick', 'cpunch', 'ckick', 'jpunch', 'jkick', 'special', 'hit', 'block', 'ko', 'win', 'jump', 'crouch'),
         'poses': TITAN2_POSES,
         'ui_cell': (0, 1, 0, False),  # andando: rosto livre das luvas
@@ -1373,6 +1480,24 @@ def desat_metal(fig, k):
 SHEET_POST = {}
 
 
+def defringe(fig, band=5):
+    """Folha pequena ampliada (dez/2026): a borda da figura fica com um halo
+    rosado (mistura do contorno escuro com o fundo rosa-choque). Na faixa
+    externa, pixel rosado escuro vira contorno escuro; a casca de 1px sai."""
+    a = np.array(fig).astype('float32')
+    al = a[..., 3] > 8
+    inner = ndimage.binary_erosion(al, structure=np.ones((3, 3)), iterations=band)
+    R, G, B = a[..., 0], a[..., 1], a[..., 2]
+    pinkish = (G < 95) & (R > G + 40) & (B > G + 15)
+    sel = al & ~inner & pinkish
+    dark = np.minimum(np.minimum(R, G), B) * 0.6 + 12
+    for ch in range(3):
+        a[..., ch] = np.where(sel, dark, a[..., ch])
+    shell = al & ~ndimage.binary_erosion(al, structure=np.ones((3, 3)), iterations=1)
+    a[..., 3] = np.where(shell, a[..., 3] * 0.35, a[..., 3])
+    return Image.fromarray(a.astype('uint8'), 'RGBA')
+
+
 def unwhite(fig, band=3):
     """Folha de fundo BRANCO: tira o halo claro da borda e deixa o brilho
     (rosado/branco, G ~ B) translucido, com 'color to alpha' contra o branco."""
@@ -1401,8 +1526,14 @@ def unwhite(fig, band=3):
     return Image.fromarray(a.astype('uint8'), 'RGBA')
 
 
-def build_sheet(cells, pose_map, no_idle_shake=False, no_shake=()):
+def build_sheet(cells, pose_map, no_idle_shake=False, no_shake=(), auto=None):
     sheet = Image.new('RGBA', (1280, 3900), (0, 0, 0, 0))
+    # auto: cada folha tem uma pose de referencia em pe; a escala da folha e
+    # idle_h / altura dela, e toda figura sai do tamanho que tem na arte
+    ks = {}
+    if auto:
+        for si, ref in auto['refs'].items():
+            ks[si] = auto['idle_h'] / cells[(si,) + tuple(ref)][0].size[1]
     for pose_i, pose in enumerate(POSES_ORDER):
         keys, target_h, foot_y = pose_map[pose]
         for frame in range(4):
@@ -1412,13 +1543,16 @@ def build_sheet(cells, pose_map, no_idle_shake=False, no_shake=()):
             else:
                 si, ci, ri, flip = key
             crop, mask, bg = cells[(si, ci, ri)]
+            th = target_h if target_h else min(crop.size[1] * ks[si], foot_y - 2)
             fig = figure_rgba(crop, mask, bg)
             if SHEET_POST.get(si):
                 fig = desat_metal(fig, SHEET_POST[si])
             if si in WHITE_SHEETS:
                 fig = unwhite(fig)
+            if DEFRINGE:
+                fig = defringe(fig, DEFRINGE[0])
             shake = SHAKE_DEFAULT if len(set(map(tuple, keys))) == 1 and not (no_idle_shake and pose == 'idle') and pose not in no_shake else 0
-            place(sheet, fig, target_h, foot_y, frame, pose_i,
+            place(sheet, fig, th, foot_y, frame, pose_i,
                   dx=shake[frame] if shake else 0, flip=flip)
     return sheet
 
@@ -1514,6 +1648,8 @@ def build_ui(cells, ui_cell):
     fig = figure_rgba(crop, mask, bg)
     if SHEET_POST.get(key[0]):
         fig = desat_metal(fig, SHEET_POST[key[0]])
+    if DEFRINGE:
+        fig = defringe(fig, DEFRINGE[0])
     if len(ui_cell) >= 4 and ui_cell[3]:
         fig = fig.transpose(Image.FLIP_LEFT_RIGHT)
     port = Image.new('RGBA', (320, 360), (0, 0, 0, 0))
@@ -1539,6 +1675,32 @@ def kill_magenta(path):
     Image.fromarray(a).save(path)
 
 
+def paletiza(path):
+    """Por ultimo (depois do kill_magenta, que regrava em RGBA): nada abaixo da linha do chao
+    (resto de alfa do unsharp afundava o pe) e 256 cores como o resto do elenco (folha ~3x
+    menor; o recolor das skins conta com folha indexada)."""
+    arr = np.array(Image.open(path).convert('RGBA'))
+    for r in range(arr.shape[0] // CH):
+        arr[r * CH + BASE + 1:(r + 1) * CH, :, 3] = 0
+    Image.fromarray(arr, 'RGBA').save(path)
+    if shutil.which('pngquant'):
+        subprocess.run(['pngquant', '256', '--skip-if-larger', '--force', '--ext', '.png', '--speed', '1',
+                        str(path)], check=False)
+    im = Image.open(path)
+    if im.mode == 'P' and isinstance(im.info.get('transparency'), bytes):
+        # o pontilhado do pngquant deixa alfa 1-3 no que era transparente (e abaixo do chao)
+        trns = bytearray(im.info['transparency'])
+        trns = bytearray(0 if t <= 3 else t for t in trns)
+        idx = np.array(im)
+        zero = trns.index(0) if 0 in trns else None
+        if zero is not None:
+            for r in range(idx.shape[0] // CH):
+                idx[r * CH + BASE + 1:(r + 1) * CH, :] = zero
+            out = Image.fromarray(idx, 'P')
+            out.putpalette(im.getpalette())
+            out.save(path, transparency=bytes(trns), optimize=True)
+
+
 def main():
     ids = sys.argv[1:] or list(FIGHTERS)
     for fid in ids:
@@ -1548,10 +1710,15 @@ def main():
         load_sheet._dark_bg = cfg.get('dark_bg', False)
         load_sheet._strict_mag = cfg.get('strict_magenta', False)
         load_sheet._holes = cfg.get('holes', False)
+        load_sheet._hotpink = cfg.get('hotpink', False)
+        load_sheet._grid_cc = cfg.get('grid_cc')
         load_sheet._no_magfix = cfg.get('no_magfix', False)
         load_sheet._magfix_red = cfg.get('magfix_red', False)
         SHEET_POST.clear()
         SHEET_POST.update(cfg.get('desat', {}))
+        DEFRINGE.clear()
+        if cfg.get('defringe'):
+            DEFRINGE.append(cfg['defringe'])
         WHITE_SHEETS.clear()
         WHITE_SHEETS.update(cfg.get('white_bg', ()))
         for si, sh in enumerate(sheets):
@@ -1561,7 +1728,7 @@ def main():
             for k, v in sc.items():
                 cells[(si, k[0], k[1])] = v
         print(fid, '->', len(cells), 'figuras')
-        sheet = build_sheet(cells, cfg['poses'], cfg.get('no_idle_shake', False), cfg.get('no_shake', ()))
+        sheet = build_sheet(cells, cfg['poses'], cfg.get('no_idle_shake', False), cfg.get('no_shake', ()), cfg.get('auto_scale'))
         sheet.save(ROOT / f'assets/sprites/{fid}.png')
         if not cfg.get('abilities_keep'):
             ab = cfg['abilities']
@@ -1574,6 +1741,8 @@ def main():
         if cfg.get('denoise'):  # folha JPEG: borda magenta que sobrou depois do filtro
             for pth in (ROOT / f'assets/sprites/{fid}.png', ROOT / f'assets/ui/face-{fid}.png', ROOT / f'assets/ui/portrait-{fid}.png'):
                 kill_magenta(pth)
+        if cfg.get('paletiza'):
+            paletiza(ROOT / f'assets/sprites/{fid}.png')
         print('ok', fid)
 
 

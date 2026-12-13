@@ -2593,6 +2593,37 @@ class Fighter {
     S.sx += (sx - S.sx) * a; S.sy += (sy - S.sy) * a; S.rot += (rot - S.rot) * a; S.dx += (dx - S.dx) * a; S.dy += (dy - S.dy) * a;
     return { sx: S.sx, sy: S.sy, rot: S.rot, dx: S.dx, dy: S.dy };
   }
+  /* Asas e cauda da skin, atras do corpo. Chapéu e máscara continuam na frente. */
+  _paintAcc(ctx, pose, frame, layer) {
+    if (layer !== 'back' || typeof ACC_LIST === 'undefined' || typeof accPlacement !== 'function') return;
+    const own = SPRITE_LAYOUT.perFighter && SPRITE_LAYOUT.perFighter[this.spriteKey()];
+    const accHide = own && own.accHide;
+    const skinAcc = (this.skin && this.skin !== 'original' && typeof Skins !== 'undefined' && !this.shadowSelf) ? Skins.accFor(this.skin) : [];
+    if (!(skinAcc.length || (typeof accAnyOn === 'function' && accAnyOn())) || (accHide && accHide.includes(pose))) return;
+    const L = SPRITE_LAYOUT;
+    const sc = (own && own.poseScale && own.poseScale[pose]) || L.drawScale || 1;
+    const box = SpriteGen.headBox(this.spriteKey(), pose, frame);
+    const cellLeft = this.x - (L.frameW / 2) * sc * this.dir;
+    const cellTop = this.y - L.baseline * sc;
+    const skinSlots = skinAcc.map((id) => { const a = ACC_LIST.find((x) => x.id === id); return a && a.slot; });
+    for (const acc of ACC_LIST) {
+      if (acc.fit !== 'back') continue;
+      const mine = skinAcc.includes(acc.id);
+      if (!mine && (skinSlots.includes(acc.slot) || (typeof accOn === 'function' && !accOn(acc.id)))) continue;
+      const img = (typeof ACC_IMAGES !== 'undefined') && ACC_IMAGES[acc.id];
+      if (!img || !(img.complete && (img.naturalWidth || img.width))) continue;
+      const pl = accPlacement(acc, box, sc, img.naturalWidth || img.width, img.naturalHeight || img.height);
+      const w = Math.round(pl.w), h = Math.round(pl.h);
+      const ax = cellLeft + (pl.x + pl.w / 2) * this.dir;
+      const ay = cellTop + pl.y;
+      ctx.save();
+      ctx.translate(Math.round(ax), Math.round(ay));
+      if (this.dir < 0) ctx.scale(-1, 1);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(img, -Math.round(w / 2), 0, w, h);
+      ctx.restore();
+    }
+  }
   draw(ctx) {
     if (this.benched || this.hidden || this._netHide > 0) return;
     const pose = this.animPose();
@@ -2758,6 +2789,7 @@ class Fighter {
         this._blend.t--;
       }
     }
+    this._paintAcc(ctx, pose, frame, 'back');
     SpriteGen.blit(ctx, this.spriteKey(), pose, frame, this.dir, this.x, this.y, this.flashWhite > 0 && this.frame % 2 === 0, null, xf, skinHue);
     ctx.filter = 'none';
     ctx.restore();
@@ -2784,6 +2816,7 @@ class Fighter {
       const list = ACC_LIST.slice().sort((p, q) => order.indexOf(p.fit) - order.indexOf(q.fit));
       const skinSlots = skinAcc.map((id) => { const a = ACC_LIST.find((x) => x.id === id); return a && a.slot; });
       for (const acc of list) {
+        if (acc.fit === 'back') continue; /* asas e cauda saem atras do corpo */
         const mine = skinAcc.includes(acc.id);
         if (!mine && (skinSlots.includes(acc.slot) || (typeof accOn === 'function' && !accOn(acc.id)))) continue;
         const img = (typeof ACC_IMAGES !== 'undefined') && ACC_IMAGES[acc.id];
@@ -2791,12 +2824,14 @@ class Fighter {
         const pl = accPlacement(acc, box, sc, img.naturalWidth || img.width, img.naturalHeight || img.height);
         const w = Math.round(pl.w), h = Math.round(pl.h);
         const ax = cellLeft + (pl.x + pl.w / 2) * this.dir; /* centro do acessório na tela */
-        const ay = cellTop + pl.y + (acc.fit === 'top' ? bob : bob * 0.5);
+        let ay = cellTop + pl.y + (acc.fit === 'top' ? bob : bob * 0.5);
+        if (acc.id === 'barras-holo') ay += (this.frame % 8) - 3;
         ctx.save();
         ctx.translate(Math.round(ax), Math.round(ay));
         if (this.dir < 0) ctx.scale(-1, 1);
         if (acc.fit === 'top') ctx.rotate(Math.sin(this.frame * 0.09) * 0.04);
         ctx.imageSmoothingEnabled = false;
+        if (acc.id === 'barras-holo') ctx.globalAlpha *= 0.55;
         ctx.drawImage(img, -Math.round(w / 2), 0, w, h);
         ctx.restore();
       }

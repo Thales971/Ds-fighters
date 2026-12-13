@@ -1066,7 +1066,7 @@ const UI = {
   /* ---------- skins na selecao (js/data/skins.js) ----------
      Valem nos modos de luta locais. Historia e online: sempre o original. */
   skinsOn(mode) {
-    return typeof Skins !== 'undefined' && Profile.SKINS_ENABLED && !['online', 'hora', 'demo'].includes(mode);
+    return typeof Skins !== 'undefined' && Profile.SKINS_ENABLED && !['online', 'hora', 'historia', 'demo'].includes(mode);
   },
   skinAllowedFor(id) { return !!id && id !== 'boneco-treino'; },
   /* skin mostrada no card do lado ti (lutador sob o cursor) */
@@ -1797,6 +1797,7 @@ const UI = {
     this.show('fight');
   },
   quitFight() {
+    if (this.game) this.game.forfeit = true;
     if (this.game.mode === 'hora' && typeof HoraModo !== 'undefined') { this.game.stop(); return HoraModo.desistir(); }
     if (this.game.mode === 'online') Net.leave();
     this.game.stop();
@@ -1985,9 +1986,9 @@ const UI = {
   RARITY_INFO: {
     'comum': 'só troca a cor da roupa',
     'super-comum': 'cor + habilidades recoloridas',
-    'rara': 'traje com referência + habilidades recoloridas com brilho e anel no acerto',
-    'ultra-rara': 'tudo da rara, com habilidades em duas cores, rastro e aura no chão',
-    'mitica': 'troca de visual, falas extras, aura com partículas e explosão no nocaute',
+    'rara': 'traje com chapéu, elmo ou capuz visível + brilho e anel no acerto',
+    'ultra-rara': 'traje com brilho na roupa, duas cores de habilidade, rastro e aura no chão',
+    'mitica': 'silhueta própria, aura no parado, explosão de nocaute e falas extras',
   },
   enter_skins() {
     const sel = this.$('wr-fighter');
@@ -2002,7 +2003,7 @@ const UI = {
       if (go) go.addEventListener('click', () => { AudioSys.select(); this.show('redeem'); });
     }
     this._wrFid = keep;
-    this.$('wr-rarities').innerHTML = Skins.raridades.map((r) => `<li style="--rc:${r.color}"><b>${r.name}</b> · ${r.price} 🪙 — ${this.RARITY_INFO[r.id] || ''}</li>`).join('');
+    this.$('wr-rarities').innerHTML = Skins.raridades.map((r) => `<li style="--rc:${r.color}"><b>${r.name}</b> · ${r.min}–${r.max} 🪙 — ${this.RARITY_INFO[r.id] || ''}</li>`).join('');
     this.renderWardrobe();
   },
   renderWardrobe() {
