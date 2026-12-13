@@ -10,7 +10,7 @@ const Profile = {
   /* SKINS POR MOEDAS: bonus de boas-vindas e o codigo que libera todas
      (so o hash FNV-1a, nunca o codigo em texto) */
   COINS_WELCOME: 300,
-  SKINS_ALL_HASH: 'bc9f00b7',
+  SKINS_ALL_HASH: '02c1d606',
   /* Du, Iales, Felipinho, Maximilian e Dolynho sao SECRETOS: so entram com codigo.
      Os codigos em si ficam so nas comparacoes abaixo — nunca em comentarios,
      README ou mensagens de erro (anti-vazamento, pedido do dono).
