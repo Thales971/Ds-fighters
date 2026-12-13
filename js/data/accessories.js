@@ -50,11 +50,11 @@ const ACC_LIST = [
      (js/data/skins.js) tambem vestem estes. Arte: tools/build_acessorios_v2.py */
   { id: 'cartola', icon: '🎩', name: 'Cartola', slot: 'cabeca', fit: 'top', wMul: 1.05, seat: 0.3, xOff: 0,
     desc: 'Cartola preta com fita vinho. Elegância de palco.', src: 'assets/acc/cartola.png' },
-  { id: 'chapeu-cauboi', icon: '🤠', name: 'Chapéu de Caubói', slot: 'cabeca', fit: 'top', wMul: 1.65, seat: 0.36, xOff: 0,
+  { id: 'chapeu-cauboi', icon: '🤠', name: 'Chapéu de Caubói', slot: 'cabeca', fit: 'top', wMul: 1.45, seat: 0.36, xOff: 0,
     desc: 'Aba larga de couro. Duelo ao meio-dia.', src: 'assets/acc/chapeu-cauboi.png' },
-  { id: 'chapeu-pirata', icon: '🏴‍☠️', name: 'Chapéu Pirata', slot: 'cabeca', fit: 'top', wMul: 1.6, seat: 0.36, xOff: 0,
+  { id: 'chapeu-pirata', icon: '🏴‍☠️', name: 'Chapéu Pirata', slot: 'cabeca', fit: 'top', wMul: 1.4, seat: 0.36, xOff: 0,
     desc: 'Tricórnio preto com borda dourada e caveira.', src: 'assets/acc/chapeu-pirata.png' },
-  { id: 'chapeu-mago', icon: '🧙', name: 'Chapéu de Mago', slot: 'cabeca', fit: 'top', wMul: 1.5, seat: 0.36, xOff: 0,
+  { id: 'chapeu-mago', icon: '🧙', name: 'Chapéu de Mago', slot: 'cabeca', fit: 'top', wMul: 1.25, seat: 0.36, xOff: 0,
     desc: 'Cone azul com estrelas. Cada golpe é um feitiço.', src: 'assets/acc/chapeu-mago.png' },
   { id: 'elmo', icon: '⛑️', name: 'Elmo', slot: 'cabeca', fit: 'top', wMul: 1.22, seat: 0.86, xOff: 0.04,
     desc: 'Elmo de aço com viseira. Cobre a cabeça inteira.', src: 'assets/acc/elmo.png' },
@@ -66,11 +66,11 @@ const ACC_LIST = [
     desc: 'Tapa-olho com tira. Um olho só já basta.', src: 'assets/acc/tapa-olho.png' },
   { id: 'visor', icon: '🥽', name: 'Visor', slot: 'olhos', fit: 'eyes', wMul: 1.0, at: 0.47, xOff: 0.1,
     desc: 'Visor ciano de ciborgue com brilho.', src: 'assets/acc/visor.png' },
-  { id: 'monoculo', icon: '🧐', name: 'Monóculo', slot: 'olhos', fit: 'eyes', wMul: 0.3, at: 0.55, xOff: 0.24,
+  { id: 'monoculo', icon: '🧐', name: 'Monóculo', slot: 'olhos', fit: 'eyes', wMul: 0.26, at: 0.6, xOff: 0.22,
     desc: 'Monóculo dourado com corrente.', src: 'assets/acc/monoculo.png' },
   { id: 'mascara-ninja', icon: '🥷', name: 'Máscara Ninja', slot: 'rosto', fit: 'eyes', wMul: 0.95, at: 0.74, xOff: 0.06,
     desc: 'Pano escuro no rosto. Só os olhos aparecem.', src: 'assets/acc/mascara-ninja.png' },
-  { id: 'bigode', icon: '👨', name: 'Bigodão', slot: 'rosto', fit: 'eyes', wMul: 0.5, at: 0.68, xOff: 0.2,
+  { id: 'bigode', icon: '👨', name: 'Bigodão', slot: 'rosto', fit: 'eyes', wMul: 0.46, at: 0.8, xOff: 0.16,
     desc: 'Bigode de respeito.', src: 'assets/acc/bigode.png' },
 
   /* PREMIOS DOS DESAFIOS DIARIOS (js/ui/desafios.js): trancados ate ganhar;
