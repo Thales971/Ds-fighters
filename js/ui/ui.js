@@ -200,6 +200,7 @@ const UI = {
   show(name, push) {
     if (name === 'conquistas' && typeof ACHIEVEMENTS !== 'undefined') this.renderConquistas();
     if (name === 'menu' && this.screen !== 'menu') { try { this.buildParade(); } catch (e) { /* enfeite */ } }
+    if (name === 'menu') this.refreshMenuCoins();
     if (this.screen !== name) Input.releaseAll();
     /* saiu da luta no meio do treino guiado: painel some e o treino para */
     if (name !== 'fight' && name !== 'pause' && this.tutorial) { this.tutorial = null; this.tutorialBox(null); }
@@ -482,6 +483,11 @@ const UI = {
     const dias = (n) => (n === 1 ? '1 dia' : `${n} dias`);
     if (small) small.textContent = now.active ? `${now.ev.icon} ${now.ev.name.toUpperCase()} NO AR!` : `${now.ev.icon} ${now.ev.name} em ${dias(now.daysUntil)} · mapas de festa`;
   },
+  /* saldo do atalho do Guarda-roupa: moedas mudam na loja, na selecao e nas lutas */
+  refreshMenuCoins() {
+    const sm = document.querySelector && document.querySelector('#btn-menu-skins small');
+    if (sm && typeof Profile !== 'undefined' && Profile.coins) sm.textContent = `🪙 ${Profile.coins()} moedas · skins comum a mítica`;
+  },
   buildMenuSide() {
     try { this.decorateEventsButton(); } catch (e) { /* enfeite nao trava o menu */ }
     const shBtn = this.$('btn-shadow-mode');
@@ -495,7 +501,10 @@ const UI = {
       <div><span>Arcade (melhor)</span><b>${s.bestArcade}/7</b></div>
       <div><span>Secretos</span><b>${Profile.data.unlocked.length}/${Profile.SECRET_IDS.length}</b></div>
       <div><span>Medalhas</span><b>${(Profile.data.achievements || []).length}/${typeof ACHIEVEMENTS !== 'undefined' ? ACHIEVEMENTS.length : 0}</b></div>
-      <div><span>Mascote P1</span><b>${Profile.petFor(0).name}</b></div>`;
+      <div><span>Mascote P1</span><b>${Profile.petFor(0).name}</b></div>
+      <button class="nav sk-menu-btn" id="btn-menu-skins" type="button"><span>GUARDA-ROUPA</span><small>🪙 ${Profile.coins ? Profile.coins() : 0} moedas · skins comum a mítica</small></button>`;
+    const skBtn = this.$('btn-menu-skins');
+    if (skBtn) skBtn.addEventListener('click', () => this.menuGo('skins'));
     this.applyRelease();
     if (typeof Events !== 'undefined') this.applyEventSkin();
   },
