@@ -295,6 +295,8 @@ class Fighter {
     if (this.def.id === 'qwen' && this.has('astra')) return 'qwen-astra';
     if (this.def.id === 'dev-senior' && this.has('nanomachines')) return 'dev-senior-nano';
     if (this.def.id === 'icaro' && this.has('trans')) return 'icaro-trans';
+    /* forma por dados (TOMBA: caveira flamejante depois da ult) */
+    if (this.def.formSprite && this.has('form')) return this.def.formSprite;
     return this.def.id;
   }
   nanoElectricPulse() {
@@ -340,6 +342,7 @@ class Fighter {
     if (this.has('spot')) m *= 1.25;
     if (this.has('astra')) m *= 1.35;
     if (this.has('trans')) m *= 1.5;
+    if (this.has('form') && this.def.formMult) m *= this.def.formMult; /* TOMBA: forma caveira */
     if (this.has('phoenix')) m *= 1.1; /* DANTE: Renascer das Cinzas */
     m *= 1 + (this.pfx.dmg || 0);
     m *= 1 + this.afo * 0.04;
@@ -1014,6 +1017,14 @@ class Fighter {
     /* castRow (opcional): efeito de LANCAMENTO na mao (clarao do tiro, punho
        carregando, chicote de corrente, esfera de energia da ult) */
     if (Number.isInteger(p.castRow) && p.visualSheet && game.spawnBurst) game.spawnBurst('fx2:' + p.visualSheet, p.castRow, this.x + this.dir * 62, this.y - 112, this.dir, p.slot === 'ultimate' ? 1.6 : 1);
+    /* p.form (TOMBA — Noite do Trevoso): vira a forma do def.formSprite por
+       p.form.time quadros (+def.formMult de dano, armadura opcional) */
+    if (p.form && this.def.formSprite) {
+      const ft = p.form.time || 480;
+      this.addStatus('form', ft);
+      if (p.form.armor) this.addStatus('armor', p.form.armor);
+      if (p.form.label) game.floatText(this.x, this.y - 250, p.form.label, p.impactColor || '#ff7a1a');
+    }
     switch (p.kind) {
       case 'shot': {
         const n = p.count || 1;
@@ -1139,7 +1150,7 @@ class Fighter {
            reflexo, overclock, regen...) e limpa os debuffs da propria Miko. */
         const rival = game.enemyOf(this);
         if (!rival) break;
-        const BUFFS = ['atk', 'def', 'spd', 'rage', 'armor', 'reflect', 'aura', 'regen', 'overclock', 'cloak', 'astra', 'trans', 'phoenix', 'jackpot', 'lifesteal', 'nanomachines', 'veil', 'resonance'];
+        const BUFFS = ['atk', 'def', 'spd', 'rage', 'armor', 'reflect', 'aura', 'regen', 'overclock', 'cloak', 'astra', 'trans', 'phoenix', 'jackpot', 'lifesteal', 'nanomachines', 'veil', 'resonance', 'form'];
         game.strikes.push(new Strike(this, {
           x: rival.x, delay: 16, w: 220, h: 380, dmg: p.dmg || 28, stun: 34, launch: -10, follow: rival,
           sheet: { key, row: p.row, frames: 4 }, scale: 2.6, power: p, sound: 'magic', shake: 10, warnColor: '#fff2c4',
@@ -1286,7 +1297,7 @@ class Fighter {
         this.vx = this.dir * sp;
         /* FIX: a janela de hit do dash cobre pelo menos 260px — antes, dashes
            lentos expiravam ANTES de alcançar o alvo (dano zero). */
-        const dashNeed = Math.ceil(260 / Math.max(4, sp));
+        const dashNeed = Math.ceil((p.reach || 260) / Math.max(4, sp));
         this.dashHit = { p, t: Math.max(p.phase ? 18 : 16, dashNeed) };
         /* Dash com arte própria (PONTEIRO — Fenda Temporal): rastro com a
            arte da habilidade + afterimages ciano ao longo do blink. */
@@ -2183,6 +2194,13 @@ class Fighter {
     if (this.dashHit) {
       this.dashHit.t--;
       const p = this.dashHit.p;
+      /* p.trail (TOMBA — Rastro da Moto): o dash deixa fogo no chao por onde passa */
+      if (p.trail && this.onGround && this.dashHit.t % (p.trail.every || 6) === 0) {
+        const tr = p.trail;
+        const z = new Zone(this, { fid: this.kitOwnerId(p), key: p.visualSheet ? 'fx2:' + p.visualSheet : null, row: tr.row != null ? tr.row : p.row, x: this.x - this.dir * 30, w: tr.w || 90, time: tr.time || 60, dmg: tr.dmg || 0.05, burn: tr.burn || 0, power: p });
+        z.trailOf = p.id;
+        this.game.zones.push(z);
+      }
       /* FIX: velocidade CONSTANTE durante a janela do dash — antes o atrito
          matava o vx em ~113px e dashes nunca alcançavam o alvo. */
       this.vx = this.dir * (p.speed || 13);
@@ -2201,7 +2219,8 @@ class Fighter {
       }
       if (this.dashHit && this.dashHit.t <= 0) this.dashHit = null;
     }
-    const len = this.dashHit ? 18 : (c.p.slot === 'ultimate' ? 28 : 18);
+    /* p.reach (TOMBA — Rastro da Moto): dash longo, a conjuracao dura o avanco inteiro */
+    const len = this.dashHit ? (c.p.reach ? fireAt + Math.ceil(c.p.reach / Math.max(4, c.p.speed || 13)) : 18) : (c.p.slot === 'ultimate' ? 28 : 18);
     if (c.t > len && !this.queue.length) {
       /* DASH ERRADO (whiff): recovery extra de punicao (ficha do Dev Virado:
          "errou o dash, apanhou" — hitstun extra enquanto a janela passou vazia) */
@@ -2624,6 +2643,41 @@ class Fighter {
       ctx.restore();
     }
   }
+  /* POSE EM ATLAS (TOMBA): durante a conjuracao (p.castArt) ou montado na
+     moto (p.ride no dash/rush) o boneco e desenhado de um atlas fx2 de celula
+     quadrada, com o pe/roda na mesma linha do chao da folha do motor.
+     { sheet, row, frames } — so pra quem tem a arte carregada. */
+  poseArt() {
+    if (typeof Art === 'undefined' || this.state === 'hit' || this.state === 'ko' || !this.alive) return null;
+    let spec = null;
+    let frame = 0;
+    if (this.state === 'rush' && this.rush && this.rush.p.ride) {
+      spec = this.rush.p.ride;
+      const total = (this.rush.p.hits || 5) * 7 + 10;
+      frame = Math.min((spec.frames || 4) - 1, Math.floor((this.rush.t / total) * (spec.frames || 4)));
+    } else if (this.state === 'cast' && this.cast) {
+      const p = this.cast.p;
+      if (this.dashHit && p.ride) {
+        spec = p.ride;
+        frame = Math.floor(this.stateTime / (spec.speed || 4)) % (spec.frames || 4);
+      } else if (p.castArt) {
+        spec = p.castArt;
+        const n = spec.frames || 4;
+        const len = p.slot === 'ultimate' ? 28 : 18;
+        frame = Math.min(n - 1, Math.floor((this.cast.t / len) * n));
+      }
+    }
+    if (!spec || !Art.ready('fx2:' + spec.sheet)) return null;
+    const s = ART_SHEETS['fx2:' + spec.sheet];
+    /* com skin: o atlas sai recolorido; skin de traje nao recolore atlas, entao
+       a pose de conjuracao volta pra folha normal (a moto fica com a arte dela) */
+    let img = null;
+    if (typeof this.skinHue === 'string' && this.skinHue.indexOf('skin:') === 0 && typeof SpriteGen !== 'undefined' && SpriteGen.skinAtlas) {
+      img = SpriteGen.skinAtlas('fx2:' + spec.sheet, Art.images['fx2:' + spec.sheet], this.skinHue.slice(5), this.def.id);
+      if (!img && !(this.state === 'rush' || this.dashHit)) return null;
+    }
+    return { sheet: spec.sheet, row: spec.row || 0, frame, scale: spec.scale || 1, foot: spec.foot != null ? spec.foot : 14, size: s ? s.size : 320, img };
+  }
   draw(ctx) {
     if (this.benched || this.hidden || this._netHide > 0) return;
     const pose = this.animPose();
@@ -2667,8 +2721,16 @@ class Fighter {
     if (this.drawPetFx && this._pfxl && this._pfxl.length && !game._reflecting) {
       try { this.drawPetFx(ctx); } catch (e) { /* efeito do pet nunca quebra o quadro */ }
     }
+    const pArt = this.poseArt();
     const ghost = this.state === 'dash' || (this.state === 'cast' && this.dashHit) || this.state === 'rush' || this.afterimage > 0 || this.has('overclock');
-    if (ghost && !game.reduced) {
+    if (ghost && !game.reduced && pArt) {
+      /* moto/pose do atlas: o rastro e a propria arte, mais apagada */
+      ctx.save();
+      for (const [dx, al] of [[34, 0.28], [68, 0.12]]) {
+        Art.fx2(ctx, pArt.sheet, pArt.row, pArt.frame, this.x - this.dir * dx, this.y + pArt.foot * pArt.scale, { anchor: 'bottom', dir: this.dir, scale: pArt.scale, alpha: al, img: pArt.img });
+      }
+      ctx.restore();
+    } else if (ghost && !game.reduced) {
       ctx.save();
       ctx.globalAlpha = 0.25;
       const gSkin = typeof this.skinHue === 'string' && this.skinHue.indexOf('skin:') === 0 ? this.skinHue : 0;
@@ -2789,8 +2851,9 @@ class Fighter {
         this._blend.t--;
       }
     }
-    this._paintAcc(ctx, pose, frame, 'back');
-    SpriteGen.blit(ctx, this.spriteKey(), pose, frame, this.dir, this.x, this.y, this.flashWhite > 0 && this.frame % 2 === 0, null, xf, skinHue);
+    if (!pArt) this._paintAcc(ctx, pose, frame, 'back'); /* asas/cauda seguem a folha, nao a moto */
+    if (pArt) Art.fx2(ctx, pArt.sheet, pArt.row, pArt.frame, this.x, this.y + pArt.foot * pArt.scale, { anchor: 'bottom', dir: this.dir, scale: pArt.scale, img: pArt.img });
+    else SpriteGen.blit(ctx, this.spriteKey(), pose, frame, this.dir, this.x, this.y, this.flashWhite > 0 && this.frame % 2 === 0, null, xf, skinHue);
     ctx.filter = 'none';
     ctx.restore();
     /* ACESSÓRIO universal ligado (ex.: gorro de natal) — pendurado na cabeça

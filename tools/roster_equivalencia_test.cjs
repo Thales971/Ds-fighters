@@ -69,6 +69,16 @@ function carrega(lista, ler) {
 }
 const lerAtual = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const novo = carrega(scripts, lerAtual);
+/* lutadores que entraram DEPOIS da unificacao (dez/2026: Tomba) ficam fora da
+   comparacao com a versao antiga: a secao deles sai do roster.js so pra isso */
+const NOVOS = ['TOMBA O TREVOSO'];
+const semNovos = (txt) => NOVOS.reduce((t, nome) => {
+  const i = t.indexOf('\n/* ================================================================\n   ' + nome);
+  if (i < 0) return t;
+  const fim = t.indexOf("falhou:', e); }", i);
+  return t.slice(0, i) + t.slice(fim + "falhou:', e); }".length);
+}, txt);
+const novoCmp = carrega(scripts, (f) => (f === 'js/data/roster.js' ? semNovos(lerAtual(f)) : lerAtual(f)));
 const listaAntiga = [];
 let pos = 0;
 for (const f of scripts) {
@@ -79,19 +89,19 @@ for (const f of scripts) {
 let temRef = true;
 try { execSync(`git cat-file -e ${REF}`, { cwd: ROOT, stdio: 'ignore' }); } catch (e) { temRef = false; }
 if (!temRef) { console.log('SKIP comparacao com a versao antiga: commit ' + REF + ' fora do historico (clone raso)'); }
-const velho = temRef ? carrega(listaAntiga, (f) => (f.startsWith('OLD:') ? antigo(f.slice(4)) : lerAtual(f))) : novo;
+const velho = temRef ? carrega(listaAntiga, (f) => (f.startsWith('OLD:') ? antigo(f.slice(4)) : lerAtual(f))) : novoCmp;
 check('carga nova sem erro', novo.erros.length === 0, novo.erros.join(' | '));
 check('carga antiga sem erro (referencia ' + REF + ')', velho.erros.length === 0, velho.erros.join(' | '));
-const chaves = [...new Set([...Object.keys(novo.snap), ...Object.keys(velho.snap)])].sort();
-const dif = chaves.filter((k) => novo.snap[k] !== velho.snap[k]);
+const chaves = [...new Set([...Object.keys(novoCmp.snap), ...Object.keys(velho.snap)])].sort();
+const dif = chaves.filter((k) => novoCmp.snap[k] !== velho.snap[k]);
 check('mesmos dados que antes: ' + chaves.length + ' globais (FIGHTERS, SPRITE_LAYOUT, POWERS, SIGNATURES...)', dif.length === 0, dif.slice(0, 8).join(', ') || 'iguais');
 const nF = JSON.parse(novo.snap.FIGHTERS || '[]').length;
-check('63 lutadores no FIGHTERS', nF === 63, nF + '');
+check('64 lutadores no FIGHTERS (63 + Tomba)', nF === 64, nF + '');
 /* um erro numa secao nao derruba os lutadores seguintes */
 const rosterTxt = lerAtual('js/data/roster.js');
-check('cada uma das 28 secoes do roster.js isolada em try/catch', (rosterTxt.match(/\n\}\s*catch \(e\) \{ if \(typeof console !== 'undefined'\) console\.error\('\[roster\]/g) || []).length === 28);
+check('cada uma das 29 secoes do roster.js isolada em try/catch', (rosterTxt.match(/\n\}\s*catch \(e\) \{ if \(typeof console !== 'undefined'\) console\.error\('\[roster\]/g) || []).length === 29);
 const quebrado = carrega(scripts, (f) => (f === 'js/data/roster.js' ? rosterTxt.replace("(antigo js/data/fighters-jess.js) — isolado: um erro aqui nao derruba os outros lutadores\n   ================================================================ */\ntry {", "$&\nthrow new Error('teste');") : lerAtual(f)));
 const ids = JSON.parse(quebrado.snap.FIGHTERS).map((f) => f.id);
-check('erro proposital na secao da Jess: so a Jess some, o Lzinn (depois) continua', !ids.includes('jess') && ids.includes('lzinn') && ids.includes('kernor') && ids.length === 62, ids.length + ' lutadores');
+check('erro proposital na secao da Jess: so a Jess some, o Lzinn (depois) continua', !ids.includes('jess') && ids.includes('lzinn') && ids.includes('kernor') && ids.includes('tomba') && ids.length === 63, ids.length + ' lutadores');
 console.log(fails ? 'ROSTER: ' + fails + ' FALHAS de ' + n : 'ROSTER: TUDO OK (' + n + ' checks)');
 process.exit(fails ? 1 : 0);
