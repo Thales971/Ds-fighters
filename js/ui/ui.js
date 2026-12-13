@@ -1029,7 +1029,7 @@ const UI = {
       <div class="who">${ti === 0 ? 'P1' : f.p2Human ? 'P2' : f.mode === 'training' ? 'BONECO' : 'CPU'}${f.need > 1 ? ` · ${f.picks[ti].length}/${f.need}` : ''}</div>
       <div class="picked-row">${pickedIds.map((id) => `<span style="background-image:url(${SpriteGen.faceUrl(id)})"></span>`).join('')}</div>
       ${isRandom ? `<div class="big-sprite q">?</div><h3>ALEATÓRIO</h3><p class="bio">Deixe o destino escolher.</p>` : lock && Profile.isLoginLocked(d.id) ? `<div class="big-sprite login-lock" style="background-image:url(${SpriteGen.url(d.id)})"></div><h3 style="--c:${d.colors.accent}">${d.name}</h3><p class="bio"><b>🔒 FAÇA LOGIN PARA LIBERAR.</b> Crie sua conta com email no menu principal e ele é seu (junto com a Raposa do Firefox).</p>` : lock ? `<div class="big-sprite locked"></div><h3>${tourneyCode && Profile.isUnlocked(d.id) ? d.name : '???'}</h3><p class="bio">${tourneyCode ? 'Personagem de código. Não pode ser escolhido no torneio. O Kernor continua só como chefe final.' : 'Lutador secreto. Resgate um código no menu para liberar.'}</p>` : `
-      <div class="big-sprite" style="background-image:url(${this.selSkinSprite(ti, d.id)})"></div>
+      ${this.selSkinSpriteHtml(ti, d.id)}
       <h3 style="--c:${d.colors.accent}">${d.name}</h3>
       <div class="ttl">${d.title}</div>
       ${this.skinPickHtml(ti, d)}
@@ -1062,30 +1062,33 @@ const UI = {
     if (!f || !this.skinsOn(f.mode) || !this.skinAllowedFor(id)) return 'original';
     f.skinSel = f.skinSel || [{}, {}];
     if (f.skinSel[ti][id]) return f.skinSel[ti][id];
-    return (ti === 0 || f.p2Human) ? Profile.skinFor(id) : 'original';
+    const saved = (ti === 0 || f.p2Human) ? Profile.skinFor(id) : 'original';
+    return Skins.valid(saved, id) ? saved : 'original';
   },
-  selSkinSprite(ti, id) {
+  /* sprite grande do card: com skin, usa a tira pequena (.skin-strip) */
+  selSkinSpriteHtml(ti, id) {
     const sk = this.selSkin(ti, id);
-    if (sk === 'original') return SpriteGen.url(id);
-    const u = SpriteGen.skinUrl(id, sk, () => { if (this.screen === 'select' && this.flow) this.renderCard(ti); });
-    return u || SpriteGen.url(id);
+    const u = sk === 'original' ? null : SpriteGen.skinUrl(id, sk, () => { if (this.screen === 'select' && this.flow) this.renderCard(ti); });
+    return u ? `<div class="big-sprite skin-strip" style="background-image:url(${u})"></div>`
+      : `<div class="big-sprite" style="background-image:url(${SpriteGen.url(id)})"></div>`;
   },
   skinPickHtml(ti, d) {
     const f = this.flow;
     if (!this.skinsOn(f.mode) || !this.skinAllowedFor(d.id)) return '';
     const sk = Skins.get(this.selSkin(ti, d.id));
-    const n = Skins.list.findIndex((x) => x.id === sk.id) + 1;
+    const L = Skins.listFor(d.id);
+    const n = L.findIndex((x) => x.id === sk.id) + 1;
     const keys = ti === 1 && f.p2Human ? 'U/O' : 'Q/E';
     const btn = (dir, lbl, aria) => f.done[ti] ? '' : `<button type="button" class="sk-btn" data-skin-step="${dir}" aria-label="${aria}">${lbl}</button>`;
-    return `<div class="skin-tag"><small>SKIN ${n}/${Skins.list.length}</small><span class="sk-row">${btn(-1, '◀', 'Skin anterior')}<b>${sk.name}</b>${btn(1, '▶', 'Próxima skin')}</span>${f.done[ti] ? '' : `<kbd>${keys}</kbd>`}</div>`;
+    return `<div class="skin-tag"><small>SKIN ${n}/${L.length}${sk.traje ? ' · TRAJE' : ''}</small><span class="sk-row">${btn(-1, '◀', 'Skin anterior')}<b>${sk.name}</b>${btn(1, '▶', 'Próxima skin')}</span>${f.done[ti] ? '' : `<kbd>${keys}</kbd>`}</div>`;
   },
   selSkinStep(ti, dir) {
     const f = this.flow;
     if (!f || f.done[ti] || !this.skinsOn(f.mode)) return;
     const d = FIGHTERS[f.cursor[ti]];
-    if (!d || !this.skinAllowedFor(d.id) || !Profile.isUnlocked(d.id)) return;
+    if (!d || !this.skinAllowedFor(d.id) || (f.mode !== 'training' && !Profile.isUnlocked(d.id))) return;
     f.skinSel = f.skinSel || [{}, {}];
-    f.skinSel[ti][d.id] = Skins.step(this.selSkin(ti, d.id), dir);
+    f.skinSel[ti][d.id] = Skins.step(this.selSkin(ti, d.id), dir, d.id);
     AudioSys.cursor();
     this.renderCard(ti);
   },
@@ -1433,8 +1436,13 @@ const UI = {
       const d = FIGHTERS.find((x) => x.id === id) || (typeof STORY_CAST !== 'undefined' && STORY_CAST.find((x) => x.id === id)) || FIGHTERS[3];
       const sheetClass = ROSTER_4X8_SPRITES.has(id) ? ' sprite-4x8' : '';
       const sk = cfg.skins && cfg.skins[ti] && cfg.skins[ti][k];
-      const src = (sk && sk !== 'original' && SpriteGen.skinUrl(id, sk)) || SpriteGen.url(id);
-      return `<div class="vs-f"><div class="vs-sprite${sheetClass}" style="background-image:url(${src})"></div><b style="--c:${d.colors.accent}">${d.name}</b><small>${d.title}</small></div>`;
+      const strip = sk && sk !== 'original' ? SpriteGen.skinUrl(id, sk, (url) => {
+        /* tira ficou pronta depois de montar a tela VS: troca na hora */
+        const el = document.querySelector(`[data-vs-skin="${ti}-${k}"]`);
+        if (el && url && url.indexOf('blob:') === 0) { el.classList.add('skin-strip'); el.style.backgroundImage = 'url(' + url + ')'; }
+      }) : null;
+      const src = strip || SpriteGen.url(id);
+      return `<div class="vs-f"><div class="vs-sprite${sheetClass}${strip ? ' skin-strip' : ''}" data-vs-skin="${ti}-${k}" style="background-image:url(${src})"></div><b style="--c:${d.colors.accent}">${d.name}</b><small>${d.title}</small></div>`;
     }).join('');
     this.$('vs-0').innerHTML = side(0);
     this.$('vs-1').innerHTML = side(1);

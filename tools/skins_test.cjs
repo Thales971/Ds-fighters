@@ -12,13 +12,14 @@ const def = { colors: { accent: '#ff4080' } };
 
 ok(SKINS.length >= 2 && SKINS[0].id === 'original', 'lista comeca pela Original e tem alternativas');
 ok(new Set(Skins.ids()).size === SKINS.length, 'ids unicos');
-ok(Skins.step('original', 1) === SKINS[1].id && Skins.step('original', -1) === SKINS[SKINS.length - 1].id, 'setas dao a volta na lista');
+const LD = Skins.listFor('du');
+ok(Skins.step('original', 1, 'du') === LD[1].id && Skins.step('original', -1, 'du') === LD[LD.length - 1].id, 'setas dao a volta na lista');
 ok(Skins.mirror('original') !== 'original' && Skins.mirror('rival') === 'original', 'espelho troca a skin do lado 2');
 ok(Skins.valid('rival') && !Skins.valid('xyz') && !Skins.valid(210), 'valida ids');
 
 const pele = [[224, 165, 110], [141, 85, 36], [251, 169, 111], [67, 25, 9]];
 const roupa = [[200, 20, 20], [30, 60, 200], [20, 160, 40], [130, 40, 190]];
-for (const sk of SKINS.filter((s) => s.id !== 'original')) {
+for (const sk of SKINS.filter((s) => s.id !== 'original' && !s.traje)) {
   const a = px(pele.concat(roupa));
   const before = Array.from(a);
   Skins.recolor(a, sk.id, def);
@@ -33,5 +34,32 @@ ok(Array.from(orig).every((v, i) => v === copia[i]), 'Original nao mexe em nada'
 const transp = new Uint8ClampedArray([200, 20, 20, 0]);
 Skins.recolor(transp, 'rival', def);
 ok(transp[0] === 200, 'pixel transparente fica como esta');
+
+/* trajes e skins exclusivas */
+ok(Skins.listFor('urbano').some((s) => s.id === 'presidente'), 'Tremor Urbano tem a skin Presidente');
+ok(!Skins.listFor('du').some((s) => s.id === 'presidente') && !Skins.valid('presidente', 'du'), 'Presidente e exclusiva do Tremor Urbano');
+ok(Skins.listFor('du').length >= 14, 'todo lutador tem pelo menos 14 visuais');
+let cur = 'original', seen = new Set();
+for (let i = 0; i < 40; i++) { cur = Skins.step(cur, 1, 'du'); seen.add(cur); }
+ok(!seen.has('presidente'), 'as setas nao passam pela skin exclusiva de outro lutador');
+ok(Skins.accFor('pirata').includes('chapeu-pirata') && Skins.accFor('original').length === 0, 'traje veste os acessorios dele');
+ok(SKINS.filter((s) => s.traje).every((s) => Array.isArray(s.ramp) && s.ramp.length >= 2), 'todo traje tem rampa de cores');
+/* traje numa celula 320x260: pele fica, roupa preta muda */
+{
+  const W = 320, H = 260, a = new Uint8ClampedArray(W * H * 4);
+  const put = (x, y, c) => { const i = (y * W + x) * 4; a[i] = c[0]; a[i + 1] = c[1]; a[i + 2] = c[2]; a[i + 3] = 255; };
+  for (let y = 20; y < 240; y++) for (let x = 140; x < 180; x++) put(x, y, y < 60 ? [224, 165, 110] : [30, 30, 36]);
+  for (let y = 120; y < 130; y++) for (let x = 150; x < 160; x++) put(x, y, [224, 165, 110]); /* mao */
+  Skins.recolor(a, 'mago', def, W);
+  const at = (x, y) => Array.from(a.slice((y * W + x) * 4, (y * W + x) * 4 + 3)).join(',');
+  ok(at(160, 30) === '224,165,110', 'traje: rosto fica igual');
+  ok(at(155, 125) === '224,165,110', 'traje: mao fica igual');
+  ok(at(170, 200) !== '30,30,36', 'traje: roupa preta ganha a cor do traje');
+}
+const acc = require('fs').readFileSync(path.join(__dirname, '..', 'js', 'data', 'accessories.js'), 'utf8');
+for (const sk of SKINS) for (const id of (sk.acc || [])) {
+  ok(acc.includes(`id: '${id}'`), `acessorio ${id} do traje ${sk.id} existe`);
+  ok(require('fs').existsSync(path.join(__dirname, '..', 'assets', 'acc', id + '.png')), `arte assets/acc/${id}.png existe`);
+}
 
 console.log(`skins_test: ${n} verificacoes ok`);

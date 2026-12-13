@@ -116,11 +116,17 @@ const SpriteGen = {
      Devolve null enquanto a folha original nao carregou (ou sem canvas):
      quem desenha usa a original nesse meio-tempo. */
   _skinSheets: {},
+  _skinUse: {},
+  /* cada folha recolorida inteira ocupa ~20 MB: guarda so as mais usadas */
+  SKIN_SHEET_MAX: 8,
+  _recolorDef(id) {
+    return (typeof FIGHTERS !== 'undefined' && (FIGHTERS.find((f) => f.id === id) || FIGHTERS.find((f) => id.indexOf(f.id + '-') === 0))) || null;
+  },
   skinSheet(id, skinId) {
     if (!skinId || skinId === 'original' || typeof Skins === 'undefined' || !Skins.valid(skinId)) return null;
     const key = id + '|' + skinId;
     const have = this._skinSheets[key];
-    if (have !== undefined) return have;
+    if (have !== undefined) { this._skinUse[key] = ++this._skinTick || (this._skinTick = 1); return have; }
     const img = this.images[id];
     if (!img || !(img.naturalWidth || img.width) || typeof document === 'undefined') {
       if (!img) this.load([id]);
@@ -134,12 +140,17 @@ const SpriteGen = {
       const x = c.getContext('2d', { willReadFrequently: true });
       x.drawImage(img, 0, 0);
       const d = x.getImageData(0, 0, w, h);
-      const def = (typeof FIGHTERS !== 'undefined' && (FIGHTERS.find((f) => f.id === id) || FIGHTERS.find((f) => id.indexOf(f.id + '-') === 0))) || null;
-      Skins.recolor(d.data, skinId, def, w);
+      Skins.recolor(d.data, skinId, this._recolorDef(id), w);
       x.putImageData(d, 0, 0);
       out = c;
     } catch (e) { out = null; /* canvas "sujo" (file://) ou sem memoria: fica a original */ }
     this._skinSheets[key] = out;
+    this._skinUse[key] = ++this._skinTick || (this._skinTick = 1);
+    const keys = Object.keys(this._skinSheets).filter((k) => this._skinSheets[k]);
+    if (keys.length > this.SKIN_SHEET_MAX) {
+      keys.sort((p, q) => (this._skinUse[p] || 0) - (this._skinUse[q] || 0));
+      keys.slice(0, keys.length - this.SKIN_SHEET_MAX).forEach((k) => { if (k !== key) { delete this._skinSheets[k]; delete this._skinUse[k]; } });
+    }
     return out;
   },
   /* Gera de antemao as folhas recoloridas de quem vai lutar (inclusive as
@@ -166,9 +177,12 @@ const SpriteGen = {
     };
     setTimeout(step, 0);
   },
-  /* URL (blob) da folha recolorida, para a selecao/VS (CSS background).
+  /* PREVIA da skin para a selecao/VS: uma tira pequena so com as linhas
+     idle e win (1280x520 em vez da folha inteira), recolorida e ja com os
+     acessorios do traje desenhados por cima. Classe CSS .skin-strip.
      cb(url) quando ficar pronta; devolve a URL se ja estiver em cache. */
   _skinUrls: {},
+  SKIN_URL_MAX: 30,
   skinUrl(id, skinId, cb) {
     if (!skinId || skinId === 'original') return this.url(id);
     const key = id + '|' + skinId;
@@ -176,19 +190,66 @@ const SpriteGen = {
     if (typeof u === 'string') return u;
     if (u) { if (cb) u.push(cb); return null; }
     const wait = this._skinUrls[key] = cb ? [cb] : [];
-    const finish = (url) => { this._skinUrls[key] = url; wait.forEach((f) => { try { f(url); } catch (e) {} }); };
+    const finish = (url, keep) => {
+      if (keep) this._skinUrls[key] = url; else delete this._skinUrls[key]; /* falha: tenta de novo na proxima */
+      wait.forEach((f) => { try { f(url); } catch (e) {} });
+      if (keep) this._trimSkinUrls(key);
+    };
     const run = (tries) => {
-      const c = this.skinSheet(id, skinId);
-      if (!c) {
-        if (this._skinSheets[key] === null || tries > 80 || this.failed[id]) return finish(this.url(id));
+      const img = this.images[id];
+      if (!img || !(img.naturalWidth || img.width)) {
+        if (!img) this.load([id]);
+        if (this.failed[id] || tries > 150) return finish(this.url(id), false);
         return setTimeout(() => run(tries + 1), 60);
       }
+      let c;
+      try { c = this._skinStrip(id, skinId, img); } catch (e) { c = null; }
+      if (!c) return finish(this.url(id), false);
       try {
-        c.toBlob((b) => finish(b ? URL.createObjectURL(b) : this.url(id)), 'image/png');
-      } catch (e) { finish(this.url(id)); }
+        c.toBlob((b) => (b ? finish(URL.createObjectURL(b), true) : finish(this.url(id), false)), 'image/png');
+      } catch (e) { finish(this.url(id), false); }
     };
     setTimeout(() => run(0), 0);
     return null;
+  },
+  _trimSkinUrls(keep) {
+    const keys = Object.keys(this._skinUrls).filter((k) => typeof this._skinUrls[k] === 'string' && this._skinUrls[k].indexOf('blob:') === 0);
+    if (keys.length <= this.SKIN_URL_MAX) return;
+    keys.filter((k) => k !== keep).slice(0, keys.length - this.SKIN_URL_MAX).forEach((k) => {
+      try { URL.revokeObjectURL(this._skinUrls[k]); } catch (e) {}
+      delete this._skinUrls[k];
+    });
+  },
+  /* linhas idle (0) e win da folha, recoloridas + acessorios do traje */
+  _skinStrip(id, skinId, img) {
+    const L = SPRITE_LAYOUT, fw = L.frameW, fh = L.frameH;
+    const w = img.naturalWidth || img.width;
+    const rows = [this.rowOf('idle', id), this.rowOf('win', id)];
+    const c = document.createElement('canvas');
+    c.width = w; c.height = fh * 2;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    rows.forEach((r, k) => x.drawImage(img, 0, r * fh, w, fh, 0, k * fh, w, fh));
+    const d = x.getImageData(0, 0, w, fh * 2);
+    Skins.recolor(d.data, skinId, this._recolorDef(id), w);
+    x.putImageData(d, 0, 0);
+    const accs = (Skins.accFor(skinId) || []).map((a) => typeof ACC_LIST !== 'undefined' && ACC_LIST.find((q) => q.id === a)).filter(Boolean);
+    if (accs.length && typeof ACC_IMAGES !== 'undefined' && typeof accPlacement === 'function') {
+      x.imageSmoothingEnabled = false;
+      const order = (typeof ACC_DRAW_ORDER !== 'undefined') ? ACC_DRAW_ORDER : ['top'];
+      accs.sort((p, q) => order.indexOf(p.fit) - order.indexOf(q.fit));
+      ['idle', 'win'].forEach((pose, k) => {
+        for (let col = 0; col < Math.round(w / fw); col++) {
+          const box = this.headBox(id, pose, col);
+          for (const acc of accs) {
+            const im = ACC_IMAGES[acc.id];
+            if (!im || !(im.complete && (im.naturalWidth || im.width))) continue;
+            const pl = accPlacement(acc, box, 1, im.naturalWidth || im.width, im.naturalHeight || im.height);
+            x.drawImage(im, Math.round(col * fw + pl.x), Math.round(k * fh + pl.y), Math.round(pl.w), Math.round(pl.h));
+          }
+        }
+      });
+    }
+    return c;
   },
 
   /* Altura esperada da folha com a geometria atual. */
@@ -260,8 +321,17 @@ const SpriteGen = {
      linhas logo abaixo do topo (rabo de cavalo/mecha alargam só algumas linhas);
      centro = mediana dos centros dessas linhas estreitas. Usada pra encaixar os
      acessórios (gorro, boné, óculos...) do tamanho da cabeça de cada lutador. */
-  headBox(id, pose) {
-    const key = id + '|' + pose;
+  headBox(id, pose, frame) {
+    /* frame (opcional): mede o QUADRO que esta na tela, nao so o 1o da pose
+       (pulo, chute e soco mexem a cabeca entre os quadros; o chapeu seguia o
+       quadro 0 e ficava flutuando) */
+    let col = 0;
+    if (frame != null && frame !== 0) {
+      const n = this.count(pose, id);
+      const fm = this.frameMapOf(pose, id);
+      col = fm ? fm[((frame % n) + n) % n] : ((frame % n) + n) % n;
+    }
+    const key = id + '|' + pose + (col ? '|' + col : '');
     if (this._headBoxCache && this._headBoxCache[key]) return this._headBoxCache[key];
     const L = SPRITE_LAYOUT;
     let box = { x: L.frameW / 2, y: 34, w: 46, h: 53 };
@@ -273,14 +343,14 @@ const SpriteGen = {
         c.width = L.frameW; c.height = L.frameH;
         const x = c.getContext('2d');
         if (x && x.getImageData) {
-          x.drawImage(img, 0, row * L.frameH, L.frameW, L.frameH, 0, 0, L.frameW, L.frameH);
+          x.drawImage(img, col * L.frameW, row * L.frameH, L.frameW, L.frameH, 0, 0, L.frameW, L.frameH);
           const d = x.getImageData(0, 0, L.frameW, L.frameH).data;
           const pf = (L.perFighter && L.perFighter[id]) || {};
           if (pf.headScan) {
             const hopt = Object.assign({ id }, typeof pf.headScan === 'object' ? pf.headScan : {});
             if (pose !== 'idle' && !(this._idleW && this._idleW[id])) this.headBox(id, 'idle');
             const nb = this._headScanBody(d, L.frameW, L.frameH, hopt);
-            if (nb && pose === 'idle') (this._idleW = this._idleW || {})[id] = nb.w;
+            if (nb && pose === 'idle' && !col) (this._idleW = this._idleW || {})[id] = nb.w;
             if (nb) { (this._headBoxCache = this._headBoxCache || {})[key] = nb; return nb; }
           }
           const rows = [];

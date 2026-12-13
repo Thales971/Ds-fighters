@@ -26,6 +26,7 @@
     const def = (typeof FIGHTERS !== 'undefined' && FIGHTERS.find((f) => f.id === id)) || { colors: {} };
     x.fillStyle = '#ccc'; x.fillText(id, 4, 24 + r * ch + ch / 2);
     SKINS.forEach((s, k) => {
+      if (s.only && !s.only.includes(id)) return;
       t.clearRect(0, 0, FW, FH); t.drawImage(img, 0, 0, FW, FH, 0, 0, FW, FH);
       const d = t.getImageData(0, 0, FW, FH); Skins.recolor(d.data, s.id, def, FW); t.putImageData(d, 0, 0);
       x.drawImage(tmp, lab + k * cw, 24 + r * ch, cw, ch);

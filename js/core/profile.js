@@ -414,8 +414,7 @@ const Profile = {
     if (!id || typeof skinId !== 'string' || (typeof Skins !== 'undefined' && !Skins.valid(skinId))) return false;
     if (this.data.skins[id] === skinId) return true;
     this.data.skins[id] = skinId;
-    this.save();
-    return true;
+    return this.save() !== false;
   },
   petFor(slot) {
     const id = this.data.pets[slot] || 'none';
