@@ -14,23 +14,24 @@
    o visual original, para as cenas continuarem iguais.
    ============================================================ */
 
-/* RARIDADES (pedido do Thales, dez/2026). Cada skin custa moedas conforme a
-   raridade; quanto mais rara, mais coisa ela muda:
-     comum        so troca a cor da roupa
-     super-comum  cor + habilidades recoloridas na cor da skin
-     rara         traje com referencia + habilidades recoloridas com brilho
-                  e anel no acerto
-     ultra-rara   tudo da rara, com habilidades em DUAS cores, rastro nos
-                  projeteis e aura no chao
-     mitica       troca de visual (textura propria na roupa), falas extras,
-                  aura com particulas e explosao no nocaute
+/* RARIDADES (pedido do Thales, dez/2026). O preco de cada skin fica no
+   campo price (faixa da raridade; peca mais elaborada custa mais).
+   price na raridade e o fallback, no meio da faixa (min..max):
+     comum        100-250   so troca a cor da roupa
+     super-comum  300-600   cor + habilidades recoloridas na cor da skin
+     rara         700-1200  traje com referencia visivel (chapeu, elmo, capuz)
+                  + habilidades recoloridas com brilho e anel no acerto
+     ultra-rara   1500-2500 tudo da rara, com brilho extra na roupa,
+                  habilidades em DUAS cores, rastro e aura no chao
+     mitica       3000-5000 troca de silhueta (asas, cauda, capuz, orelhas),
+                  textura, falas, aura no idle e explosao propria no nocaute
    fx = nivel de efeito usado por js/engine/skin-fx.js (0 = nenhum). */
 const RARIDADES = [
-  { id: 'comum', name: 'Comum', price: 150, color: '#9aa4b2', fx: 0 },
-  { id: 'super-comum', name: 'Super-comum', price: 400, color: '#4cd07d', fx: 1 },
-  { id: 'rara', name: 'Rara', price: 900, color: '#3a8bff', fx: 2 },
-  { id: 'ultra-rara', name: 'Ultra rara', price: 1800, color: '#b44cff', fx: 3 },
-  { id: 'mitica', name: 'Mítica', price: 4000, color: '#ffb020', fx: 4 },
+  { id: 'comum', name: 'Comum', price: 175, min: 100, max: 250, color: '#9aa4b2', fx: 0 },
+  { id: 'super-comum', name: 'Super-comum', price: 450, min: 300, max: 600, color: '#4cd07d', fx: 1 },
+  { id: 'rara', name: 'Rara', price: 950, min: 700, max: 1200, color: '#3a8bff', fx: 2 },
+  { id: 'ultra-rara', name: 'Ultra rara', price: 2000, min: 1500, max: 2500, color: '#b44cff', fx: 3 },
+  { id: 'mitica', name: 'Mítica', price: 4000, min: 3000, max: 5000, color: '#ffb020', fx: 4 },
 ];
 
 const SKINS = [
@@ -42,11 +43,15 @@ const SKINS = [
   /* um quarto de volta, mais saturada e um pouco mais clara */
   { id: 'neon', name: 'Neon', rar: 'comum', hue: 95, sat: 1.35, light: 1.06, tint: { dh: 95, s: 0.5 } },
   /* noite: roupa escura e fria, pouco saturada */
-  { id: 'sombria', name: 'Sombria', rar: 'comum', hue: 0, sat: 0.35, light: 0.62, tint: { h: 235, s: 0.22 } },
+  { id: 'sombria', name: 'Sombria', rar: 'comum', hue: 0, sat: 0.45, light: 0.72, tint: { h: 232, s: 0.48 } },
   /* abs = matiz fixo: a roupa toda vai para essa cor, com as variacoes de tom */
-  { id: 'oceano', name: 'Oceano', rar: 'comum', abs: 205, sat: 1.1, light: 1, tint: { h: 205, s: 0.32 } },
-  { id: 'floresta', name: 'Floresta', rar: 'comum', abs: 128, sat: 0.9, light: 0.92, tint: { h: 128, s: 0.28 } },
+  { id: 'oceano', name: 'Oceano', rar: 'comum', abs: 222, sat: 1.25, light: 0.78, tint: { h: 222, s: 0.48 } },
+  { id: 'floresta', name: 'Floresta', rar: 'comum', abs: 148, sat: 0.75, light: 0.7, tint: { h: 148, s: 0.34 } },
   { id: 'vinho', name: 'Vinho', rar: 'comum', abs: 342, sat: 0.95, light: 0.8, tint: { h: 342, s: 0.3 } },
+  { id: 'areia', name: 'Areia', rar: 'comum', abs: 42, sat: 0.55, light: 1.08, tint: { h: 42, s: 0.22 } },
+  { id: 'ametista', name: 'Ametista', rar: 'comum', abs: 282, sat: 0.85, light: 0.96, tint: { h: 282, s: 0.32 } },
+  { id: 'coral', name: 'Coral', rar: 'comum', abs: 8, sat: 0.9, light: 1.02, tint: { h: 8, s: 0.34 } },
+  { id: 'menta', name: 'Menta', rar: 'comum', abs: 158, sat: 0.7, light: 1.1, tint: { h: 158, s: 0.26 } },
 
   /* ---------- SUPER-COMUNS: cor + habilidades na cor da skin ---------- */
   /* ouro: tudo que não é pele puxa para o dourado */
@@ -55,6 +60,9 @@ const SKINS = [
   { id: 'lava', name: 'Lava', rar: 'super-comum', abs: 14, sat: 1.3, light: 0.95, tint: { h: 14, s: 0.42 }, fx: ['#ff5a1f'] },
   { id: 'toxico', name: 'Tóxico', rar: 'super-comum', abs: 96, sat: 1.35, light: 1.02, tint: { h: 96, s: 0.45 }, fx: ['#7dff3a'] },
   { id: 'choque', name: 'Rosa Choque', rar: 'super-comum', abs: 318, sat: 1.3, light: 1.05, tint: { h: 318, s: 0.42 }, fx: ['#ff4fd8'] },
+  { id: 'aurora', name: 'Aurora', rar: 'super-comum', abs: 168, sat: 0.9, light: 1.12, tint: { h: 168, s: 0.34 }, fx: ['#14f0c8'] },
+  { id: 'rubi', name: 'Rubi', rar: 'super-comum', abs: 352, sat: 1.25, light: 0.9, tint: { h: 352, s: 0.4 }, fx: ['#e20b45'] },
+  { id: 'eletrica', name: 'Elétrica', rar: 'super-comum', abs: 232, sat: 1.15, light: 1.04, tint: { h: 232, s: 0.38 }, fx: ['#3d5bff'] },
 
   /* ---------- TRAJES (arquetipos de ficcao, genericos) ----------
      ramp = cores da roupa do escuro ao claro: a roupa inteira (abaixo da
@@ -63,35 +71,57 @@ const SKINS = [
      (js/data/accessories.js), por cima do que o jogador ligou.
      fx = cor (ou duas) das habilidades. */
   /* RARAS */
-  { id: 'cavaleiro', name: 'Cavaleiro', rar: 'rara', traje: true, ramp: ['#1d2230', '#4d5868', '#8f9cad', '#dfe7f0'], acc: ['elmo'], fx: ['#9fc4ff'] },
-  { id: 'pirata', name: 'Pirata', rar: 'rara', traje: true, ramp: ['#1f0d0c', '#5a1a16', '#9a3a26', '#e0b36a'], acc: ['chapeu-pirata', 'tapa-olho'], fx: ['#ffb347'] },
-  { id: 'ninja', name: 'Ninja', rar: 'rara', traje: true, ramp: ['#08080d', '#1b1d2a', '#353a52', '#7d86a8'], acc: ['mascara-ninja'], fx: ['#8a7dff'] },
-  { id: 'cauboi', name: 'Caubói', rar: 'rara', traje: true, ramp: ['#24140a', '#5e3818', '#a8733d', '#ecd3a0'], acc: ['chapeu-cauboi'], fx: ['#ffcc66'] },
-  { id: 'samurai', name: 'Samurai', rar: 'rara', traje: true, ramp: ['#1a0606', '#5e0f12', '#b0262a', '#f0d9a8'], acc: ['kabuto'], fx: ['#ff3b3b'] },
-  { id: 'viking', name: 'Viking', rar: 'rara', traje: true, ramp: ['#1c140e', '#4a3a2c', '#8a7a66', '#d8cfc0'], acc: ['elmo-viking'], fx: ['#7fd0ff'] },
-  { id: 'detetive', name: 'Detetive', rar: 'rara', traje: true, ramp: ['#2a2018', '#6a5536', '#b89a68', '#efe0bf'], acc: ['chapeu-detetive'], fx: ['#ffd98a'] },
+  { id: 'cavaleiro', name: 'Cavaleiro', rar: 'rara', traje: true, ramp: ['#1c2030', '#5c6570', '#d4b15a', '#f3e2a0'], acc: ['elmo'], fx: ['#7d93b0'] },
+  { id: 'pirata', name: 'Pirata', rar: 'rara', traje: true, ramp: ['#0c1014', '#1c2830', '#8a7040', '#e8d8a0'], acc: ['chapeu-pirata', 'tapa-olho'], fx: ['#ff9a2a'] },
+  { id: 'ninja', name: 'Ninja', rar: 'rara', traje: true, ramp: ['#05060c', '#10121c', '#2a2458', '#6a5cff'], acc: ['capuz-ninja', 'mascara-ninja'], fx: ['#5c4dff'] },
+  { id: 'cauboi', name: 'Caubói', rar: 'rara', traje: true, ramp: ['#1a120c', '#2e4468', '#8a4a22', '#e8c48a'], acc: ['chapeu-cauboi'], fx: ['#f2a04a'] },
+  { id: 'samurai', name: 'Samurai', rar: 'rara', traje: true, ramp: ['#1a0808', '#7a1820', '#e0b45a', '#f8e6b0'], acc: ['kabuto'], fx: ['#e0232a'] },
+  { id: 'viking', name: 'Viking', rar: 'rara', traje: true, ramp: ['#16181e', '#3a4250', '#8a9098', '#d8c4a8'], acc: ['elmo-viking'], fx: ['#d4543c'] },
+  { id: 'detetive', name: 'Detetive', rar: 'rara', traje: true, ramp: ['#1c2214', '#3d4a28', '#7a8a48', '#e4d7b0'], acc: ['chapeu-detetive'], fx: ['#b7c96a'] },
+  { id: 'monge', name: 'Monge', rar: 'rara', traje: true, ramp: ['#3a1804', '#8a4010', '#e8892a', '#ffe0a8'], acc: ['faixa'], fx: ['#c45a12'] },
+  { id: 'druida', name: 'Druida', rar: 'rara', traje: true, ramp: ['#0c2414', '#1d5a32', '#3d9a58', '#c8f0c0'], acc: ['coroa-folhas'], fx: ['#2ecc71'] },
+  { id: 'gladiador', name: 'Gladiador', rar: 'rara', traje: true, ramp: ['#2a1a0c', '#6a4420', '#c48848', '#f0d8b0'], acc: ['elmo-gladiador'], fx: ['#c9843a'] },
+  { id: 'cangaceiro', name: 'Cangaceiro', rar: 'rara', traje: true, ramp: ['#2a1c10', '#6a4a28', '#c4924a', '#f0d8a8'], acc: ['chapeu-canga'], fx: ['#e0a040'] },
+  { id: 'zumbi', name: 'Zumbi', rar: 'rara', traje: true, ramp: ['#1a2410', '#3a4a22', '#6a8a40', '#c8d8a0'], acc: ['presas'], fx: ['#6a8f20'] },
 
   /* ULTRA RARAS */
   { id: 'mago', name: 'Mago', rar: 'ultra-rara', traje: true, ramp: ['#120c2e', '#33207a', '#6a48c8', '#c9b6ff'], acc: ['chapeu-mago'], fx: ['#a07bff', '#ffe066'] },
   { id: 'ciborgue', name: 'Ciborgue', rar: 'ultra-rara', traje: true, ramp: ['#0a1620', '#1c4054', '#3fa0c0', '#c8f6ff'], acc: ['visor'], fx: ['#46e6ff', '#ff3bd0'] },
-  { id: 'anjo', name: 'Anjo', rar: 'ultra-rara', traje: true, ramp: ['#7a6a48', '#c9bfa6', '#f1ead8', '#ffffff'], acc: ['aureola'], fx: ['#ffe680', '#8fd8ff'] },
-  { id: 'demonio', name: 'Demônio', rar: 'ultra-rara', traje: true, ramp: ['#120406', '#4a0a12', '#a31b24', '#ff7a4a'], acc: ['chifres'], fx: ['#ff2a1a', '#ffb000'] },
-  { id: 'magico', name: 'Mágico', rar: 'ultra-rara', traje: true, ramp: ['#0b0b12', '#20202e', '#5a1530', '#e8e2d6'], acc: ['cartola', 'monoculo'], fx: ['#e0306a', '#ffe9c0'] },
-  { id: 'vampiro', name: 'Vampiro', rar: 'ultra-rara', traje: true, ramp: ['#06040a', '#1a0a14', '#6a0e22', '#d8263a'], acc: ['presas'], fx: ['#d0002e', '#7a2aff'] },
-  { id: 'astronauta', name: 'Astronauta', rar: 'ultra-rara', traje: true, ramp: ['#4a5260', '#9aa4b4', '#dfe5ee', '#ffffff'], acc: ['capacete-astronauta'], fx: ['#ff8a1a', '#4aa8ff'] },
-  { id: 'heroi', name: 'Super-herói', rar: 'ultra-rara', traje: true, ramp: ['#0a1440', '#1a3aa8', '#3f7aff', '#bfe0ff'], acc: ['mascara-heroi'], fx: ['#ffd21f', '#ff2a2a'] },
+  { id: 'anjo', name: 'Anjo', rar: 'ultra-rara', traje: true, ramp: ['#3a3420', '#c6b07a', '#f7f1dc', '#fff8e8'], acc: ['aureola'], fx: ['#fff1a8', '#9fd4ff'] },
+  { id: 'demonio', name: 'Demônio', rar: 'ultra-rara', traje: true, ramp: ['#14080a', '#3a1014', '#8a2018', '#ffb060'], acc: ['chifres'], fx: ['#c41818', '#ff9a3c'] },
+  { id: 'magico', name: 'Mágico', rar: 'ultra-rara', traje: true, ramp: ['#0c0c14', '#2a1030', '#7a2060', '#f2efe6'], acc: ['cartola', 'monoculo'], fx: ['#e0306a', '#ffe9c0'] },
+  { id: 'vampiro', name: 'Vampiro', rar: 'ultra-rara', traje: true, ramp: ['#0a0608', '#1a0810', '#4a1020', '#a81830'], acc: ['presas'], fx: ['#8e1238', '#d070ff'] },
+  { id: 'astronauta', name: 'Astronauta', rar: 'ultra-rara', traje: true, ramp: ['#1a2430', '#4a5668', '#e8eef4', '#ff7a1a'], acc: ['capacete-astronauta'], fx: ['#ff9e2a', '#3aa0ff'] },
+  { id: 'heroi', name: 'Super-herói', rar: 'ultra-rara', traje: true, ramp: ['#0a1440', '#16308f', '#2f6bff', '#d6e6ff'], acc: ['mascara-heroi'], fx: ['#245bff', '#ffcf33'] },
+  { id: 'pirata-fantasma', name: 'Pirata Fantasma', rar: 'ultra-rara', traje: true, ramp: ['#041820', '#0a4050', '#3a90a0', '#d0f0f0'], acc: ['chapeu-pirata-fantasma', 'tapa-olho'], fx: ['#2ad0c0', '#e8d8ff'] },
+  { id: 'cavaleiro-sombrio', name: 'Cavaleiro Sombrio', rar: 'ultra-rara', traje: true, ramp: ['#0a0608', '#2a1018', '#6a1828', '#c0a0a8'], acc: ['elmo'], fx: ['#ff2040', '#6a0a18'] },
+  { id: 'robo', name: 'Robô Gigante', rar: 'ultra-rara', traje: true, ramp: ['#101418', '#2a3848', '#6a8098', '#d0e0f0'], acc: ['visor'], fx: ['#40e0ff', '#ffb020'] },
+  { id: 'alienigena', name: 'Alienígena', rar: 'ultra-rara', traje: true, ramp: ['#06140c', '#123020', '#3a8a40', '#c0f0a0'], acc: ['antena-holo'], fx: ['#39ff6a', '#b06bff'] },
+  { id: 'cyberpunk', name: 'Cyberpunk', rar: 'ultra-rara', traje: true, ramp: ['#120818', '#3a1040', '#c02080', '#40e8f0'], acc: ['oculos-neon'], fx: ['#ff4d9a', '#7af0ff'] },
+  { id: 'ninja-gelo', name: 'Ninja de Gelo', rar: 'ultra-rara', traje: true, ramp: ['#061018', '#103040', '#4aa0c8', '#e8f6ff'], acc: ['mascara-ninja'], fx: ['#3ec8ff', '#a0ffe8'] },
+  { id: 'realeza', name: 'Realeza', rar: 'ultra-rara', traje: true, ramp: ['#2a1808', '#6a4010', '#d4a017', '#fff0c0'], acc: ['coroa'], fx: ['#e8b000', '#5b2ad6'] },
+  { id: 'cientista', name: 'Cientista Maluco', rar: 'ultra-rara', traje: true, ramp: ['#101418', '#2a3038', '#8a9098', '#e8ffe0'], acc: ['monoculo'], fx: ['#b6ff4a', '#4ad0ff'] },
+  { id: 'mumia', name: 'Múmia', rar: 'ultra-rara', traje: true, ramp: ['#3a2a14', '#8a7040', '#d8c090', '#f4efe0'], acc: ['nemes'], fx: ['#e8d2a0', '#2a6a4a'] },
+  { id: 'palhaco', name: 'Palhaço Sinistro', rar: 'ultra-rara', traje: true, ramp: ['#1a0610', '#6a1020', '#e02040', '#f0e8d0'], acc: ['cartola'], fx: ['#ff4d6a', '#39d64a'] },
+  { id: 'saci', name: 'Saci', rar: 'ultra-rara', traje: true, ramp: ['#2a0606', '#8a1010', '#e03020', '#f0c060'], acc: ['gorro-natal'], fx: ['#ff7a18', '#1f8a3a'] },
 
   /* MITICAS: troca de visual (tex = textura propria na roupa), falas extras */
   { id: 'cosmico', name: 'Guardião Cósmico', rar: 'mitica', traje: true, tex: 'galaxia', ramp: ['#05031a', '#1a0e52', '#4a2aa8', '#c6a8ff'], acc: ['coroa-estelar'], fx: ['#7a5cff', '#ff7ae0'],
     falas: { intro: ['As estrelas escolheram um lado. O meu.', 'Sinta o peso de uma galáxia inteira.'], win: ['Volte quando tiver uma constelação de força.', 'Mais uma estrela apagada.'] } },
-  { id: 'fenix', name: 'Fênix', rar: 'mitica', traje: true, tex: 'chamas', ramp: ['#3a0600', '#b01e00', '#ff7a00', '#ffe680'], acc: ['coroa-chamas'], fx: ['#ff6a00', '#ffe14a'],
+  { id: 'fenix', name: 'Fênix', rar: 'mitica', traje: true, tex: 'chamas', ramp: ['#4a0800', '#c43a00', '#ffb000', '#fff4c0'], acc: ['coroa-chamas', 'asas-fenix'], fx: ['#ff6a00', '#ffe14a'],
     falas: { intro: ['Pode me derrubar. Eu volto das cinzas.', 'Cada queda me deixa mais quente.'], win: ['Fogo novo, vitória antiga.', 'Das cinzas, sempre de pé.'] } },
-  { id: 'espectro', name: 'Espectro', rar: 'mitica', traje: true, tex: 'espectro', ramp: ['#0c2a3a', '#2a7a8a', '#8ae8e0', '#f0fffc'], acc: ['capuz-espectral'], fx: ['#7affe8', '#b8a8ff'],
+  { id: 'espectro', name: 'Espectro', rar: 'mitica', traje: true, tex: 'espectro', ramp: ['#140c28', '#4a2878', '#a070d0', '#f0e8ff'], acc: ['capuz-nevoa'], fx: ['#c8a0ff', '#6a48c0'],
     falas: { intro: ['Você não acerta o que não está aqui.', 'Já lutei esta luta. Do outro lado.'], win: ['Só restou o eco da sua derrota.', 'Até a próxima assombração.'] } },
-  { id: 'holograma', name: 'Holograma', rar: 'mitica', traje: true, tex: 'holo', ramp: ['#021a2a', '#0a5a8a', '#2af0ff', '#e0ffff'], acc: ['antena-holo'], fx: ['#2af0ff', '#ff2ad8'],
+  { id: 'holograma', name: 'Holograma', rar: 'mitica', traje: true, tex: 'holo', ramp: ['#12081c', '#3a1860', '#20c0e0', '#f0e8ff'], acc: ['antena-holo', 'barras-holo'], fx: ['#88a0ff', '#ff3ea8'],
     falas: { intro: ['Projeção carregada. Chance de vitória: cem por cento.', 'Você está lutando contra luz. Boa sorte.'], win: ['Fim da simulação. Resultado salvo.', 'Erro seu. Nenhum erro meu.'] } },
-  { id: 'farao', name: 'Faraó', rar: 'mitica', traje: true, tex: 'farao', ramp: ['#2a1a04', '#8a5a0a', '#e0a81a', '#fff0a0'], ramp2: ['#040a2a', '#0a2070', '#2a5cff', '#9ab8ff'], acc: ['nemes'], fx: ['#ffcc33', '#2a5cff'],
+  { id: 'farao', name: 'Faraó', rar: 'mitica', traje: true, tex: 'farao', ramp: ['#2a1a04', '#8a5a0a', '#e0a81a', '#fff0a0'], ramp2: ['#040a2a', '#0a2070', '#2a5cff', '#9ab8ff'], acc: ['nemes', 'mascara-farao'], fx: ['#ffcc33', '#2a5cff'],
     falas: { intro: ['Curve-se diante da areia eterna.', 'Meu reino tem mil anos. Sua luta, três rounds.'], win: ['Mais um nome gravado na pirâmide.', 'A areia guarda quem perde.'] } },
+  { id: 'dragao', name: 'Dragão', rar: 'mitica', traje: true, tex: 'escamas', ramp: ['#14080c', '#4a1420', '#a83828', '#e8b060'], acc: ['chifres-dragao', 'asas-dragao', 'cauda-dragao'], fx: ['#d4522a', '#ffc14a'],
+    falas: { intro: ['O chão treme quando eu acordo.', 'Escama, fogo e paciência. Você tem pouco dos três.'], win: ['Mais um tesouro: a sua derrota.', 'O dragão não divide o céu.'] } },
+  { id: 'sereia', name: 'Sereia', rar: 'mitica', traje: true, tex: 'mares', ramp: ['#042818', '#0c6840', '#18b070', '#d8ffe8'], acc: ['cauda-sereia'], fx: ['#14c888', '#ff6ec7'],
+    falas: { intro: ['A maré entrou no ringue.', 'Cante baixo. A onda canta mais alto.'], win: ['A corrente levou quem hesitou.', 'De volta para o fundo, com calma.'] } },
+  { id: 'lobisomem', name: 'Lobisomem', rar: 'mitica', traje: true, tex: 'pelagem', ramp: ['#1a140c', '#4a3828', '#8a6848', '#d0b090'], acc: ['orelhas-lobo', 'presas'], fx: ['#a86838', '#4a2018'],
+    falas: { intro: ['A lua não pediu licença.', 'Hoje o instinto joga no meu lugar.'], win: ['A matilha fica com o round.', 'Uivo curto. Vitória longa.'] } },
 
   /* ---------- SO DE UM LUTADOR ---------- */
   /* Presidente (Tremor Urbano): terno escuro e faixa verde e amarela no peito.
@@ -104,7 +134,14 @@ const Skins = {
   raridades: RARIDADES,
   /* raridade da skin (objeto de RARIDADES) ou null para a Original */
   rarity(id) { const sk = Skins.get(id); return sk && sk.rar ? RARIDADES.find((r) => r.id === sk.rar) || null : null; },
-  price(id) { const r = Skins.rarity(id); return r ? r.price : 0; },
+  /* preco da skin: o campo price, ou o fallback do meio da faixa */
+  price(id) {
+    const sk = Skins.get(id);
+    if (!sk || sk.id === 'original') return 0;
+    if (typeof sk.price === 'number') return sk.price;
+    const r = Skins.rarity(id);
+    return r ? r.price : 0;
+  },
   /* efeitos de habilidade: { tier, c1, c2 } ou null (comum / original) */
   fxOf(id) {
     const sk = Skins.get(id), r = Skins.rarity(id);
@@ -293,6 +330,14 @@ const Skins = {
             if (l < 0.035) continue; /* contorno */
             if (sk.keepWhite && l > 0.8 && (Math.max(r, g, b) - Math.min(r, g, b)) < 40) continue; /* camisa branca */
             let c = rampAt(Math.pow(l, 0.8) * 1.12);
+            /* ultra: pontinhos da segunda cor, para a roupa nao parecer so a rampa da rara */
+            if (sk.rar === 'ultra-rara' && !sk.tex && l > 0.42) {
+              const spk = (((x + cx) * 13) ^ ((y + cy) * 7)) >>> 0;
+              if (spk % 29 === 0 && sk.fx && sk.fx[1]) {
+                const spark = Skins._hex(sk.fx[1]);
+                c = [c[0] * 0.3 + spark[0] * 0.7, c[1] * 0.3 + spark[1] * 0.7, c[2] * 0.3 + spark[2] * 0.7];
+              }
+            }
             if (faixa && y > y0 + bh * 0.2 && y < y0 + bh * 0.62 && bh > bw * 0.9) {
               /* faixa presidencial: do ombro ao quadril, na diagonal */
               const u = (x - x0) / bw, v = (y - y0) / bh;
@@ -325,15 +370,15 @@ const Skins = {
       const neb = 0.5 + 0.5 * Math.sin(x * 0.09 + y * 0.05) * Math.cos(y * 0.07 - x * 0.03);
       let out = at(l * 0.75 + neb * 0.35);
       if (neb > 0.82) out = [out[0] * 0.7 + 255 * 0.3 * 0.9, out[1] * 0.7 + 122 * 0.3, out[2] * 0.7 + 224 * 0.3];
-      if (hash % 53 === 0) out = [255, 255, 255];
-      else if (hash % 53 === 1) out = [255, 170, 240];
+      if (hash % 17 === 0) out = [255, 255, 255];
+      else if (hash % 17 === 1) out = [255, 170, 240];
       return out;
     }
     if (sk.tex === 'chamas') {
       /* fogo: amarelo embaixo, vermelho em cima, com lambidas */
-      const flick = 0.1 * Math.sin(x * 0.35 + y * 0.12) + 0.06 * Math.sin(y * 0.5 - x * 0.2);
-      const out = at(Math.max(0, Math.min(1, l * 0.55 + v * 0.55 - 0.08 + flick)));
-      if (hash % 89 === 0) return [255, 250, 200];
+      const flick = 0.16 * Math.sin(x * 0.35 + y * 0.12) + 0.1 * Math.sin(y * 0.5 - x * 0.2);
+      const out = at(Math.max(0, Math.min(1, l * 0.4 + (1 - v) * 0.45 + flick)));
+      if (hash % 29 === 0) return [255, 250, 200];
       return out;
     }
     if (sk.tex === 'espectro') {
@@ -354,9 +399,29 @@ const Skins = {
     }
     if (sk.tex === 'farao') {
       /* faixas de ouro e lapis-lazuli; gola toda de ouro */
-      if (v < 0.3) return at(l * 0.8 + 0.25);
-      const band = Math.floor((y - y0) / 7) % 2;
-      return band ? ramp2At(l * 0.9 + 0.15) : at(l * 0.8 + 0.25);
+      if (v < 0.28) return at(l * 0.8 + 0.28);
+      const band = Math.floor((y - y0) / 5) % 2;
+      return band ? ramp2At(l * 0.85 + 0.2) : at(l * 0.75 + 0.3);
+    }
+    if (sk.tex === 'escamas') {
+      /* escamas: xadrez de brilho por cima da rampa de fogo */
+      const scale = (Math.floor(u * 14) + Math.floor(v * 18)) % 2;
+      const out = at(l * 0.7 + (scale ? 0.24 : 0.04));
+      if (hash % 19 === 0) return [Math.min(255, out[0] + 80), Math.min(255, out[1] + 40), out[2] * 0.6];
+      return out;
+    }
+    if (sk.tex === 'mares') {
+      /* água: faixas de onda e um pouco de transparência na barra */
+      const wave = 0.5 + 0.5 * Math.sin(u * 16 + v * 5);
+      px[i + 3] = Math.round(px[i + 3] * (v > 0.72 ? 0.7 : 0.92));
+      const out = at(l * 0.62 + wave * 0.3);
+      if (hash % 37 === 0) return [210, 255, 255];
+      return out;
+    }
+    if (sk.tex === 'pelagem') {
+      /* pelo: listras escuras e claras no sentido do corpo */
+      const streak = Math.sin(x * 0.85 + y * 0.12) > 0.15 ? 0.2 : -0.1;
+      return at(Math.max(0, Math.min(1, l * 0.82 + streak)));
     }
     return c;
   },
@@ -398,5 +463,148 @@ const Skins = {
     return (Math.round(r * 255) << 16) | (Math.round(g * 255) << 8) | Math.round(b * 255);
   },
 };
+
+/* Preco proprio de cada skin global. Dentro da faixa, a peca com mais
+   acessorio ou textura custa mais. Exclusivas recebem o delas logo abaixo. */
+const PRECO_SKIN = {
+  rival: 120, neon: 210, sombria: 160, oceano: 190, floresta: 170, vinho: 230, areia: 100, ametista: 250, coral: 140, menta: 180,
+  dourada: 600, gelo: 340, lava: 520, toxico: 400, choque: 360, aurora: 480, rubi: 560, eletrica: 440,
+  monge: 700, zumbi: 760, cavaleiro: 820, detetive: 880, cauboi: 940, gladiador: 980, druida: 1020, ninja: 1060, viking: 1100, samurai: 1140, cangaceiro: 1160, pirata: 1200,
+  saci: 1500, palhaco: 1580, cientista: 1660, heroi: 1740, mumia: 1820, vampiro: 1880, mago: 1960, 'ninja-gelo': 2020, alienigena: 2080, magico: 2140,
+  'cavaleiro-sombrio': 2180, 'pirata-fantasma': 2220, ciborgue: 2280, anjo: 2320, demonio: 2360, cyberpunk: 2400, robo: 2440, astronauta: 2480, realeza: 2500, presidente: 2500,
+  espectro: 3000, holograma: 3100, lobisomem: 3300, farao: 3500, cosmico: 3600, sereia: 4200, dragao: 4600, fenix: 5000,
+};
+for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
+
+/* Exclusivas: 2 por lutador (rara + ultra, ou rara + mítica nos chefes).
+   A folha só é pintada quando a skin entra em cena (cache de 8). */
+(function skinsExclusivas() {
+  const FORMAS = { icaro: ['icaro-trans'], qwen: ['qwen-astra'], 'dev-senior': ['dev-senior-nano'] };
+  const usados = new Set();
+  for (const s of SKINS) for (const c of s.fx || []) usados.add(String(c).toLowerCase());
+  const hex = (h, s, l) => {
+    const [r, g, b] = Skins._rgb(((h % 360) + 360) % 360, s, l);
+    const n = (v) => Math.round(v * 255).toString(16).padStart(2, '0');
+    return '#' + n(r) + n(g) + n(b);
+  };
+  const livre = (h, s, l) => {
+    for (let n = 0; n < 48; n++) {
+      const c = hex(h + n * 5, s, l);
+      if (!usados.has(c)) { usados.add(c); return c; }
+    }
+    return hex(h, s, l);
+  };
+  const rampa = (h) => [0.14, 0.32, 0.52, 0.78].map((l, i) => hex(h + (i === 3 ? 16 : 0), i === 0 ? 0.4 : 0.72, l));
+  const FAIXA = { rara: [700, 1200], 'ultra-rara': [1500, 2500], mitica: [3000, 5000] };
+  const precoFaixa = (rar, h, sobe) => {
+    const [lo, hi] = FAIXA[rar];
+    const t = Math.max(0, Math.min(1, ((Math.abs(h) % 40) + (sobe ? 16 : 0)) / 52));
+    return lo + Math.round((hi - lo) * t);
+  };
+  /* textura mitica ganha a peca que muda a silhueta (asa, cauda, capuz...) */
+  const EXTRA = {
+    chamas: ['asas-fenix'],
+    escamas: ['chifres-dragao', 'asas-dragao', 'cauda-dragao'],
+    mares: ['cauda-sereia'],
+    pelagem: ['orelhas-lobo'],
+    espectro: ['capuz-nevoa'],
+    holo: ['barras-holo'],
+    farao: ['mascara-farao'],
+    galaxia: ['coroa-estelar'],
+  };
+  /* fid, nome rara, matiz, acessório, nome da lenda, matiz 2, acessório 2, textura (mítica) ou '' */
+  const temas = [
+    ['du', 'Barão do Magma', 16, 'elmo', 'Apocalipse PHP', 8, 'chifres', 'chamas'],
+    ['iales', 'Trono das IAs', 272, 'coroa-estelar', 'Enxame Soberano', 280, 'antena-holo', 'galaxia'],
+    ['felipinho', 'Maré React', 196, 'aureola', 'Rei das Águas', 188, 'coroa', 'mares'],
+    ['stack', 'Visitante da Lata', 92, 'capacete-astronauta', 'Imperador 1155', 84, 'visor', ''],
+    ['gitmaster', 'Sombra do Commit', 248, 'mascara-ninja', 'Ninja sem Rastro', 258, 'kabuto', ''],
+    ['bughunter', 'Caçadora Noturna', 330, 'chapeu-detetive', 'Lupa Carmesim', 348, 'monoculo', ''],
+    ['frontend', 'Paleta Viva', 300, 'oculos-neon', 'Musa do Pixel', 312, 'coroa', ''],
+    ['backend', 'Servidor Negro', 210, 'elmo', 'Colosso de Aço', 200, 'visor', ''],
+    ['devops', 'Mestre do Cano', 36, 'chapeu-detetive', 'Engenheiro a Vapor', 28, 'cartola', ''],
+    ['qa', 'Fiscal Dourado', 48, 'monoculo', 'Selo Vermelho', 4, 'chapeu-detetive', ''],
+    ['scrum', 'Facilitador Lunar', 220, 'aureola', 'Sprint Eterna', 230, 'coroa', ''],
+    ['fullstack', 'Arco de Stacks', 128, 'visor', 'Quem Veste Tudo', 150, 'cartola', ''],
+    ['kotlin', 'Lambda de Gelo', 176, 'chapeu-mago', 'Dev da Neve', 184, 'elmo', ''],
+    ['hacker', 'Fantasma Root', 268, 'capuz-espectral', 'Rei do Terminal', 290, 'visor', ''],
+    ['java', 'Café Eterno', 24, 'cartola', 'Mestre da JVM', 32, 'monoculo', ''],
+    ['merc', 'Contrato Negro', 340, 'elmo', 'Mercenário Cromado', 180, 'visor', ''],
+    ['bhm', 'Raio Violeta', 262, 'aureola', 'Noir Elétrico', 250, 'oculos', ''],
+    ['gemini', 'Duas Frequências', 168, 'antena-holo', 'Gêmea Eclipse', 300, 'mascara-heroi', ''],
+    ['meta', 'Rede Dourada', 44, 'coroa', 'Conectora Estelar', 200, 'antena-holo', ''],
+    ['mis', 'Brasa Mistral', 18, 'coroa-chamas', 'Nerd em Chamas', 40, 'chapeu-mago', 'chamas'],
+    ['dev-senior', 'Último Plantão', 30, 'chapeu-detetive', 'Mentor de Ouro', 46, 'coroa', 'farao'],
+    ['dolynho', 'Amiguinho Foguete', 14, 'gorro-natal', 'Festa Explosiva', 55, 'coroa-chamas', ''],
+    ['urbano', 'Rei do Concreto', 22, 'elmo', 'Rachador', 6, 'chifres', 'escamas'],
+    ['xeon', 'Coroa de Plasma', 320, 'coroa', 'Rainha Térmica', 12, 'coroa-chamas', 'chamas'],
+    ['qwen', 'Constelação', 270, 'coroa-estelar', 'Deusa Astra', 286, 'aureola', 'galaxia'],
+    ['thl', 'Sentinela', 140, 'elmo', 'Vigia do Lockdown', 210, 'capacete-astronauta', ''],
+    ['lobao', 'Lobo da Lua', 26, 'presas', 'Alfa da Matilha', 34, 'chifres', 'pelagem'],
+    ['winx-exe', 'Fada do Sistema', 292, 'aureola', 'Guardiã do Desktop', 190, 'antena-holo', 'holo'],
+    ['dandara-query', 'Oráculo SQL', 160, 'chapeu-mago', 'Guardiã dos Dados', 205, 'monoculo', ''],
+    ['nina-vector', 'Lança Estelar', 214, 'elmo', 'Pilota do Kestrel', 226, 'capacete-astronauta', ''],
+    ['hana', 'Jardim Vivo', 118, 'coroa', 'Druida de Código', 136, 'chapeu-mago', ''],
+    ['cyber-psicopata', 'SLA Carmesim', 354, 'visor', 'Enforcement', 0, 'mascara-ninja', ''],
+    ['grika', 'Debaixo da Cama', 236, 'capuz-espectral', 'Sonhadora Sombria', 252, 'chapeu-mago', 'espectro'],
+    ['guarda-digital', 'Muralha', 208, 'elmo', 'Sentinela do Perímetro', 198, 'visor', ''],
+    ['engenheira-prompt', 'Arquiteta', 306, 'monoculo', 'Prompt Supremo', 276, 'chapeu-mago', ''],
+    ['lia', 'Motoboy da Noite', 64, 'bone', 'Entregadora', 80, 'chapeu-cauboi', ''],
+    ['nexo', 'Voz da Antena', 100, 'antena-holo', 'Rádio do Morro', 52, 'bone', ''],
+    ['maximilian', 'Relógio de Ouro', 42, 'coroa', 'Mago da Hora', 50, 'chapeu-mago', 'farao'],
+    ['t', 'Sem Máscara', 200, 'mascara-heroi', 'Guardião das 3:34', 188, 'capuz-espectral', 'holo'],
+    ['hora-morta', 'Relógio Partido', 332, 'coroa-estelar', 'Minuto Eterno', 260, 'nemes', 'espectro'],
+    ['jess', 'Bug Crítico', 328, 'oculos', 'Reabertura', 310, 'chapeu-detetive', ''],
+    ['dante', 'Cinzas do 2:17', 20, 'elmo', 'Fênix do Incêndio', 38, 'coroa-chamas', 'chamas'],
+    ['kaue', 'Luvas de Ouro', 40, 'faixa', 'Campeão da Quadra', 58, 'coroa', ''],
+    ['lyra', 'Laço Encerrado', 156, 'chapeu-mago', 'Bibliotecária', 172, 'monoculo', ''],
+    ['lzinn', 'Fora do Ar', 294, 'fone', 'Estrela da Live', 318, 'oculos-neon', ''],
+    ['cracker', 'Exploit', 2, 'visor', 'Rachadura', 346, 'mascara-ninja', ''],
+    ['captcha-guard', 'Prova Humana', 122, 'elmo', 'Muralha Captcha', 142, 'visor', ''],
+    ['dev-veterano', 'Plantão Eterno', 28, 'chapeu-detetive', 'Veterano de Ferro', 206, 'elmo', ''],
+    ['dev-virado', 'Código Quebrado', 288, 'oculos-neon', 'Bug Vivo', 334, 'capuz-espectral', ''],
+    ['domador', 'Domador', 70, 'chapeu-cauboi', 'Fera Solta', 86, 'chifres', ''],
+    ['icaro', 'Asas de Cera', 54, 'aureola', 'Queda do Sol', 10, 'coroa-chamas', ''],
+    ['jester', 'Bobo Sinistro', 336, 'cartola', 'Corte do Rei', 48, 'coroa', ''],
+    ['john-vibe', 'Onda', 164, 'oculos', 'Vibe Noturna', 244, 'fone', ''],
+    ['kernor', 'Olho do Núcleo', 356, 'aureola', 'Colosso', 12, 'chifres', 'escamas'],
+    ['kira', 'Martelo Azul', 216, 'elmo', 'Muralha', 204, 'elmo-viking', ''],
+    ['kuno', 'Lâmina da Noite', 254, 'mascara-ninja', 'Kunoichi', 266, 'kabuto', ''],
+    ['larper', 'Cosplay Real', 74, 'chapeu-pirata', 'Personagem Vivo', 110, 'elmo', ''],
+    ['miko', 'Santuário', 4, 'nemes', 'Sacerdotisa', 338, 'aureola', ''],
+    ['milena', 'Passo de Moda', 324, 'cartola', 'Desfile', 60, 'coroa', ''],
+    ['nimbo', 'Nuvem', 194, 'aureola', 'Tempestade', 222, 'elmo', ''],
+    ['odette', 'Lago', 186, 'coroa', 'Cisne Negro', 308, 'capuz-espectral', ''],
+    ['ponteiro', 'Cursor', 178, 'monoculo', 'Seta', 126, 'visor', ''],
+    ['rafael', 'Portador', 358, 'elmo', 'Rachado', 8, 'chifres', ''],
+    ['stella', 'Estrela', 50, 'coroa-estelar', 'Constelação Menor', 234, 'aureola', ''],
+  ];
+  for (const [fid, n1, h1, a1, n2, h2, a2, tex] of temas) {
+    const only = [fid].concat(FORMAS[fid] || []);
+    const idR = (fid + '-alfa').slice(0, 24);
+    const idL = (fid + '-lenda').slice(0, 24);
+    SKINS.push({
+      id: idR, name: n1, rar: 'rara', traje: true, only, ramp: rampa(h1), acc: [a1], fx: [livre(h1, 0.78, 0.52)],
+      price: precoFaixa('rara', h1, false),
+    });
+    const fx2 = [livre(h2, 0.8, 0.48), livre(h2 + 42, 0.7, 0.62)];
+    const accL = tex ? [...new Set([a2].concat(EXTRA[tex] || []))] : [a2];
+    if (tex) {
+      SKINS.push({
+        id: idL, name: n2, rar: 'mitica', traje: true, tex, only, ramp: rampa(h2), acc: accL, fx: fx2,
+        price: precoFaixa('mitica', h2, true),
+        falas: {
+          intro: [n2 + ' não é figurino. É o round.', 'Entra quem aguenta ' + n1.toLowerCase() + '.'],
+          win: [n2 + ' fica com a história.', 'Volta quando o visual não for o bastante.'],
+        },
+      });
+    } else {
+      SKINS.push({
+        id: idL, name: n2, rar: 'ultra-rara', traje: true, only, ramp: rampa(h2), acc: [a2], fx: fx2,
+        price: precoFaixa('ultra-rara', h2, false),
+      });
+    }
+  }
+})();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = { SKINS, Skins };

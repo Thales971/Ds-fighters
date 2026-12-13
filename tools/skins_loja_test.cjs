@@ -25,9 +25,32 @@ const { Skins, SKINS, RARIDADES, Profile, SkinFx } = ctx;
 /* ---------- raridades ---------- */
 check('5 raridades em ordem: comum, super-comum, rara, ultra-rara, mitica', RARIDADES.map((r) => r.id).join() === 'comum,super-comum,rara,ultra-rara,mitica');
 check('precos sobem com a raridade', RARIDADES.every((r, i) => !i || r.price > RARIDADES[i - 1].price), RARIDADES.map((r) => r.price).join(' < '));
-check('toda skin (menos a Original) tem raridade', SKINS.every((s) => s.id === 'original' ? !s.rar : !!Skins.rarity(s.id)));
 const by = (id) => SKINS.filter((s) => s.rar === id);
+const FAIXA = { comum: [100, 250], 'super-comum': [300, 600], rara: [700, 1200], 'ultra-rara': [1500, 2500], mitica: [3000, 5000] };
+check('cada skin cabe na faixa da raridade', SKINS.every((s) => !s.rar || (Skins.price(s.id) >= FAIXA[s.rar][0] && Skins.price(s.id) <= FAIXA[s.rar][1])));
+check('o preco varia dentro da raridade', RARIDADES.every((r) => new Set(by(r.id).map((s) => Skins.price(s.id))).size >= 3));
+check('peca mais elaborada custa mais', Skins.price('pirata') > Skins.price('monge') && Skins.price('fenix') > Skins.price('espectro') && Skins.price('dragao') > Skins.price('lobisomem'));
+{
+  const rival = SKINS.find((s) => s.id === 'rival');
+  const backup = rival.price;
+  delete rival.price;
+  check('sem price cai no fallback da raridade', Skins.price('rival') === Skins.rarity('rival').price);
+  rival.price = backup;
+}
+check('miticas e raras classicas vestem a silhueta', ['asas-fenix', 'cauda-dragao', 'cauda-sereia', 'orelhas-lobo', 'capuz-nevoa', 'barras-holo', 'mascara-farao'].every((id) => SKINS.some((s) => (s.acc || []).includes(id))) && Skins.accFor('cangaceiro').includes('chapeu-canga') && Skins.accFor('ninja').includes('capuz-ninja') && Skins.accFor('viking').includes('elmo-viking') && Skins.accFor('cauboi').includes('chapeu-cauboi') && Skins.accFor('pirata').includes('chapeu-pirata'));
+check('toda skin (menos a Original) tem raridade', SKINS.every((s) => s.id === 'original' ? !s.rar : !!Skins.rarity(s.id)));
 check('ha skins em todas as raridades', RARIDADES.every((r) => by(r.id).length >= 4), RARIDADES.map((r) => r.id + ':' + by(r.id).length).join(' '));
+check('meta de quantidade por raridade', by('comum').length >= 10 && by('super-comum').length >= 8 && by('rara').length >= 12 && by('ultra-rara').length >= 10 && by('mitica').length >= 8, RARIDADES.map((r) => r.id + ':' + by(r.id).length).join(' '));
+{
+  const visto = new Map();
+  const repetidas = [];
+  for (const s of SKINS) for (const c of s.fx || []) {
+    const k = c.toLowerCase();
+    if (visto.has(k) && visto.get(k) !== s.id) repetidas.push(k + ' ' + visto.get(k) + '/' + s.id);
+    else visto.set(k, s.id);
+  }
+  check('cada cor de habilidade aparece numa skin só', repetidas.length === 0, repetidas.join(', '));
+}
 check('comum: so cor (sem traje, sem efeito)', by('comum').every((s) => !s.traje && !Skins.fxOf(s.id)));
 check('super-comum: cor + efeito de habilidade nivel 1', by('super-comum').every((s) => !s.traje && Skins.fxOf(s.id) && Skins.fxOf(s.id).tier === 1));
 check('rara: traje com acessorio + efeito nivel 2', by('rara').every((s) => s.traje && s.acc.length && Skins.fxOf(s.id).tier === 2));
@@ -80,12 +103,21 @@ check('sem skin ou sombra: sem efeito', SkinFx.spec({ skin: 'original' }) === nu
 check('lutador com mitica tem efeito nivel 4', SkinFx.spec({ skin: 'cosmico' }).tier === 4);
 
 /* ---------- moedas por luta ---------- */
-const fake = (mode, wins, extra) => Object.assign({ mode, teamWins: wins, cfg: { cpu: [false, true] }, teams: [{ members: [{ stats: { maxCombo: 3 }, tookDamage: 5 }] }] }, extra || {});
-check('vitoria paga 50, derrota 15, empate 25', SkinFx.reward(fake('versus', [2, 0])) === 50 && SkinFx.reward(fake('versus', [0, 2])) === 15 && SkinFx.reward(fake('versus', [1, 1])) === 25);
+const fake = (mode, wins, extra) => Object.assign({ mode, teamWins: wins, cfg: { cpu: [false, true] }, teams: [{ members: [{ stats: { maxCombo: 3, dmg: 12 }, tookDamage: 5 }] }] }, extra || {});
+check('vitoria paga 60, derrota 20, empate 30', SkinFx.reward(fake('versus', [2, 0])) === 60 && SkinFx.reward(fake('versus', [0, 2])) === 20 && SkinFx.reward(fake('versus', [1, 1])) === 30);
 check('treino, demo e online nao pagam', ['training', 'demo', 'online'].every((m) => SkinFx.reward(fake(m, [2, 0])) === 0));
-check('versus entre dois jogadores: derrota do P1 paga derrota', SkinFx.reward(fake('versus', [0, 2], { cfg: { cpu: [false, false] } })) === 15);
-check('perfeita so se ninguem do time tomou dano', SkinFx.reward(fake('tag', [2, 0], { teams: [{ members: [{ stats: { maxCombo: 1 }, tookDamage: 0 }, { stats: { maxCombo: 1 }, tookDamage: 9 }] }] })) === 50);
-check('bonus de luta perfeita e combo de 10', SkinFx.reward(fake('arcade', [2, 0], { teams: [{ members: [{ stats: { maxCombo: 12 }, tookDamage: 0 }] }] })) === 50 + 25 + 10);
+check('versus entre dois jogadores: derrota do P1 paga derrota', SkinFx.reward(fake('versus', [0, 2], { cfg: { cpu: [false, false] } })) === 20);
+check('perfeita so se ninguem do time tomou dano', SkinFx.reward(fake('tag', [2, 0], { teams: [{ members: [{ stats: { maxCombo: 1, dmg: 8 }, tookDamage: 0 }, { stats: { maxCombo: 1, dmg: 4 }, tookDamage: 9 }] }] })) === 60);
+check('bonus de luta perfeita e combo de 10', SkinFx.reward(fake('arcade', [2, 0], { teams: [{ members: [{ stats: { maxCombo: 12, dmg: 20 }, tookDamage: 0 }] }] })) === 60 + 30 + 15);
+check('sem dano causado nao paga', SkinFx.reward(fake('versus', [2, 0], { teams: [{ members: [{ stats: { maxCombo: 1, dmg: 0 }, tookDamage: 5 }] }] })) === 0);
+check('desistencia antes de 20s nao paga', SkinFx.reward(fake('versus', [0, 2], { forfeit: true, fightFrames: 19 * 60 })) === 0);
+check('nocaute rapido com dano ainda paga', SkinFx.reward(fake('versus', [2, 0], { fightFrames: 12 * 60 })) === 60);
+{
+  const globais = ['espectro', 'holograma', 'lobisomem', 'farao', 'cosmico', 'sereia', 'dragao', 'fenix'].map((id) => Skins.price(id)).sort((a, b) => a - b);
+  const mid = (globais[3] + globais[4]) / 2;
+  check('mitica media sai em 40 a 60 vitorias', mid / SkinFx.COINS.win >= 40 && mid / SkinFx.COINS.win <= 60, String(mid));
+}
+check('primeira vitoria do dia vale 100 e a segunda nao', Profile.claimDailyWin('2026-12-13') === 100 && Profile.claimDailyWin('2026-12-13') === 0 && Profile.claimDailyWin('2026-12-14') === 100);
 
 /* ---------- ligacoes ---------- */
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -94,6 +126,7 @@ const files = [...html.matchAll(/<script src="([^"?]+)/g)].map((m) => m[1]);
 check('index.html carrega skin-fx.js depois de falas.js e game.js', files.indexOf('js/engine/skin-fx.js') > files.indexOf('js/engine/falas.js') && files.indexOf('js/engine/falas.js') > files.indexOf('js/engine/game.js'));
 check('menu tem o GUARDA-ROUPA visivel', /data-go="skins"><span>GUARDA-ROUPA/.test(html));
 check('selecao mostra preco e compra (B / Y) e trava skin nao comprada', ui.includes('data-skin-buy') && ui.includes("'KeyB'") && ui.includes("'KeyY'") && ui.includes('skinUsable(skin, f.mode)'));
+check('loja, guarda-roupa e selecao usam o preco da skin e a faixa da raridade', ui.includes('Skins.price(sk.id)') && ui.includes('Skins.price(pick)') && ui.includes('Skins.price(skin)') && ui.includes('${r.min}–${r.max}'));
 check('guia de skins no repositorio', fs.existsSync(path.join(ROOT, 'docs/SKINS.md')));
 const guia = fs.existsSync(path.join(ROOT, 'docs/SKINS.md')) ? fs.readFileSync(path.join(ROOT, 'docs/SKINS.md'), 'utf8') : '';
 const realHash = (/SKINS_ALL_HASH: '([0-9a-f]{8})'/.exec(src) || [])[1];

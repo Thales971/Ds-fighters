@@ -427,9 +427,175 @@ def nemes():
     p.finish('nemes')
 
 
+def asas_fenix():
+    """Par de asas de fogo. O vão no meio deixa o corpo aparecer na frente."""
+    p = Peca(72, 36)
+    o, y, r = rgb('ff7a00'), rgb('ffe14a'), rgb('c41800')
+    p.flat.update({o[:3], y[:3]})
+    p.poly([(34, 16), (10, 4), (0, 12), (8, 16), (2, 26), (14, 20), (18, 32), (30, 18)], r)
+    p.poly([(32, 16), (14, 8), (8, 16), (16, 18), (12, 24), (22, 20)], o)
+    p.poly([(30, 16), (18, 12), (20, 18), (26, 16)], y)
+    p.poly([(38, 14), (58, 2), (71, 8), (60, 16), (70, 24), (52, 18), (46, 30), (40, 16)], r)
+    p.poly([(40, 14), (56, 6), (58, 14), (50, 16), (56, 22), (44, 16)], o)
+    p.poly([(42, 14), (52, 8), (50, 15), (44, 14)], y)
+    p.finish('asas-fenix', light=False)
+
+
+def cauda_dragao():
+    """Cauda de cobre com espinhos. Não é a barbatana da sereia."""
+    p = Peca(56, 28)
+    dark, mid, spike = rgb('4a1420'), rgb('c44830'), rgb('e8b060')
+    p.poly([(54, 8), (36, 6), (18, 10), (8, 16), (20, 18), (40, 16), (54, 14)], dark)
+    p.poly([(50, 10), (32, 9), (16, 14), (28, 15), (48, 13)], mid)
+    for x, y in ((14, 10), (24, 6), (34, 5), (44, 7)):
+        p.poly([(x, y + 8), (x + 3, y), (x + 6, y + 8)], spike)
+    p.poly([(10, 14), (0, 8), (2, 18), (0, 26), (12, 18)], spike)
+    p.finish('cauda-dragao')
+
+
+def cauda_sereia():
+    p = Peca(44, 26)
+    a, b, c = rgb('0e6a48'), rgb('14c888'), rgb('d8ffe8')
+    p.flat.add(c[:3])
+    p.poly([(42, 8), (22, 6), (12, 12), (18, 18), (30, 15), (42, 13)], a)
+    p.poly([(16, 12), (0, 2), (6, 13), (0, 24), (18, 16)], b)
+    p.line([(4, 6), (12, 12)], c)
+    p.line([(4, 20), (12, 16)], c)
+    p.finish('cauda-sereia', light=False)
+
+
+def orelhas_lobo():
+    p = Peca(36, 18)
+    fur, inn = rgb('6a4a32'), rgb('e8b0a0')
+    p.poly([(4, 17), (2, 5), (10, 0), (16, 17)], fur)
+    p.poly([(20, 17), (26, 0), (34, 5), (32, 17)], fur)
+    p.poly([(6, 15), (8, 6), (12, 14)], inn)
+    p.poly([(24, 15), (28, 6), (30, 14)], inn)
+    p.finish('orelhas-lobo')
+
+
+def mascara_farao():
+    p = Peca(28, 16)
+    gold, blue = rgb('e0a81a'), rgb('1a3aa8')
+    p.flat.add(blue[:3])
+    p.poly([(2, 4), (8, 0), (20, 0), (26, 4), (24, 14), (14, 15), (4, 14)], gold)
+    p.ell(5, 5, 11, 10, blue)
+    p.ell(17, 5, 23, 10, blue)
+    p.rect(13, 1, 15, 4, rgb('2a5cff'))
+    p.finish('mascara-farao')
+
+
+def capuz_nevoa():
+    p = Peca(40, 36)
+    c = rgb('6a5090', 220)
+    p.ell(4, 0, 36, 26, c)
+    p.poly([(4, 14), (0, 34), (14, 34), (12, 18)], rgb('4a3870', 170))
+    p.poly([(36, 14), (39, 32), (28, 34), (30, 16)], rgb('b0a0d0', 150))
+    p.ell(14, 8, 34, 28, (0, 0, 0, 0))
+    p.line([(8, 4), (18, 2)], rgb('e8d8ff', 220))
+    p.finish('capuz-nevoa', light=False)
+
+
+def barras_holo():
+    """Faixas finas e claras: o corpo continua visível por baixo."""
+    p = Peca(40, 48)
+    c1, c2 = rgb('88a0ff', 90), rgb('ff3ea8', 70)
+    p.flat.update({c1[:3], c2[:3]})
+    for i, y in enumerate((8, 20, 32)):
+        p.rect(4, y, 34, y, c1 if i % 2 == 0 else c2)
+    p.finish('barras-holo', outline=False, light=False)
+
+
+def capuz_ninja():
+    p = Peca(34, 30)
+    p.ell(4, 0, 30, 22, rgb('12101c'))
+    p.poly([(4, 12), (1, 29), (12, 29), (10, 14)], rgb('0a0812'))
+    p.poly([(28, 12), (32, 28), (22, 28), (24, 14)], rgb('2a2458'))
+    p.ell(12, 8, 28, 22, (0, 0, 0, 0))
+    p.rect(14, 11, 26, 14, rgb('5c4dff'))
+    p.finish('capuz-ninja')
+
+
+def elmo_gladiador():
+    p = Peca(28, 36)
+    bronze, crest, dark = rgb('c48848'), rgb('e02020'), rgb('6a4420')
+    p.ell(4, 14, 24, 34, bronze)
+    p.rect(7, 20, 21, 24, dark)
+    p.poly([(9, 16), (12, 1), (16, 1), (19, 16)], crest)
+    p.rect(13, 0, 15, 8, rgb('ffd0a0'))
+    p.rect(8, 26, 20, 28, rgb('e8c48a'))
+    p.finish('elmo-gladiador')
+
+
+def coroa_folhas():
+    p = Peca(34, 16)
+    leaf, dark, berry = rgb('2e8a48'), rgb('143828'), rgb('c44830')
+    p.flat.add(berry[:3])
+    p.ell(2, 8, 32, 16, dark)
+    for x in (4, 12, 20, 28):
+        p.poly([(x, 12), (x + 4, 2), (x + 8, 12)], leaf)
+        p.line([(x + 4, 4), (x + 4, 12)], dark)
+    p.ell(14, 4, 18, 8, berry)
+    p.finish('coroa-folhas')
+
+
+def chapeu_pirata_fantasma():
+    p = Peca(36, 16)
+    felt, edge, skull = rgb('9af6ff', 150), rgb('e8fffc', 240), rgb('ffffff', 200)
+    p.flat.update({edge[:3], skull[:3]})
+    p.poly([(1, 12), (7, 3), (18, 0), (29, 3), (35, 12)], felt)
+    p.poly([(0, 10), (18, 7), (35, 10), (33, 14), (3, 14)], felt)
+    p.line([(1, 11), (35, 11)], edge)
+    p.ell(15, 3, 21, 8, skull)
+    p.px(16, 5, rgb('041820', 180))
+    p.px(19, 5, rgb('041820', 180))
+    p.finish('chapeu-pirata-fantasma', outline=False, light=False)
+
+
+def asas_dragao():
+    """Asas de couro, maiores que as de fogo da fênix."""
+    p = Peca(84, 42)
+    membrane, bone, edge = rgb('6a1828'), rgb('2a0c10'), rgb('e8b060')
+    p.poly([(40, 20), (8, 6), (0, 16), (10, 22), (4, 34), (22, 28), (30, 40), (40, 24)], membrane)
+    p.line([(40, 20), (8, 8)], bone, 2)
+    p.line([(40, 20), (6, 30)], bone, 2)
+    p.line([(12, 10), (28, 18)], edge)
+    p.poly([(44, 18), (76, 2), (83, 12), (70, 20), (80, 32), (58, 26), (50, 40), (44, 22)], membrane)
+    p.line([(44, 18), (78, 6)], bone, 2)
+    p.line([(44, 18), (76, 28)], bone, 2)
+    p.line([(56, 8), (70, 16)], edge)
+    p.finish('asas-dragao')
+
+
+def chifres_dragao():
+    p = Peca(40, 22)
+    horn, tip = rgb('c44830'), rgb('e8b060')
+    p.poly([(8, 21), (4, 10), (10, 2), (16, 21)], horn)
+    p.poly([(24, 21), (30, 2), (36, 10), (32, 21)], horn)
+    p.px(10, 3, tip)
+    p.px(30, 3, tip)
+    p.finish('chifres-dragao')
+
+
+def chapeu_canga():
+    """Chapéu de couro do cangaço: copa redonda, aba curta e estrela."""
+    p = Peca(40, 16)
+    leather, dark, star = rgb('c4924a'), rgb('6a3e18'), rgb('f0d090')
+    p.flat.add(star[:3])
+    p.ell(10, 1, 30, 13, leather)
+    p.rect(1, 10, 38, 14, dark)
+    p.line([(8, 11), (32, 11)], rgb('e8c48a'))
+    p.rect(19, 4, 21, 9, star)
+    p.rect(16, 6, 24, 8, star)
+    p.finish('chapeu-canga')
+
+
 if __name__ == '__main__':
     for f in (gorro, bone, coroa, oculos, faixa, fone, elmo, chapeu_pirata, tapa_olho, chapeu_mago,
               mascara_ninja, chapeu_cauboi, visor, aureola, chifres, cartola, monoculo, bigode,
               kabuto, elmo_viking, chapeu_detetive, capacete_astronauta, mascara_heroi, presas,
-              coroa_estelar, coroa_chamas, capuz_espectral, antena_holo, nemes):
+              coroa_estelar, coroa_chamas, capuz_espectral, antena_holo, nemes,
+              asas_fenix, cauda_dragao, cauda_sereia, orelhas_lobo, mascara_farao,
+              capuz_nevoa, barras_holo, capuz_ninja, chapeu_canga,
+              elmo_gladiador, coroa_folhas, chapeu_pirata_fantasma, asas_dragao, chifres_dragao):
         f()
