@@ -200,6 +200,7 @@ const UI = {
   show(name, push) {
     if (name === 'conquistas' && typeof ACHIEVEMENTS !== 'undefined') this.renderConquistas();
     if (name === 'menu' && this.screen !== 'menu') { try { this.buildParade(); } catch (e) { /* enfeite */ } }
+    if (name === 'menu') this.refreshMenuCoins();
     if (this.screen !== name) Input.releaseAll();
     /* saiu da luta no meio do treino guiado: painel some e o treino para */
     if (name !== 'fight' && name !== 'pause' && this.tutorial) { this.tutorial = null; this.tutorialBox(null); }
@@ -481,6 +482,11 @@ const UI = {
     const small = btn.querySelector('small');
     const dias = (n) => (n === 1 ? '1 dia' : `${n} dias`);
     if (small) small.textContent = now.active ? `${now.ev.icon} ${now.ev.name.toUpperCase()} NO AR!` : `${now.ev.icon} ${now.ev.name} em ${dias(now.daysUntil)} · mapas de festa`;
+  },
+  /* saldo do atalho do Guarda-roupa: moedas mudam na loja, na selecao e nas lutas */
+  refreshMenuCoins() {
+    const sm = document.querySelector && document.querySelector('#btn-menu-skins small');
+    if (sm && typeof Profile !== 'undefined' && Profile.coins) sm.textContent = `🪙 ${Profile.coins()} moedas · skins comum a mítica`;
   },
   buildMenuSide() {
     try { this.decorateEventsButton(); } catch (e) { /* enfeite nao trava o menu */ }
