@@ -111,6 +111,86 @@ const SpriteGen = {
     return true;
   },
 
+  /* ---------- SKINS (js/data/skins.js) ----------
+     Folha recolorida por lutador+skin, gerada uma vez e guardada.
+     Devolve null enquanto a folha original nao carregou (ou sem canvas):
+     quem desenha usa a original nesse meio-tempo. */
+  _skinSheets: {},
+  skinSheet(id, skinId) {
+    if (!skinId || skinId === 'original' || typeof Skins === 'undefined' || !Skins.valid(skinId)) return null;
+    const key = id + '|' + skinId;
+    const have = this._skinSheets[key];
+    if (have !== undefined) return have;
+    const img = this.images[id];
+    if (!img || !(img.naturalWidth || img.width) || typeof document === 'undefined') {
+      if (!img) this.load([id]);
+      return null;
+    }
+    let out = null;
+    try {
+      const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(img, 0, 0);
+      const d = x.getImageData(0, 0, w, h);
+      const def = (typeof FIGHTERS !== 'undefined' && (FIGHTERS.find((f) => f.id === id) || FIGHTERS.find((f) => id.indexOf(f.id + '-') === 0))) || null;
+      Skins.recolor(d.data, skinId, def, w);
+      x.putImageData(d, 0, 0);
+      out = c;
+    } catch (e) { out = null; /* canvas "sujo" (file://) ou sem memoria: fica a original */ }
+    this._skinSheets[key] = out;
+    return out;
+  },
+  /* Gera de antemao as folhas recoloridas de quem vai lutar (inclusive as
+     formas transformadas), para nao travar um quadro no meio da luta. */
+  SKIN_FORMS: { qwen: ['qwen-astra'], 'dev-senior': ['dev-senior-nano'], icaro: ['icaro-trans'] },
+  warmSkins(list) {
+    const want = [];
+    (list || []).forEach(([id, skin]) => {
+      if (!skin || skin === 'original') return;
+      [id].concat(this.SKIN_FORMS[id] || []).forEach((k) => want.push([k, skin]));
+    });
+    if (!want.length) return;
+    this.load(want.map((w) => w[0]));
+    let tries = 0;
+    const step = () => {
+      let pending = 0;
+      for (const [k, skin] of want) {
+        if (this._skinSheets[k + '|' + skin] !== undefined || this.failed[k]) continue;
+        /* uma folha por vez: espalha o custo entre quadros */
+        if (this.skinSheet(k, skin) === null && this._skinSheets[k + '|' + skin] === undefined) pending++;
+        else return setTimeout(step, 30);
+      }
+      if (pending && tries++ < 100) setTimeout(step, 80);
+    };
+    setTimeout(step, 0);
+  },
+  /* URL (blob) da folha recolorida, para a selecao/VS (CSS background).
+     cb(url) quando ficar pronta; devolve a URL se ja estiver em cache. */
+  _skinUrls: {},
+  skinUrl(id, skinId, cb) {
+    if (!skinId || skinId === 'original') return this.url(id);
+    const key = id + '|' + skinId;
+    const u = this._skinUrls[key];
+    if (typeof u === 'string') return u;
+    if (u) { if (cb) u.push(cb); return null; }
+    const wait = this._skinUrls[key] = cb ? [cb] : [];
+    const finish = (url) => { this._skinUrls[key] = url; wait.forEach((f) => { try { f(url); } catch (e) {} }); };
+    const run = (tries) => {
+      const c = this.skinSheet(id, skinId);
+      if (!c) {
+        if (this._skinSheets[key] === null || tries > 80 || this.failed[id]) return finish(this.url(id));
+        return setTimeout(() => run(tries + 1), 60);
+      }
+      try {
+        c.toBlob((b) => finish(b ? URL.createObjectURL(b) : this.url(id)), 'image/png');
+      } catch (e) { finish(this.url(id)); }
+    };
+    setTimeout(() => run(0), 0);
+    return null;
+  },
+
   /* Altura esperada da folha com a geometria atual. */
   expectedHeight() {
     return ((SPRITE_LAYOUT.poses && SPRITE_LAYOUT.poses.length) || this.POSES.length) * SPRITE_LAYOUT.frameH;
@@ -309,7 +389,10 @@ const SpriteGen = {
     const top = Math.round(feetY - L.baseline * sc);
 
     ctx.save();
-    if (skinHue === -1) { try { ctx.filter = 'grayscale(1)'; } catch (e) {} }
+    /* 'skin:<id>' = folha recolorida (js/data/skins.js); senao, filtro antigo */
+    const skinSrc = typeof skinHue === 'string' && skinHue.indexOf('skin:') === 0 ? this.skinSheet(id, skinHue.slice(5)) : null;
+    if (typeof skinHue === 'string' && skinHue.indexOf('skin:') === 0) { /* sem filtro */ }
+    else if (skinHue === -1) { try { ctx.filter = 'grayscale(1)'; } catch (e) {} }
     else if (typeof skinHue === 'string') { try { ctx.filter = skinHue; } catch (e) {} } /* filtro pronto (sombra) */
     else if (skinHue) { try { ctx.filter = `hue-rotate(${skinHue}deg)`; } catch (e) {} }
     ctx.imageSmoothingEnabled = false;
@@ -324,7 +407,7 @@ const SpriteGen = {
     }
     if (dir < 0) ctx.scale(-1, 1);
 
-    const img = this.images[id];
+    const img = skinSrc || this.images[id];
     /* Folha ainda baixando: nao desenha bonequinho no lugar da arte. */
     if (!img && this._asked && this._asked[id] && !(this.failed && this.failed[id])) {
       ctx.restore();

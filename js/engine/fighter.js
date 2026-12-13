@@ -66,6 +66,9 @@ class Fighter {
     this.charge = [0, 0];
     this.ultimate = 0;
     this.skinHue = (opts && opts.skinHue) || 0;
+    /* skin escolhida na selecao (js/data/skins.js): folha recolorida */
+    this.skin = (opts && typeof opts.skin === 'string' && typeof Skins !== 'undefined' && Skins.valid(opts.skin)) ? opts.skin : 'original';
+    if (this.skin !== 'original' && !this.skinHue) this.skinHue = 'skin:' + this.skin;
     this.kit = (typeof POWERS !== 'undefined' && POWERS[def.id]) || null;
     this.element = this.kit ? this.kit.element : 'arcano';
     this.cd = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];

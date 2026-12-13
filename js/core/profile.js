@@ -6,7 +6,7 @@ const Profile = {
   KEY: 'dsfighters.profile.v2',
   ACCOUNT_KEY_PREFIX: 'dsfighters.profile.account.v1.',
   DEVICE_SETTINGS_KEY: 'dsfighters.profile.device-settings.v1',
-  SKINS_ENABLED: false,
+  SKINS_ENABLED: true, /* skins por troca de paleta (js/data/skins.js), dez/2026 */
   /* Du, Iales, Felipinho, Maximilian e Dolynho sao SECRETOS: so entram com codigo.
      Os codigos em si ficam so nas comparacoes abaixo — nunca em comentarios,
      README ou mensagens de erro (anti-vazamento, pedido do dono).
@@ -58,7 +58,11 @@ const Profile = {
     const skins = Object.assign({}, base || {});
     Object.keys(source).forEach((fid) => {
       if (!/^[a-z0-9][a-z0-9_-]{0,63}$/i.test(fid)) return;
-      const hue = Number(source[fid]);
+      const v = source[fid];
+      /* skin nova = id da lista (js/data/skins.js); numero = paleta antiga
+         (matiz), guardada como estava mas sem efeito na luta */
+      if (typeof v === 'string' && /^[a-z][a-z0-9-]{0,23}$/.test(v)) { skins[fid] = v; return; }
+      const hue = Number(v);
       if (hue === -1 || (Number.isFinite(hue) && hue >= 0 && hue <= 360)) skins[fid] = Math.round(hue);
     });
     return skins;
@@ -397,19 +401,21 @@ const Profile = {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   },
 
+  /* skin salva do lutador (id de js/data/skins.js) ou 'original' */
   skinFor(fid) {
-    if (!this.SKINS_ENABLED) return 0;
+    if (!this.SKINS_ENABLED) return 'original';
     const sk = this.data && this.data.skins && this.data.skins[fid];
-    return sk === -1 || (Number.isFinite(sk) && sk >= 0 && sk <= 360) ? sk : 0;
+    return typeof sk === 'string' && (typeof Skins === 'undefined' || Skins.valid(sk)) ? sk : 'original';
   },
-  setSkin(fid, hue) {
+  setSkin(fid, skinId) {
     if (!this.SKINS_ENABLED) return false;
     this.data = this._normalize(this.data || this.load());
     const id = String(fid || '').trim();
-    const value = Number(hue);
-    if (!id || !(value === -1 || (Number.isFinite(value) && value >= 0 && value <= 360))) return;
-    this.data.skins[id] = Math.round(value);
+    if (!id || typeof skinId !== 'string' || (typeof Skins !== 'undefined' && !Skins.valid(skinId))) return false;
+    if (this.data.skins[id] === skinId) return true;
+    this.data.skins[id] = skinId;
     this.save();
+    return true;
   },
   petFor(slot) {
     const id = this.data.pets[slot] || 'none';

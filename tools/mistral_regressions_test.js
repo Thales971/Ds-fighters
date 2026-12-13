@@ -54,14 +54,13 @@ function testProfileShapeAndCloudMerge() {
     profile: { skins: { stack: 210 }, stats: { bestSurvival: 7 } },
   });
   assert.equal(Profile.data.skins.stack, 210, 'newer cloud skin is preserved');
-  assert.equal(Profile.skinFor('stack'), 0, 'disabled skins never change the fighter');
-  assert.equal(Profile.setSkin('stack', 55), false, 'disabled skins cannot be saved');
-  assert.equal(Profile.data.skins.stack, 210, 'old preferences are not erased');
+  assert.equal(Profile.skinFor('stack'), 'original', 'old hue preferences never change the fighter');
+  assert.equal(Profile.setSkin('stack', 55), false, 'numeric hues are no longer saved');
+  assert.equal(Profile.data.skins.stack, 210, 'old preferences are not erased by an invalid save');
   assert.equal(Profile.data.stats.bestSurvival, 7, 'newer cloud survival record is merged');
 
-  Profile.SKINS_ENABLED = true; // Validate normalization independently of the disabled UI.
-  Profile.setSkin('stack', 55);
-  assert.equal(Profile.skinFor('stack'), 55, 'local skin update remains readable after save normalization');
+  assert.equal(Profile.setSkin('stack', 'rival'), true, 'palette skins are saved');
+  assert.equal(Profile.skinFor('stack'), 'rival', 'local skin update remains readable after save normalization');
   assert.equal(Profile.petFor(0).id, 'mistral', 'existing/new pet save IDs remain usable');
 }
 

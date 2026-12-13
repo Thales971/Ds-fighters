@@ -104,7 +104,7 @@ class Game {
              torneio usa bossFight e aumenta a vida DEPOIS do teto de 500. */
           const bs = this.cfg.bossScale;
           if (bs && bs.team === ti && def.boss && !this.cfg.bossFight) def = Object.assign({}, def, { stats: Object.assign({}, def.stats, { power: def.stats.power * (bs.power || 1), hp: Math.round(def.stats.hp * (bs.hp || 1)) }) });
-          const f = new Fighter(def, ti === 0 ? 260 : 700, ti === 0 ? 1 : -1, this, { team: ti, slot: ti, pet: k === 0 ? pet : PETS[0], skinHue: (typeof Profile !== 'undefined' && Profile.skinFor) ? Profile.skinFor(def.id) : 0 });
+          const f = new Fighter(def, ti === 0 ? 260 : 700, ti === 0 ? 1 : -1, this, { team: ti, slot: ti, pet: k === 0 ? pet : PETS[0], skin: (this.cfg.skins && this.cfg.skins[ti] && this.cfg.skins[ti][k]) || 'original' });
           if (k > 0) f.benched = true;
           return f;
         }),
@@ -112,6 +112,9 @@ class Game {
         tagCd: 0,
       };
     });
+    if (typeof SpriteGen !== 'undefined' && SpriteGen.warmSkins) {
+      SpriteGen.warmSkins(this.teams.reduce((acc, t) => acc.concat(t.members.map((m) => [m.def.id, m.skin])), []));
+    }
     this.running = true;
     this.paused = false;
     this.applyTourneyBuffs();
