@@ -185,7 +185,7 @@ function accToggle(settings, id, on) {
    Devolve { x, y, w, h } do retângulo do acessório olhando pra direita. */
 function accPlacement(acc, box, sc, imgW, imgH) {
   const s = sc || 1;
-  /* maxW: teto em px do sprite, para asa/cauda/prancha nao crescerem quando a cabeca medida fica larga num golpe */
+  /* maxW: teto em px do sprite (a prancha nao cresce quando a cabeca medida fica larga num golpe) */
   const w = Math.min(box.w * (acc.wMul || 1), acc.maxW || Infinity) * s;
   const h = w * (imgH / Math.max(1, imgW));
   const cx = (box.x + (acc.xOff || 0) * box.w) * s;
