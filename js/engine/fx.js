@@ -77,6 +77,13 @@ const ART_SHEETS = {
   'fx2:dev-senior-electric': { src: 'assets/abilities/dev-senior-electric.png', size: 128, cols: 4, rows: 1 },
   /* CAPTCHA GUARD (tools/build_captcha_fx.py) — so com login */
   'abil:captcha-guard': { src: 'assets/abilities/captcha-guard.png', size: 128, cols: 4, rows: 5, v: 'v82-captcha' },
+  /* TOMBA O TREVOSO (tools/build_tomba.py): 9 linhas — corrente, olhar, pilar de brasa, bafo,
+     roda em chamas | caveira, moto espectral, anel de caveirinhas, impacto de brasa com elos */
+  'abil:tomba': { src: 'assets/abilities/tomba.png', size: 128, cols: 4, rows: 9 },
+  'fx2:tomba': { src: 'assets/abilities/tomba.png', size: 128, cols: 4, rows: 9 },
+  /* poses de especial (celula 320, pe em y=306) e a moto (celula 400, roda em y=386) */
+  'fx2:tomba-esp': { src: 'assets/fx/tomba-esp.png', size: 320, cols: 4, rows: 4 },
+  'fx2:tomba-moto': { src: 'assets/fx/tomba-moto.png', size: 400, cols: 4, rows: 2 },
   /* LZINN (tools/build_lzinn_fx.py): 17 linhas — fichas, moedas, portas, trem, roleta 777, raios */
   'abil:lzinn': { src: 'assets/abilities/lzinn.png', size: 128, cols: 4, rows: 17 },
   'fx2:lzinn': { src: 'assets/abilities/lzinn.png', size: 128, cols: 4, rows: 17 },
@@ -138,7 +145,7 @@ const Art = {
      pela versao recolorida quando ela ja esta pronta */
   fxSkin: null,
   cell(ctx, key, row, col, x, y, opts = {}) {
-    let img = this.images[key];
+    let img = opts.img || this.images[key]; /* opts.img: a mesma folha ja recolorida (atlas de pose com skin) */
     const s = ART_SHEETS[key];
     if (!img || !s) return false;
     if (this.fxSkin && typeof SkinFx !== 'undefined') { const t = SkinFx.tinted(img, key, this.fxSkin); if (t) img = t; }

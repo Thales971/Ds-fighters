@@ -119,7 +119,7 @@ def main():
         'cell': CELL,
         'cols': COLS,
         'file': 'assets/ui/roster-portraits.png',
-        'version': 'v83-lzinn',
+        'version': 'v84-tomba',
         'order': order,
         'crops': crops,
     }

@@ -1,6 +1,6 @@
 # Tomba o Trevoso — ficha do personagem
 
-> **Ainda NÃO está implementado no jogo.** Esta pasta só tem arte (sprites, efeitos e conceitos) e esta ficha. Nada foi ligado ao código, ao elenco, aos dados ou ao service worker.
+> **No jogo desde dez/2026** (fora do modo história). A montagem está em `tools/build_tomba.py`, os dados em `js/data/roster.js` (seção TOMBA O TREVOSO), o kit em `js/data/kits-final.js` e a força em `js/data/balance-final.js`. O Olhar da Penitência virou a abertura da ultimate, porque o jogo tem 5 espaços de poder. Esta pasta continua sendo a arte-fonte.
 
 ## Quem é
 **Nome:** Tomba o Trevoso
@@ -47,5 +47,4 @@ Comparação: projéteis do elenco ficam em 10–14 de dano com custo 25; supers
 - `preview/folha-de-contato.png` e `preview/comparacao-efeitos.png` (Tomba ao lado de du.png e hana.png)
 
 ## Status
-Só arte. Para colocar no jogo depois, é preciso: copiar `sprites/tomba.png` pra `assets/sprites/` e `efeitos-jogo/tomba*.png` pra `assets/abilities/`, registrar no `layout.js`, criar a entrada em `js/data/fighters.js`, ligar `abil:tomba` no `js/engine/fx.js` (size 128, cols 4, rows 5; o extra com rows 4) e atualizar o `asset-hashes.js` e o service worker. A moto (`tomba-moto.png`, célula 400×260) precisa de tratamento próprio no código.
-
+No jogo. Os números finais (dano, recarga, força) são os do código, não os sugeridos acima: o Tomba foi calibrado por simulação pra ficar acima do BHM e abaixo da Lyra.

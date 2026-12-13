@@ -854,6 +854,19 @@ const KITS_FINAL = {
     ],
     "signature": {"ability":{},"basic":{},"desc":"A ultimate é uma aposta: no JACKPOT fica imortal, regenera e recarrega tudo por 5 segundos; cada giro errado aumenta a chance do próximo.","trait":"SORTE DE INFLUENCER"},
   },
+  /* TOMBA O TREVOSO */
+  "tomba": {
+    "element": "brasa",
+    "theme": "motoqueiro da brasa: corrente com kunai, bafo de fogo, pilar de brasa, moto em chamas e a caveira flamejante",
+    "powers": [
+      {"castArt":{"row":0,"sheet":"tomba-esp"},"cd":50,"desc":"Joga a kunai na corrente em brasa e puxa o rival pra perto: VEM CÁ! Deixa tonto e queimando.","dmg":14,"fx":{"burn":90},"id":"corrente-infernal","impactColor":"#FF6A1A","impactRow":8,"impactSheets":[],"kind":"pull","name":"Corrente Infernal","range":380,"row":0,"sfx":"metal","slot":"simple","stun":30,"visualRow":0,"visualSheet":"tomba"},
+      {"castArt":{"row":3,"sheet":"tomba-esp"},"cd":44,"desc":"Cone de fogo curto na frente: QUEIMA forte quem está perto.","dmg":17,"fx":{"burn":220},"id":"bafo-do-trevoso","impactColor":"#FF8A2A","impactRow":8,"impactSheets":[],"kind":"beam","name":"Bafo do Trevoso","range":170,"row":3,"sfx":"fire","slot":"simple","stun":18,"visualRow":3,"visualSheet":"tomba"},
+      {"castArt":{"row":2,"sheet":"tomba-esp"},"castRow":2,"cd":60,"desc":"Some num pilar de fogo e reaparece colado no rival com socos em brasa.","dmg":24,"fx":{"burn":140},"hits":3,"id":"teleporte-de-brasa","impactColor":"#FF6A1A","impactRow":8,"impactSheets":[],"kind":"rush","meter":0,"name":"Teleporte de Brasa","row":2,"sfx":"fire","slot":"charge","teleport":true,"visualRow":2,"visualSheet":"tomba"},
+      {"cd":62,"desc":"Atravessa a arena na moto em chamas e deixa um rastro de fogo no chão.","dmg":24,"fx":{"burn":160},"heavy":true,"id":"rastro-da-moto","impactColor":"#FF6A1A","impactRow":8,"impactSheets":[],"kind":"dash","meter":1,"name":"Rastro da Moto","ride":{"foot":14,"row":0,"scale":0.87,"sheet":"tomba-moto","speed":4},"reach":480,"row":4,"sfx":"dash","slot":"charge","speed":18,"trail":{"burn":60,"dmg":0.05,"every":4,"row":8,"time":60,"w":90},"whiffRecovery":16,"visualRow":4,"visualSheet":"tomba"},
+      {"castArt":{"row":1,"sheet":"tomba-esp"},"cd":150,"desc":"ULT: o olhar da penitência acende, ele vira a caveira flamejante, atropela o rival na moto do inferno e puxa de volta na corrente. Fica na FORMA CAVEIRA por 8s com +20% de dano.","dmg":48,"form":{"label":"FORMA CAVEIRA","time":480},"fx":{"burn":240,"stun":20},"hits":5,"id":"noite-do-trevoso","impactColor":"#FF6A1A","impactRow":7,"impactSheets":[],"kind":"rush","name":"Noite do Trevoso","ride":{"foot":14,"row":1,"scale":0.87,"sheet":"tomba-moto"},"row":5,"sfx":"ultimate","slot":"ultimate","teleport":true,"visualRow":5,"visualSheet":"tomba"},
+    ],
+    "signature": {"ability":{},"basic":{},"desc":"Corrente que puxa o rival, bafo de fogo, teleporte num pilar de brasa e a moto que deixa fogo no chão. Na ultimate vira a caveira flamejante com +20% de dano.","trait":"MOTOQUEIRO DA BRASA"},
+  },
 };
 /* assinaturas de quem nao tem kit proprio aqui */
 const SIGNATURES_FINAL_EXTRA = {};
