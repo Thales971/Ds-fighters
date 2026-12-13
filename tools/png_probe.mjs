@@ -2,7 +2,7 @@
 /* ============================================================
    DS FIGHTERS — sonda de PNG (sem dependência externa).
 
-   Decodifica PNG 8-bit (RGBA/RGB, não entrelaçado) usando só o
+   Decodifica PNG 8-bit (RGBA/RGB/paleta, não entrelaçado) usando só o
    zlib do Node, e mede o conteúdo de cada célula da folha de
    sprite: caixa do desenho (bbox), altura, largura, pé (ymax) e
    se o desenho está encostando/estourando a borda da célula.
@@ -32,6 +32,7 @@ export function decodePNG(buf) {
   let off = 8;
   let w = 0, h = 0, depth = 0, ctype = 0, interlace = 0;
   const idat = [];
+  let plte = null, trns = null;
   while (off < buf.length) {
     const len = buf.readUInt32BE(off);
     const type = buf.toString('ascii', off + 4, off + 8);
@@ -43,12 +44,16 @@ export function decodePNG(buf) {
       ctype = data[9];
       interlace = data[12];
     } else if (type === 'IDAT') idat.push(data);
+    else if (type === 'PLTE') plte = Buffer.from(data);
+    else if (type === 'tRNS') trns = Buffer.from(data);
     else if (type === 'IEND') break;
     off += 12 + len;
   }
   if (depth !== 8) throw new Error(`bitDepth ${depth} não suportado`);
   if (interlace) throw new Error('PNG entrelaçado não suportado');
-  const channels = { 0: 1, 2: 3, 4: 2, 6: 4 }[ctype];
+  /* 3 = paleta (as folhas otimizadas viraram PNG de paleta): 1 byte por pixel */
+  const channels = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 }[ctype];
+  if (ctype === 3 && !plte) throw new Error('PNG de paleta sem PLTE');
   if (!channels) throw new Error(`colorType ${ctype} não suportado`);
   const raw = zlib.inflateSync(Buffer.concat(idat));
   const stride = w * channels;
@@ -78,6 +83,7 @@ export function decodePNG(buf) {
       const d = (y * w + x) * 4;
       if (channels === 4) { out[d] = cur[s]; out[d + 1] = cur[s + 1]; out[d + 2] = cur[s + 2]; out[d + 3] = cur[s + 3]; }
       else if (channels === 3) { out[d] = cur[s]; out[d + 1] = cur[s + 1]; out[d + 2] = cur[s + 2]; out[d + 3] = 255; }
+      else if (ctype === 3) { const k = cur[s]; out[d] = plte[k * 3]; out[d + 1] = plte[k * 3 + 1]; out[d + 2] = plte[k * 3 + 2]; out[d + 3] = trns && k < trns.length ? trns[k] : 255; }
       else if (channels === 1) { out[d] = out[d + 1] = out[d + 2] = cur[s]; out[d + 3] = 255; }
       else { out[d] = out[d + 1] = out[d + 2] = cur[s]; out[d + 3] = cur[s + 1]; }
     }
