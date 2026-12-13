@@ -500,7 +500,32 @@ const SkinFx = {
             if (estilo === 'estrelas') {
               ctx.beginPath();
               ctx.moveTo(x, y - 5); ctx.lineTo(x + 2, y); ctx.lineTo(x, y + 5); ctx.lineTo(x - 2, y); ctx.fill();
-            } else ctx.fillRect(Math.round(x - 2), Math.round(y - 2), 4, 4);
+            } else if (estilo === 'nevoa') {
+              /* névoa: bolhas macias, nada de quadrado */
+              ctx.globalAlpha = 0.32;
+              ctx.beginPath();
+              ctx.ellipse(x, y, 9, 5, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.globalAlpha = 0.55;
+              ctx.beginPath();
+              ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+              ctx.fill();
+            } else if (estilo === 'ouro') {
+              /* brilho de areia dourada: cruzinha */
+              ctx.fillRect(Math.round(x - 4), Math.round(y), 9, 1);
+              ctx.fillRect(Math.round(x), Math.round(y - 4), 1, 9);
+            } else if (estilo === 'pelo') {
+              /* marcas de garra */
+              ctx.globalAlpha = 0.75;
+              for (let g = 0; g < 3; g++) ctx.fillRect(Math.round(x - 4 + g * 3), Math.round(y - 3 + g), 1, 6);
+            } else if (estilo === 'glitch') {
+              ctx.globalAlpha = 0.7;
+              ctx.fillRect(Math.round(x - 6), Math.round(y), 12, 2);
+            } else {
+              /* escamas: brasa em losango */
+              ctx.beginPath();
+              ctx.moveTo(x, y - 3); ctx.lineTo(x + 3, y); ctx.lineTo(x, y + 3); ctx.lineTo(x - 3, y); ctx.fill();
+            }
           }
         }
         ctx.restore();

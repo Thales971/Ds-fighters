@@ -102,15 +102,15 @@ const ACC_LIST = [
      chapéu, para a mítica e a rara mudarem o contorno e não só a cor. */
   { id: 'asas-fenix', icon: '🔥', name: 'Asas de Fênix', slot: 'costas', fit: 'back', wMul: 5.1, seat: 0.35, hang: 0.22, xOff: 0.02,
     desc: 'Duas asas de fogo abertas atrás do corpo.', src: 'assets/acc/asas-fenix.png' },
-  { id: 'cauda-dragao', icon: '🐉', name: 'Cauda de Dragão', slot: 'cauda', fit: 'back', wMul: 4.2, seat: 2.15, hang: 0.12, xOff: -1.25,
+  { id: 'cauda-dragao', icon: '🐉', name: 'Cauda de Dragão', slot: 'cauda', fit: 'back', wMul: 3.3, maxW: 150, seat: 2.3, hang: 0.25, xOff: -1.05,
     desc: 'Cauda de cobre com espinhos, diferente da barbatana.', src: 'assets/acc/cauda-dragao.png' },
-  { id: 'cauda-sereia', icon: '🧜', name: 'Cauda de Sereia', slot: 'cauda', fit: 'back', wMul: 2.9, seat: 2.5, hang: 0.2, xOff: -0.85,
+  { id: 'cauda-sereia', icon: '🧜', name: 'Cauda de Sereia', slot: 'cauda', fit: 'back', wMul: 2.3, maxW: 96, seat: 2.5, hang: 0.06, xOff: -0.6,
     desc: 'Barbatana que fecha o corpo em vez das pernas.', src: 'assets/acc/cauda-sereia.png' },
-  { id: 'orelhas-lobo', icon: '🐺', name: 'Orelhas de Lobo', slot: 'orelhas', fit: 'top', wMul: 1.55, seat: -0.02, xOff: 0,
+  { id: 'orelhas-lobo', icon: '🐺', name: 'Orelhas de Lobo', slot: 'orelhas', fit: 'top', wMul: 1.2, seat: 0.22, xOff: -0.04,
     desc: 'Duas orelhas altas, com pelo por dentro.', src: 'assets/acc/orelhas-lobo.png' },
   { id: 'mascara-farao', icon: '🎭', name: 'Máscara de Faraó', slot: 'olhos', fit: 'eyes', wMul: 1.12, at: 0.52, xOff: 0.04,
     desc: 'Máscara de ouro com olhos de lápis-lazúli.', src: 'assets/acc/mascara-farao.png' },
-  { id: 'capuz-nevoa', icon: '🌫️', name: 'Capuz de Névoa', slot: 'cabeca', fit: 'top', wMul: 1.85, seat: 1.02, xOff: -0.04,
+  { id: 'capuz-nevoa', icon: '🌫️', name: 'Capuz de Névoa', slot: 'cabeca', fit: 'top', wMul: 1.55, seat: 1.32, xOff: -0.04,
     desc: 'Capuz roxo que desce em névoa pelos ombros.', src: 'assets/acc/capuz-nevoa.png' },
   { id: 'barras-holo', icon: '📺', name: 'Scanlines', slot: 'corpo', fit: 'over', wMul: 2.2, at: 1.7, xOff: 0,
     desc: 'Três faixas finas de projeção. O corpo aparece por baixo.', src: 'assets/acc/barras-holo.png' },
@@ -124,9 +124,9 @@ const ACC_LIST = [
     desc: 'Folhas e uma frutinha. Não é a coroa de ouro.', src: 'assets/acc/coroa-folhas.png' },
   { id: 'chapeu-pirata-fantasma', icon: '👻', name: 'Chapéu Fantasma', slot: 'cabeca', fit: 'top', wMul: 1.45, seat: 0.36, xOff: 0,
     desc: 'Tricórnio translúcido com brilho. Não é o chapéu opaco do pirata.', src: 'assets/acc/chapeu-pirata-fantasma.png' },
-  { id: 'asas-dragao', icon: '🐉', name: 'Asas de Dragão', slot: 'costas', fit: 'back', wMul: 6.2, seat: 0.2, hang: 0.18, xOff: 0,
+  { id: 'asas-dragao', icon: '🐉', name: 'Asas de Dragão', slot: 'costas', fit: 'back', wMul: 4.6, maxW: 210, seat: 0.75, hang: 0.3, xOff: -0.1,
     desc: 'Couro e osso, maiores que as asas de fogo.', src: 'assets/acc/asas-dragao.png' },
-  { id: 'chifres-dragao', icon: '🐲', name: 'Chifres de Dragão', slot: 'chifres', fit: 'top', wMul: 1.9, seat: -0.2, xOff: 0,
+  { id: 'chifres-dragao', icon: '🐲', name: 'Chifres de Dragão', slot: 'chifres', fit: 'top', wMul: 1.25, seat: 0.3, xOff: -0.06,
     desc: 'Dois chifres altos de cobre.', src: 'assets/acc/chifres-dragao.png' },
 
   /* PREMIOS DOS DESAFIOS DIARIOS (js/ui/desafios.js): trancados ate ganhar;
@@ -185,7 +185,8 @@ function accToggle(settings, id, on) {
    Devolve { x, y, w, h } do retângulo do acessório olhando pra direita. */
 function accPlacement(acc, box, sc, imgW, imgH) {
   const s = sc || 1;
-  const w = box.w * (acc.wMul || 1) * s;
+  /* maxW: teto em px do sprite, para asa/cauda/prancha nao crescerem quando a cabeca medida fica larga num golpe */
+  const w = Math.min(box.w * (acc.wMul || 1), acc.maxW || Infinity) * s;
   const h = w * (imgH / Math.max(1, imgW));
   const cx = (box.x + (acc.xOff || 0) * box.w) * s;
   const top = box.y * s, hh = box.h * s;
