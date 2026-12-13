@@ -37,6 +37,11 @@ check('peca mais elaborada custa mais', Skins.price('pirata') > Skins.price('mon
   check('sem price cai no fallback da raridade', Skins.price('rival') === Skins.rarity('rival').price);
   rival.price = backup;
 }
+const praia = SKINS.filter((s) => s.praia && !s.lendario);
+const verao = SKINS.filter((s) => s.lendario);
+check('cada lutador tem a Praia ultra rara na faixa', praia.length >= 64 && praia.every((s) => s.rar === 'ultra-rara' && s.price >= 1500 && s.price <= 2500 && s.acc.includes('oculos') && s.falas.intro.length && s.falas.win.length));
+check('falas de praia nao se repetem', new Set(praia.flatMap((s) => s.falas.intro.concat(s.falas.win))).size === praia.length * 2);
+check('cada lutador tem o Verao Lendario mitico', verao.length === praia.length && verao.every((s) => s.rar === 'mitica' && s.price >= 3000 && s.price <= 5000 && s.acc.some((a) => a.startsWith('prancha-surf-')) && s.falas.intro.length >= 3 && s.falas.win.length >= 3));
 check('miticas e raras classicas vestem a silhueta', ['asas-fenix', 'cauda-dragao', 'cauda-sereia', 'orelhas-lobo', 'capuz-nevoa', 'barras-holo', 'mascara-farao'].every((id) => SKINS.some((s) => (s.acc || []).includes(id))) && Skins.accFor('cangaceiro').includes('chapeu-canga') && Skins.accFor('ninja').includes('capuz-ninja') && Skins.accFor('viking').includes('elmo-viking') && Skins.accFor('cauboi').includes('chapeu-cauboi') && Skins.accFor('pirata').includes('chapeu-pirata'));
 check('toda skin (menos a Original) tem raridade', SKINS.every((s) => s.id === 'original' ? !s.rar : !!Skins.rarity(s.id)));
 check('ha skins em todas as raridades', RARIDADES.every((r) => by(r.id).length >= 4), RARIDADES.map((r) => r.id + ':' + by(r.id).length).join(' '));
@@ -132,7 +137,12 @@ const guia = fs.existsSync(path.join(ROOT, 'docs/SKINS.md')) ? fs.readFileSync(p
 const realHash = (/SKINS_ALL_HASH: '([0-9a-f]{8})'/.exec(src) || [])[1];
 const palavras = (guia.toLowerCase().match(/[a-z0-9-]+/g) || []).flatMap((w) => [w, w.replace(/-/g, '')]);
 check('guia nao vaza o codigo das skins', !palavras.some((w) => Profile._hashId(w) === realHash));
-const accIds = new Set([...fs.readFileSync(path.join(ROOT, 'js/data/accessories.js'), 'utf8').matchAll(/id: '([a-z0-9-]+)'/g)].map((m) => m[1]));
+const accSrc = fs.readFileSync(path.join(ROOT, 'js/data/accessories.js'), 'utf8');
+const accVm = { Image: function Image() { this.complete = false; }, assetUrl: (u) => u };
+accVm.globalThis = accVm;
+require('vm').createContext(accVm);
+require('vm').runInContext(accSrc + '\n;globalThis.ACC_LIST = ACC_LIST;', accVm);
+const accIds = new Set(accVm.ACC_LIST.map((a) => a.id)); /* lista que o jogo monta de verdade, com os lacos */
 const faltam = SKINS.flatMap((s) => s.acc || []).filter((a) => !accIds.has(a) || !fs.existsSync(path.join(ROOT, 'assets/acc', a + '.png')));
 check('todo acessorio de traje existe (dados e PNG)', !faltam.length, faltam.join(' '));
 
