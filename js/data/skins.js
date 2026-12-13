@@ -732,7 +732,7 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
     if (mx !== mn) H = mx === r ? 60 * (((g - b) / (mx - mn)) % 6) : mx === g ? 60 * ((b - r) / (mx - mn) + 2) : 60 * ((r - g) / (mx - mn) + 4);
     return [0.45, 0.72, 1, 1.25].map((k) => hex(H, Math.min(0.6, S), Math.max(0.08, Math.min(0.92, L * k))));
   };
-  const CHAPEUS = ['chapeu-palha', 'bone-virado', 'viseira'];
+  const CHAPEUS = ['chapeu-palha', 'bone-virado'];
   const VERAO_FALA = [
     ['O sol nasceu do meu lado.', 'Pôr do sol com placar fechado.'],
     ['Hoje a onda sou eu.', 'A onda passou. Você ficou.'],
@@ -762,7 +762,7 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
       ramp: rampaCamisa(h, sat),
       ramp2: rampaFlor(hf),
       bermuda: rampaBermuda(bc),
-      acc: [CHAPEUS[i % 3], 'oculos', 'colar-flores-' + ((i % 6) + 1)],
+      acc: [CHAPEUS[i % 2], 'oculos', 'colar-flores-' + ((i % 6) + 1)],
       fx: [livre(186 + (i % 8) * 3, 0.85, 0.5 + (i % 5) * 0.05), livre(hf, 0.85, 0.6 + (i % 4) * 0.04)],
       price: 1500 + ((i * 37) % 1001),
       falas: { intro: [fala[0]], win: [fala[1]] },

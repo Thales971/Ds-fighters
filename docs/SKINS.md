@@ -13,7 +13,7 @@ Imagens de exemplo ficam em `docs/skins/`.
 
 Cada lutador do elenco tem pelo menos duas skins em cada raridade (as globais) e mais **duas exclusivas** temáticas (`id` terminado em `-alfa` e `-lenda`), de rara e ultra rara, ou rara e mítica nos chefes. Além disso, cada lutador tem duas skins de praia:
 
-- **Praia** (ultra rara, 1.500–2.500 🪙): camisa havaiana com hibiscos, bermuda lisa de outra cor com o cós claro, óculos escuros, um dos três chapéus de sol (palha, boné virado ou viseira) e um colar de flores no pescoço. O especial ganha respingo, onda, areia e bolhas.
+- **Praia** (ultra rara, 1.500–2.500 🪙): camisa havaiana com hibiscos, bermuda lisa de outra cor com o cós claro, óculos escuros, chapéu de palha ou boné virado e um colar de flores no pescoço. O especial ganha respingo, onda, areia e bolhas.
 - **Verão Lendário** (mítica, 3.200–5.000 🪙): camisa em degradê de pôr do sol, bermuda de onda com espuma, coroa de hibisco, óculos neon, colar de flores e prancha de surfe nas costas. O golpe usa o tema de ondas das míticas e cada lutador ganha três falas de entrada e três de vitória.
 
 Arte em `tools/build_praia_acc.py`. Fotos tiradas no jogo: `docs/skins/praia.jpg`, `docs/skins/verao-lendario.jpg` e `docs/skins/praia-luta.jpg`. A folha recolorida só é gerada quando a skin entra em cena, e o cache continua em 8 folhas, para a loja e a luta não carregarem o elenco inteiro.

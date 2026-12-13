@@ -145,15 +145,13 @@ const ACC_LIST = [
   { id: 'gorro-roxo', icon: '🎅', name: 'Gorro Roxo', slot: 'cabeca', fit: 'top', wMul: 1.3, seat: 0.42, xOff: 0, premio: true,
     desc: 'Prêmio dos desafios do dia. O gorro da noite.', src: 'assets/acc/gorro-roxo.png' },
 ];
-/* PRAIA (tools/build_praia_acc.py): tres chapeus de sol e um colar havaiano
+/* PRAIA (tools/build_praia_acc.py): dois chapeus de sol e um colar havaiano
    no pescoco, em seis combinacoes de flor. O oculos escuro ja existe. */
 ACC_LIST.push(
   { id: 'chapeu-palha', icon: '👒', name: 'Chapéu de Palha', slot: 'cabeca', fit: 'top', wMul: 1.5, seat: 0.4, xOff: 0.04,
     desc: 'Palha trançada e fita vermelha. Sombra garantida.', src: 'assets/acc/chapeu-palha.png' },
   { id: 'bone-virado', icon: '🧢', name: 'Boné Virado', slot: 'cabeca', fit: 'top', wMul: 1.32, seat: 0.36, xOff: -0.06,
     desc: 'A aba fica para trás. Clássico de verão.', src: 'assets/acc/bone-virado.png' },
-  { id: 'viseira', icon: '🎾', name: 'Viseira', slot: 'cabeca', fit: 'top', wMul: 1.22, seat: 0.47, xOff: 0.12,
-    desc: 'Viseira de sol, aba amarela. Cabelo ao vento.', src: 'assets/acc/viseira.png' },
 );
 /* Verão Lendário (mítica de praia): coroa de hibisco e prancha nas costas. */
 ACC_LIST.push(

@@ -4,7 +4,6 @@
 
 - chapeu-palha: palha trancada com fita.
 - bone-virado: o bone do v2 com a aba pra tras, em turquesa.
-- viseira: viseira de sol, aba pra frente.
 - colar-flores-1..6: colar havaiano no pescoco, seis combinacoes de flor.
 
 Antes havia um item solto ao lado de cada lutador (prancha, balde...). Ele
@@ -48,15 +47,6 @@ def bone_virado():
     p.rect(21, 6, 25, 9, rgb('f4f1ea'))  # sol no logo
     p.rect(22, 7, 24, 8, rgb('ffb020'))
     p.finish('bone-virado')
-
-
-def viseira():
-    p = Peca(34, 10)
-    faixa, aba = rgb('ff6f91'), rgb('ffd24a')
-    p.rect(2, 2, 24, 5, faixa)           # tira em volta da cabeca
-    p.poly([(16, 4), (33, 5), (31, 8), (16, 7)], aba)  # aba pra frente
-    p.line([(18, 5), (30, 6)], rgb('fff0a0'))
-    p.finish('viseira')
 
 
 FLORES = [
@@ -117,6 +107,5 @@ if __name__ == '__main__':
         prancha(i, *cores)
     chapeu_palha()
     bone_virado()
-    viseira()
     for i, (a, b) in enumerate(FLORES, 1):
         colar(i, a, b)
