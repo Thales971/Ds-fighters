@@ -12,6 +12,8 @@ Gera, por lutador:
 
 Uso: python3 tools/integrate_fighter.py hana cyber-psicopata
 """
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -132,7 +134,7 @@ def load_sheet(path, min_sz=350, row_bands=None, col_bands=None, flood=True, den
             if n:
                 sizes = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
                 big = np.zeros(n + 1, bool)
-                big[1:] = sizes > 250
+                big[1:] = sizes > 30
                 flooded = flooded | big[lab]
         fg = ndimage.binary_closing(~flooded, structure=np.ones((3, 3)))
     else:
@@ -401,6 +403,7 @@ def tres_folhas_cfg(fid, nome, idle_h=200):
         'denoise': True,  # JPEG 1152x864
         'grid_cc': (4, 2),
         'defringe': 5,
+        'paletiza': True,
         'auto_scale': {'idle_h': idle_h, 'refs': {0: (0, 0), 1: (3, 1), 2: (0, 0)}},
         'no_shake': tuple(SPRITE_POSES_ALL),
         'poses': tres_folhas_poses(),
@@ -1390,6 +1393,7 @@ FIGHTERS = {
         'abilities_keep': True,  # habilidades antigas continuam
         'holes': True,
         'white_bg': (1,),  # titan-2 veio com fundo branco
+        'paletiza': True,
         'no_shake': ('punch', 'kick', 'cpunch', 'ckick', 'jpunch', 'jkick', 'special', 'hit', 'block', 'ko', 'win', 'jump', 'crouch'),
         'poses': TITAN2_POSES,
         'ui_cell': (0, 1, 0, False),  # andando: rosto livre das luvas
@@ -1671,6 +1675,32 @@ def kill_magenta(path):
     Image.fromarray(a).save(path)
 
 
+def paletiza(path):
+    """Por ultimo (depois do kill_magenta, que regrava em RGBA): nada abaixo da linha do chao
+    (resto de alfa do unsharp afundava o pe) e 256 cores como o resto do elenco (folha ~3x
+    menor; o recolor das skins conta com folha indexada)."""
+    arr = np.array(Image.open(path).convert('RGBA'))
+    for r in range(arr.shape[0] // CH):
+        arr[r * CH + BASE + 1:(r + 1) * CH, :, 3] = 0
+    Image.fromarray(arr, 'RGBA').save(path)
+    if shutil.which('pngquant'):
+        subprocess.run(['pngquant', '256', '--skip-if-larger', '--force', '--ext', '.png', '--speed', '1',
+                        str(path)], check=False)
+    im = Image.open(path)
+    if im.mode == 'P' and isinstance(im.info.get('transparency'), bytes):
+        # o pontilhado do pngquant deixa alfa 1-3 no que era transparente (e abaixo do chao)
+        trns = bytearray(im.info['transparency'])
+        trns = bytearray(0 if t <= 3 else t for t in trns)
+        idx = np.array(im)
+        zero = trns.index(0) if 0 in trns else None
+        if zero is not None:
+            for r in range(idx.shape[0] // CH):
+                idx[r * CH + BASE + 1:(r + 1) * CH, :] = zero
+            out = Image.fromarray(idx, 'P')
+            out.putpalette(im.getpalette())
+            out.save(path, transparency=bytes(trns), optimize=True)
+
+
 def main():
     ids = sys.argv[1:] or list(FIGHTERS)
     for fid in ids:
@@ -1711,6 +1741,8 @@ def main():
         if cfg.get('denoise'):  # folha JPEG: borda magenta que sobrou depois do filtro
             for pth in (ROOT / f'assets/sprites/{fid}.png', ROOT / f'assets/ui/face-{fid}.png', ROOT / f'assets/ui/portrait-{fid}.png'):
                 kill_magenta(pth)
+        if cfg.get('paletiza'):
+            paletiza(ROOT / f'assets/sprites/{fid}.png')
         print('ok', fid)
 
 

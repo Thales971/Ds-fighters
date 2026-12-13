@@ -113,7 +113,7 @@ const ROSTER_PORTRAITS = {
       "frame": "idle-0"
     },
     "frontend": {
-      "x": 89,
+      "x": 91,
       "y": 37,
       "side": 136,
       "source": "assets/sprites/frontend.png",
