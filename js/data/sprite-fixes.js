@@ -14,18 +14,12 @@
 (() => {
   if (typeof SPRITE_LAYOUT === 'undefined' || !SPRITE_LAYOUT.perFighter) return;
   const R = { idle: 0, crouch: 3, hit: 11 };
+  /* REDESENHADOS (dez/2026, tools/integrate_fighter.py tres_folhas_cfg): a folha
+     nova ja tem todas as poses no tamanho certo; os remendos antigos do
+     layout.js (escala geral, poseScale, linhas trocadas) nao valem mais */
+  for (const id of ['qa', 'devops', 'java', 'gitmaster', 'scrum', 'meta', 'frontend',
+    'fullstack', 'hacker', 'bughunter', 'xeon', 'kotlin']) delete SPRITE_LAYOUT.perFighter[id];
   const FIX = {
-    /* YUMI: escala geral 1.22; bloqueio/dano minusculos; KO era a estocada em pe */
-    kotlin: {
-      rows: { ko: R.hit }, koFall: true,
-      poseScale: { block: 2.15, hit: 1.4, special: 1.4, ko: 1.4 },
-    },
-    /* TRACY (bughunter): soco agachado era um chute alto em pe; bloqueio minusculo */
-    bughunter: {
-      rows: { cpunch: R.crouch },
-      frames: { cpunch: 2, ckick: 1 },
-      poseScale: { ckick: 0.68, block: 1.67, hit: 1.2, special: 1.2 },
-    },
     /* NINA: bloqueio/vitoria eram close-ups cortados na borda, KO era a vitoria
        cortada pela metade, 3o quadro do dano cortado */
     'nina-vector': {
@@ -38,38 +32,7 @@
       frames: { ko: 1 },
       poseScale: { ko: 1.35, jump: 0.83 },
     },
-    /* ADA: bloqueio minusculo, agachado-chute com chute em pe, KO era a estocada */
-    qa: {
-      rows: { ko: R.hit }, koFall: true,
-      frames: { ckick: 1 },
-      poseScale: { block: 1.76, hit: 1.2, special: 1.3, ckick: 0.72, ko: 1.15 },
-    },
-    /* KAEL: agachados com chute alto em pe, 3o quadro do chute no ar cortado, KO era um soco */
-    java: {
-      rows: { cpunch: R.crouch, ko: R.hit }, koFall: true,
-      frames: { ckick: 1, jkick: 2 },
-      poseScale: { crouch: 1.15, cpunch: 1.15, ckick: 0.68, block: 1.38 },
-    },
     /* TITAN: folha redesenhada (dez/2026) ja vem com todas as poses */
-    /* MIRA: mesma familia de folha da Ada */
-    frontend: {
-      rows: { cpunch: R.crouch, ko: R.hit }, koFall: true,
-      frames: { ckick: 1 },
-      poseScale: { block: 1.75, special: 1.2, ckick: 0.66, ko: 1.1 },
-    },
-    /* KAIRO: o agachado inteiro era chute alto em pe; o 1o quadro do chute e
-       um agachado grande de verdade: os agachados usam so ele */
-    scrum: {
-      rows: { crouch: 5, cpunch: 5, ckick: 5, ko: R.hit }, koFall: true,
-      frames: { crouch: 1, cpunch: 1, ckick: 1, jkick: 3 },
-      poseScale: { crouch: 0.7, cpunch: 0.72, ckick: 0.7, block: 1.41 },
-    },
-    /* OMNI: soco agachado era chute em pe, bloqueio minusculo, KO era o especial */
-    fullstack: {
-      rows: { cpunch: R.crouch, ko: R.hit }, koFall: true,
-      frames: { ckick: 1 },
-      poseScale: { ckick: 0.8, block: 1.56, special: 1.2, ko: 1.1 },
-    },
     /* CROMO: KO era o especial, bloqueio pequeno, chute agachado em pe */
     merc: {
       rows: { ko: R.hit }, koFall: true,
@@ -97,15 +60,8 @@
     grika: { poseScale: { hit: 0.95, win: 0.95, block: 0.95, cpunch: 0.97, ckick: 0.87 } },
     /* pulo era um close-up gigante agachado */
     'dev-senior-nano': { poseScale: { jump: 0.83 } },
-    hacker: { /* ROOT PHANTOM: agachados com 2 bonecos colados; KO era o especial */
-      rows: { crouch: 2, cpunch: 2, ckick: 2, ko: R.hit }, koFall: true,
-      frameMap: { kick: [0, 2] },
-    },
     iales: { rows: { ko: R.hit }, koFall: true, frameMap: { ckick: [1, 2], block: [1] } },
-    gitmaster: { rows: { ko: R.hit }, koFall: true, frameMap: { ckick: [1, 2], block: [1] } },
-    devops: { rows: { cpunch: R.crouch, ckick: R.crouch, ko: R.hit }, koFall: true, frameMap: { block: [1] } },
     felipinho: { rows: { ckick: R.crouch, ko: R.hit }, koFall: true, frameMap: { block: [1] }, poseScale: { win: 0.82 } },
-    xeon: { rows: { cpunch: R.crouch, ckick: R.crouch, ko: R.hit }, koFall: true, frameMap: { block: [1] }, poseScale: { special: 1.2 } },
     bhm: { rows: { ckick: R.crouch, ko: R.hit }, koFall: true, frameMap: { block: [1] }, poseScale: { win: 0.82 } },
     'dev-virado': { rows: { ko: R.hit }, koFall: true, frameMap: { kick: [1, 3] } },
     milena: { frameMap: { hit: [1, 3] } },           /* 2 dos 4 quadros de dano eram ela ja deitada */
@@ -117,7 +73,6 @@
     icaro: { rows: { ko: R.hit }, koFall: true, frameMap: { win: [1, 3] } }, /* o 1o quadro da vitoria era um chute alto */
     gemini: { rows: { ko: R.hit }, koFall: true },
     dante: { rows: { ko: R.hit }, koFall: true, frameMap: { jpunch: [1, 3], hit: [0, 2], block: [1, 3] }, poseScale: { crouch: 1.1, cpunch: 1.1, ckick: 1.0 } }, /* defesa alternava com um chute */
-    meta: { frameMap: { hit: [0, 1] } },
     'dev-senior': { frameMap: { hit: [0, 1] }, poseScale: { jump: 0.83 } },
     mis: { frameMap: { hit: [0, 1, 2], ko: [1, 3] } },
     ponteiro: { rows: { ko: R.hit }, koFall: true, frameMap: { crouch: [0, 2], win: [1, 3] }, poseScale: { crouch: 1.35, cpunch: 1.35, ckick: 1.3 } }, /* comemorava deitado */
@@ -140,7 +95,6 @@
     'lia': { ko: 0.82 },
     'lobao': { ko: 0.71 },
     'maximilian': { ko: 0.82 },
-    'meta': { ko: 0.76 },
     'nexo': { ko: 0.88 },
     'qwen': { ko: 0.73 },
     'stack': { ko: 0.8 },
@@ -148,7 +102,7 @@
     'urbano': { ko: 0.72 },
     'winx-exe': { ko: 0.82, crouch: 1.45 }, /* antes eram 2 chaves iguais e o KO se perdia */ grika: { crouch: 1.45 }, odette: { crouch: 1.45 },
     'john-vibe': { crouch: 1.12 }, nimbo: { crouch: 1.45 }, icaro: { crouch: 1.12 }, /* 1.45 deixava o agachado maior que o boneco em pe */
-    du: { block: 1.45 }, iales: { block: 1.5 }, xeon: { block: 1.75 },
+    du: { block: 1.45 }, iales: { block: 1.5 },
     'dev-virado': { '*': 1.18, block: 0.97 }, milena: { '*': 1.18 }, /* defesa do Dev Virado e um close-up: menor */
   };
   const AFTER = { icaro: { frameMap: { crouch: [0, 2] } }, 'nina-vector': { rows: { ko: 11 }, koFall: true } };
