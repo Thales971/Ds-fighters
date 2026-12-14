@@ -15,7 +15,7 @@ check('ato IV tem 5', atos[4] === 5);
 check('capítulo 2 é um ponto separado, sem id de fase', mapa.cap2 && !mapa.cap2.id && /em breve/i.test(mapa.cap2.nome));
 check('chefe é a fase 29', mapa.nos.find((nd) => nd.id === 29).chefe);
 const html = fs.readFileSync('index.html', 'utf8');
-check('botão novo no menu, o da história antiga continua', html.includes('data-go="hora"') && html.includes('data-go="historia"'));
+check('HISTÓRIA no menu abre a Hora Morta; O Último Deploy fica em EXTRAS como bônus', /data-go="hora"><span>HISTÓRIA</.test(html) && html.indexOf('data-go="historia"') > html.indexOf('mm-grupo">EXTRAS'));
 const ui = fs.readFileSync('js/ui/ui.js', 'utf8');
 check('o menu abre o mapa sem trocar o fluxo da história antiga', ui.includes("go === 'hora'") && ui.includes("go === 'historia'") === false);
 const src = fs.readFileSync('js/story/mapa.js', 'utf8');
