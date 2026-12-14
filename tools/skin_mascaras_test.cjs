@@ -2,7 +2,8 @@
 /* MASCARAS DAS SKINS (tools/build_skin_mascaras.cjs, js/data/skin-mascaras.js):
    - toda folha de lutador tem mascara do mesmo tamanho, feita da folha atual
      (hash igual ao do PNG: folha redesenhada sem mascara nova = falha);
-   - a mascara so tem os valores que o jogo entende;
+   - a mascara so tem os valores que o jogo entende (peca*16, linha escura
+     da peca = peca*16 + 8, cabelo 1, efeito 2, resto 0);
    - com a mascara, a skin nao mexe em pele, rosto, cabelo, contorno nem
      fundo; recolor comum nao mexe em efeito; e a roupa muda de verdade
      (nada de "faltou pintar a calca"). */
@@ -68,8 +69,8 @@ const dobraNaRoupa = (base, m, p, i, W) => {
     for (let p = 0; p < W * H; p++) {
       m[p] = md[p * 4];
       const v = m[p];
-      if (!(v === 0 || v === 1 || v === 2 || (v % 16 === 0 && v >= 16 && v <= 96))) ruins++;
-      if (v >= 16 && base[p * 4 + 3] >= 8) roupa++;
+      if (!(v === 0 || v === 1 || v === 2 || ((v % 16 === 0 || v % 16 === 8) && v >= 16 && v <= 104))) ruins++;
+      if (v >= 16 && !(v & 8) && base[p * 4 + 3] >= 8) roupa++;
     }
     check(`${id}: valores da mascara validos`, ruins === 0, ruins);
     check(`${id}: mascara acha roupa`, roupa > 20000, roupa);
@@ -80,7 +81,7 @@ const dobraNaRoupa = (base, m, p, i, W) => {
       if (!def || def.id !== sk) continue;
       const px = new Uint8ClampedArray(base);
       Skins.recolor(px, sk, null, W, M);
-      let mexeuFora = 0, mexeuEfeito = 0, mudou = 0, tot = 0;
+      let mexeuFora = 0, mexeuEfeito = 0, mudou = 0, tot = 0, linhaClara = 0;
       for (let p = 0, i = 0; p < W * H; p++, i += 4) {
         if (base[i + 3] < 8) continue;
         const dif = px[i] !== base[i] || px[i + 1] !== base[i + 1] || px[i + 2] !== base[i + 2];
@@ -88,10 +89,14 @@ const dobraNaRoupa = (base, m, p, i, W) => {
         if (v === 1) { if (dif) mexeuFora++; }
         else if (v === 0) { if (dif && !dobraNaRoupa(base, m, p, i, W)) mexeuFora++; }
         else if (v === 2) { if (dif) mexeuEfeito++; }
+        else if (v & 8) { /* linha da peca: muda de cor, mas continua linha escura */
+          if (!def.traje && Skins._lab(px[i], px[i + 1], px[i + 2])[0] > Math.max(Skins._lab(base[i], base[i + 1], base[i + 2])[0], 50) + 3) linhaClara++;
+        }
         else { tot++; if (Math.abs(px[i] - base[i]) + Math.abs(px[i + 1] - base[i + 1]) + Math.abs(px[i + 2] - base[i + 2]) > 24) mudou++; }
       }
       check(`${id} ${sk}: pele, rosto, cabelo e contorno intactos (so dobra escura dentro da roupa muda)`, mexeuFora === 0, mexeuFora);
       if (!def.fx) check(`${id} ${sk}: comum nao mexe no efeito`, mexeuEfeito === 0, mexeuEfeito);
+      check(`${id} ${sk}: linha escura da peca continua escura`, linhaClara === 0, linhaClara);
       check(`${id} ${sk}: a roupa muda (>= 55%)`, tot > 0 && mudou >= tot * 0.55, { mudou, tot });
     }
   }

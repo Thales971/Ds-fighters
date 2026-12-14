@@ -389,6 +389,8 @@ const Skins = {
       } else {
         if (v === 2) { if (fxH) efeito(i); continue; }
         s = v >> 4;
+        /* linha escura da peca (marcada na mascara: peca*16 + 8) */
+        if (v & 8) tipo = 3;
       }
       if (!s || !alvo[s]) continue;
       const key = (s + 8 * tipo) * 16777216 + ((px[i] << 16) | (px[i + 1] << 8) | px[i + 2]);
@@ -396,9 +398,9 @@ const Skins = {
       if (o === undefined) {
         const pc = pecas[s - 1], T = alvo[s];
         const [L, a, b] = Skins._lab(px[i], px[i + 1], px[i + 2]);
-        if (tipo && (L > 24 || Math.hypot(a, b) > 16)) { cache.set(key, -1); continue; }
+        if ((tipo === 1 || tipo === 2) && (L > 24 || Math.hypot(a, b) > 16)) { cache.set(key, -1); continue; }
         let L2 = Math.max(1, Math.min(99, T[0] + (L - pc[1]) * ganho[s - 1]));
-        if (tipo === 2) L2 = Math.min(L2, Math.max(L, T[0] * 0.5));
+        if (tipo >= 2) L2 = Math.min(L2, Math.max(L, T[0] * 0.5));
         /* perto do preto/branco a cor some (senao estoura) */
         const f = Math.max(0, Math.min(1, L2 / 22, (100 - L2) / 14));
         const [r, g, bb] = Skins._labRgb(L2, T[1] * f + (a - pc[2]) * 0.25, T[2] * f + (b - pc[3]) * 0.25);
@@ -469,17 +471,18 @@ const Skins = {
             } else {
               if (v === 2) { if (efeito) efeito(i); continue; }
               s = v >> 4;
+              if (v & 8) tipo = 3; /* linha escura da peca */
             }
             if (!s || !pecas[s - 1]) continue;
             const r = px[i], g = px[i + 1], b = px[i + 2];
             const pc = pecas[s - 1];
             if (sk.keepWhite && (Math.max(r, g, b) + Math.min(r, g, b)) / 510 > 0.8 && (Math.max(r, g, b) - Math.min(r, g, b)) < 40) continue; /* camisa branca */
             const lab = Skins._lab(r, g, b), L = lab[0];
-            if (tipo && (L > 24 || Math.hypot(lab[1], lab[2]) > 16)) continue;
+            if ((tipo === 1 || tipo === 2) && (L > 24 || Math.hypot(lab[1], lab[2]) > 16)) continue;
             /* luz da peca levada para a faixa dela na rampa */
             const centro = centroP[s - 1];
             let l = Math.max(0, Math.min(1, centro + (L - pc[1]) / 100 * 1.1));
-            if (tipo === 2) l = Math.min(l, centro * 0.5);
+            if (tipo >= 2) l = Math.min(l, centro * 0.5);
             sk._pxBaixo = baixoP[s - 1];
             sk._pxCos = sk._pxBaixo && y > 2 && (m[p - 2 * W] >> 4) !== s && (m[p - 3 * W] >> 4) !== s;
             let c = rampAt(Math.pow(l, 0.8) * 1.12);

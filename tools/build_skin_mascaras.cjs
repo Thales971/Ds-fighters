@@ -96,12 +96,15 @@ async function umaFolha(id) {
   const A = P.analisar(px, W, H, DICAS[id]);
   const S = P.pecas(px, W, H, A);
   const m = new Uint8Array(W * H);
-  /* no jogo so importa: roupa (peca 1..6, *16), cabelo (1), efeito (2); o
-     resto (pele, rosto, contorno, fundo) = 0 e fica como esta */
+  /* no jogo so importa: roupa (peca 1..6, *16), linha escura da peca
+     (*16 + 8), cabelo (1), efeito (2); o resto (pele, rosto, contorno,
+     fundo) = 0 e fica como esta */
   for (let p = 0; p < W * H; p++) {
     const l = A.lbl[p];
     m[p] = S.slot[p] ? S.slot[p] << 4 : l === P.R.CABELO ? 1 : l === P.R.EFEITO || l === P.R.SOLTO ? 2 : 0;
   }
+  /* dobra/contorno escuro dentro da peca: peca*16 + 8 (linha da cor nova) */
+  P.linhas(px, W, H, m, A.lbl);
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, id + '.png'), pngCinza(W, H, m));
   return { id, folha: hashOf(buf), pecas: S.info.map((s) => [s.n, s.L[0], s.L[1], s.L[2], s.l10, s.l90, s.parte]) };

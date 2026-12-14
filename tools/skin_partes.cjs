@@ -460,4 +460,37 @@ function pecas(px, W, H, A, opt) {
   });
   return { slot, info };
 }
-module.exports = { analisar, pecas, R, lab, binOf };
+/* LINHAS DA PECA: pixel escuro que ficou de fora da roupa (contorno, dobra,
+   costura, textura da roupa preta) mas esta DENTRO de uma peca: longe do
+   fundo (o contorno da silhueta fica), sem pele, rosto, cabelo ou efeito
+   encostado (a linha que separa a roupa da pele fica) e com roupa em volta.
+   Vira peca*16 + 8: no jogo e pintado como linha escura da cor nova, em vez
+   de ficar preto puro (roupa clara cheia de pontinhos pretos). */
+function linhas(px, W, H, m, lbl) {
+  const FW = 320, FH = 260, novo = new Uint8Array(W * H), cnt = new Int32Array(8);
+  let n = 0;
+  for (let p = 0; p < W * H; p++) {
+    if (m[p] !== 0) continue;
+    const i = p * 4; if (px[i + 3] < 8) continue;
+    const l = lbl[p]; if (l !== R.CONTORNO && l !== R.ESCURO) continue;
+    const [L, a, b] = lab(px[i], px[i + 1], px[i + 2]);
+    if (L > 30 || Math.hypot(a, b) > 20) continue;
+    const x = p % W, y = (p - x) / W, cx = x % FW, cy = y % FH;
+    if (cx < 2 || cy < 2 || cx >= FW - 2 || cy >= FH - 2) continue;
+    let ok = true;
+    for (let dy = -1; dy <= 1 && ok; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const q = p + dy * W + dx, lq = lbl[q];
+      if (px[q * 4 + 3] < 8 || lq === R.PELE || lq === R.ROSTO || lq === R.CABELO || lq === R.EFEITO || lq === R.SOLTO || m[q] === 1 || m[q] === 2) { ok = false; break; }
+    }
+    if (!ok) continue;
+    cnt.fill(0); let tot = 0;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const s = m[p + dy * W + dx] >> 4; if (s) { cnt[s]++; tot++; } }
+    if (tot < 8) continue;
+    let best = 1; for (let s = 2; s < 8; s++) if (cnt[s] > cnt[best]) best = s;
+    novo[p] = (best << 4) | 8; n++;
+  }
+  for (let p = 0; p < W * H; p++) if (novo[p]) m[p] = novo[p];
+  return n;
+}
+
+module.exports = { analisar, pecas, linhas, R, lab, binOf };
