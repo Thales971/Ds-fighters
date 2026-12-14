@@ -160,6 +160,9 @@ function analisar(px, W, H, opt) {
   for (const pt of opt.roupa || []) { const t = perto(pt, pt[4] || 8); for (const o of B.values()) if (t(o) && o.cls !== R.ESCURO) { o.cls = R.ROUPA; o.pele = false; o.dica = true; } }
   for (const e of opt.roupaHSL || []) for (const o of B.values()) if (o.cls !== R.ESCURO && naFaixa(e, o)) { o.cls = R.ROUPA; o.pele = false; o.dica = true; }
   for (const pt of opt.pele || []) { const t = perto(pt, pt[4] || 8); for (const o of B.values()) if (t(o) && o.cls !== R.ESCURO) { o.cls = R.PELE; o.pele = true; o.dica = false; } }
+  /* metal e arma (braco robotico, fuzil): faixa HSL [h0, h1, s min, l min, l max, s max] que nao e roupa,
+     fica com a cor do desenho em toda skin (so a roupa muda) */
+  for (const e of opt.metalHSL || []) for (const o of B.values()) { if (o.cls === R.ESCURO) continue; const [h, s2, l2] = Skins._hsl(o.r / 255, o.g / 255, o.bl / 255); const hOk = e[0] <= e[1] ? h >= e[0] && h <= e[1] : h >= e[0] || h <= e[1]; if (hOk && s2 >= e[2] && s2 <= (e[5] == null ? 1 : e[5]) && l2 >= e[3] && l2 <= (e[4] == null ? 1 : e[4])) { o.cls = R.PELE; o.pele = true; o.dica = false; o.metal = true; } }
   /* cor que e pele num lugar e roupa em outro (couro marrom = sombra do
      rosto): nao vira semente de nada, o crescimento decide pelo vizinho
      (no meio da jaqueta vira jaqueta, colada no rosto vira rosto) */
@@ -320,15 +323,20 @@ function analisar(px, W, H, opt) {
      jaqueta de couro, calca marrom) e roupa. Nao vale para todos: antebraco
      na frente do corpo tambem e ilha, e e pele; por isso o limite de luz
      (mao acesa pelo fogo e pele clara ficam) e de tamanho. */
+  /* ilha com metal (opt.metalHSL: braco robotico, fuzil) usa os limites
+     padrao, mais apertados: o braco de metal nao vira roupa; so o brilho
+     cinza pequeno no meio da calca vira */
+  const ehMetal = (p) => { const o = binPx[p] >= 0 ? Bv[binPx[p]] : null; return !!(o && o.metal); };
   if (opt.peleIlhada) for (const c of cels) {
     const { cx, cy, m, bh, y0, face } = c, vis = new Uint8Array(FW * FH);
     const eP = (l) => l === R.PELE || l === R.ROSTO;
     for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) {
       const k = y * FW + x, p = (cy + y) * W + cx + x;
       if (vis[k] || !m[k] || !eP(lbl[p])) continue;
-      const lista = [k]; vis[k] = 1; let roupa = 0, outro = 0, fundo = 0, sL = 0, sy = 0, noRosto = false;
+      const lista = [k]; vis[k] = 1; let roupa = 0, outro = 0, fundo = 0, sL = 0, sy = 0, noRosto = false, nMetal = 0;
       for (let t = 0; t < lista.length; t++) {
         const q = lista[t], qx = q % FW, qy = (q - qx) / FW, j = ((cy + qy) * W + cx + qx) * 4;
+        if (ehMetal((cy + qy) * W + cx + qx)) nMetal++;
         sL += lab(px[j], px[j + 1], px[j + 2])[0]; sy += qy;
         if (face && qy >= face.topo && qy < face.fim && qx >= face.fx0 - 2 && qx <= face.fx1 + 2) noRosto = true;
         for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
@@ -342,7 +350,7 @@ function analisar(px, W, H, opt) {
         }
       }
       const n = lista.length, vv = (sy / n - y0) / bh;
-      const oi = opt.peleIlhada;
+      const oi = nMetal > n * 0.1 ? { vMin: opt.peleIlhada.vMin, todas: opt.peleIlhada.todas } : opt.peleIlhada;
       if (fundo > (roupa + outro + fundo) * (oi.fundo || 0) || noRosto || n > (oi.max || 600) || sL / n > (oi.luz || 45) || ((c.pe || oi.todas) && vv < (oi.vMin || 0.3)) || roupa < (roupa + outro) * 0.6) continue;
       for (const q of lista) lbl[(cy + Math.floor(q / FW)) * W + cx + (q % FW)] = R.ROUPA;
     }
@@ -448,6 +456,323 @@ function analisar(px, W, H, opt) {
    em Lab (luminosidade pesa menos: a sombra de uma peca e a mesma peca).
    Devolve slot por pixel (1..N, 0 = nao e roupa) e as pecas com cor media,
    faixa de luz e se ficam em cima, embaixo ou no corpo inteiro. */
+/* CABECAS: onde fica a cabeca em cada celula em pe. A mediana da pele do rosto
+   falha em rosto escuro, caveira e capuz, e a do cabelo puxava a jaqueta preta
+   (Tomba). Aqui a cabeca da pose parada (0:0) vira um modelo de cor e cada
+   celula em pe procura o lugar mais parecido (diferenca de cor em meia
+   resolucao e depois ajuste fino de 2 px). */
+/* em pe para a divisao por cintura: o teste da analise (altura > 0,9 da
+   largura) chama de deitado a investida larga, o soco agachado e a rasteira,
+   que sao de pe; deitado mesmo (nocaute) e bem mais largo que alto */
+const emPe = (c) => c.pe || c.bh >= 0.58 * c.bw;
+function cabecaParada(c, A, W) {
+  /* pose parada: a cabeca esta no topo da silhueta; o rosto (mancha de pele
+     no alto mais perto desse topo) acerta o centro quando ha arma ou cabelo
+     alto do lado (Rafael). Sem rosto (caveira, mascara): o proprio topo */
+  const FW = 320, FH = 260, bh = c.y1 - c.y0 + 1, xs = [], { m, cx, cy } = c;
+  for (let k = 0; k < m.length; k++) if (m[k] && (k - k % FW) / FW <= c.y0 + 0.2 * bh) xs.push(k % FW);
+  xs.sort((u, v) => u - v);
+  const topo = { hx: xs[xs.length >> 1], hy: Math.round(c.y0 + 0.11 * bh), bh };
+  const ehRosto = (x, y) => A.lbl[(cy + y) * W + cx + x] === R.ROSTO, vis = new Uint8Array(FW * FH);
+  let melhor = null;
+  for (let k0 = 0; k0 < FW * FH; k0++) {
+    if (vis[k0] || !m[k0] || !ehRosto(k0 % FW, (k0 - k0 % FW) / FW)) continue;
+    const f = [k0]; vis[k0] = 1;
+    for (let t = 0; t < f.length; t++) {
+      const k = f[t], x = k % FW, y = (k - x) / FW;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= FW || ny >= FH) continue;
+        const q = ny * FW + nx; if (vis[q] || !m[q] || !ehRosto(nx, ny)) continue; vis[q] = 1; f.push(q);
+      }
+    }
+    if (f.length < 20) continue;
+    const fx = f.map((k) => k % FW).sort((u, v) => u - v), fy = f.map((k) => (k - k % FW) / FW).sort((u, v) => u - v);
+    const mx = fx[fx.length >> 1], my = fy[fy.length >> 1];
+    if (my > c.y0 + 0.35 * bh) continue;
+    const d = Math.hypot(mx - topo.hx, my - topo.hy);
+    if (!melhor || d < melhor.d) melhor = { d, hx: mx, hy: my };
+  }
+  return melhor && melhor.d < 0.2 * bh ? { hx: melhor.hx, hy: melhor.hy, bh } : topo;
+}
+function cabecas(px, W, A) {
+  const FW = 320, FH = 260, res = new Map();
+  const par = A.cels.find((c) => c.cx === 0 && c.cy === 0 && c.pe) || A.cels.find((c) => c.pe);
+  if (!par) return res;
+  const h0 = cabecaParada(par, A, W), s = Math.max(20, Math.round(0.16 * h0.bh)), s2 = s >> 1, LAM = 120;
+  const at = (c, x, y) => ((c.cy + y) * W + c.cx + x) * 4;
+  /* modelo em varias escalas e inclinacoes (a folha pode ter a pose parada
+     maior, de frente, e o resto menor, de lado; levando golpe a cabeca vai
+     para tras). Corpo do modelo em cima de fundo custa muito; fundo do modelo
+     em cima de corpo tambem custa (a cabeca tem fundo em volta, o peito nao) */
+  const modelo = (sc, ang, passo) => {
+    const L = [], S = Math.round(s * sc), co = Math.cos(ang), si = Math.sin(ang), c0 = (S - 1) / 2;
+    for (let v = 0; v < S; v += passo) for (let u = 0; u < S; u += passo) {
+      const du = (u - c0) / sc, dv = (v - c0) / sc;
+      const x = Math.round(h0.hx + du * co + dv * si), y = Math.round(h0.hy - du * si + dv * co);
+      if (x < 0 || y < 0 || x >= FW || y >= FH) continue;
+      if (!par.m[y * FW + x]) { L.push([u, v, -1]); continue; }
+      const i = at(par, x, y); L.push([u, v, px[i], px[i + 1], px[i + 2]]);
+    }
+    return { L, S, sc, ang };
+  };
+  const ESC = [0.6, 0.7, 0.8, 0.9, 1, 1.1].map((sc) => modelo(sc, 0, 2));
+  const custo = (c, X, Y, L) => {
+    let soma = 0, n = 0;
+    for (const t of L) {
+      const x = X + t[0], y = Y + t[1], dentro = x >= 0 && y >= 0 && x < FW && y < FH && c.m[y * FW + x];
+      if (t[2] < 0) { if (dentro) soma += 120; continue; }
+      n++;
+      if (!dentro) { soma += 300; continue; }
+      const i = at(c, x, y); soma += Math.abs(px[i] - t[2]) + Math.abs(px[i + 1] - t[3]) + Math.abs(px[i + 2] - t[4]);
+    }
+    return soma / Math.max(1, n);
+  };
+  for (const c of A.cels) {
+    if (!emPe(c)) continue;
+    if (c === par) { res.set(c, { hx: h0.hx, hy: h0.hy }); continue; }
+    /* a cabeca fica no alto do corpo: centro ate 45% da altura da caixa, e
+       quanto mais alto melhor (um pouco) */
+    const bh = c.y1 - c.y0 + 1, yLim = c.y0 + 0.45 * bh;
+    let best = null;
+    for (const E of ESC) {
+      const S2 = E.S >> 1;
+      for (let Y = c.y0 - S2; Y + S2 <= yLim; Y += 2) for (let X = c.x0 - S2; X <= c.x1 - S2; X += 2) {
+        const v = custo(c, X, Y, E.L) + LAM * (Y + S2 - c.y0) / bh; if (!best || v < best.v) best = { v, X, Y, E };
+      }
+    }
+    /* ajuste fino: inclinacao e posicao perto do melhor */
+    let fin = null;
+    for (const g of [0, -20, 20, -40, 40]) {
+      const F1 = modelo(best.E.sc, g * Math.PI / 180, 1), S2 = F1.S >> 1;
+      for (let Y = best.Y - 4; Y <= best.Y + 4; Y += 2) for (let X = best.X - 4; X <= best.X + 4; X += 2) {
+        const v = custo(c, X, Y, F1.L) + LAM * (Y + S2 - c.y0) / bh; if (!fin || v < fin.v) fin = { v, hx: X + S2, hy: Y + S2 };
+      }
+    }
+    res.set(c, { hx: fin.hx, hy: fin.hy });
+  }
+  return res;
+}
+/* DIVIDIR EM PE (regioes): roupa de cima ate a cintura, calca abaixo.
+   Linha da cintura = fracao cin do eixo da cabeca ate a roupa mais baixa.
+   Nas linhas de chute a perna levantada sobe acima dessa linha e ficava com
+   a cor da jaqueta. Para achar a perna:
+   - componentes de preenchimento: a roupa sem as linhas escuras do desenho
+     (ROUPA, 4 vizinhos). O contorno que o desenhista passou entre a perna e o
+     tronco separa a perna da jaqueta mesmo quando uma esta na frente da outra;
+   - pe levantado (automatico so no chute alto): a roupa mais longe do
+     quadril, na frente dele, acima da cintura, fora da cabeca, sem sair reto
+     para cima (tronco), perna comprida e fina perto do pe, com o segmento
+     quadril-pe por dentro do corpo e sem cruzar pele ou cabelo. Joelho
+     levantado e chute medio vem da dica (ponto, ou poligono da coxa quando
+     ela cobre a camiseta sem linha): o automatico confundia punho, notebook
+     e camiseta com perna;
+   - componente com metade ou mais da parte de cima da cintura na capsula
+     quadril-pe e perna; o fecho convexo da perna pega a faixa de sombra da
+     borda; perna mista (camiseta e calca sem linha) so dentro da capsula; as
+     linhas escuras ficam com o componente mais perto. */
+function dividirEmPe(c, A, slot, W, cab, cin, tudo, chute, peDica, punho) {
+  const FW = 320, FH = 260, N = FW * FH, { m, cx, cy } = c, lbl = A.lbl;
+  const pOf = (k) => (cy + (k - k % FW) / FW) * W + cx + k % FW;
+  const S1 = (k) => { if (!m[k]) return false; const s = slot[pOf(k)]; return s && (tudo || s === 1); };
+  let yMax = -1;
+  for (let k = 0; k < N; k++) if (m[k] && slot[pOf(k)]) { const y = (k - k % FW) / FW; if (y > yMax) yMax = y; }
+  if (yMax < 0) return null;
+  const { hx, hy } = cab, h = Math.max(1, yMax - hy), tv = (y) => (y - hy) / h;
+  const md = (a) => { a.sort((u, v) => u - v); return a[a.length >> 1]; };
+  const out = new Uint8Array(N); /* 1 cima, 2 baixo */
+  const viz4 = (k) => { const x = k % FW; return [x > 0 ? k - 1 : -1, x < FW - 1 ? k + 1 : -1, k - FW, k + FW]; };
+  /* componentes de preenchimento (roupa sem as linhas escuras, 4 vizinhos):
+     cada pedaco desenhado (jaqueta, coxa, canela) fica de um lado so, pela
+     maioria; o que atravessa a cintura de longe (jaqueta e calca coladas sem
+     linha) e misto e corta pixel a pixel */
+  const comp = new Int32Array(N).fill(-1), info = [];
+  for (let k0 = 0; k0 < N; k0++) {
+    if (comp[k0] >= 0 || !S1(k0) || lbl[pOf(k0)] !== R.ROUPA) continue;
+    const f = [k0]; comp[k0] = info.length;
+    for (let t = 0; t < f.length; t++) for (const q of viz4(f[t])) {
+      if (q < 0 || q >= N || comp[q] >= 0 || !S1(q) || lbl[pOf(q)] !== R.ROUPA) continue; comp[q] = info.length; f.push(q);
+    }
+    let nB = 0, longeA = 0, longeB = 0;
+    for (const k of f) { const t = tv((k - k % FW) / FW); if (t >= cin) nB++; if (t < cin - 0.1) longeA++; else if (t > cin + 0.1) longeB++; }
+    const misto = longeA >= 0.15 * f.length && longeB >= 0.15 * f.length;
+    info.push({ px: f, n: f.length, perna: false, lado: misto ? 0 : nB >= 0.5 * f.length ? 2 : 1 });
+  }
+  /* punho (dica): pedaco com 45% ou mais da borda encostada em pele (ate
+     2 px) e munhequeira ou luva entre a mao e o antebraco, fica com a roupa
+     de cima mesmo com o braco caido abaixo da cintura; a calca quase nao
+     encosta em pele. So por dica: sapato claro tambem parece pele */
+  if (punho) for (const ci of info) {
+    if (ci.n < 25) continue; let bd = 0, bp = 0;
+    for (const k of ci.px) {
+      const x = k % FW, y = (k - x) / FW; let borda = false;
+      for (const q of viz4(k)) if (q < 0 || q >= N || comp[q] !== comp[k]) borda = true;
+      if (!borda) continue; bd++; let pele = false;
+      for (let dy = -2; dy <= 2 && !pele; dy++) for (let dx = -2; dx <= 2; dx++) {
+        const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= FW || ny >= FH || !m[ny * FW + nx]) continue;
+        const l = lbl[pOf(ny * FW + nx)]; if (l === R.PELE || l === R.ROSTO) { pele = true; break; }
+      }
+      if (pele) bp++;
+    }
+    if (ci.lado !== 1 && bd && bp >= 0.45 * bd) ci.lado = 1;
+  }
+  let F = null, ANC = [];
+  /* dica em poligono (lista de pontos): a coxa levantada na frente da
+     camiseta, sem linha entre as duas, e exatamente a regiao marcada */
+  const poli = Array.isArray(peDica) && Array.isArray(peDica[0]) ? peDica : null;
+  const dentroPoli = (x, y) => {
+    let d = false;
+    for (let i = 0, j = poli.length - 1; i < poli.length; j = i++) {
+      const [xi, yi] = poli[i], [xj, yj] = poli[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d;
+    }
+    return d;
+  };
+  if (!poli && (chute || Array.isArray(peDica))) {
+    const xs = [];
+    for (let k = 0; k < N; k++) if (S1(k)) { const t = tv((k - k % FW) / FW); if (t >= cin && t <= cin + 0.1) xs.push(k % FW); }
+    const HP = [xs.length ? md(xs) : hx, hy + (cin + 0.03) * h];
+    const segOk = (a, f) => {
+      let n = 0, pc = 0;
+      for (let s = 0; s <= 40; s++) {
+        const k = Math.round(a[1] + (f[1] - a[1]) * s / 40) * FW + Math.round(a[0] + (f[0] - a[0]) * s / 40);
+        if (m[k]) { n++; const l = lbl[pOf(k)]; if (l === R.PELE || l === R.ROSTO || l === R.CABELO) pc++; }
+      }
+      return n >= 33 && pc <= 2;
+    };
+    /* perna e fina perto do pe: largura do corpo na perpendicular ao
+       segmento, a 85% do caminho ate o pe */
+    const largura = (a, f) => {
+      const vx = f[0] - a[0], vy = f[1] - a[1], L = Math.hypot(vx, vy) || 1, nx = -vy / L, ny = vx / L;
+      const px0 = a[0] + 0.85 * vx, py0 = a[1] + 0.85 * vy; let n = 0;
+      for (const sg of [1, -1]) for (let s = sg === 1 ? 0 : 1; s < 200; s++) {
+        const x = Math.round(px0 + sg * s * nx), y = Math.round(py0 + sg * s * ny);
+        if (x < 0 || y < 0 || x >= FW || y >= FH || !m[y * FW + x]) break; n++;
+      }
+      return n / h;
+    };
+    const cintura = (f) => { /* ponto da faixa da cintura mais perto do pe */
+      let rz = null, bd = Infinity;
+      for (let k = 0; k < N; k++) {
+        if (!S1(k)) continue; const x = k % FW, y = (k - x) / FW, t = tv(y);
+        if (t < cin - 0.03 || t > cin + 0.06) continue;
+        const d = Math.hypot(x - f[0], y - f[1]); if (d < bd) { bd = d; rz = [x, y]; }
+      }
+      return rz;
+    };
+    if (Array.isArray(peDica)) {
+      /* joelho ou pe marcado na dica (joelho levantado, chute medio): o
+         automatico confundia punho, notebook e camiseta com perna */
+      const f = [peDica[0], peDica[1], Math.hypot(peDica[0] - HP[0], peDica[1] - HP[1])], rz = cintura(f);
+      F = f; ANC = [HP].concat(rz && Math.hypot(f[0] - rz[0], f[1] - rz[1]) >= 0.25 * h ? [rz] : []).filter((a) => segOk(a, f));
+      if (!ANC.length) ANC = [HP];
+    } else if (peDica === undefined) {
+      /* automatico so para o chute alto: o pe mais longe do quadril, na
+         frente dele e acima da cintura, perna comprida (>= 55% da altura) e
+         fina perto do pe. Joelho levantado e chute medio vao por dica */
+      const perto = new Uint8Array(N); /* ate 6 px de pele: punho e mao, nao pe */
+      for (let k = 0; k < N; k++) {
+        if (!m[k]) continue; const l = lbl[pOf(k)]; if (l !== R.PELE && l !== R.ROSTO) continue;
+        const x = k % FW, y = (k - x) / FW;
+        for (let dy = -6; dy <= 6; dy++) for (let dx = -6; dx <= 6; dx++) { const nx = x + dx, ny = y + dy; if (nx >= 0 && ny >= 0 && nx < FW && ny < FH) perto[ny * FW + nx] = 1; }
+      }
+      const cand = [];
+      for (let k = 0; k < N; k++) {
+        if (!m[k] || perto[k] || !slot[pOf(k)]) continue;
+        const x = k % FW, y = (k - x) / FW;
+        if (tv(y) >= cin - 0.05 || x <= HP[0] + 0.05 * h) continue;
+        if (Math.hypot(x - hx, y - hy) < 0.3 * h && x < hx + 0.12 * h) continue; /* cabeca; na frente do rosto pode */
+        if (y < hy && Math.abs(x - hx) < 0.2 * h) continue; /* cabelo e capuz em cima da cabeca */
+        const d = Math.hypot(x - HP[0], y - HP[1]); if (d < 0.55 * h) continue;
+        if (y < HP[1] && x - HP[0] < 0.33 * (HP[1] - y)) continue;
+        cand.push([x, y, d]);
+      }
+      cand.sort((a, b) => b[2] - a[2]);
+      for (let i = 0; i < cand.length && i < 400; i += i < 40 ? 1 : 8) {
+        const f = cand[i], rz = cintura(f);
+        const anc = [HP].concat(rz ? [rz] : []).filter((a) => Math.hypot(f[0] - a[0], f[1] - a[1]) >= 0.4 * h && segOk(a, f) && largura(a, f) <= 0.35);
+        if (anc.length) { F = f; ANC = anc; break; }
+      }
+    }
+  }
+  const r = 0.12 * h;
+  const naSeg = (a, x, y, rad, t1) => {
+    const vx = F[0] - a[0], vy = F[1] - a[1], L2 = vx * vx + vy * vy || 1;
+    const t = Math.max(0, Math.min(t1, ((x - a[0]) * vx + (y - a[1]) * vy) / L2));
+    return Math.hypot(x - a[0] - t * vx, y - a[1] - t * vy) <= rad;
+  };
+  const acima = (k) => tv((k - k % FW) / FW) < cin;
+  let casco = null;
+  if (F) {
+    for (const ci of info) {
+      if (ci.n < 25) continue; let a = 0, ia = 0;
+      for (const k of ci.px) if (acima(k)) { a++; const x = k % FW; if (ANC.some((p) => naSeg(p, x, (k - x) / FW, r, 1))) ia++; }
+      if (a >= 10 && ia >= 0.5 * a) ci.perna = true;
+    }
+    const pts = [];
+    for (const ci of info) if (ci.perna) for (const k of ci.px) if (acima(k)) pts.push([k % FW, (k - k % FW) / FW]);
+    if (pts.length >= 30) {
+      pts.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+      const lo = [], hi = [];
+      for (const p of pts) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+      for (let i = pts.length - 1; i >= 0; i--) { const p = pts[i]; while (hi.length >= 2 && cr(hi[hi.length - 2], hi[hi.length - 1], p) <= 0) hi.pop(); hi.push(p); }
+      casco = lo.slice(0, -1).concat(hi.slice(0, -1));
+      if (casco.length < 3) casco = null;
+    }
+  }
+  const noCasco = (x, y, tol) => {
+    if (!casco) return false; let dmin = Infinity, dentro = true;
+    for (let i = 0; i < casco.length; i++) {
+      const a = casco[i], b = casco[(i + 1) % casco.length];
+      if ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]) < 0) dentro = false;
+      const vx = b[0] - a[0], vy = b[1] - a[1], L2 = vx * vx + vy * vy || 1;
+      const t = Math.max(0, Math.min(1, ((x - a[0]) * vx + (y - a[1]) * vy) / L2));
+      dmin = Math.min(dmin, Math.hypot(x - a[0] - t * vx, y - a[1] - t * vy));
+    }
+    return dentro || dmin <= tol;
+  };
+  if (casco) for (const ci of info) {
+    if (ci.n < 25 || ci.perna) continue; let a = 0, ic = 0;
+    for (const k of ci.px) if (acima(k)) { a++; const x = k % FW; if (noCasco(x, (k - x) / FW, 2.5)) ic++; }
+    if (a >= 10 && ic >= 0.6 * a) ci.perna = true;
+  }
+  /* rotulo de cada componente grande: perna (chute) e baixo; senao a maioria;
+     misto fica 0 (corte pixel a pixel). Linhas escuras e componentes pequenos
+     ficam com o componente grande mais perto (ate 3 px; a perna, tambem dentro
+     da capsula ou do fecho) */
+  /* poligono da dica: componente com metade ou mais dentro dele e perna
+     inteira (a coxa desce para a canela da perna de apoio sem linha) */
+  if (poli) for (const ci of info) {
+    if (ci.n < 25) continue; let d = 0;
+    for (const k of ci.px) { const x = k % FW; if (dentroPoli(x, (k - x) / FW)) d++; }
+    if (d >= 0.5 * ci.n && ci.lado !== 0) ci.perna = true;
+  }
+  /* rotulo por pixel de componente grande: perna inteira e baixo; perna
+     mista (camiseta e calca sem linha entre elas) so dentro da capsula, do
+     fecho ou abaixo da cintura; o resto pela maioria ou, misto, pela cintura */
+  const rotPx = (k) => {
+    const ci = info[comp[k]], x = k % FW, y = (k - x) / FW, corte = tv(y) >= cin ? 2 : 1;
+    if (poli && dentroPoli(x, y)) return 2;
+    if (ci.perna) return ci.lado !== 0 || corte === 2 || ANC.some((p) => naSeg(p, x, y, r, 1)) || noCasco(x, y, 2.5) ? 2 : 1;
+    return ci.lado || corte;
+  };
+  const lab = new Uint8Array(N), dist = new Uint8Array(N).fill(255), fila = [];
+  for (let k = 0; k < N; k++) if (comp[k] >= 0 && info[comp[k]].n >= 25) { lab[k] = rotPx(k); dist[k] = 0; fila.push(k); }
+  for (let t = 0; t < fila.length; t++) {
+    const k = fila[t];
+    for (const q of viz4(k)) { if (q < 0 || q >= N || dist[q] !== 255 || !S1(q)) continue; dist[q] = Math.min(254, dist[k] + 1); lab[q] = lab[k]; fila.push(q); }
+  }
+  for (let k = 0; k < N; k++) {
+    if (!S1(k)) continue;
+    const x = k % FW, y = (k - x) / FW, grande = comp[k] >= 0 && info[comp[k]].n >= 25;
+    const corte = tv(y) >= cin ? 2 : 1;
+    if (poli && dentroPoli(x, y)) { out[k] = 2; continue; }
+    if (grande) { out[k] = lab[k]; continue; }
+    if (F && ((lab[k] === 2 && (ANC.some((p) => naSeg(p, x, y, r + 3, 1.08)) || noCasco(x, y, 7))) || noCasco(x, y, 2.5)) && corte === 1) { out[k] = 2; continue; }
+    out[k] = dist[k] <= 3 && lab[k] ? lab[k] : corte;
+  }
+  return out;
+}
 function pecas(px, W, H, A, opt) {
   opt = opt || {};
   const { lbl, binPx, cels } = A, total = W * H;
@@ -639,6 +964,135 @@ function pecas(px, W, H, A, opt) {
     }
     for (let p = 0; p < total; p++) if (novoS[p]) slot[p] = novoS[p];
   }
+  /* REGIOES (so por dica, opt.regioes = { cintura, cinturaKO, tudo, calcaLisa,
+     chute }): roupa de cima e de baixo da mesma cor escura (colete e calca do
+     soldado, jaqueta e jeans) virava uma peca so e a skin pintava um macacao.
+     Aqui a peca 1 (ou, com tudo, a roupa toda) vira duas pela posicao no corpo:
+     a de cima (ate a cintura) fica 1 e a de baixo (calca e bota) vira uma peca
+     nova. Em pe: cintura = fracao do eixo da cabeca (achada pelo modelo da pose
+     parada, ver cabecas) ate a roupa mais baixa, com a perna levantada dos
+     chutes achada em dividirEmPe; deitado (nocaute): eixo da cabeca ate a roupa
+     mais longe dela, fracao cinturaKO. A peca nova sai marcada na tabela da
+     mascara: [7] = 2 (calca; o traje pinta o material nela e poe o cinto no
+     cos) ou 1 com calcaLisa (calca tatica lisa, so o Rafael). */
+  if (opt.regioes && (opt.regioes.tudo || gr.length < 6)) {
+    const cin = opt.regioes.cintura || 0.42, cinKO = opt.regioes.cinturaKO || cin, tudo = !!opt.regioes.tudo;
+    const chutes = opt.regioes.chute || [5, 7, 9]; /* linhas de chute da folha */
+    const NOVA = tudo ? 2 : gr.length + 1;
+    const FW = 320, FH = 260, med = (a) => { a.sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; };
+    /* cabeca por modelo (padrao) ou pela pele do rosto (cabeca: 'pele', para
+       quem tem arma com tom de pele por cima da cabeca e braco nu) */
+    const pelePura = opt.regioes.cabeca === 'pele', CAB = pelePura ? null : cabecas(px, W, A);
+    const cabPele = (c) => {
+      const rx = [], ry = [], kx = [], ky = [];
+      for (let k = 0; k < FW * FH; k++) {
+        if (!c.m[k]) continue; const x = k % FW, y = (k - x) / FW, l = lbl[(c.cy + y) * W + c.cx + x];
+        if (l === R.ROSTO) { rx.push(x); ry.push(y); } else if (l === R.CABELO) { kx.push(x); ky.push(y); }
+      }
+      if (rx.length >= 30) return { hx: med(rx), hy: med(ry) };
+      if (kx.length >= 20) return { hx: med(kx), hy: med(ky) };
+      return { hx: (c.x0 + c.x1) / 2, hy: c.y0 };
+    };
+    const CALCA = opt.regioes.calca || {};
+    const dentro = (pol, x, y) => {
+      let d = false;
+      for (let i = 0, j = pol.length - 1; i < pol.length; j = i++) {
+        const [xi, yi] = pol[i], [xj, yj] = pol[j];
+        if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d;
+      }
+      return d;
+    };
+    const CABELO = opt.regioes.cabelo || {};
+    for (const c of cels) {
+      const { cx, cy, m } = c;
+      /* cabelo preto colado na roupa preta (cabeca baixa no soco agachado):
+         a dica traz o poligono do cabelo, que sai da roupa */
+      const pcab = CABELO[cy / FH + ':' + cx / FW];
+      if (pcab) for (let k = 0; k < FW * FH; k++) {
+        if (!m[k]) continue; const x = k % FW, y = (k - x) / FW, p = (cy + y) * W + cx + x;
+        if (slot[p] && dentro(pcab, x, y)) slot[p] = 0;
+      }
+      /* queda e tombo (corpo de lado ou de cabeca para baixo): nem a cintura
+         em pe nem o eixo deitado servem; a dica traz o poligono da calca */
+      const pol = CALCA[cy / FH + ':' + cx / FW];
+      if (pol) {
+        for (let k = 0; k < FW * FH; k++) {
+          if (!m[k]) continue; const x = k % FW, y = (k - x) / FW, p = (cy + y) * W + cx + x;
+          if (!slot[p] || (!tudo && slot[p] !== 1)) continue;
+          slot[p] = dentro(pol, x, y) ? NOVA : 1;
+        }
+        continue;
+      }
+      if (emPe(c)) {
+        const cab = pelePura ? cabPele(c) : CAB.get(c); if (!cab) continue;
+        const chave = cy / FH + ':' + cx / FW, PE = opt.regioes.pe || {};
+        const o = dividirEmPe(c, A, slot, W, cab, cin, tudo, chutes.includes(cy / FH), Object.prototype.hasOwnProperty.call(PE, chave) ? PE[chave] : undefined, !!opt.regioes.punho); if (!o) continue;
+        for (let k = 0; k < FW * FH; k++) if (o[k]) slot[(cy + (k - k % FW) / FW) * W + cx + k % FW] = o[k] === 2 ? NOVA : 1;
+        continue;
+      }
+      /* deitado (nocaute): eixo da cabeca (rosto, ou cabelo) ate a roupa mais
+         longe dela; cinKO = fracao desse eixo */
+      const rx = [], ry = [], kx = [], ky = [];
+      let yMax = -1;
+      for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) {
+        if (!m[y * FW + x]) continue;
+        const p = (cy + y) * W + cx + x, l = lbl[p];
+        if (l === R.ROSTO) { rx.push(x); ry.push(y); } else if (l === R.CABELO) { kx.push(x); ky.push(y); }
+        if (slot[p] && y > yMax) yMax = y;
+      }
+      if (yMax < 0) continue;
+      let hx, hy;
+      if (rx.length >= 30) { hx = med(rx); hy = med(ry); } else {
+        /* rosto pouco (deitado, o rosto sai do terco de cima da caixa): a
+           cabeca e a ponta do corpo (quarto da esquerda ou da direita) com
+           mais pele e cabelo; a outra ponta tem os pes */
+        const bw = c.x1 - c.x0 + 1, zs = [[], []];
+        for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) {
+          if (!m[y * FW + x]) continue; const l = lbl[(cy + y) * W + cx + x];
+          if (l !== R.PELE && l !== R.ROSTO && l !== R.CABELO) continue;
+          if (x < c.x0 + 0.25 * bw) zs[0].push([x, y]); else if (x > c.x1 - 0.25 * bw) zs[1].push([x, y]);
+        }
+        const z = zs[0].length >= zs[1].length ? zs[0] : zs[1];
+        if (z.length >= 20) { hx = med(z.map((q) => q[0])); hy = med(z.map((q) => q[1])); }
+        else if (kx.length >= 20) { hx = med(kx); hy = med(ky); } else { hx = (c.x0 + c.x1) / 2; hy = c.y0; }
+      }
+      const ds = [];
+      for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) if (m[y * FW + x] && slot[(cy + y) * W + cx + x]) ds.push([(x - hx) * (x - hx) + (y - hy) * (y - hy), x, y]);
+      ds.sort((a, b) => b[0] - a[0]);
+      const k4 = Math.max(1, Math.floor(ds.length * 0.04)); let fx = 0, fy = 0;
+      for (let k = 0; k < k4; k++) { fx += ds[k][1]; fy += ds[k][2]; }
+      const ax = fx / k4 - hx, ay = fy / k4 - hy, L2 = ax * ax + ay * ay || 1;
+      for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) {
+        const p = (cy + y) * W + cx + x; if (!slot[p] || (!tudo && slot[p] !== 1)) continue;
+        slot[p] = ((x - hx) * ax + (y - hy) * ay) / L2 >= cinKO ? NOVA : 1;
+      }
+    }
+    const nP = tudo ? 2 : gr.length + 1;
+    const reg = Array.from({ length: nP }, () => ({ n: 0, s: [0, 0, 0], Ls: [], nPe: 0, baixo: 0, cima: 0 }));
+    for (let p = 0; p < total; p++) {
+      if (!slot[p]) continue;
+      const e = reg[slot[p] - 1], Lp = lab(px[p * 4], px[p * 4 + 1], px[p * 4 + 2]);
+      e.n++; e.s[0] += Lp[0]; e.s[1] += Lp[1]; e.s[2] += Lp[2];
+      if ((p & 7) === 0) e.Ls.push(Lp[0]);
+      if (vInfo[p] >= 0) { e.nPe++; if (vInfo[p] > 0.55) e.baixo++; else if (vInfo[p] < 0.45) e.cima++; }
+    }
+    const info = reg.map((e, k) => {
+      if (!e.n) return null;
+      e.Ls.sort((a, b) => a - b);
+      const q = (f) => (e.Ls.length ? e.Ls[Math.min(e.Ls.length - 1, Math.floor(e.Ls.length * f))] : e.s[0] / e.n);
+      const fb = e.nPe ? e.baixo / e.nPe : 0, fc = e.nPe ? e.cima / e.nPe : 0;
+      const parte = k === 0 ? 'cima' : k === NOVA - 1 ? 'baixo' : fb > 0.7 ? 'baixo' : fc > 0.7 ? 'cima' : 'inteiro';
+      return { n: e.n, L: e.s.map((v) => Math.round(v / e.n * 10) / 10), l10: Math.round(q(0.1)), l90: Math.round(q(0.9)), parte, liso: k === NOVA - 1 && !!opt.regioes.calcaLisa, calca: k === NOVA - 1 };
+    });
+    /* peca vazia (nao deve acontecer): tira e renumera */
+    if (info.some((x) => !x)) {
+      const novo = []; const mapa = new Uint8Array(nP + 1);
+      info.forEach((x, k) => { if (x) { novo.push(x); mapa[k + 1] = novo.length; } });
+      for (let p = 0; p < total; p++) if (slot[p]) slot[p] = mapa[slot[p]];
+      return { slot, info: novo };
+    }
+    return { slot, info };
+  }
   const info = gr.map((g, i) => {
     const e = st[i]; e.Ls.sort((a, b) => a - b);
     const q = (f) => (e.Ls.length ? e.Ls[Math.min(e.Ls.length - 1, Math.floor(e.Ls.length * f))] : g.L[0]);
@@ -735,4 +1189,4 @@ function linhas(px, W, H, m, lbl, opt) {
   return n;
 }
 
-module.exports = { analisar, pecas, linhas, R, lab, binOf };
+module.exports = { analisar, pecas, linhas, R, lab, binOf, cabecas };

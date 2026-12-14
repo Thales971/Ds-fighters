@@ -44,20 +44,21 @@ const DICAS = {
   jester: { rosto: [150, 92], rostoTol: 26, rostoClaro: true, cabecaRoupa: true },
   milena: { rosto: [166, 80] },
   kira: { rosto: [162, 97] },
-  gitmaster: { cabecaRoupa: true },
+  gitmaster: { cabecaRoupa: true, regioes: { cintura: 0.38, cinturaKO: 0.45, pe: { '5:1': [210, 103], '5:2': [210, 103] } } },
   t: { cabecaRoupa: true },
   hacker: { cabecaRoupa: true },
   'captcha-guard': { cabecaRoupa: true },
   'cyber-psicopata': { cabecaRoupa: true },
   dante: { efeito: [[10, 50, 0.6, 0.35]] },
-  cracker: { efeito: [[70, 150, 0.45, 0.3]] },
+  cracker: { efeito: [[70, 150, 0.45, 0.3]], regioes: { cintura: 0.415, cinturaKO: 0.39 } },
   /* calca/jaqueta marrom ou caqui (cor de pele) que e roupa */
   du: { roupa: [[140, 195, 0, 0, 12], [180, 200, 0, 0, 12], [150, 215, 0, 0, 12]], cabelo: [[165, 88, 0, 0, 10]], contornoPele: true,
     peleIlhada: { vMin: 0.55, todas: true, max: 1500, fundo: 0.03 } },
-  urbano: { roupa: [[110, 112, 0, 0, 12], [150, 140, 0, 0, 12], [188, 120, 0, 0, 12]], peleIlhada: { fundo: 0.03, vMin: 0.18 } },
+  /* o poder ciano do soco caia como cabelo: e efeito (vira a cor do fx da skin) */
+  urbano: { roupa: [[110, 112, 0, 0, 12], [150, 140, 0, 0, 12], [188, 120, 0, 0, 12]], peleIlhada: { fundo: 0.03, vMin: 0.18 }, efeito: [[160, 205, 0.45, 0.32]], regioes: { cintura: 0.428, cinturaKO: 0.45, pe: { '5:0': [210, 110], '5:3': [212, 108], '9:0': [230, 136], '9:3': [235, 135] } } },
   /* jaqueta de couro: brilho cor de pele/cabelo no meio da jaqueta */
-  tomba: { peleIlhada: { fundo: 0.03, vMin: 0.18 }, cabeloSolto: true },
-  'tomba-caveira': { peleIlhada: { fundo: 0.03, vMin: 0.18 }, cabeloSolto: true },
+  tomba: { peleIlhada: { fundo: 0.03, vMin: 0.18 }, cabeloSolto: true, regioes: { cintura: 0.47, pe: { '5:0': [[148, 152], [163, 132], [173, 119], [177, 112], [194, 110], [200, 125], [200, 175], [150, 175]], '5:3': [[148, 137], [165, 134], [182, 129], [191, 125], [200, 127], [202, 145], [200, 175], [150, 175]] } } },
+  'tomba-caveira': { peleIlhada: { fundo: 0.03, vMin: 0.18 }, cabeloSolto: true, regioes: { cintura: 0.546, cinturaKO: 0.47, pe: { '5:0': [[148, 153], [160, 138], [172, 125], [180, 118], [190, 114], [198, 122], [200, 175], [150, 175]], '5:1': [198, 96], '5:3': [[146, 152], [160, 146], [175, 140], [188, 136], [198, 138], [200, 150], [200, 175], [150, 175]], '9:1': [224, 129], '9:2': [228, 130] }, calca: { '13:1': [[117, 204], [123, 199], [130, 194], [137, 190], [145, 186], [152, 185], [159, 186], [166, 188], [175, 194], [195, 203], [200, 220], [175, 252], [140, 252], [121, 222]] } } },
   /* jaqueta de couro marrom: o brilho do couro tem a cor da sombra do rosto */
   java: { roupa: [[106, 120, 0, 0, 12], [196, 107, 0, 0, 12], [120, 150, 0, 0, 12]], neutro: [[140, 70, 0, 0, 13]], neutroLmin: 27, neutroPeso: 30,
     peleIlhada: { vMin: 0.22 }, barba: true, cabeloHSL: [[0, 60, 0, 0, 0.22, 0.38]] },
@@ -65,8 +66,13 @@ const DICAS = {
   /* pontas do cabelo de outra cor */
   qwen: { cabelo: [[105, 102, 0, 0, 12], [96, 87, 0, 0, 12], [113, 107, 0, 0, 12]] },
   mis: { rosto: [178, 104], cabeloHSL: [[0, 52, 0.55, 0.28, 0.8]] },
-  /* brilho marrom da calca no meio da roupa, que parecia pele */
-  rafael: { peleIlhada: true },
+  /* brilho marrom da calca, joelheira e bota no meio da roupa, que pareciam
+     pele; o braco robotico e o fuzil sao metal (ficam como estao, e a ilha
+     com metal usa o limite padrao) e o poder verde e efeito. Colete, calca e
+     bota sao do mesmo verde-oliva escuro: regioes separa colete (de cima) e
+     calca+bota (de baixo, lisa: calca tatica escura nos trajes). A arma nas
+     costas sobe acima da cabeca e tem tom de pele: cabeca pela pele do rosto */
+  rafael: { peleIlhada: { fundo: 0.06, max: 900 }, regioes: { cintura: 0.42, calcaLisa: true, tudo: true, cabeca: 'pele' }, efeito: [[55, 115, 0.45, 0.33]], metalHSL: [[0, 360, 0, 0.16, 1, 0.08], [180, 270, 0, 0.03, 0.6]] },
   /* antebraco claro (pessego) que o crescimento pegava como roupa */
   icaro: { pele: [[125, 122, 0, 0, 16], [133, 115, 0, 0, 12], [136, 115, 0, 0, 10], [119, 122, 0, 0, 10]], escuroRoupa: true },
   /* camisa/top preto da mesma cor do bone ou do cabelo */
@@ -74,6 +80,21 @@ const DICAS = {
   /* luva de boxe vermelha colada no rosto na guarda: e roupa, nao pele */
   backend: { escuroRoupa: true, roupaHSL: [[348, 6, 0.6, 0.3, 0.85]] },
   'engenheira-prompt': { escuroRoupa: true },
+  /* roupa de cima e de baixo da mesma cor (jaqueta/regata/moletom e calca):
+     separa pela cintura, para a skin nao virar macacao. cintura = fracao da
+     cabeca ate o pe em pe; cinturaKO = a mesma no nocaute (eixo deitado);
+     pe = joelho ou pe levantado por celula ('linha:coluna': [x, y] dentro da
+     celula, ou um poligono [[x, y], ...] da coxa quando ela cobre a camiseta
+     sem linha entre as duas) onde o automatico (so chute alto) nao basta;
+     calca = poligono exato da calca em queda e tombo; punho = munhequeira e
+     luva (pedaco de roupa encostado em pele) ficam com a roupa de cima;
+     cabelo = poligono do cabelo preto que a analise juntou com a roupa;
+     calcaLisa = calca tatica lisa, sem o material do traje (so o Rafael) */
+  merc: { regioes: { cintura: 0.503, cinturaKO: 0.5, pe: { '5:0': [218, 144], '9:0': [214, 134] } } },
+  thl: { regioes: { cintura: 0.422, cinturaKO: 0.41, pe: { '5:0': [291, 136], '9:0': [270, 137] }, cabelo: { '6:2': [[122, 146], [122, 105], [185, 105], [185, 140], [176, 140], [170, 138], [160, 136], [150, 138], [142, 142], [136, 148]], '7:1': [[166, 141], [162, 128], [168, 108], [214, 106], [214, 142], [200, 142], [185, 136], [173, 142]], '7:2': [[146, 148], [144, 108], [212, 106], [212, 140], [200, 136], [185, 134], [170, 136], [160, 140], [154, 150]], '10:2': [[88, 89], [88, 38], [162, 38], [162, 74], [152, 76], [150, 84], [106, 84], [104, 89]] } } },
+  'dev-senior': { regioes: { cintura: 0.461, cinturaKO: 0.38, punho: true, pe: { '5:2': [240, 122], '7:2': [240, 122], '9:2': [240, 97] }, calca: { '11:2': [[135, 95], [315, 95], [315, 258], [110, 258], [112, 215], [124, 170], [135, 125]], '11:3': [[138, 30], [315, 30], [315, 258], [138, 258]] } } },
+  'winx-exe': { regioes: { cintura: 0.45, cinturaKO: 0.42 } },
+  gemini: { regioes: { cintura: 0.437, cinturaKO: 0.43, pe: { '5:0': [215, 147], '7:0': [215, 147], '9:0': [215, 122] } } },
   /* traje nano cinza (cobre tronco e bracos): cinza da roupa, nao pele */
   'dev-senior-nano': { roupa: [[160, 100, 0, 0, 10], [150, 120, 0, 0, 8], [140, 90, 0, 0, 8], [185, 105, 0, 0, 8]] },
 };
@@ -111,7 +132,7 @@ async function umaFolha(id) {
   g.drawImage(img, 0, 0);
   const px = g.getImageData(0, 0, W, H).data;
   const A = P.analisar(px, W, H, DICAS[id]);
-  const S = P.pecas(px, W, H, A, { sombraVizinha: !!(DICAS[id] && DICAS[id].contornoPele) });
+  const S = P.pecas(px, W, H, A, { sombraVizinha: !!(DICAS[id] && DICAS[id].contornoPele), regioes: DICAS[id] && DICAS[id].regioes });
   const m = new Uint8Array(W * H);
   /* no jogo so importa: roupa (peca 1..6, *16), linha escura da peca
      (*16 + 8), cabelo (1), efeito (2); o resto (pele, rosto, contorno,
@@ -124,7 +145,7 @@ async function umaFolha(id) {
   P.linhas(px, W, H, m, A.lbl, DICAS[id]);
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, id + '.png'), pngCinza(W, H, m));
-  return { id, folha: hashOf(buf), pecas: S.info.map((s) => [s.n, s.L[0], s.L[1], s.L[2], s.l10, s.l90, s.parte]) };
+  return { id, folha: hashOf(buf), pecas: S.info.map((s) => [s.n, s.L[0], s.L[1], s.L[2], s.l10, s.l90, s.parte].concat(s.liso ? [1] : s.calca ? [2] : [])) };
 }
 
 function folhas() {
