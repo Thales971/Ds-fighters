@@ -461,6 +461,16 @@ class Fighter {
     if (typeof VFX !== 'undefined' && dmg >= 14) VFX.impact(this.x, this.y - 110, dmg >= 22, dmg >= 22 ? '#ffd27d' : '#fff', this.game.reduced);
     /* POSTURA DEFENSIVA: guarda alta ao andar pra tras absorve 15% */
     if (this.guardUp && !o.unblockable && !o.height) dmg *= 0.85;
+    /* NULL-SAFE (YUMI — Cristal Null-Safe): o proximo golpe que ela tomaria vira
+       null. Vem antes do lifesteal: golpe anulado nao cura quem bateu. */
+    if (this.has('nullsafe') && this.alive && !this.benched && o.attacker && o.attacker !== this && o.height !== 'unblockable' && !o.hazard) {
+      const g = this.game;
+      this.status.nullsafe = 0;
+      g.floatText(this.x, this.y - 230, 'null', '#c9a8ff');
+      g.spawnBurst('abil:' + this.def.id, 2, this.x, this.y - 100, this.dir, 1.4);
+      if (g.audio && g.audio.play) g.audio.play('shield', { vol: 0.6 });
+      return false;
+    }
     /* LIFESTEAL (Daltonic da Jess): o atacante converte 25% do dano em vida */
     if (o.attacker && o.attacker.has && o.attacker.has('lifesteal')) {
       o.attacker.hp = Math.min(o.attacker.maxHp, o.attacker.hp + dmg * 0.25);
@@ -491,14 +501,6 @@ class Fighter {
       }
     }
     const unblockable = o.height === 'unblockable';
-    /* NULL-SAFE (YUMI — Cristal Null-Safe): o proximo golpe que ela tomaria vira null */
-    if (this.has('nullsafe') && atk && atk !== this && !unblockable && !o.hazard) {
-      this.status.nullsafe = 0;
-      game.floatText(this.x, this.y - 230, 'null', '#c9a8ff');
-      game.spawnBurst('abil:' + this.def.id, 2, this.x, this.y - 100, this.dir, 1.4);
-      if (game.audio && game.audio.play) game.audio.play('shield', { vol: 0.6 });
-      return false;
-    }
     if (this.has('invuln') && !unblockable) {
       if (this.def.id === 'merc' && (this.state === 'dash' || this.state === 'backdash') && atk && !this.perfectDone) {
         this.perfectDone = true;
@@ -626,7 +628,8 @@ class Fighter {
     if (atk) { atk.stats.dmg += d; atk.stats.hits++; }
     if (atk && atk.petOnHit && atk.pet && atk.pet.fx && atk.pet.fx.goroutines) atk.petOnHit(this, d, o);
     /* aura.thorns (TITAN — Armadura de Cache): golpe corpo a corpo devolve parte do dano */
-    if (atk && atk !== this && !o.projectile && !o.hazard && this.has('aura') && this.aura && this.aura.thorns && Math.abs(atk.x - this.x) < 220 && atk.alive) {
+    const melee = !o.projectile && !o.hazard && (!o.power || o.power.kind === 'dash' || o.power.kind === 'rush' || o.power.kind === 'quake');
+    if (atk && atk !== this && melee && this.has('aura') && this.aura && this.aura.thorns && Math.abs(atk.x - this.x) < 220 && atk.alive) {
       atk.chip(d * this.aura.thorns, this);
       game.spawnBurst('abil:' + (this.auraFid || this.def.id), this.aura.row, atk.x, atk.y - 100, -this.dir, 1.2);
       game.floatText(atk.x, atk.y - 220, this.aura.thornsLabel || 'DEVOLVIDO!', this.def.colors.accent);
@@ -686,6 +689,7 @@ class Fighter {
     if (o.sweep) { this.vy = -4; this.y = -1; this.launched = true; }
     const hardStun = Math.max(1, Math.round((o.stun || 14) * controlScale));
     this.hitstun = juggled ? Math.min(hardStun, 12) : hardStun;
+    if (this._markStun) { this.hitstun = Math.max(this.hitstun, this._markStun); this._markStun = 0; }
     if (this.has('chill')) this.hitstun += 3;
     if (o.trap) {
       const trap = Math.max(1, Math.round(o.trap * controlScale));
@@ -723,7 +727,9 @@ class Fighter {
     const p = o.power || null;
     const owner = p ? atk.kitOwnerId(p) : atk.def.id;
     const sig = (typeof SIGNATURES !== 'undefined' && SIGNATURES[owner]) || {};
-    const fx = Object.assign({}, o.ability ? sig.ability : sig.basic, p && p.fx);
+    /* p.noSig: golpe intermediario de um poder repetido (StackOverflowError) nao
+       aplica o efeito da assinatura; so o ultimo aplica */
+    const fx = Object.assign({}, p && p.noSig ? null : (o.ability ? sig.ability : sig.basic), p && p.fx);
     if (!fx) return;
     /* anti-spam: efeitos (queimar, lento, sem poderes...) duram menos quando a habilidade sai no spam */
     const spamM = p && atk.spamDmgMult ? atk.spamDmgMult(p) : 1;
@@ -767,7 +773,8 @@ class Fighter {
       this._mark = null;
       this.status.marked = 0;
       this.chip(m.bonus, atk);
-      if (m.stun) this.hitstun = Math.max(this.hitstun, m.stun);
+      /* o atordoamento extra vale depois do hitstun normal do golpe (takeHit) */
+      if (m.stun) { this.hitstun = Math.max(this.hitstun, m.stun); this._markStun = m.stun; }
       game.spawnBurst('abil:' + m.fid, m.row, this.x, this.y - 110, atk.dir, 2);
       game.floatText(this.x, this.y - 260, m.label, m.color);
       game.shake(7);
@@ -1127,7 +1134,7 @@ class Fighter {
             x, delay: (p.delay || 18) + k * (rp ? rp.every || 14 : 0), w: p.at === 'behind' ? 200 : (p.big ? 150 : 110) * (rp && rp.grow ? 1 + k * rp.grow : 1), h: 260,
             dmg: rp ? p.dmg * (rp.frac || 1 / reps) : p.dmg, stun: rp && !last && rp.stun ? rp.stun : p.stun || 20, launch: (p.launch == null ? -7 : p.launch) * (rp && !last ? 0 : 1),
             burn: p.burn, poison: p.poison, slow: p.slow, trap: p.trap, element: el, follow: (seek || (rp && rp.follow)) ? tgt : null,
-            power: rp && rp.fxLast && !last ? Object.assign({}, p, { fx: null }) : p, /* rp.fxLast: so o ultimo aplica o fx do poder */
+            power: rp && rp.fxLast && !last ? Object.assign({}, p, { fx: null, noSig: true }) : p, /* rp.fxLast: so o ultimo aplica o fx do poder e da assinatura */
             sheet: { key, row: p.row, frames: 4 }, scale: scaleBig * (rp && rp.grow ? 1 + k * rp.grow : 1), dir: this.dir, sound: p.sfx === 'fire' ? 'fire' : 'explosion', shake: 6 + k * 2,
             warnColor: (ELEMENT_FX[el] || {}).color, label: rp && rp.labels ? rp.labels[k] || '' : '',
           });
@@ -1425,8 +1432,12 @@ class Fighter {
           for (let k = 0; k < n; k++) {
             const at = 1 + k * (ec.every || 5);
             this.later.push({ at, fn: () => {
+              /* o ultimo eco (push!, gap!, -> }) estoura em cima do rival se ele
+                 estiver perto; os outros ficam marcados no caminho do dash */
+              const foe = game.enemyOf(this);
+              const chase = k === n - 1 && foe && foe.alive && Math.abs(foe.x - this.x) < 260;
               game.strikes.push(new Strike(this, {
-                x: this.x - this.dir * 20, delay: Math.max(4, (ec.delay || 26) - at + (ec.stagger || 0) * k), w: ec.w || 110, h: 260, dmg: ec.dmg || 5, stun: ec.stun || 16, launch: k === n - 1 ? (ec.launch == null ? -6 : ec.launch) : 0, kx: 3,
+                x: chase ? foe.x : this.x - this.dir * 20, follow: chase ? foe : null, delay: Math.max(4, (ec.delay || 26) - at + (ec.stagger || 0) * k), w: ec.w || 110, h: 260, dmg: ec.dmg || 5, stun: ec.stun || 16, launch: k === n - 1 ? (ec.launch == null ? -6 : ec.launch) : 0, kx: 3,
                 sheet: { key, row: ec.row != null ? ec.row : p.row, frames: 4 }, scale: ec.scale || 1.5, dir: this.dir, power: Object.assign({}, p, { fx: ec.fx || null }), element: el,
                 sound: k === 0 ? (ec.sound || 'magic') : null, shake: 3, warnColor: ec.color || this.def.colors.accent, label: ec.labels ? ec.labels[k] || '' : '',
               }));
@@ -1540,11 +1551,16 @@ class Fighter {
           game.spawnBurst(key, p.row, tgt.x, tgt.y - 100, this.dir, 1.4);
           game.floatText(tgt.x, tgt.y - 240, 'PUXADO!', this.def.colors.accent);
         }
-        /* p.poker (KAIRO — Planning Poker): sorteia uma carta de Fibonacci (game.rnd,
-           igual nos dois lados do online); o dano da explosao segue a carta */
+        /* p.poker (KAIRO — Planning Poker): sorteia uma carta de Fibonacci; o dano da
+           explosao segue a carta. Sem game.rnd, a carta sai de um hash do estado da luta
+           (tempo, round, lado, posicao): no online o anfitriao e o convidado tiram a
+           mesma carta em vez de cada um usar Math.random. */
         let pokerMult = 1;
         if (p.poker) {
-          const r = game.rnd ? game.rnd() : Math.random();
+          let h = (((game.time | 0) * 31 + (game.round | 0) * 977 + this.team * 131 + Math.round(this.x)) >>> 0) || 1;
+          h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0;
+          h = Math.imul(h ^ (h >>> 13), 3266489917) >>> 0;
+          const r = game.rnd ? game.rnd() : ((h ^ (h >>> 16)) >>> 0) / 4294967296;
           const card = POKER_CARDS[Math.min(POKER_CARDS.length - 1, Math.floor(r * POKER_CARDS.length))];
           pokerMult = 0.55 + card * 0.085;
           this.lastPokerCard = card;
@@ -1731,7 +1747,7 @@ class Fighter {
         if (tgt) {
           const dx = (tgt.x - this.x) * this.dir;
           if ((dx > 0 && dx < range) || seek) {
-            if (tgt.takeHit(p.dmg, { attacker: this, kx: 0, dirSign: -this.dir, stun: p.stun || 40, ability: true, power: p, element: el })) {
+            if (tgt.takeHit(p.dmg, { attacker: this, kx: 0, dirSign: -this.dir, stun: p.stun || 40, ability: true, power: p, element: el, poison: p.poison, burn: p.burn })) {
               if (p.visualSheet && Number.isInteger(p.impactRow) && game.spawnAbilityImpact) game.spawnAbilityImpact(this, p, tgt.x, tgt.y - 100); /* corrente prendendo */
               tgt.x = this.x + this.dir * 78;
               tgt.vx = 0;
@@ -3193,6 +3209,8 @@ class Fighter {
     return [Math.round(this.x), Math.round(this.y), this.dir, this.state, this.stateTime, Math.round(this.hp * 10) / 10, Math.round(this.charge[0]), Math.round(this.charge[1]), Math.round(this.ultimate), this.frame, this.walkPhase, this.attack ? this.attack.kind : 0, this.status, this.stolen ? { from: this.stolen.from, until: this.stolen.until, total: this.stolen.total } : 0, this.cd, this.afo, this.aura ? this.aura.id : 0, this.flash || 0, this.benched ? 1 : 0, this.flashWhite || 0, this.redHp, this.shield, Math.round(this.stunGauge), this.statusPulse, this.hardControl, this._controlRound, this.spamShared || 0, this.castLock || 0];
   }
   applySnap(s) {
+    /* correcao do anfitriao: golpes atrasados da previsao local nao valem mais */
+    this.later = [];
     /* NETCODE VISUAL: se o salto do snapshot for grande (lag), esconde o
        lutador por 3 ticks em vez de teleportar na cara do jogador. */
     if (this._netHide > 0) this._netHide--;

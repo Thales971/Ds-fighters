@@ -46,7 +46,9 @@ const R = vm.runInContext(`(() => {
   /* KAGE: a shuriken se divide em 3 */
   { const { g } = cast('gitmaster', 0, 200, 800); let max = 0; for (let t = 0; t < 30; t++) { g.tick(); max = Math.max(max, g.projectiles.filter((p) => p.child).length); } out.split = max; }
   /* KAGE: commit em serie deixa 3 marcas que explodem */
-  { const { g, o, hp0 } = cast('gitmaster', 1, 200, 420); let ecos = 0; for (let t = 0; t < 50; t++) { g.tick(); ecos = Math.max(ecos, g.strikes.length); } out.echoes = { ecos, dano: Math.round(hp0 - o.hp) }; }
+  /* (o dano dos ecos e medido contra o mesmo golpe sem ecos: a investida sozinha nao conta) */
+  { const dmgOf = (semEcos) => { const pw = POWERS.gitmaster.powers[1]; const keep = pw.echoes; if (semEcos) delete pw.echoes; try { const { g, o, hp0 } = cast('gitmaster', 1, 200, 420); let ecos = 0; for (let t = 0; t < 70; t++) { g.tick(); ecos = Math.max(ecos, g.strikes.length); } return { ecos, dano: Math.round(hp0 - o.hp) }; } finally { pw.echoes = keep; } };
+    const com = dmgOf(false), sem = dmgOf(true); out.echoes = { ecos: com.ecos, dano: com.dano, semEcos: sem.dano, dosEcos: com.dano - sem.dano }; }
   /* KAGE: git merge puxa */
   { const { g, f, o } = cast('gitmaster', 2, 200, 480); run(g, 30); out.merge = Math.round(Math.abs(o.x - f.x)); }
   /* KAGE: git stash deixa a nuvem que cega */
@@ -66,7 +68,7 @@ const R = vm.runInContext(`(() => {
   /* MIRA: ult em 3 ondas */
   { const { g } = cast('frontend', 4, 400, 520); let w = 0; for (let t = 0; t < 40; t++) { g.tick(); w = Math.max(w, g.strikes.length); } out.ondas = w; }
   /* TITAN: query trava e lanca (quake) */
-  { const { g, o, hp0 } = cast('backend', 1, 300, 420); run(g, 40); out.quake = { dano: Math.round(hp0 - o.hp), kind: POWERS.backend.powers[1].kind }; }
+  { const { g, o, hp0 } = cast('backend', 1, 300, 420); let travou = false, subiu = false; for (let t = 0; t < 60; t++) { g.tick(); if (o.has('locked') || o.has('trap') || o.state === 'hit') travou = true; if (o.y < -8) subiu = true; } out.quake = { dano: Math.round(hp0 - o.hp), travou, subiu }; }
   /* TITAN: cache hit devolve golpe corpo a corpo */
   { const { g, f, o } = cast('backend', 3, 300, 360); run(g, 12); const ohp = o.hp; f.takeHit(10, { attacker: o, kx: 3, dirSign: 1, stun: 10 }); out.cache = Math.round(ohp - o.hp); }
   /* TITAN: meteoros deixam crateras */
@@ -76,7 +78,7 @@ const R = vm.runInContext(`(() => {
   /* CID: container fica como barreira */
   { const { g } = cast('devops', 2, 200, 520); run(g, 40, true); out.container = g.walls.length; }
   /* CID: serra vai e volta */
-  { out.serra = !!POWERS.devops.powers[0].boomerang; }
+  { const { g, f } = cast('devops', 0, 200, 900); let ida = false, volta = false, longe = 0; for (let t = 0; t < 150; t++) { g.tick(); const pr = g.projectiles.find((q) => q.owner === f); if (!pr) continue; if (pr.vx > 0) ida = true; if (ida && pr.vx < 0) volta = true; longe = Math.max(longe, pr.x - 200); } out.serra = { ida, volta, longe: Math.round(longe) }; }
   /* ADA: marca e detona no proximo golpe */
   { const { g, f, o } = cast('qa', 1, 300, 520); run(g, 40, true); const marcado = o.has('marked'); const hp1 = o.hp; o.state = 'idle'; o.hitstun = 0; o.takeHit(6, { attacker: f, kx: 2, dirSign: 1, stun: 8 }); out.assert = { marcado, extra: Math.round(hp1 - o.hp), limpou: !o.has('marked') }; }
   /* KAIRO: planning poker sorteia carta */
@@ -106,7 +108,9 @@ const R = vm.runInContext(`(() => {
   /* META: repost segue em 3 */
   { const { g } = cast('meta', 2, 300, 520); let k = 0; for (let t = 0; t < 30; t++) { g.tick(); k = Math.max(k, g.strikes.length); } out.repost = k; }
   /* META: reacao enche a barra */
-  { const { g, f } = cast('meta', 0, 300, 520); f.charge = [10, 10]; run(g, 40, true); out.reacao = Math.round(f.charge[0]); }
+  /* (comparado com o mesmo tiro sem o meterGain: o ganho normal de barra por acerto nao conta) */
+  { const barra = (sem) => { const pw = POWERS.meta.powers[0]; const keep = pw.fx; if (sem) pw.fx = Object.assign({}, keep, { meterGain: 0 }); try { const { g, f } = cast('meta', 0, 300, 520); f.charge = [10, 10]; run(g, 40, true); return Math.round(f.charge[0]); } finally { pw.fx = keep; } };
+    out.reacao = { com: barra(false), sem: barra(true) }; }
   /* luta inteira CPU x CPU de cada um, sem travar */
   out.lutas = [];
   for (const id of ${JSON.stringify(IDS)}) {
@@ -116,11 +120,21 @@ const R = vm.runInContext(`(() => {
     try { for (let t = 0; t < 3000 && g.roundState !== 'over' && g.roundState !== 'matchEnd'; t++) g.tick(); } catch (e) { err = e.message; }
     out.lutas.push([id, err, g.activeOf(0).stats.ults + '']);
   }
+  /* YUMI: crateras de gelo da Chuva de Lambdas congelam (chill) quem fica nelas */
+  /* (espera a chuva acabar, tira o frio e poe o rival em cima de uma cratera: so a cratera pode gelar) */
+  { const { g, o } = cast('kotlin', 4, 380, 520); let t = 0; for (; t < 200 && (g.strikes.length || !g.zones.length); t++) { g.tick(); o.hp = Math.max(o.hp, 50); }
+    const z = g.zones[0]; let gelo = false; if (z) { o.status.chill = 0; o.x = z.x; o.y = 0; for (let k = 0; k < 12; k++) { g.tick(); o.x = z.x; o.hp = Math.max(o.hp, 50); if (o.has('chill')) gelo = true; } } out.crateraGelo = { gelo, crateras: g.zones.length }; }
+  /* YUMI: golpe anulado pelo null-safe nao cura quem bateu (lifesteal) */
+  { const g = mk('kotlin', 'du'); const y = g.activeOf(0), a = g.activeOf(1); y.addStatus('nullsafe', 300); a.addStatus('lifesteal', 300); a.hp = 100; const hpY = y.hp; const r = y.takeHit(30, { attacker: a, stun: 14 }); out.nullLifesteal = { anulou: r === false && y.hp === hpY, curou: Math.round(a.hp - 100) }; }
+  /* TITAN: cache devolve golpe corpo a corpo, mas nao raio/tiro de longe */
+  { const g = mk('backend', 'du'); const t = g.activeOf(0), a = g.activeOf(1); t.x = 400; a.x = 470; t.aura = { thorns: 0.5, row: 3 }; t.addStatus('aura', 300); const hp0 = a.hp;
+    t.takeHit(20, { attacker: a, stun: 14, ability: true, power: { kind: 'beam', id: 'raio' } }); const longe = Math.round(hp0 - a.hp);
+    t.takeHit(20, { attacker: a, stun: 14 }); out.cacheMelee = { raio: longe, soco: Math.round(hp0 - a.hp) - longe }; }
   return out;
 })()`, ctx);
 check('os 13 continuam com 5 poderes e a propria arte', R.kits.every(([, n, own]) => n === 5 && own), JSON.stringify(R.kits.filter(([, n, own]) => n !== 5 || !own)));
 check('KAGE Shuriken de Branch: se divide em 3 no ar', R.split === 3, R.split);
-check('KAGE Commit em Serie: deixa 3 commits que explodem', R.echoes.ecos >= 3 && R.echoes.dano > 0, JSON.stringify(R.echoes));
+check('KAGE Commit em Serie: deixa 3 commits que explodem e eles causam dano', R.echoes.ecos >= 3 && R.echoes.dosEcos > 3, JSON.stringify(R.echoes));
 check('KAGE git merge: puxa o rival', R.merge < 140, R.merge);
 check('KAGE git stash: deixa a nuvem de fumaca', R.stash >= 1, R.stash);
 check('KAGE Rebase: o veneno do rival estoura (squash)', R.squash === 'ok', R.squash);
@@ -130,12 +144,12 @@ check('TRACY Antidoto Debug: os debuffs dela passam pro rival', !R.debug.dela &&
 check('MIRA Caixa de Layout: quica no chao', R.quica >= 1, R.quica);
 check('MIRA @keyframes: param no ar e depois disparam', R.hover.parado.length === 3 && R.hover.parado.every((v) => v < 2) && R.hover.voando.some((v) => v >= 8), JSON.stringify(R.hover));
 check('MIRA CSS Ultra Instinct: 3 ondas', R.ondas === 3, R.ondas);
-check('TITAN Query Pesada: trava e lanca (quake)', R.quake.kind === 'quake' && R.quake.dano > 0, JSON.stringify(R.quake));
+check('TITAN Query Pesada: trava e lanca (quake)', R.quake.dano > 0 && R.quake.travou && R.quake.subiu, JSON.stringify(R.quake));
 check('TITAN Armadura de Cache: golpe corpo a corpo volta (cache hit)', R.cache > 0, R.cache);
 check('TITAN Chuva de Meteoros: deixa crateras', R.crateras >= 2, R.crateras);
 check('CID Rollback: avanca e volta pro ponto de partida', R.rollback.longe > 150 && R.rollback.volta < 10, JSON.stringify(R.rollback));
 check('CID Container Drop: o container fica como barreira', R.container === 1, R.container);
-check('CID Engrenagem CI: vai e volta', R.serra, R.serra);
+check('CID Engrenagem CI: vai e volta', R.serra.ida && R.serra.volta && R.serra.longe > 80, JSON.stringify(R.serra));
 check('ADA Teste Falhou: marca e o proximo golpe detona', R.assert.marcado && R.assert.extra > 10 && R.assert.limpou, JSON.stringify(R.assert));
 check('KAIRO Planning Poker: sorteia uma carta de Fibonacci', [1, 2, 3, 5, 8, 13].includes(R.poker), R.poker);
 check('KAIRO Post-it: trava os poderes do rival', R.postit > 0, R.postit);
@@ -145,12 +159,15 @@ check('OMNI Merge Dash: troca de lugar com o rival', R.swap === true, R.swap);
 check('OMNI Monolito: explode quando acaba', R.monolito >= 1, R.monolito);
 check('YUMI Null-Safe: o proximo golpe vira null', R.nullsafe.anulou && R.nullsafe.gastou, JSON.stringify(R.nullsafe));
 check('YUMI Corrotinas: ficam suspensas no ar', R.suspend >= 3, R.suspend);
+check('YUMI Chuva de Lambdas: as crateras de gelo deixam o rival com frio (chill)', R.crateraGelo.gelo, JSON.stringify(R.crateraGelo));
+check('YUMI Null-Safe: golpe anulado nao cura o atacante (lifesteal)', R.nullLifesteal.anulou && R.nullLifesteal.curou === 0, JSON.stringify(R.nullLifesteal));
+check('TITAN Cache: devolve soco, nao devolve raio de longe', R.cacheMelee.raio === 0 && R.cacheMelee.soco > 0, JSON.stringify(R.cacheMelee));
 check('ROOT Ransomware: criptografa os poderes do rival', R.ransom > 60, R.ransom);
 check('KAEL Garbage Collector: recolhe 1 buff do rival', R.gc === 1, R.gc);
 check('KAEL StackOverflowError: 2 frames empilhados', R.pilha === 2, R.pilha);
 check('XEON Muralha de Fogo: anda pela arena', R.muralha > 50, R.muralha);
 check('META Repost: 3 colunas', R.repost === 3, R.repost);
-check('META Reacao Estelar: enche a barra de carga', R.reacao > 20, R.reacao);
+check('META Reacao Estelar: enche a barra alem do ganho normal', R.reacao.com - R.reacao.sem >= 5, JSON.stringify(R.reacao));
 check('luta CPU x CPU dos 13 sem erro no motor', R.lutas.every(([, e]) => !e), JSON.stringify(R.lutas.filter(([, e]) => e)));
 console.log(`\nHABILIDADES DOS REDESENHADOS: ${fails ? fails + ' FALHAS' : 'TUDO OK'} (${n} checks)`);
 process.exit(fails ? 1 : 0);

@@ -796,6 +796,8 @@ class Game {
     const inn = t.members[idx];
     if (!inn || !inn.alive) return;
     out.benched = true;
+    /* quem sai do time nao deixa golpe atrasado pendente (eco, rollback, cratera) */
+    out.later = [];
     out.state = forced ? 'ko' : 'idle';
     inn.benched = false;
     inn.x = Math.max(60, Math.min(W - 60, out.x));

@@ -159,7 +159,7 @@ class Projectile {
     this.hitsLeft--;
     const p = this.p;
     const sign = Math.sign(this.vx || this.dir);
-    tgt.takeHit(this.dmg / (p.multiHit || 1), {
+    const landed = tgt.takeHit(this.dmg / (p.multiHit || 1), {
       attacker: this.owner,
       kx: p.push || (p.heavy ? 7.5 : 5.5),
       dirSign: sign,
@@ -173,7 +173,8 @@ class Projectile {
     });
     if (p.heal) this.owner.heal(p.heal);
     game.spawnAbilityImpact(this.owner, p, this.x, this.y);
-    if (p.split && p.split.onHit && !this.child) { this.fork(game, true); this.dead = true; return; }
+    /* so divide se o golpe entrou (esquiva, invulneravel ou null-safe nao dividem) */
+    if (p.split && p.split.onHit && !this.child && landed !== false) { this.fork(game, true); this.dead = true; return; }
     /* passThrough (carro do ET): acerta uma vez e segue em frente ate sair da tela */
     if (this.hitsLeft <= 0 && p.passThrough) this.rehit = 9999;
     else if (this.hitsLeft <= 0) { this.dead = true; if (p.zone) this.explode(game); }
@@ -317,8 +318,11 @@ class Zone {
         if (this.slow) f.addStatus('slow', this.slow);
         if (this.burn && this.age % 20 === 0) f.addStatus('burn', this.burn, this.owner);
         if (this.poison && this.age % 30 === 0) f.addStatus('poison', this.poison, this.owner);
+        /* chill no topo (crateras de gelo da YUMI) vale igual ao fx.chill */
+        if (this.chill) f.addStatus('chill', this.chill);
         if (this.fx) {
           if (this.fx.chill) f.addStatus('chill', this.fx.chill);
+          if (this.fx.shock && this.age % 20 === 0) f.addStatus('shock', this.fx.shock, this.owner); /* MIRA: cubo neon */
           if (this.fx.freeze && this.age % 8 === 0) f.addStatus('freeze', this.fx.freeze, this.owner); /* PONTEIRO: Ampulheta */
           if (this.fx.bleed) f.addStatus('bleed', this.fx.bleed, this.owner);
           if (this.fx.vuln) f.addStatus('vuln', this.fx.vuln);
