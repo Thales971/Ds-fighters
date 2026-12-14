@@ -243,9 +243,14 @@ function analisar(px, W, H, opt) {
       let l = lab2[k] || R.ROUPA;
       /* rosto: pele (ate a bem clara) dentro da caixa do rosto fica sempre */
       if (face && y >= face.topo && y < face.fim && x >= face.fx0 - 1 && x <= face.fx1 + 1 && !binDica[bi] && !binNeutro[bi]) { const j = p * 4; if (peleRosto(px[j], px[j + 1], px[j + 2])) l = R.PELE; }
+      /* roupa escura da cor do cabelo no tronco (em pe): abaixo de vMin e na faixa
+         u do meio vira roupa. escuroRoupa: true = vMin 0.3 sem faixa; objeto
+         { v, u: [u0, u1] } ajusta (top preto colado no cabelo comprido) */
+      const ER = opt.escuroRoupa, erV = ER ? (ER.v != null ? ER.v : 0.3) : 0.38;
+      const erU = (u) => (ER && ER.u ? u > ER.u[0] && u < ER.u[1] : ER ? true : u > 0.3 && u < 0.7);
       if (c.pe && l === R.CABELO && binCls[bi] !== R.ESCURO && Bv[bi].L[0] < 30) {
         const u = (x - c.x0) / bw, vv = (y - y0) / bh;
-        if (vv > (opt.escuroRoupa ? 0.3 : 0.38) && (opt.escuroRoupa || (u > 0.3 && u < 0.7))) l = R.ROUPA;
+        if (vv > erV && erU(u)) l = R.ROUPA;
       }
       if (binCls[bi] === R.ESCURO) {
         /* escuro: tecido preto se o miolo for escuro (8 vizinhos escuros), senao contorno */
@@ -253,9 +258,9 @@ function analisar(px, W, H, opt) {
         for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= FW || ny >= FH) continue; const q = binPx[(cy + ny) * W + cx + nx]; if (q >= 0 && binCls[q] === R.ESCURO) viz++; }
         /* roupa preta no meio do tronco que o cabelo/bone "pegou" por ser da mesma cor */
         const u = (x - c.x0) / bw, vv = (y - y0) / bh;
-        const doTronco = c.pe && l === R.CABELO && vv > (opt.escuroRoupa ? 0.3 : 0.38) && (opt.escuroRoupa || (u > 0.3 && u < 0.7));
+        const doTronco = c.pe && l === R.CABELO && vv > erV && erU(u);
         const herda = !c.pe && escMaj[bi] >= 0.35; /* preto que em pe era roupa */
-        l = (l === R.ROUPA || doTronco || herda) && viz >= 8 && (!c.pe || vv > 0.3) ? R.ESCURO : R.CONTORNO;
+        l = (l === R.ROUPA || doTronco || herda) && viz >= 8 && (!c.pe || vv > Math.min(0.3, erV)) ? R.ESCURO : R.CONTORNO;
       }
       lbl[p] = l;
     }
@@ -903,14 +908,14 @@ function pecas(px, W, H, A, opt) {
   const slotBin = new Map();
   gr.forEach((g, i) => g.bins.forEach((o) => slotBin.set(o.b, i + 1)));
   const slot = new Uint8Array(total);
-  const st = gr.map(() => ({ n: 0, nPe: 0, baixo: 0, cima: 0, Ls: [] }));
+  const st = gr.map(() => ({ n: 0, nPe: 0, baixo: 0, cima: 0, vs: 0, tr: 0, lg: 0, Ls: [] }));
   for (let p = 0; p < total; p++) {
     const l = lbl[p]; if (l !== R.ROUPA && l !== R.ESCURO) continue;
     const b = binPx[p]; let s = slotBin.get(b);
     if (!s) { const o = cnt.get(b); let bd = 1e9; gr.forEach((g, i) => { const d = dist(o, g); if (d < bd) { bd = d; s = i + 1; } }); slotBin.set(b, s); }
     slot[p] = s;
     const e = st[s - 1]; e.n++;
-    if (vInfo[p] >= 0) { e.nPe++; if (vInfo[p] > 0.55) e.baixo++; else if (vInfo[p] < 0.45) e.cima++; }
+    if (vInfo[p] >= 0) { e.nPe++; e.vs += vInfo[p]; if (vInfo[p] >= 0.2 && vInfo[p] < 0.52) e.tr++; else if (vInfo[p] >= 0.58 && vInfo[p] < 0.97) e.lg++; if (vInfo[p] > 0.55) e.baixo++; else if (vInfo[p] < 0.45) e.cima++; }
     if ((p & 7) === 0) e.Ls.push(lab(px[p * 4], px[p * 4 + 1], px[p * 4 + 2])[0]);
   }
   /* sem pontilhado: cada pixel de roupa fica com a peca da maioria dos
@@ -1068,13 +1073,13 @@ function pecas(px, W, H, A, opt) {
       }
     }
     const nP = tudo ? 2 : gr.length + 1;
-    const reg = Array.from({ length: nP }, () => ({ n: 0, s: [0, 0, 0], Ls: [], nPe: 0, baixo: 0, cima: 0 }));
+    const reg = Array.from({ length: nP }, () => ({ n: 0, s: [0, 0, 0], Ls: [], nPe: 0, baixo: 0, cima: 0, vs: 0, tr: 0, lg: 0 }));
     for (let p = 0; p < total; p++) {
       if (!slot[p]) continue;
       const e = reg[slot[p] - 1], Lp = lab(px[p * 4], px[p * 4 + 1], px[p * 4 + 2]);
       e.n++; e.s[0] += Lp[0]; e.s[1] += Lp[1]; e.s[2] += Lp[2];
       if ((p & 7) === 0) e.Ls.push(Lp[0]);
-      if (vInfo[p] >= 0) { e.nPe++; if (vInfo[p] > 0.55) e.baixo++; else if (vInfo[p] < 0.45) e.cima++; }
+      if (vInfo[p] >= 0) { e.nPe++; e.vs += vInfo[p]; if (vInfo[p] >= 0.2 && vInfo[p] < 0.52) e.tr++; else if (vInfo[p] >= 0.58 && vInfo[p] < 0.97) e.lg++; if (vInfo[p] > 0.55) e.baixo++; else if (vInfo[p] < 0.45) e.cima++; }
     }
     const info = reg.map((e, k) => {
       if (!e.n) return null;
@@ -1082,7 +1087,7 @@ function pecas(px, W, H, A, opt) {
       const q = (f) => (e.Ls.length ? e.Ls[Math.min(e.Ls.length - 1, Math.floor(e.Ls.length * f))] : e.s[0] / e.n);
       const fb = e.nPe ? e.baixo / e.nPe : 0, fc = e.nPe ? e.cima / e.nPe : 0;
       const parte = k === 0 ? 'cima' : k === NOVA - 1 ? 'baixo' : fb > 0.7 ? 'baixo' : fc > 0.7 ? 'cima' : 'inteiro';
-      return { n: e.n, L: e.s.map((v) => Math.round(v / e.n * 10) / 10), l10: Math.round(q(0.1)), l90: Math.round(q(0.9)), parte, liso: k === NOVA - 1 && !!opt.regioes.calcaLisa, calca: k === NOVA - 1 };
+      return { n: e.n, L: e.s.map((v) => Math.round(v / e.n * 10) / 10), l10: Math.round(q(0.1)), l90: Math.round(q(0.9)), parte, liso: k === NOVA - 1 && !!opt.regioes.calcaLisa, calca: k === NOVA - 1, v: e.nPe ? Math.round(e.vs / e.nPe * 100) / 100 : 0.5, tr: e.tr, lg: e.lg };
     });
     /* peca vazia (nao deve acontecer): tira e renumera */
     if (info.some((x) => !x)) {
@@ -1097,7 +1102,7 @@ function pecas(px, W, H, A, opt) {
     const e = st[i]; e.Ls.sort((a, b) => a - b);
     const q = (f) => (e.Ls.length ? e.Ls[Math.min(e.Ls.length - 1, Math.floor(e.Ls.length * f))] : g.L[0]);
     const fb = e.nPe ? e.baixo / e.nPe : 0, fc = e.nPe ? e.cima / e.nPe : 0;
-    return { n: e.n, L: g.L.map((v) => Math.round(v * 10) / 10), l10: Math.round(q(0.1)), l90: Math.round(q(0.9)), parte: fb > 0.7 ? 'baixo' : fc > 0.7 ? 'cima' : 'inteiro' };
+    return { n: e.n, L: g.L.map((v) => Math.round(v * 10) / 10), l10: Math.round(q(0.1)), l90: Math.round(q(0.9)), parte: fb > 0.7 ? 'baixo' : fc > 0.7 ? 'cima' : 'inteiro', v: e.nPe ? Math.round(e.vs / e.nPe * 100) / 100 : 0.5, tr: e.tr, lg: e.lg };
   });
   return { slot, info };
 }

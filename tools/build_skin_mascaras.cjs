@@ -43,7 +43,11 @@ const DICAS = {
   /* chapeu, mangas e losangos da calca do mesmo vermelho: tudo roupa */
   jester: { rosto: [150, 92], rostoTol: 26, rostoClaro: true, cabecaRoupa: true },
   milena: { rosto: [166, 80] },
-  kira: { rosto: [162, 97] },
+  /* jaqueta azul-marinho da cor do cabelo e meia 7/8 da mesma cor: o ombro
+     virava cabelo e a jaqueta saia junto com a meia (parte de baixo) */
+  kira: { rosto: [162, 97], escuroRoupa: { v: 0.27, u: [0.18, 0.85] }, regioes: { cintura: 0.47, cinturaKO: 0.45, pe: { '5:0': [208, 112], '5:1': [211, 112], '5:2': [208, 112], '5:3': [207, 110] } } },
+  /* top preto da cor do cabelo comprido: no meio do tronco e roupa */
+  grika: { escuroRoupa: { v: 0.25, u: [0.3, 0.78] } },
   gitmaster: { cabecaRoupa: true, regioes: { cintura: 0.38, cinturaKO: 0.45, pe: { '5:1': [210, 103], '5:2': [210, 103] } } },
   t: { cabecaRoupa: true },
   hacker: { cabecaRoupa: true },
@@ -79,7 +83,13 @@ const DICAS = {
   felipinho: { escuroRoupa: true },
   /* luva de boxe vermelha colada no rosto na guarda: e roupa, nao pele */
   backend: { escuroRoupa: true, roupaHSL: [[348, 6, 0.6, 0.3, 0.85]] },
-  'engenheira-prompt': { escuroRoupa: true },
+  /* tablet aceso na mao: objeto, fica com a cor do desenho em toda skin */
+  'engenheira-prompt': { escuroRoupa: true, papeis: { n: [[198, 126], [186, 127], [218, 123]] } },
+  /* bola de basquete: objeto, nao roupa */
+  kaue: { papeis: { n: [[111, 168]] } },
+  /* fraque e calca azul-marinho saem em duas pecas pela luz (sombra e
+     brilho do mesmo pano): no traje as duas sao a parte de cima */
+  domador: { papeis: { c: [[150, 167]] } },
   /* roupa de cima e de baixo da mesma cor (jaqueta/regata/moletom e calca):
      separa pela cintura, para a skin nao virar macacao. cintura = fracao da
      cabeca ate o pe em pe; cinturaKO = a mesma no nocaute (eixo deitado);
@@ -145,7 +155,19 @@ async function umaFolha(id) {
   P.linhas(px, W, H, m, A.lbl, DICAS[id]);
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, id + '.png'), pngCinza(W, H, m));
-  return { id, folha: hashOf(buf), pecas: S.info.map((s) => [s.n, s.L[0], s.L[1], s.L[2], s.l10, s.l90, s.parte].concat(s.liso ? [1] : s.calca ? [2] : [])) };
+  const pecas = S.info.map((s) => [s.n, s.L[0], s.L[1], s.L[2], s.l10, s.l90, s.parte, s.liso ? 1 : s.calca ? 2 : 0, s.v,
+    Math.round((s.tr || 0) / Math.max(1, S.info.reduce((t, q) => t + (q.tr || 0), 0)) * 100) / 100,
+    Math.round((s.lg || 0) / Math.max(1, S.info.reduce((t, q) => t + (q.lg || 0), 0)) * 100) / 100]);
+  /* papel fixo de uma peca (DICAS papeis: { letra: [[x, y], ...] }, ponto na
+     celula 0:0): n = objeto que nunca muda de cor (bola, tablet aceso),
+     c/b/a/k = papel no traje com desenho. Vai no indice 11 da peca. */
+  const pap = DICAS[id] && DICAS[id].papeis;
+  if (pap) for (const letra of Object.keys(pap)) for (const [x, y] of pap[letra]) {
+    const v = m[y * W + x], k = (v >> 4) - 1;
+    if (v >= 16 && pecas[k]) pecas[k][11] = letra;
+    else console.warn(`${id}: papel ${letra} em ${x},${y} nao cai em peca de roupa`);
+  }
+  return { id, folha: hashOf(buf), pecas };
 }
 
 function folhas() {
@@ -166,7 +188,8 @@ function gravarInfo(res) {
   for (const r of res) antigo[r.id] = JSON.stringify({ folha: r.folha, pecas: r.pecas });
   const ids = Object.keys(antigo).sort();
   const txt = '/* GERADO por tools/build_skin_mascaras.cjs: nao editar a mao.\n' +
-    '   Pecas de roupa de cada folha: [pixels, L, a, b, luz 10%, luz 90%, parte].\n' +
+    '   Pecas de roupa de cada folha: [pixels, L, a, b, luz 10%, luz 90%, parte, calca (0, 1 lisa, 2 da divisao),\n' +
+    '   altura media em pe (0 cabeca, 1 pe), parte do tronco coberta, parte das pernas coberta].\n' +
     '   folha = hash da folha usada (se a folha mudar, a mascara e ignorada). */\n' +
     'const SKIN_MASCARAS = {\n' + ids.map((id) => `  '${id}': ${antigo[id]},`).join('\n') + '\n};\n' +
     "if (typeof module !== 'undefined' && module.exports) module.exports = { SKIN_MASCARAS };\n";
