@@ -274,6 +274,57 @@ const Skins = {
     if (fh != null && Math.abs(h - fh) <= 7 && s > 0.2 && l > 0.18 && l < 0.88) return true;
     return (h <= 50 || h >= 335) && s >= 0.12 && s <= 0.62 && l >= 0.2 && l <= 0.62 && r > b + 6;
   },
+  /* CINTURA: em cada quadro, a linha onde a roupa de cima termina (maior
+     troca de cor entre as linhas de 42% a 70% do corpo). Se a folha quase
+     nao tem essa troca (manto, macacao, sobretudo), nao ha corte: a roupa
+     toda e "de cima" e nada fica cortado no meio. Devolve v (0..1) por
+     celula, ou 9 = sem corte. */
+  _cinturas(px, W, H, isSkin) {
+    const FW = 320, FH = 260, out = [], forca = [];
+    for (let cy = 0; cy + FH <= H; cy += FH) {
+      for (let cx = 0; cx + FW <= W; cx += FW) {
+        let y0 = FH, y1 = -1, x0 = FW, x1 = -1;
+        for (let y = 0; y < FH; y++) {
+          const row = ((cy + y) * W + cx) * 4;
+          for (let x = 0; x < FW; x++) if (px[row + x * 4 + 3] > 40) { if (y < y0) y0 = y; if (y > y1) y1 = y; if (x < x0) x0 = x; if (x > x1) x1 = x; }
+        }
+        if (y1 < 0) { out.push(null); continue; }
+        const bh = y1 - y0 + 1, bw = x1 - x0 + 1;
+        if (bh < bw * 0.9) { out.push(null); continue; } /* deitado/de lado */
+        const ya = Math.floor(y0 + bh * 0.36), yb = Math.ceil(y0 + bh * 0.76);
+        const med = [];
+        for (let y = ya; y <= yb; y++) {
+          let r = 0, g = 0, b = 0, n = 0;
+          const row = ((cy + y) * W + cx) * 4;
+          for (let x = x0; x <= x1; x++) {
+            const j = row + x * 4;
+            if (px[j + 3] > 40 && !isSkin(px[j], px[j + 1], px[j + 2])) { r += px[j]; g += px[j + 1]; b += px[j + 2]; n++; }
+          }
+          med.push(n > 3 ? [r / n, g / n, b / n] : null);
+        }
+        let best = 0, by = -1, bA = null, bB = null;
+        for (let k = 6; k < med.length - 6; k++) {
+          const yv = (ya + k - y0) / bh;
+          if (yv < 0.42 || yv > 0.7) continue;
+          const A = [0, 0, 0], B = [0, 0, 0]; let na = 0, nb = 0;
+          for (let q = 1; q <= 6; q++) { const a = med[k - q], b = med[k + q - 1]; if (a) { A[0] += a[0]; A[1] += a[1]; A[2] += a[2]; na++; } if (b) { B[0] += b[0]; B[1] += b[1]; B[2] += b[2]; nb++; } }
+          if (na < 3 || nb < 3) continue;
+          const d = Math.hypot(A[0] / na - B[0] / nb, A[1] / na - B[1] / nb, A[2] / na - B[2] / nb);
+          if (d > best) { best = d; by = yv; bA = [A[0] / na, A[1] / na, A[2] / na]; bB = [B[0] / nb, B[1] / nb, B[2] / nb]; }
+        }
+        out.push(by < 0 ? null : { v: by, d: best, A: bA, B: bB });
+        if (by >= 0) forca.push(best);
+      }
+    }
+    forca.sort((a, b) => a - b);
+    const mediana = forca.length ? forca[forca.length >> 1] : 0;
+    const vs = out.filter((o) => o && o.d >= mediana * 0.6).map((o) => o.v).sort((a, b) => a - b);
+    const vMed = vs.length ? vs[vs.length >> 1] : 0.56;
+    const corta = mediana >= Skins.CINTURA_MIN;
+    Skins._ultimaCintura = { mediana, vMed, corta };
+    return out.map((o) => (!corta ? { v: 9 } : o && o.d >= mediana * 0.6 && Math.abs(o.v - vMed) < 0.08 ? o : { v: vMed }));
+  },
+  CINTURA_MIN: 38,
   /* TRAJE: celula por celula (320x260), acha o corpo, deixa a cabeca como
      esta (cabelo e rosto) e repinta a roupa pela luminosidade com a rampa. */
   _traje(px, sk, W, fh) {
@@ -307,14 +358,47 @@ const Skins = {
       if (v === undefined) { v = Skins._isSkinPx(r, g, b, fh); skinCache.set(k, v); }
       return v;
     };
+    const cint = Skins._cinturas(px, W, H, isSkin);
+    const corpo = new Uint16Array(FW * FH), pilha = new Int32Array(FW * FH);
+    let celula = 0;
     for (let cy = 0; cy + FH <= H; cy += FH) {
       for (let cx = 0; cx + FW <= W; cx += FW) {
-        /* caixa do corpo na celula */
+        const ci = cint[celula++] || { v: 0.56 };
+        sk._wv = ci.v;
+        /* corpo = maior pedaco ligado da celula (e os quase tao grandes).
+           Bicho de estimacao, efeito e objeto solto ficam com a cor deles e
+           nao entram na caixa do corpo. */
+        corpo.fill(0);
+        const tam = [0];
+        for (let y = 0; y < FH; y++) {
+          for (let x = 0; x < FW; x++) {
+            const k = y * FW + x;
+            if (corpo[k] || px[((cy + y) * W + cx + x) * 4 + 3] <= 40) continue;
+            const id = tam.length; let n = 0, sp = 0;
+            pilha[sp++] = k; corpo[k] = id;
+            while (sp) {
+              const q = pilha[--sp]; n++;
+              const qx = q % FW, qy = (q - qx) / FW;
+              for (let dy = -1; dy <= 1; dy++) {
+                const ny = qy + dy; if (ny < 0 || ny >= FH) continue;
+                for (let dx = -1; dx <= 1; dx++) {
+                  const nx = qx + dx; if (nx < 0 || nx >= FW) continue;
+                  const nk = ny * FW + nx;
+                  if (!corpo[nk] && px[((cy + ny) * W + cx + nx) * 4 + 3] > 40) { corpo[nk] = id; pilha[sp++] = nk; }
+                }
+              }
+            }
+            tam.push(n);
+          }
+        }
+        if (tam.length < 2) continue;
+        const maior = Math.max(...tam);
+        const fica = tam.map((n) => n >= maior * 0.35);
         let x0 = FW, x1 = -1, y0 = FH, y1 = -1;
         for (let y = 0; y < FH; y++) {
-          const row = ((cy + y) * W + cx) * 4;
           for (let x = 0; x < FW; x++) {
-            if (px[row + x * 4 + 3] > 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+            const id = corpo[y * FW + x];
+            if (id && fica[id]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
           }
         }
         if (x1 < 0) continue;
@@ -367,6 +451,7 @@ const Skins = {
           for (let x = 0; x < FW; x++) {
             const i = ((cy + y) * W + cx + x) * 4;
             if (px[i + 3] < 40) continue; /* nevoa/sombra quase transparente da folha: nao vira roupa */
+            if (!fica[corpo[y * FW + x]]) continue; /* fora do corpo */
             const r = px[i], g = px[i + 1], b = px[i + 2];
             if (isSkin(r, g, b)) {
               /* laranja/marrom bem mais "quente" que o rosto e roupa, nao pele
@@ -381,6 +466,11 @@ const Skins = {
             }
             const l = (Math.max(r, g, b) + Math.min(r, g, b)) / 510;
             if (l < 0.035) continue; /* contorno */
+            {
+              /* brilho de magia (bicho/efeito desenhado junto): claro e muito saturado fica */
+              const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+              if (l > 0.6 && (mx - mn) / (255 - Math.abs(mx + mn - 255) + 1) > 0.6 && b > r + 40) continue;
+            }
             if (sk.keepWhite && l > 0.8 && (Math.max(r, g, b) - Math.min(r, g, b)) < 40) continue; /* camisa branca */
             let c = rampAt(Math.pow(l, 0.8) * 1.12);
             /* ultra: pontinhos da segunda cor, para a roupa nao parecer so a rampa da rara */
@@ -417,7 +507,7 @@ const Skins = {
   /* MATERIAIS dos trajes: tudo pintado dentro do sprite, preso ao corpo do
      quadro (x0/y0), com a cor saindo da luminosidade do pixel (segue dobra e
      sombra) e sem tocar no contorno. Parte de cima = roupa, de baixo (v >=
-     0.56) = calca/saia um tom abaixo, para a roupa nao virar um bloco so. */
+     cintura, Skins._cinturas) = calca/saia um tom abaixo, para a roupa nao virar um bloco so. */
   MATERIAIS: ['metal', 'listras', 'couro', 'faixas', 'circuito', 'estrelas', 'brasas', 'bordado', 'emblema', 'manchas', 'gelo', 'folhas'],
   _material(sk, l, x, y, x0, y0, bw, bh, ramp2At, px, i) {
     const at = sk._rampAt;
@@ -439,7 +529,8 @@ const Skins = {
       return sk._c2.map((j) => Math.min(255, j * k));
     };
     const ouro = (t) => [255 * (0.4 + t * 0.6), 196 * (0.4 + t * 0.6), 72 * (0.4 + t * 0.6)];
-    const baixo = v >= 0.56;
+    const wv = sk._wv || 0.56;
+    const baixo = v >= wv;
     const base = baixo ? at(cl(l * 0.78 + 0.02)) : at(cl(l * 0.88 + 0.1));
     if (l < 0.16) return base; /* dobra funda / linha do desenho: fica a rampa */
     const m = sk.tex;
@@ -502,14 +593,14 @@ const Skins = {
     if (m === 'bordado') {
       /* barra de ouro bordada na borda da roupa e no cinto, losango no peito */
       if (!borda && borda2) return ouro(cl(0.35 + l * 0.65));
-      if (v > 0.55 && v < 0.585) return ouro(cl(0.3 + l * 0.7));
+      if (v > wv - 0.01 && v < wv + 0.025) return ouro(cl(0.3 + l * 0.7));
       const dx = Math.abs(u - 0.5) * bw, dy = Math.abs(v - 0.36) * bh;
       if (!baixo && dx + dy < 5) return dx + dy < 2.5 ? c2(cl(0.6 + l * 0.4)) : ouro(cl(0.4 + l * 0.6));
       return base;
     }
     if (m === 'emblema') {
       /* heroi: emblema no peito e cinto amarelo */
-      if (v > 0.53 && v < 0.575 && !borda) return ouro(cl(0.4 + l * 0.6));
+      if (v > wv - 0.03 && v < wv + 0.015 && !borda) return ouro(cl(0.4 + l * 0.6));
       const dx = Math.abs(u - 0.5) * bw, dy = (v - 0.34) * bh;
       if (!baixo && Math.abs(dy) < 8 && dx < 9 - Math.abs(dy) * 0.6) {
         if (dx > 7 - Math.abs(dy) * 0.6 || Math.abs(dy) > 6) return at(cl(l * 0.35));
@@ -531,8 +622,8 @@ const Skins = {
     }
     if (m === 'folhas') {
       if (borda) return base;
-      const S = 13, row = Math.floor(ly / S);
-      const fx = ((lx + (row % 2) * 6) % S) - 6, fy = (ly % S) - 6;
+      const S = 19, row = Math.floor(ly / S);
+      const fx = ((lx + (row % 2) * 9) % S) - 9, fy = (ly % S) - 9;
       const q = fx * fx * 0.5 + fy * fy * 1.6 - fx * fy * 1.1;
       if (q < 9) return Math.abs(fx - fy * 0.7) < 0.8 ? at(cl(l * 0.6)) : c2(cl(0.4 + l * 0.55));
       return base;
@@ -571,7 +662,7 @@ const Skins = {
     }
     if (sk.tex === 'espectro') {
       /* fantasma: translucido e sumindo da cintura para baixo */
-      const a = v > 0.58 ? Math.max(0.12, 1 - (v - 0.58) * 2.1) : 0.78;
+      const a = v < 0.5 ? 0.8 : Math.max(0.16, 0.8 - (v - 0.5) * 1.5); /* some aos poucos, sem degrau */
       px[i + 3] = Math.round(px[i + 3] * a);
       const wisp = 0.08 * Math.sin(y * 0.25 + x * 0.1);
       return at(Math.min(1, l * 0.9 + 0.15 + wisp));
@@ -594,8 +685,8 @@ const Skins = {
     if (sk.tex === 'escamas') {
       /* escamas de verdade: meias-luas sobrepostas presas ao corpo, claras
          no topo de cada uma e com a borda escura, brilho de brasa */
-      const lx = x - x0, ly = y - y0, SW = 9, SH = 7;
-      const row = Math.floor(ly / SH), fx = ((lx + (row % 2) * 4.5) % SW) - SW / 2, fy = (ly % SH);
+      const lx = x - x0, ly = y - y0, SW = 13, SH = 9;
+      const row = Math.floor(ly / SH), fx = ((lx + (row % 2) * 6.5) % SW) - SW / 2, fy = (ly % SH);
       const d = Math.sqrt(fx * fx + (fy - 0.5) * (fy - 0.5) * 1.6) / (SW / 2);
       if (l < 0.16) return at(l * 0.8);
       let out = at(Math.max(0, Math.min(1, l * 0.75 + (1 - fy / SH) * 0.28 - 0.04)));
@@ -612,9 +703,13 @@ const Skins = {
       return out;
     }
     if (sk.tex === 'pelagem') {
-      /* pelo: listras escuras e claras no sentido do corpo */
-      const streak = Math.sin(x * 0.85 + y * 0.12) > 0.15 ? 0.2 : -0.1;
-      return at(Math.max(0, Math.min(1, l * 0.82 + streak)));
+      /* pelo: mechas curtas caindo em ondas, com a ponta clara e a raiz escura */
+      if (l < 0.16) return at(l * 0.8);
+      const lx = x - x0, ly = y - y0;
+      const mecha = Math.floor((lx + Math.sin(ly * 0.11) * 3) / 4);
+      const fase = (ly + ((mecha * 37) % 11)) % 11;
+      const k = fase < 2 ? -0.14 : fase > 8 ? 0.16 : 0;
+      return at(Math.max(0, Math.min(1, l * 0.85 + 0.06 + k)));
     }
     if (Skins.MATERIAIS.includes(sk.tex)) return Skins._material(sk, l, x, y, x0, y0, bw, bh, ramp2At, px, i);
     if (sk.tex === 'verao' || sk.tex === 'praia') {
@@ -629,7 +724,8 @@ const Skins = {
       const rim = lendario && (px[i - W4 + 3] < 8 || px[i - 8 + 3] < 8);
       const mix = (c1, c2, k) => [c1[0] + (c2[0] - c1[0]) * k, c1[1] + (c2[1] - c1[1]) * k, c1[2] + (c2[2] - c1[2]) * k];
       let out;
-      if (v >= 0.56) {
+      const wv = sk._wv || 0.56;
+      if (v >= wv) {
         /* bermuda: lisa, com o cos claro; na mitica, faixas de onda suaves */
         if (!sk._bAt) {
           const br = (sk.bermuda || sk.ramp2 || sk.ramp).map(Skins._hex);
@@ -639,14 +735,14 @@ const Skins = {
             return [0, 1, 2].map((j) => br[k][j] + (br[k + 1][j] - br[k][j]) * f);
           };
         }
-        if (v < 0.575 && !borda) out = [236, 228, 210].map((j) => j * (0.55 + l * 0.5));
+        if (v < wv + 0.015 && !borda) out = [236, 228, 210].map((j) => j * (0.55 + l * 0.5));
         else if (lendario) {
           const wave = Math.sin((x - x0) * 0.32 + (y - y0) * 0.14 + Math.sin((y - y0) * 0.21) * 1.4);
           out = sk._bAt(l * 0.8 + 0.1 + (wave > 0.72 ? 0.16 : wave < -0.8 ? -0.08 : 0));
         } else out = sk._bAt(l * 0.9 + 0.06);
       } else {
         const base = lendario
-          ? at(Math.max(0, Math.min(1, (1 - Math.max(0, Math.min(1, (v - 0.17) / 0.39))) * 0.62 + l * 0.42)))
+          ? at(Math.max(0, Math.min(1, (1 - Math.max(0, Math.min(1, (v - 0.17) / (Math.min(wv, 0.9) - 0.17)))) * 0.62 + l * 0.42)))
           : at(l * 0.85 + 0.12);
         out = base;
         if (!borda && l > 0.2) {
@@ -956,7 +1052,7 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
     const fid = row[0];
     const only = [fid].concat(FORMAS[fid] || []);
     const [hc, hf, bc, sat] = VERAO[i % VERAO.length];
-    const h = hc + Math.floor(i / VERAO.length) * 7;
+    const h = hc + (Math.floor(i / VERAO.length) % 3) * 6; /* desvio pequeno: nada de verde-limao */
     const fala = PRAIA_FALA[i];
     SKINS.push({
       id: (fid + '-praia').slice(0, 24),
