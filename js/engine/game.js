@@ -216,6 +216,7 @@ class Game {
         f.overclockCut = false;
         f.overclockUntil = 0;
         f.queue = [];
+        f.later = [];
         f.cd = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
         f.castLock = 0; f.spamShared = 0;
         f.afo = 0;

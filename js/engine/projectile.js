@@ -37,11 +37,58 @@ class Projectile {
     this.seek = !!(p.seek || opts.seek);
     this.homing = opts.homing != null ? opts.homing : (p.homing || 0);
     this.target = opts.target || null;
+    /* p.bounces (MIRA — Caixa de Layout): em arco, quica no chao N vezes antes de estourar */
+    this.bouncesLeft = p.bounces || 0;
+    /* p.hover (YUMI — Corrotinas, MIRA — @keyframes): fica parado no ar (suspend)
+       e so depois mira e dispara no rival (resume) */
+    this.hover = p.hover || 0;
+  }
+  /* p.split (KAGE — Shuriken de Branch, TRACY — Bug Report): o tiro se divide.
+     split.at: no quadro N do voo; split.onHit: depois de acertar (os filhotes
+     sobem, dao a volta e voltam teleguiados). Filho nao se divide de novo. */
+  fork(game, afterHit) {
+    const sp = this.p.split;
+    if (!sp || this.child) return;
+    const n = sp.n || 2;
+    const childP = Object.assign({}, this.p, { split: null, multiHit: 1, bounces: 0, hover: 0 }, sp.stun != null ? { stun: sp.stun } : null);
+    const speed = Math.max(6, Math.hypot(this.vx, this.vy) || this.speed);
+    const base = afterHit ? -Math.PI / 2 - (Math.sign(this.vx || this.dir) < 0 ? 0 : 0) : Math.atan2(this.vy, this.vx);
+    for (let k = 0; k < n; k++) {
+      const off = (k - (n - 1) / 2) * (sp.spread || (afterHit ? 1.1 : 0.4));
+      const c = new Projectile(this.owner, childP, { fid: this.fid, dmg: this.dmg * (sp.dmg || 0.5), scale: this.scale * (sp.scale || 0.8), homing: sp.homing != null ? sp.homing : this.homing, target: this.target });
+      c.child = true;
+      c.x = this.x; c.y = Math.min(-30, this.y);
+      c.vx = Math.cos(base + off) * speed;
+      c.vy = Math.sin(base + off) * speed;
+      if (afterHit) c.rehit = sp.rehit || 16;
+      c.life = sp.life || 120;
+      game.projectiles.push(c);
+    }
+    game.spawnBurst(this.key || ('abil:' + this.fid), this.row, this.x, this.y, Math.sign(this.vx) || this.dir, 1.1);
+    if (sp.label) game.floatText(this.x, this.y - 40, sp.label, sp.color || '#fff');
   }
   update(game) {
     this.age++;
     const tgt = this.target && this.target.alive ? this.target : game.enemyOf(this.owner);
     if (this.rehit > 0) this.rehit--;
+    if (this.hover > 0) {
+      if (this.age < this.hover) {
+        this.vx *= 0.8; this.vy *= 0.8;
+        this.y += Math.sin((this.age + this.id) * 0.35) * 0.9; /* boia no ar */
+        if (this.age % 6 === 0 && game.spark) game.spark(this.x, this.y, '#fff');
+        return;
+      }
+      if (this.age === this.hover && tgt) {
+        const dx = tgt.x - this.x;
+        const dy = (tgt.y - 90) - this.y;
+        const d = Math.hypot(dx, dy) || 1;
+        this.vx = (dx / d) * this.speed * 1.25;
+        this.vy = (dy / d) * this.speed * 1.25;
+        this.dir = Math.sign(this.vx) || this.dir;
+        game.spawnBurst(this.key || ('abil:' + this.fid), this.row, this.x, this.y, this.dir, 0.8);
+      }
+    }
+    if (this.p.split && !this.child && !this.p.split.onHit && this.age === (this.p.split.at || 16)) { this.dead = true; this.fork(game, false); return; }
     // auto aim: perseguição perfeita (seek) ou parcial (homing)
     if (tgt && (this.seek || this.homing) && !this.p.ground && !(this.p.boomerang && this.age > 40)) {
       const dx = tgt.x - this.x;
@@ -62,7 +109,13 @@ class Projectile {
     }
     if (this.p.arc) {
       this.vy += 0.45;
-      if (this.y >= -10) { this.explode(game); return; }
+      if (this.y >= -10 && this.vy > 0 && this.bouncesLeft > 0) {
+        this.bouncesLeft--;
+        this.y = -12;
+        this.vy = -Math.max(6, Math.abs(this.vy) * 0.78);
+        game.spawnBurst(this.key || ('abil:' + this.fid), this.row, this.x, -24, Math.sign(this.vx) || this.dir, 0.9);
+        if (game.audio && game.audio.play) game.audio.play('neon', { vol: 0.35, gap: 60 });
+      } else if (this.y >= -10) { this.explode(game); return; }
     }
     if (game.weather && game.weather.wind && !this.seek) this.vx += game.weather.wind * 0.02;
     this.x += this.vx;
@@ -120,6 +173,7 @@ class Projectile {
     });
     if (p.heal) this.owner.heal(p.heal);
     game.spawnAbilityImpact(this.owner, p, this.x, this.y);
+    if (p.split && p.split.onHit && !this.child) { this.fork(game, true); this.dead = true; return; }
     /* passThrough (carro do ET): acerta uma vez e segue em frente ate sair da tela */
     if (this.hitsLeft <= 0 && p.passThrough) this.rehit = 9999;
     else if (this.hitsLeft <= 0) { this.dead = true; if (p.zone) this.explode(game); }
@@ -247,6 +301,11 @@ class Zone {
   update(game) {
     this.age++;
     if (this.age > this.time) { this.dead = true; return; }
+    /* vx (XEON — Muralha de Fogo): a zona anda pela arena ate a parede */
+    if (this.vx) {
+      this.x += this.vx;
+      if (this.x < 40 || this.x > game.W - 40) { this.x = Math.max(40, Math.min(game.W - 40, this.x)); this.vx = 0; }
+    }
     for (const f of game.fighters()) {
       if (!f.alive || (this.owner && f.team === this.owner.team)) continue;
       if (Math.abs(f.x - this.x) < this.w / 2 && f.y > -20) {
@@ -320,6 +379,12 @@ class Wall {
   }
   update(game) {
     this.age++;
+    /* blast (OMNI — Monolito Perfeito): quando o tempo acaba, a muralha explode */
+    if (this.blast && this.age === this.time - 1 && game && this.owner) {
+      const b = this.blast;
+      game.strikes.push(new Strike(this.owner, { x: this.x, delay: 2, w: b.w || 220, h: 320, dmg: b.dmg || 10, stun: 24, launch: -9, burn: b.burn || 0, sheet: { key: 'abil:' + this.fid, row: b.row != null ? b.row : this.row, frames: 4 }, scale: 2.4, power: b.power || null, sound: 'explosion', shake: 10, warnColor: b.color }));
+      if (b.label) game.floatText(this.x, -260, b.label, b.color || '#fff');
+    }
     if (this.age > this.time) this.dead = true;
     /* DANTE — Muralha de Chamas: queima e desacelera quem atravessa. */
     if (this.burn && game) {

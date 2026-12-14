@@ -20,6 +20,12 @@ const STATUS_WINDOW_CAPS = Object.freeze({ paralyze: 72, vertigo: 120, nanomachi
    negativos — veneno, gelo, cegueira, trava de poderes, nada cola nele. */
 const IALES_IMMUNE = Object.freeze(new Set(['burn', 'poison', 'freeze', 'chill', 'bleed', 'vuln', 'slow', 'trap', 'blind', 'shock', 'vertigo', 'glitch', 'paralyze', 'dizzy', 'meterSlow', 'locked', 'stolen', 'weaken']));
 const STATUS_WINDOW_GAPS = Object.freeze({ paralyze: 30, vertigo: 24 });
+/* fx.purge (KAEL — Garbage Collector): buffs que o coletor de lixo recolhe do rival */
+const PURGE_BUFFS = Object.freeze(['atk', 'def', 'spd', 'rage', 'armor', 'reflect', 'aura', 'regen', 'overclock', 'cloak', 'astra', 'trans', 'phoenix', 'jackpot', 'lifesteal', 'nanomachines', 'veil', 'resonance', 'form', 'nullsafe']);
+/* aura transferDebuffs (TRACY — Antídoto): debuffs que ela devolve pro rival */
+const DEBUFFS_TRANSFER = Object.freeze(['burn', 'poison', 'slow', 'blind', 'shock', 'chill', 'bleed', 'vuln', 'glitch', 'meterSlow']);
+/* p.poker (KAIRO — Planning Poker): cartas de Fibonacci; o dano e 0.55 + 0.085 x carta (media ~1x) */
+const POKER_CARDS = Object.freeze([1, 2, 3, 5, 8, 13]);
 
 function boxesOverlap(a, b) {
   return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
@@ -107,6 +113,9 @@ class Fighter {
     this.lastLeft = -999;
     this.lastRight = -999;
     this.queue = [];
+    /* later: acoes atrasadas que NAO prendem a conjuracao (rollback do Cid,
+       eco do dash, crateras da chuva). {at, fn, cancelOnHit} */
+    this.later = [];
     this.cast = null;
     this.dashHit = null;
     this.rush = null;
@@ -482,6 +491,14 @@ class Fighter {
       }
     }
     const unblockable = o.height === 'unblockable';
+    /* NULL-SAFE (YUMI — Cristal Null-Safe): o proximo golpe que ela tomaria vira null */
+    if (this.has('nullsafe') && atk && atk !== this && !unblockable && !o.hazard) {
+      this.status.nullsafe = 0;
+      game.floatText(this.x, this.y - 230, 'null', '#c9a8ff');
+      game.spawnBurst('abil:' + this.def.id, 2, this.x, this.y - 100, this.dir, 1.4);
+      if (game.audio && game.audio.play) game.audio.play('shield', { vol: 0.6 });
+      return false;
+    }
     if (this.has('invuln') && !unblockable) {
       if (this.def.id === 'merc' && (this.state === 'dash' || this.state === 'backdash') && atk && !this.perfectDone) {
         this.perfectDone = true;
@@ -608,6 +625,12 @@ class Fighter {
     this.hp = game.cfg && game.cfg.infiniteLife ? this.maxHp : Math.max(0, this.hp - d);
     if (atk) { atk.stats.dmg += d; atk.stats.hits++; }
     if (atk && atk.petOnHit && atk.pet && atk.pet.fx && atk.pet.fx.goroutines) atk.petOnHit(this, d, o);
+    /* aura.thorns (TITAN — Armadura de Cache): golpe corpo a corpo devolve parte do dano */
+    if (atk && atk !== this && !o.projectile && !o.hazard && this.has('aura') && this.aura && this.aura.thorns && Math.abs(atk.x - this.x) < 220 && atk.alive) {
+      atk.chip(d * this.aura.thorns, this);
+      game.spawnBurst('abil:' + (this.auraFid || this.def.id), this.aura.row, atk.x, atk.y - 100, -this.dir, 1.2);
+      game.floatText(atk.x, atk.y - 220, this.aura.thornsLabel || 'DEVOLVIDO!', this.def.colors.accent);
+    }
     /* DANTE — vampirismo da Fênix: cura 25% do dano causado. */
     if (atk && atk.has && atk.has('phoenix') && atk.alive) atk.heal(d * 0.25);
     const armored = this.has('armor') && !o.heavy && d < 16 && this.hp > 0;
@@ -678,6 +701,7 @@ class Fighter {
     this.rush = null;
     this.dashHit = null;
     this.queue = [];
+    if (this.later.length) this.later = this.later.filter((l) => !l.cancelOnHit);
     ['punch', 'kick'].concat(Array.from({ length: 10 }, (_, i) => 'a' + i)).forEach((k) => { this.buf[k] = 0; });
     this.state = 'hit';
     this.stateTime = 0;
@@ -733,6 +757,50 @@ class Fighter {
       this.chip(fx.thermal, atk);
       game.floatText(this.x, this.y - 210, 'CHOQUE TÉRMICO!', '#7fd4ff');
     }
+    /* fx.mark (ADA — Teste Falhou): marca o rival; o proximo acerto dela detona */
+    if (fx.mark && this.hp > 0) {
+      this.addStatus('marked', fx.mark.time || 240);
+      this._mark = { by: atk, bonus: fx.mark.bonus || 8, stun: fx.mark.stun || 0, label: fx.mark.label || 'DETONADO!', color: fx.mark.color || '#ff3b3b', fid: owner, row: p ? p.row : 0 };
+      game.floatText(this.x, this.y - 250, fx.mark.tag || 'MARCADO', fx.mark.color || '#ff3b3b');
+    } else if (this._mark && this._mark.by === atk && this.has('marked') && this.hp > 0) {
+      const m = this._mark;
+      this._mark = null;
+      this.status.marked = 0;
+      this.chip(m.bonus, atk);
+      if (m.stun) this.hitstun = Math.max(this.hitstun, m.stun);
+      game.spawnBurst('abil:' + m.fid, m.row, this.x, this.y - 110, atk.dir, 2);
+      game.floatText(this.x, this.y - 260, m.label, m.color);
+      game.shake(7);
+    }
+    /* fx.detonate (TRACY — Hotfix, KAGE — Rebase): consome um status do rival em dano na hora */
+    if (fx.detonate && this.hp > 0) {
+      const dt = fx.detonate;
+      const st = dt.status || 'poison';
+      const left = this.left(st);
+      if (left > 0) {
+        const bonus = Math.min(dt.max || 18, left * (dt.per || 0.05));
+        this.status[st] = 0;
+        this.chip(bonus, atk);
+        game.floatText(this.x, this.y - 270, (dt.label || 'DETONADO') + ' −' + Math.round(bonus), dt.color || '#9dff5a');
+        game.spawnBurst(dt.sheet || 'fx2:poison', dt.row || 3, this.x, this.y - 100, atk.dir, 2.2);
+      }
+    }
+    /* fx.cdLock (ROOT — Malware, KAIRO — Post-it): poderes 1-4 do rival entram em recarga */
+    if (fx.cdLock && this.hp > 0 && this.cd) {
+      for (let i = 0; i < 4; i++) this.cd[i] = Math.max(this.cd[i] || 0, fx.cdLock);
+      if (fx.cdLockLabel) game.floatText(this.x, this.y - 250, fx.cdLockLabel, fx.cdLockColor || '#3dff8a');
+    }
+    /* fx.purge (KAEL — Garbage Collector): recolhe os buffs do rival */
+    if (fx.purge && this.hp > 0) {
+      /* purge: true = todos; numero = no maximo N (a aura primeiro) */
+      const max = fx.purge === true ? 99 : Math.max(1, fx.purge | 0);
+      let n = 0;
+      if (this.aura) { this.aura = null; this.status.aura = 0; n++; }
+      for (const b of PURGE_BUFFS) if (n < max && this.status[b] > this.now) { this.status[b] = 0; n++; }
+      game.floatText(this.x, this.y - 250, n ? 'LIXO COLETADO −' + n + ' BUFF' + (n > 1 ? 'S' : '') : 'NADA PRA COLETAR', '#ffb347');
+    }
+    /* fx.meterGain (META — Reação Estelar): cada acerto enche as barras de carga dela */
+    if (fx.meterGain) { atk.charge[0] = Math.min(100, atk.charge[0] + fx.meterGain); atk.charge[1] = Math.min(100, atk.charge[1] + fx.meterGain); }
     if (fx.explode && this.hp > 0) {
       this.chip(fx.explode, atk);
       game.spawnBurst('fire', 3, this.x, this.y - 90, 1, 2.6);
@@ -1016,7 +1084,15 @@ class Fighter {
     const seek = p.seek || this.autoAim();
     /* castRow (opcional): efeito de LANCAMENTO na mao (clarao do tiro, punho
        carregando, chicote de corrente, esfera de energia da ult) */
-    if (Number.isInteger(p.castRow) && p.visualSheet && game.spawnBurst) game.spawnBurst('fx2:' + p.visualSheet, p.castRow, this.x + this.dir * 62, this.y - 112, this.dir, p.slot === 'ultimate' ? 1.6 : 1);
+    if (Number.isInteger(p.castRow) && game.spawnBurst) game.spawnBurst(key, p.castRow, this.x + this.dir * 62, this.y - 112, this.dir, p.slot === 'ultimate' ? 1.6 : 1);
+    /* efeitos de conjuracao (habilidades refeitas dos 13 redesenhados, dez/2026):
+       p.ring: onda de choque na cor do lutador; p.crack: o ar racha atras dele;
+       p.texts: [[quadro, texto, cor]] em sequencia (pipeline do Cid);
+       p.selfStatus: {status: quadros} no proprio lutador (null-safe da Yumi) */
+    if (p.ring && typeof VFX !== 'undefined') VFX.impact(this.x, this.y - 100, true, p.ring === true ? this.def.colors.accent : p.ring, game.reduced);
+    if (p.crack && game.addCrack) game.addCrack(this.x + this.dir * 40, -150, p.slot === 'ultimate' ? 1.8 : 1.1, this.dir, 0, p.crackTint);
+    if (p.texts) for (const [at, txt, col] of p.texts) this.later.push({ at: Math.max(1, at), fn: () => game.floatText(this.x, this.y - 250, txt, col || this.def.colors.accent) });
+    if (p.selfStatus) for (const [st, fr] of Object.entries(p.selfStatus)) { this.addStatus(st, fr); game.floatText(this.x, this.y - 230, (p.selfLabel || st).toUpperCase(), this.def.colors.accent); }
     /* p.form (TOMBA — Noite do Trevoso): vira a forma do def.formSprite por
        p.form.time quadros (+def.formMult de dano, armadura opcional) */
     if (p.form && this.def.formSprite) {
@@ -1030,19 +1106,40 @@ class Fighter {
         const n = p.count || 1;
         for (let k = 0; k < n; k++) {
           const ang = n > 1 ? (k - (n - 1) / 2) * (p.spread || 0.25) : 0;
-          this.queue.push({ at: k * 5, fn: () => game.projectiles.push(new Projectile(this, p, { angle: ang, seek, fid })) });
+          /* p.lowHigh (OMNI — Deploy Simultaneo): o 1o vem rente ao chao (defesa baixa),
+             o 2o vem alto (defesa em pe) — mistura de altura, um depois do outro */
+          const pk = p.lowHigh ? Object.assign({}, p, k % 2 === 0 ? { ground: true, height: 'low' } : { height: 'high' }) : p;
+          const angK = p.lowHigh ? (k % 2 === 0 ? 0 : -0.06) : ang;
+          this.queue.push({ at: k * (p.lowHigh ? 12 : 5), fn: () => game.projectiles.push(new Projectile(this, pk, { angle: angK, seek: p.lowHigh ? false : seek, fid })) });
         }
         break;
       }
       case 'pillar': {
         let x = p.at === 'target' || seek ? tx : this.x + this.dir * 240;
         if (p.at === 'behind' && tgt) x = tgt.x - tgt.dir * 20;
-        game.strikes.push(new Strike(this, {
-          x, delay: p.delay || 18, w: p.at === 'behind' ? 200 : (p.big ? 150 : 110), h: 260, dmg: p.dmg, stun: p.stun || 20, launch: p.launch == null ? -7 : p.launch,
-          burn: p.burn, poison: p.poison, slow: p.slow, trap: p.trap, element: el, follow: seek ? tgt : null, power: p,
-          sheet: { key, row: p.row, frames: 4 }, scale: scaleBig, dir: this.dir, sound: p.sfx === 'fire' ? 'fire' : 'explosion', shake: 6,
-          warnColor: (ELEMENT_FX[el] || {}).color,
-        }));
+        /* p.repeat {n, every, frac} (KAEL — StackOverflowError, XEON — Prisao Glacial,
+           META — Repost): o mesmo golpe cai de novo no mesmo lugar (ou seguindo o rival) */
+        const rp = p.repeat || null;
+        const reps = rp ? rp.n || 2 : 1;
+        for (let k = 0; k < reps; k++) {
+          const last = k === reps - 1;
+          const st = new Strike(this, {
+            x, delay: (p.delay || 18) + k * (rp ? rp.every || 14 : 0), w: p.at === 'behind' ? 200 : (p.big ? 150 : 110) * (rp && rp.grow ? 1 + k * rp.grow : 1), h: 260,
+            dmg: rp ? p.dmg * (rp.frac || 1 / reps) : p.dmg, stun: rp && !last && rp.stun ? rp.stun : p.stun || 20, launch: (p.launch == null ? -7 : p.launch) * (rp && !last ? 0 : 1),
+            burn: p.burn, poison: p.poison, slow: p.slow, trap: p.trap, element: el, follow: (seek || (rp && rp.follow)) ? tgt : null,
+            power: rp && rp.fxLast && !last ? Object.assign({}, p, { fx: null }) : p, /* rp.fxLast: so o ultimo aplica o fx do poder */
+            sheet: { key, row: p.row, frames: 4 }, scale: scaleBig * (rp && rp.grow ? 1 + k * rp.grow : 1), dir: this.dir, sound: p.sfx === 'fire' ? 'fire' : 'explosion', shake: 6 + k * 2,
+            warnColor: (ELEMENT_FX[el] || {}).color, label: rp && rp.labels ? rp.labels[k] || '' : '',
+          });
+          game.strikes.push(st);
+          /* p.wallAfter (CID — Container Drop): o container fica no chao como barreira */
+          if (last && p.wallAfter) {
+            this.later.push({ at: st.delay + 2, fn: () => {
+              game.walls = game.walls.filter((w) => w.owner !== this);
+              game.walls.push(new Wall(this, { x: st.x, time: p.wallAfter, row: p.row, fid }));
+            } });
+          }
+        }
         break;
       }
       case 'daltonic': {
@@ -1320,10 +1417,50 @@ class Fighter {
           if (p.cloak) this.addStatus('cloak', p.cloak);
           this.phaseDash = p.iFrames || 14;
         }
+        /* p.echoes {n, every, delay, dmg, w, row} (MIRA — Flexbox Dash, KAGE — Commit em Serie,
+           YUMI — Corte Lambda): o dash deixa marcas pelo caminho que estouram juntas */
+        if (p.echoes) {
+          const ec = p.echoes;
+          const n = ec.n || 3;
+          for (let k = 0; k < n; k++) {
+            const at = 1 + k * (ec.every || 5);
+            this.later.push({ at, fn: () => {
+              game.strikes.push(new Strike(this, {
+                x: this.x - this.dir * 20, delay: Math.max(4, (ec.delay || 26) - at + (ec.stagger || 0) * k), w: ec.w || 110, h: 260, dmg: ec.dmg || 5, stun: ec.stun || 16, launch: k === n - 1 ? (ec.launch == null ? -6 : ec.launch) : 0, kx: 3,
+                sheet: { key, row: ec.row != null ? ec.row : p.row, frames: 4 }, scale: ec.scale || 1.5, dir: this.dir, power: Object.assign({}, p, { fx: ec.fx || null }), element: el,
+                sound: k === 0 ? (ec.sound || 'magic') : null, shake: 3, warnColor: ec.color || this.def.colors.accent, label: ec.labels ? ec.labels[k] || '' : '',
+              }));
+            } });
+          }
+        }
+        /* p.rollback (CID — Rollback): avanca e, N quadros depois, volta pro ponto de partida */
+        if (p.rollback) {
+          const x0 = this.x;
+          game.spawnBurst(key, p.row, x0, this.y - 100, -this.dir, 1.2);
+          this.later.push({ at: p.rollback, cancelOnHit: true, fn: () => {
+            if (this.state === 'hit' || this.state === 'ko' || this.state === 'down') return;
+            game.spawnBurst(key, p.row, this.x, this.y - 100, this.dir, 1.6);
+            game.floatText(this.x, this.y - 240, 'ROLLBACK!', this.def.colors.accent);
+            this.x = x0; this.vx = 0;
+            this.addStatus('invuln', 10);
+            this.afterimage = 16;
+            game.spawnBurst(key, p.row, this.x, this.y - 100, -this.dir, 1.6);
+            if (game.audio && game.audio.play) game.audio.play('whoosh');
+          } });
+        }
         break;
       }
       case 'aura': {
         const t = p.time || 300;
+        /* p.transferDebuffs (TRACY — Antidoto/Debug): os debuffs dela passam pro rival */
+        if (p.transferDebuffs && tgt && tgt.alive) {
+          let n = 0;
+          for (const st of DEBUFFS_TRANSFER) {
+            const left = this.left(st);
+            if (left > 0) { tgt.addStatus(st, Math.min(300, left), this); this.status[st] = 0; n++; }
+          }
+          if (n) { game.floatText(tgt.x, tgt.y - 250, 'BUGS DEVOLVIDOS x' + n, '#9dff5a'); game.spawnBurst(key, p.row, tgt.x, tgt.y - 100, this.dir, 1.4); }
+        }
         this.aura = p;
         this.auraFid = fid;
         this.addStatus('aura', t);
@@ -1354,6 +1491,10 @@ class Fighter {
         if (p.cleanse) { ['burn', 'poison', 'slow', 'trap', 'freeze', 'locked', 'blind', 'shock', 'chill', 'bleed', 'vuln'].forEach((s) => { this.status[s] = 0; }); }
         if (p.overheat) { this.overclockHot = true; this.overclockCut = false; this.overclockUntil = this.now + (p.time || 280); }
         if (p.grant === 'cloak' || p.cloak) this.addStatus('cloak', p.time || 180);
+        /* p.cdCut (KAIRO — Sprint): as simples voltam mais rapido */
+        if (p.cdCut) for (let i = 0; i < 2; i++) this.cd[i] = Math.round((this.cd[i] || 0) * p.cdCut);
+        /* p.leaveZone (KAGE — git stash): deixa uma nuvem no lugar de onde sumiu */
+        if (p.leaveZone) game.zones.push(new Zone(this, Object.assign({ fid, key, row: p.row, x: this.x, w: 170, time: 150, dmg: 0.04, power: p }, p.leaveZone)));
         if (p.teleportBehind && tgt) {
           game.spawnImgFx('portal', 'aura', this.x, -8, { scale: 2.4, life: 16 });
           this.x = Math.max(60, Math.min(game.W - 60, tgt.x - tgt.dir * 80));
@@ -1369,17 +1510,58 @@ class Fighter {
       }
       case 'beam': {
         const range = p.range || 220;
-        game.beams.push({ owner: this, fid, row: p.row, x: this.x + this.dir * 40, dir: this.dir, len: range, age: 0, life: 20, y: -100 });
-        if (tgt) {
-          const dx = (tgt.x - this.x) * this.dir;
+        /* p.repeat {n, every} (KAIRO — Timebox): o ponteiro passa de novo (tic... tac) */
+        const reps = p.repeat ? p.repeat.n || 2 : 1;
+        const beamHit = (k) => {
+          const t2 = this.enemy();
+          game.beams.push({ owner: this, fid, row: p.row, x: this.x + this.dir * 40, dir: this.dir, len: range, age: 0, life: 20, y: -100 });
+          if (!t2) return;
+          const dx = (t2.x - this.x) * this.dir;
           if ((dx > -20 && dx < range + 40) || seek) {
-            tgt.takeHit(p.dmg, { attacker: this, kx: 6, dirSign: this.dir, stun: p.stun || 18, launch: p.launch, poison: p.poison, burn: p.burn, slow: p.slow, ability: true, power: p, element: el });
-            game.spawnAbilityImpact(this, p, tgt.x, tgt.y - 100);
+            const last = k === reps - 1;
+            const landed = t2.takeHit(p.dmg / reps, { attacker: this, kx: last ? 6 : 1, dirSign: this.dir, stun: p.stun || 18, launch: last ? p.launch : 0, poison: p.poison, burn: p.burn, slow: p.slow, ability: true, power: p, element: el });
+            game.spawnAbilityImpact(this, p, t2.x, t2.y - 100);
+            if (p.repeat && p.repeat.labels) game.floatText(t2.x, t2.y - 240, p.repeat.labels[k] || '', this.def.colors.accent);
+            /* p.zoneAfter (TRACY — Lupa Solar): o foco do raio deixa o chao queimando */
+            if (landed && p.zoneAfter && last) game.zones.push(new Zone(this, Object.assign({ fid, key, row: p.row, x: t2.x, w: 160, time: 200, dmg: 0.08, power: p }, p.zoneAfter)));
           }
-        }
+        };
+        beamHit(0);
+        for (let k = 1; k < reps; k++) this.queue.push({ at: k * (p.repeat.every || 16), fn: () => beamHit(k) });
         break;
       }
       case 'blast': {
+        /* p.pullIn (OMNI — Monolito Vivo): a gravidade do monolito puxa o rival antes de explodir */
+        if (p.pullIn && tgt && tgt.alive && !tgt.has('invuln')) {
+          const gap = Math.abs(tgt.x - this.x);
+          const move = Math.min(p.pullIn, Math.max(0, gap - 90));
+          tgt.x += (this.x > tgt.x ? 1 : -1) * move;
+          tgt.vx = 0;
+          game.spawnBurst(key, p.row, tgt.x, tgt.y - 100, this.dir, 1.4);
+          game.floatText(tgt.x, tgt.y - 240, 'PUXADO!', this.def.colors.accent);
+        }
+        /* p.poker (KAIRO — Planning Poker): sorteia uma carta de Fibonacci (game.rnd,
+           igual nos dois lados do online); o dano da explosao segue a carta */
+        let pokerMult = 1;
+        if (p.poker) {
+          const r = game.rnd ? game.rnd() : Math.random();
+          const card = POKER_CARDS[Math.min(POKER_CARDS.length - 1, Math.floor(r * POKER_CARDS.length))];
+          pokerMult = 0.55 + card * 0.085;
+          this.lastPokerCard = card;
+          game.floatText(this.x, this.y - 290, 'CARTA ' + card + '!', card >= 8 ? '#ffd23a' : card <= 2 ? '#9adcff' : '#ffffff');
+          game.spawnBurst(key, p.row, this.x + this.dir * 40, this.y - 200, this.dir, card >= 8 ? 2 : 1.3);
+          if (card === 13) { game.floatText(tx, -330, 'ESTOUROU O SPRINT!', '#ff4b4b'); game.shake(10); }
+        }
+        /* p.waves [{delay, radius, frac}] (MIRA — CSS Ultra Instinct, META — Pulso Coletivo):
+           a explosao vem em ondas que crescem (keyframes 0% → 50% → 100%) */
+        if (p.waves && (p.at === 'self' || p.at === 'target')) {
+          const cx = p.at === 'self' ? this.x : tx;
+          p.waves.forEach((wv, k) => {
+            game.strikes.push(new Strike(this, { x: cx, delay: 4 + (wv.delay || k * 10), w: (wv.radius || 200) * 2, h: 320, dmg: p.dmg * (wv.frac || 1 / p.waves.length) * pokerMult, stun: p.stun == null ? 26 : p.stun, launch: k === p.waves.length - 1 ? (p.launch == null ? -9 : p.launch) : 0, kx: k === p.waves.length - 1 ? 8 : 2, sheet: { key, row: p.row, frames: 4 }, scale: 1.4 + (wv.radius || 200) / 160, element: el, power: p, sound: k === 0 ? 'explosion' : 'magic', shake: 6 + k * 3, follow: p.at === 'target' && k === 0 ? tgt : null, label: wv.label || '', warnColor: this.def.colors.accent }));
+          });
+          if (p.heal) this.heal(p.heal);
+          break;
+        }
         if (p.at === 'wave') {
           const pr = new Projectile(this, Object.assign({}, p, { ground: true, pierce: true, multiHit: 3, speed: 10 }), { fid, scale: 2.4 });
           pr.x = this.x - this.dir * 60;
@@ -1392,9 +1574,9 @@ class Fighter {
           game.projectiles.push(pr);
           game.shake(10);
         } else if (p.at === 'self') {
-          game.strikes.push(new Strike(this, { x: this.x, delay: 4, w: (p.radius || 240) * 2, h: 300, dmg: p.dmg, stun: p.stun == null ? 26 : p.stun, launch: p.launch == null ? -9 : p.launch, sheet: { key, row: p.row, frames: 4 }, scale: 3, element: el, power: p, sound: 'explosion', shake: 12 }));
+          game.strikes.push(new Strike(this, { x: this.x, delay: 4, w: (p.radius || 240) * 2, h: 300, dmg: p.dmg * pokerMult, stun: p.stun == null ? 26 : p.stun, launch: p.launch == null ? -9 : p.launch, sheet: { key, row: p.row, frames: 4 }, scale: 3, element: el, power: p, sound: 'explosion', shake: 12 }));
         } else {
-          game.strikes.push(new Strike(this, { x: tx, delay: 14, w: 200, h: 320, dmg: p.dmg, stun: p.stun == null ? 26 : p.stun, launch: p.launch == null ? -9 : p.launch, sheet: { key, row: p.row, frames: 4 }, scale: 2.6, follow: tgt, element: el, power: p, sound: 'explosion', shake: 12 }));
+          game.strikes.push(new Strike(this, { x: tx, delay: 14, w: 200, h: 320, dmg: p.dmg * pokerMult, stun: p.stun == null ? 26 : p.stun, launch: p.launch == null ? -9 : p.launch, sheet: { key, row: p.row, frames: 4 }, scale: 2.6, follow: tgt, element: el, power: p, sound: 'explosion', shake: 12 }));
           /* zoneAfter (LARPER — Nuvem da Morte): a explosao deixa uma nuvem no chao */
           if (p.zoneAfter) game.zones.push(new Zone(this, Object.assign({ fid, key, row: p.row, x: tx, w: 220, time: 240, dmg: 0.08, power: p }, p.zoneAfter)));
         }
@@ -1523,11 +1705,23 @@ class Fighter {
       case 'rain': {
         const n = p.count || 6;
         for (let k = 0; k < n; k++) {
-          game.strikes.push(new Strike(this, {
+          const st = new Strike(this, {
             x: tx + (k - (n - 1) / 2) * 46 + ((this.game.rnd ? this.game.rnd() : Math.random()) - 0.5) * 20, delay: 18 + k * 7, w: 80, h: 400, dmg: p.dmg / n, stun: 14, launch: k === n - 1 ? -8 : -2,
             poison: p.poison, element: el, power: p, fromSky: true, follow: k === 0 ? tgt : null,
             sheet: { key, row: p.row, frames: 4 }, scale: 1.2, sound: 'explosion', shake: 4, warnColor: (ELEMENT_FX[el] || {}).color,
-          }));
+            /* p.healOnHit (KAEL — Meteoro de Beans): cada grao que acerta e um gole de cafe */
+            onHit: p.healOnHit ? () => this.heal(p.healOnHit) : null,
+          });
+          game.strikes.push(st);
+          /* p.craters (TITAN — Chuva de Meteoros, ADA — Suite de Regressao, YUMI): cada
+             queda deixa uma cratera no chao (zona curta com o efeito do poder) */
+          if (p.craters && k % (p.craters.every || 2) === 0) {
+            const cr = p.craters;
+            this.later.push({ at: st.delay + 2, fn: () => {
+              game.zones.push(new Zone(this, Object.assign({ fid, key, row: cr.row != null ? cr.row : p.row, x: st.x, w: 110, time: 140, dmg: 0.06, power: p }, cr, { every: undefined, row: cr.row != null ? cr.row : p.row })));
+              if (game.addCrack && k === 0 && cr.crack) game.addCrack(st.x, -40, 1, this.dir, 0, cr.crackTint);
+            } });
+          }
         }
         break;
       }
@@ -1570,13 +1764,15 @@ class Fighter {
       }
       case 'wall': {
         game.walls = game.walls.filter((w) => w.owner !== this);
-        game.walls.push(new Wall(this, { x: this.x + this.dir * 96, time: p.time || 360, row: p.row, fid, burn: p.burn || 0, slow: p.slow || 0 }));
+        game.walls.push(new Wall(this, { x: this.x + this.dir * 96, time: p.time || 360, row: p.row, fid, burn: p.burn || 0, slow: p.slow || 0, blast: p.wallBlast ? Object.assign({ power: p }, p.wallBlast) : null }));
         if (tgt && Math.abs(tgt.x - (this.x + this.dir * 96)) < 70) tgt.takeHit(p.dmg || 10, { attacker: this, kx: 8, dirSign: this.dir, launch: -7, ability: true, power: p });
         game.shake(6);
         break;
       }
       case 'zone': {
-        game.zones.push(new Zone(this, { fid, key, row: Number.isInteger(p.visualRow) ? p.visualRow : p.row, x: tx, w: 200, time: p.time || 300, dmg: p.dmg || 0.12, slow: p.slow || 0, burn: p.burn || 0, poison: p.poison || 0, fx: p.fx, power: p }));
+        /* p.zoneVx (XEON — Muralha de Fogo): nasce na frente dele e anda pela arena */
+        const zx = p.zoneVx ? this.x + this.dir * 70 : tx;
+        game.zones.push(new Zone(this, { fid, key, row: Number.isInteger(p.visualRow) ? p.visualRow : p.row, x: zx, w: p.zoneW || 200, time: p.time || 300, dmg: p.dmg || 0.12, slow: p.slow || 0, burn: p.burn || 0, poison: p.poison || 0, fx: p.fx, power: p, vx: p.zoneVx ? this.dir * p.zoneVx : 0 }));
         break;
       }
       case 'barrage': {
@@ -1898,6 +2094,13 @@ class Fighter {
       if (q.at <= 0) { if (this.alive) q.fn(); return false; }
       return true;
     });
+    if (this.later && this.later.length) {
+      this.later = this.later.filter((q) => {
+        q.at--;
+        if (q.at <= 0) { if (this.alive) q.fn(); return false; }
+        return true;
+      });
+    }
 
     const opp = this.enemy();
     if (opp && ['idle', 'walk', 'block', 'crouchblock'].includes(this.state) && this.onGround) this.dir = opp.x >= this.x ? 1 : -1;
@@ -2209,8 +2412,20 @@ class Fighter {
           const hb = { x: this.x - 50, y: this.y - 150, w: 100, h: 130 };
           if (t.alive && boxesOverlap(hb, t.hurtbox())) {
             this.hasHit = true;
-            t.takeHit(p.dmg, { attacker: this, kx: p.kx || 7, dirSign: this.dir, stun: p.stun || 20, launch: p.launch != null ? p.launch : -4, burn: p.burn, poison: p.poison, slow: p.slow, trap: p.trap, freeze: p.freeze, ability: true, power: p, element: this.elementOf(p) });
+            const landedDash = t.takeHit(p.dmg, { attacker: this, kx: p.kx || 7, dirSign: this.dir, stun: p.stun || 20, launch: p.launch != null ? p.launch : -4, burn: p.burn, poison: p.poison, slow: p.slow, trap: p.trap, freeze: p.freeze, ability: true, power: p, element: this.elementOf(p) });
             this.game.spawnAbilityImpact(this, p, t.x, t.y - 100);
+            /* p.swap (OMNI — Merge Dash): MERGE CONFLICT — troca de lugar com o rival */
+            if (p.swap && landedDash && t.alive && t.state !== 'blockstun' && this.cast === c) {
+              const ax = this.x;
+              this.x = Math.max(50, Math.min(this.game.W - 50, t.x));
+              t.x = Math.max(50, Math.min(this.game.W - 50, ax));
+              this.dir = t.x >= this.x ? 1 : -1;
+              this.vx = 0;
+              this.dashHit = null;
+              this.game.floatText(t.x, t.y - 240, 'MERGE CONFLICT!', this.def.colors.accent);
+              this.game.spawnBurst('abil:' + this.kitOwnerId(p), p.row, ax, this.y - 100, this.dir, 1.6);
+              return;
+            }
             /* o golpe pode ser REVIDADO (espinhos/reflexo/contra-ataque): o
                atacante leva o hit, takeHit zera cast/dashHit — a habilidade acabou */
             if (this.cast !== c || !this.dashHit) return;
