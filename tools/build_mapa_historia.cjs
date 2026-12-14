@@ -1,11 +1,21 @@
-/* Mapa 2.5D do capítulo 1 a partir da maquete (Ato I) e do fundo do vazio.
-   Os quatro climas são a mesma arte, com a cor de cada ato. O chibi sai da folha magenta. */
+/* Mapa do capítulo 1 (A Hora Morta): uma tela por ato, cada uma com a sua arte
+   (arte-fonte/historia/img/mapa-atos/atoN.jpg, gerada no Canva, sem personagem nem
+   marcador pintado). As fases ficam em cima do caminho de pedras de cada arte, em
+   coordenadas de 1280x720. O T do mapa é o chibi (t-chibi.png), desenhado pelo jogo.
+   Uso: node tools/build_mapa_historia.cjs */
 const fs = require('fs');
 const path = require('path');
 const { createCanvas, loadImage } = require('canvas');
 
-const W = 2000;
-const H = 1280;
+const W = 1280;
+const H = 720;
+
+const ATOS = [
+  { id: 1, nome: 'A Rotina' },
+  { id: 2, nome: 'As Rachaduras' },
+  { id: 3, nome: 'O Buraco na Memória' },
+  { id: 4, nome: '3:33' },
+];
 
 const NOMES = [
   'Terminal de ônibus', 'Café da madrugada', 'Oficina SENAI', 'Datacenter', 'Telhado da escola', 'Prédio do T',
@@ -15,91 +25,39 @@ const NOMES = [
   'Terminal ao nascer do sol',
 ];
 
+/* posição de cada fase (id 1..30) no caminho da arte do seu ato */
+const POS = {
+  1: [1, 104, 404], 2: [1, 292, 446], 3: [1, 486, 476], 4: [1, 668, 514], 5: [1, 858, 552], 6: [1, 1040, 586],
+  7: [2, 1190, 512], 8: [2, 1012, 528], 9: [2, 846, 560], 10: [2, 686, 548], 11: [2, 566, 476], 12: [2, 446, 448], 13: [2, 322, 428], 14: [2, 196, 408], 15: [2, 66, 400],
+  16: [3, 64, 392], 17: [3, 194, 432], 18: [3, 332, 480], 19: [3, 472, 506], 20: [3, 612, 520], 21: [3, 752, 526], 22: [3, 892, 522], 23: [3, 1032, 516], 24: [3, 1172, 506],
+  25: [4, 124, 336], 26: [4, 380, 336], 27: [4, 640, 404], 28: [4, 912, 334], 29: [4, 1160, 352],
+  30: [1, 196, 372],
+};
+
 function nos() {
-  const out = [];
-  const push = (i, x, y, act) => out.push({
-    id: i + 1, x, y, act, nome: NOMES[i],
-    memoria: i + 1 === 14 || i + 1 === 19 || i + 1 === 24,
-    chefe: i + 1 === 29,
+  return NOMES.map((nome, i) => {
+    const id = i + 1;
+    const [act, x, y] = POS[id];
+    return { id, act, x, y, nome, memoria: id === 14 || id === 19 || id === 24, chefe: id === 29 };
   });
-  for (let i = 0; i < 6; i++) push(i, 160 + i * 210, 1080, 1);
-  for (let i = 0; i < 9; i++) push(6 + i, 1680 - i * 170, 610, 2);
-  for (let i = 0; i < 9; i++) push(15 + i, 180 + i * 180, 390, 3);
-  for (let i = 0; i < 5; i++) push(24 + i, 360 + i * 240, 150, 4);
-  push(29, 160, 960, 1);
-  return out;
-}
-
-function grade(ctx, img, x, y, w, h, tint, op) {
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(x, y, w, h);
-  ctx.clip();
-  ctx.drawImage(img, x, y, w, h);
-  ctx.globalCompositeOperation = 'source-atop';
-  ctx.globalAlpha = op;
-  ctx.fillStyle = tint;
-  ctx.fillRect(x, y, w, h);
-  ctx.restore();
-}
-
-function keyMagenta(img) {
-  const c = createCanvas(img.width, img.height);
-  const g = c.getContext('2d');
-  g.drawImage(img, 0, 0);
-  const data = g.getImageData(0, 0, img.width, img.height);
-  for (let i = 0; i < data.data.length; i += 4) {
-    const r = data.data[i], gv = data.data[i + 1], b = data.data[i + 2];
-    if (r > 160 && gv < 100 && b > 80 && b < 210 && r > gv + 50) data.data[i + 3] = 0;
-  }
-  g.putImageData(data, 0, 0);
-  return c;
 }
 
 async function main() {
   const root = path.resolve(__dirname, '..');
-  const mapa = await loadImage(path.join(root, 'arte-fonte/historia/img/mapa_mundo_ato1.jpg'));
-  const vazio = await loadImage(path.join(root, 'arte-fonte/historia/img/ult_vazio_fundo.jpg'));
-  const chibi = await loadImage(path.join(root, 'arte-fonte/historia/img/t_chibi_mapa.jpg'));
-  const c = createCanvas(W, H);
-  const g = c.getContext('2d');
-  g.fillStyle = '#1c2834';
-  g.fillRect(0, 0, W, H);
-  g.drawImage(vazio, 0, 0, W, 300);
-  g.save();
-  g.globalAlpha = 0.28;
-  g.fillStyle = '#6a1020';
-  g.fillRect(0, 0, W, 300);
-  g.restore();
-  grade(g, mapa, 0, 280, W, 220, '#0c1020', 0.5);
-  grade(g, mapa, 0, 500, W, 220, '#c47a3a', 0.22);
-  grade(g, mapa, 0, 720, 1500, 560, '#9eb4c4', 0.12);
-  g.drawImage(mapa, 900, 0, 380, 260, 1640, 20, 320, 220);
-
-  const nodes = nos();
-  g.strokeStyle = 'rgba(232,220,200,0.85)';
-  g.lineWidth = 6;
-  g.lineCap = 'round';
-  g.beginPath();
-  nodes.forEach((n, i) => { if (i === 0) g.moveTo(n.x, n.y); else g.lineTo(n.x, n.y); });
-  g.stroke();
-  nodes.forEach((n) => {
-    g.beginPath();
-    g.fillStyle = '#d7fff8';
-    g.arc(n.x, n.y, 16, 0, Math.PI * 2);
-    g.fill();
-    g.strokeStyle = '#7ee0ff';
-    g.lineWidth = 4;
-    g.stroke();
-  });
-
   const story = path.join(root, 'assets/story');
   fs.mkdirSync(story, { recursive: true });
-  fs.writeFileSync(path.join(story, 'mapa.png'), c.toBuffer('image/png'));
-  const keyed = keyMagenta(chibi);
-  fs.writeFileSync(path.join(story, 't-chibi.png'), keyed.toBuffer('image/png'));
-  fs.writeFileSync(path.join(story, 'mapa-nos.json'), JSON.stringify({ w: W, h: H, nos: nodes, cap2: { x: 1760, y: 120, nome: 'Capítulo 2 — em breve' } }, null, 2));
-  console.log('mapa', nodes.length, 'nos');
+  for (const a of ATOS) {
+    const img = await loadImage(path.join(root, 'arte-fonte/historia/img/mapa-atos/ato' + a.id + '.jpg'));
+    const c = createCanvas(W, H);
+    c.getContext('2d').drawImage(img, 0, 0, W, H);
+    fs.writeFileSync(path.join(story, 'mapa-ato' + a.id + '.jpg'), c.toBuffer('image/jpeg', { quality: 0.86 }));
+    a.img = 'assets/story/mapa-ato' + a.id + '.jpg';
+  }
+  const chibi = path.join(root, 'assets/story/t-chibi.png');
+  if (!fs.existsSync(chibi)) throw new Error('falta assets/story/t-chibi.png');
+  const out = { w: W, h: H, atos: ATOS, nos: nos(), cap2: { act: 1, x: 1068, y: 150, nome: 'Capítulo 2 — em breve' } };
+  fs.writeFileSync(path.join(story, 'mapa-nos.json'), JSON.stringify(out, null, 2));
+  console.log('mapa:', out.nos.length, 'fases em', ATOS.length, 'atos');
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });
