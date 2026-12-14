@@ -34,6 +34,9 @@ function analisar(px, W, H, opt) {
   const borda = new Float32Array(NB), rosto = new Float32Array(NB), solto = new Float32Array(NB), sr = new Float32Array(NB), sg = new Float32Array(NB), sb = new Float32Array(NB);
   const binPx = new Int32Array(total).fill(-1), n0 = new Float32Array(NB);
   for (let i = 0, p = 0; p < total; p++, i += 4) if (px[i + 3] > 40) binPx[p] = binOf(px[i], px[i + 1], px[i + 2]);
+  /* cor neutra por dica (couro = sombra do rosto): nao conta para achar o rosto */
+  const neutroL = (opt.neutro || []).map((pt) => { const [sx, sy, r = 0, c = 0, tol = 8] = pt; const j = ((r * FH + sy) * W + c * FW + sx) * 4; return [lab(px[j], px[j + 1], px[j + 2]), tol]; });
+  const eNeutro = (r, g, b) => { if (!neutroL.length) return false; const L = lab(r, g, b); return L[0] >= (opt.neutroLmin || 0) && neutroL.some(([L0, tol]) => Math.hypot(L[0] - L0[0], L[1] - L0[1], L[2] - L0[2]) <= tol); };
   const cels = [], facePx = [];
   const corpo = new Uint16Array(FW * FH), pilha = new Int32Array(FW * FH);
   /* 1) corpo e rosto de cada celula */
@@ -59,7 +62,7 @@ function analisar(px, W, H, opt) {
       const meio = (x0 + x1) / 2;
       for (let y = y0; y < lim; y++) {
         const xs = [];
-        for (let x = x0; x <= x1; x++) { if (!m[y * FW + x]) continue; const j = ((cy + y) * W + cx + x) * 4; if (peleRosto(px[j], px[j + 1], px[j + 2])) xs.push(x); }
+        for (let x = x0; x <= x1; x++) { if (!m[y * FW + x]) continue; const j = ((cy + y) * W + cx + x) * 4; if (peleRosto(px[j], px[j + 1], px[j + 2]) && !eNeutro(px[j], px[j + 1], px[j + 2])) xs.push(x); }
         if (xs.length < 3) continue;
         const runs = []; let a = xs[0], b = xs[0];
         for (let t = 1; t <= xs.length; t++) { if (t < xs.length && xs[t] - b <= 3) { b = xs[t]; continue; } runs.push([a, b]); if (t < xs.length) a = b = xs[t]; }
@@ -157,11 +160,15 @@ function analisar(px, W, H, opt) {
   for (const pt of opt.roupa || []) { const t = perto(pt, pt[4] || 8); for (const o of B.values()) if (t(o) && o.cls !== R.ESCURO) { o.cls = R.ROUPA; o.pele = false; o.dica = true; } }
   for (const e of opt.roupaHSL || []) for (const o of B.values()) if (o.cls !== R.ESCURO && naFaixa(e, o)) { o.cls = R.ROUPA; o.pele = false; o.dica = true; }
   for (const pt of opt.pele || []) { const t = perto(pt, pt[4] || 8); for (const o of B.values()) if (t(o) && o.cls !== R.ESCURO) { o.cls = R.PELE; o.pele = true; o.dica = false; } }
-  for (const e of opt.cabeloHSL || []) for (const o of B.values()) { if (nucleo.includes(o) || o.cls === R.ESCURO) continue; const [h, s2, l2] = Skins._hsl(o.r / 255, o.g / 255, o.bl / 255); const hOk = e[0] <= e[1] ? h >= e[0] && h <= e[1] : h >= e[0] || h <= e[1]; if (hOk && s2 >= e[2] && l2 >= e[3] && l2 <= (e[4] == null ? 1 : e[4])) { o.cls = R.CABELO; o.pele = false; } }
+  /* cor que e pele num lugar e roupa em outro (couro marrom = sombra do
+     rosto): nao vira semente de nada, o crescimento decide pelo vizinho
+     (no meio da jaqueta vira jaqueta, colada no rosto vira rosto) */
+  for (const pt of opt.neutro || []) { const t = perto(pt, pt[4] || 8); for (const o of B.values()) if (t(o) && o.L[0] >= (opt.neutroLmin || 0) && o.cls !== R.ESCURO && !nucleo.includes(o)) { o.cls = R.VAZIO; o.pele = true; o.dica = false; o.neutro = true; } }
+  for (const e of opt.cabeloHSL || []) for (const o of B.values()) { if (nucleo.includes(o) || o.cls === R.ESCURO) continue; const [h, s2, l2] = Skins._hsl(o.r / 255, o.g / 255, o.bl / 255); const hOk = e[0] <= e[1] ? h >= e[0] && h <= e[1] : h >= e[0] || h <= e[1]; if (hOk && s2 >= e[2] && s2 <= (e[5] == null ? 1 : e[5]) && l2 >= e[3] && l2 <= (e[4] == null ? 1 : e[4])) { o.cls = R.CABELO; o.pele = false; } }
   for (const e of opt.efeito || []) for (const o of B.values()) { const [h, s2, l2] = Skins._hsl(o.r / 255, o.g / 255, o.bl / 255); const hOk = e[0] <= e[1] ? h >= e[0] && h <= e[1] : h >= e[0] || h <= e[1]; if (hOk && s2 >= e[2] && l2 >= e[3] && l2 <= (e[4] == null ? 1 : e[4])) { o.cls = R.EFEITO; o.pele = false; } }
   const Bv = new Array(NB); for (const o of B.values()) Bv[o.b] = o;
-  const binCls = new Uint8Array(NB), binL = new Float32Array(NB * 3), binDica = new Uint8Array(NB);
-  for (const o of B.values()) { binCls[o.b] = o.cls; if (o.dica) binDica[o.b] = 1; binL[o.b * 3] = o.L[0]; binL[o.b * 3 + 1] = o.L[1]; binL[o.b * 3 + 2] = o.L[2]; }
+  const binCls = new Uint8Array(NB), binL = new Float32Array(NB * 3), binDica = new Uint8Array(NB), binNeutro = new Uint8Array(NB);
+  for (const o of B.values()) { binCls[o.b] = o.cls; if (o.dica) binDica[o.b] = 1; if (o.neutro) binNeutro[o.b] = 1; binL[o.b * 3] = o.L[0]; binL[o.b * 3 + 1] = o.L[1]; binL[o.b * 3 + 2] = o.L[2]; }
   /* 3) por celula: sementes + crescimento geodesico */
   const lbl = new Uint8Array(total);
   const dist = new Int32Array(FW * FH), lab2 = new Uint8Array(FW * FH);
@@ -201,7 +208,7 @@ function analisar(px, W, H, opt) {
       if (!m[k]) { lbl[p] = R.SOLTO; continue; }
       const cl = binCls[bi];
       if (cl === R.EFEITO || cl === R.SOLTO) { lbl[p] = R.EFEITO; continue; }
-      if (!c.pe && majLbl[bi] && cl !== R.ESCURO) push(k, 0, majLbl[bi]);
+      if (!c.pe && majLbl[bi] && cl !== R.ESCURO && !binNeutro[bi]) push(k, 0, majLbl[bi]);
       else if (cl === R.PELE || cl === R.CABELO || cl === R.ROUPA) push(k, 0, cl);
       /* topo da cabeca (acima do rosto) = cabelo/chapeu */
       else if (cl !== R.ESCURO) {
@@ -222,7 +229,8 @@ function analisar(px, W, H, opt) {
           const de = Math.hypot(binL[bi * 3] - binL[nb * 3], binL[bi * 3 + 1] - binL[nb * 3 + 1], binL[bi * 3 + 2] - binL[nb * 3 + 2]);
           /* nao atravessa: pele so entra em cor de pele */
           if (lab2[k] === R.PELE && !Bv[nb].pele) continue;
-          push(nk, d + 1 + Math.round(de * 0.7), lab2[k]); } }
+          /* pele entra em cor neutra so bem perto (a roupa em volta ganha) */
+          push(nk, d + 1 + Math.round(de * 0.7) + (lab2[k] === R.PELE && binNeutro[nb] ? (opt.neutroPeso || 10) : 0), lab2[k]); } }
       }
     }
     for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) {
@@ -231,7 +239,7 @@ function analisar(px, W, H, opt) {
       if (binCls[bi] === R.EFEITO || binCls[bi] === R.SOLTO) continue;
       let l = lab2[k] || R.ROUPA;
       /* rosto: pele (ate a bem clara) dentro da caixa do rosto fica sempre */
-      if (face && y >= face.topo && y < face.fim && x >= face.fx0 - 1 && x <= face.fx1 + 1 && !binDica[bi]) { const j = p * 4; if (peleRosto(px[j], px[j + 1], px[j + 2])) l = R.PELE; }
+      if (face && y >= face.topo && y < face.fim && x >= face.fx0 - 1 && x <= face.fx1 + 1 && !binDica[bi] && !binNeutro[bi]) { const j = p * 4; if (peleRosto(px[j], px[j + 1], px[j + 2])) l = R.PELE; }
       if (c.pe && l === R.CABELO && binCls[bi] !== R.ESCURO && Bv[bi].L[0] < 30) {
         const u = (x - c.x0) / bw, vv = (y - y0) / bh;
         if (vv > (opt.escuroRoupa ? 0.3 : 0.38) && (opt.escuroRoupa || (u > 0.3 && u < 0.7))) l = R.ROUPA;
@@ -288,6 +296,149 @@ function analisar(px, W, H, opt) {
       const naCabeca = c.pe ? (my - c.y0) / bh < 0.3 : lista.length <= 40;
       if (naCabeca && pel >= (pel + out) * 0.6) for (const q of lista) lbl[(cy + Math.floor(q / FW)) * W + cx + (q % FW)] = R.ROSTO;
     }
+  }
+  /* barba da cor da roupa (so por dica, opt.barba): pixel escuro de roupa
+     no meio do cabelo/barba (metade ou mais dos vizinhos e cabelo) e barba.
+     Tres passadas: a barba fecha, a gola encostada nela fica roupa */
+  if (opt.barba) for (let passo = 0; passo < 3; passo++) {
+    const vira = [];
+    for (const c of cels) {
+      const { cx, cy, m } = c;
+      for (let y = 1; y < FH - 1; y++) for (let x = 1; x < FW - 1; x++) {
+        const p = (cy + y) * W + cx + x; if (!m[y * FW + x] || (lbl[p] !== R.ROUPA && lbl[p] !== R.ESCURO)) continue;
+        let ca = 0;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if ((dx || dy) && lbl[p + dy * W + dx] === R.CABELO) ca++;
+        if (ca < 4) continue;
+        const j = p * 4; if (lab(px[j], px[j + 1], px[j + 2])[0] < 35) vira.push(p);
+      }
+    }
+    for (const p of vira) lbl[p] = R.CABELO;
+    if (!vira.length) break;
+  }
+  /* pele "ilhada" (so por dica, opt.peleIlhada): mancha escura cor de pele
+     no meio da roupa, sem encostar no fundo e abaixo da cabeca (brilho de
+     jaqueta de couro, calca marrom) e roupa. Nao vale para todos: antebraco
+     na frente do corpo tambem e ilha, e e pele; por isso o limite de luz
+     (mao acesa pelo fogo e pele clara ficam) e de tamanho. */
+  if (opt.peleIlhada) for (const c of cels) {
+    const { cx, cy, m, bh, y0, face } = c, vis = new Uint8Array(FW * FH);
+    const eP = (l) => l === R.PELE || l === R.ROSTO;
+    for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) {
+      const k = y * FW + x, p = (cy + y) * W + cx + x;
+      if (vis[k] || !m[k] || !eP(lbl[p])) continue;
+      const lista = [k]; vis[k] = 1; let roupa = 0, outro = 0, fundo = 0, sL = 0, sy = 0, noRosto = false;
+      for (let t = 0; t < lista.length; t++) {
+        const q = lista[t], qx = q % FW, qy = (q - qx) / FW, j = ((cy + qy) * W + cx + qx) * 4;
+        sL += lab(px[j], px[j + 1], px[j + 2])[0]; sy += qy;
+        if (face && qy >= face.topo && qy < face.fim && qx >= face.fx0 - 2 && qx <= face.fx1 + 2) noRosto = true;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          if (!dx && !dy) continue; const nx = qx + dx, ny = qy + dy;
+          if (nx < 0 || ny < 0 || nx >= FW || ny >= FH) { fundo++; continue; }
+          const nk = ny * FW + nx; if (!m[nk]) { fundo++; continue; }
+          const l = lbl[(cy + ny) * W + cx + nx];
+          if (eP(l)) { if (!vis[nk]) { vis[nk] = 1; lista.push(nk); } }
+          else if (l === R.ROUPA || l === R.ESCURO) roupa++;
+          else if (l !== R.CONTORNO) outro++;
+        }
+      }
+      const n = lista.length, vv = (sy / n - y0) / bh;
+      const oi = opt.peleIlhada;
+      if (fundo > (roupa + outro + fundo) * (oi.fundo || 0) || noRosto || n > (oi.max || 600) || sL / n > (oi.luz || 45) || ((c.pe || oi.todas) && vv < (oi.vMin || 0.3)) || roupa < (roupa + outro) * 0.6) continue;
+      for (const q of lista) lbl[(cy + Math.floor(q / FW)) * W + cx + (q % FW)] = R.ROUPA;
+    }
+  }
+  /* contorno da pele pego pela roupa (so por dica, opt.contornoPele): linha
+     fina de "roupa" entre a pele e o fundo, mais escura que a pele ao lado,
+     e o contorno do braco/cabeca quando a calca tem a mesma cor marrom.
+     Fica como esta (sem isso, numa skin clara o braco ganha borda branca). */
+  /* cabelo "solto" no meio da roupa (so por dica, opt.cabeloSolto): mancha
+     da cor do cabelo (brilho da jaqueta de couro) que nao encosta no rosto e
+     e cercada de roupa vira roupa. So para cabelo curto: cabelo comprido
+     caindo no ombro tambem e cercado de roupa */
+  if (opt.cabeloSolto) for (const c of cels) {
+    const { cx, cy, m, bh, y0, face } = c, vis = new Uint8Array(FW * FH);
+    for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) {
+      const k = y * FW + x, p = (cy + y) * W + cx + x;
+      if (vis[k] || !m[k] || lbl[p] !== R.CABELO) continue;
+      const lista = [k]; vis[k] = 1; let roupa = 0, outro = 0, rosto = false, sy = 0;
+      for (let t = 0; t < lista.length; t++) {
+        const q = lista[t], qx = q % FW, qy = (q - qx) / FW; sy += qy;
+        if (face && qy >= face.topo - 2 && qy < face.fim + 2 && qx >= face.fx0 - 3 && qx <= face.fx1 + 3) rosto = true;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          if (!dx && !dy) continue; const nx = qx + dx, ny = qy + dy; if (nx < 0 || ny < 0 || nx >= FW || ny >= FH) continue;
+          const nk = ny * FW + nx; if (!m[nk]) continue; const l = lbl[(cy + ny) * W + cx + nx];
+          if (l === R.CABELO) { if (!vis[nk]) { vis[nk] = 1; lista.push(nk); } }
+          else if (l === R.ROSTO) rosto = true;
+          else if (l === R.ROUPA || l === R.ESCURO) roupa++;
+          else if (l !== R.CONTORNO) outro++;
+        }
+      }
+      const vv = (sy / lista.length - y0) / bh;
+      if (rosto || lista.length > (opt.cabeloSolto.max || 800) || (c.pe && vv < (opt.cabeloSolto.vMin || 0.25)) || roupa < (roupa + outro) * 0.6) continue;
+      for (const q of lista) lbl[(cy + Math.floor(q / FW)) * W + cx + (q % FW)] = R.ROUPA;
+    }
+  }
+  /* sombra da pele da cor da roupa (so por dica, opt.contornoPele): pixel
+     de "roupa" encostado na pele de verdade (pedaco grande e aceso de pele:
+     braco, rosto) com a mesma cor dela (diferenca < 10 em Lab) e a pele em
+     sombra (braco do lado do tronco). Tres passadas */
+  if (opt.contornoPele) {
+    const real = new Uint8Array(total), eP = (l) => l === R.PELE || l === R.ROSTO;
+    for (const c of cels) {
+      const { cx, cy, m } = c, vis = new Uint8Array(FW * FH);
+      for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) {
+        const k = y * FW + x, p = (cy + y) * W + cx + x; if (vis[k] || !m[k] || !eP(lbl[p])) continue;
+        const lista = [k]; vis[k] = 1; let sL = 0;
+        for (let t = 0; t < lista.length; t++) {
+          const q = lista[t], qx = q % FW, qy = (q - qx) / FW, j = ((cy + qy) * W + cx + qx) * 4; sL += lab(px[j], px[j + 1], px[j + 2])[0];
+          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const nx = qx + dx, ny = qy + dy; if (nx < 0 || ny < 0 || nx >= FW || ny >= FH) continue; const nk = ny * FW + nx; if (vis[nk] || !m[nk] || !eP(lbl[(cy + ny) * W + cx + nx])) continue; vis[nk] = 1; lista.push(nk); }
+        }
+        if (lista.length >= 150 && sL / lista.length >= 45) for (const q of lista) real[(cy + Math.floor(q / FW)) * W + cx + (q % FW)] = 1;
+      }
+    }
+    for (let passo = 0; passo < 3; passo++) {
+      const vira = [];
+      for (const c of cels) {
+        const { cx, cy, m } = c;
+        for (let y = 1; y < FH - 1; y++) for (let x = 1; x < FW - 1; x++) {
+          const k = y * FW + x, p = (cy + y) * W + cx + x;
+          if (!m[k] || (lbl[p] !== R.ROUPA && lbl[p] !== R.ESCURO)) continue;
+          const j = p * 4, Lp = lab(px[j], px[j + 1], px[j + 2]); if (Lp[0] < 26) continue;
+          let pele = 0, perto = false;
+          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+            if (!dx && !dy) continue; const q = p + dy * W + dx; if (!m[k + dy * FW + dx] || !real[q]) continue;
+            pele++;
+            const jq = q * 4, Lq = lab(px[jq], px[jq + 1], px[jq + 2]);
+            if (Math.hypot(Lp[0] - Lq[0], Lp[1] - Lq[1], Lp[2] - Lq[2]) < 10) perto = true;
+          }
+          if (perto && pele >= 2) vira.push(p);
+        }
+      }
+      for (const p of vira) { lbl[p] = R.PELE; real[p] = 1; }
+      if (!vira.length) break;
+    }
+  }
+  if (opt.contornoPele) {
+    const vira = [], RC = 3, FINO = opt.contornoPele.fino || 16;
+    for (const c of cels) {
+      const { cx, cy, m } = c;
+      for (let y = RC; y < FH - RC; y++) for (let x = RC; x < FW - RC; x++) {
+        const k = y * FW + x, p = (cy + y) * W + cx + x;
+        if (!m[k] || (lbl[p] !== R.ROUPA && lbl[p] !== R.ESCURO)) continue;
+        const j = p * 4, Lp = lab(px[j], px[j + 1], px[j + 2])[0]; if (Lp >= 35) continue;
+        let pel = 0, bg = 0, rp = 0, sL = 0;
+        for (let dy = -RC; dy <= RC; dy++) for (let dx = -RC; dx <= RC; dx++) {
+          if (!dx && !dy) continue;
+          if (!m[k + dy * FW + dx]) { bg++; continue; }
+          const q = p + dy * W + dx, l = lbl[q];
+          if (l === R.PELE || l === R.ROSTO) { pel++; const jq = q * 4; sL += lab(px[jq], px[jq + 1], px[jq + 2])[0]; }
+          else if (l === R.ROUPA || l === R.ESCURO) rp++;
+        }
+        if (!bg || pel < 4 || rp > FINO || Lp > sL / pel - 10) continue;
+        vira.push(p);
+      }
+    }
+    for (const p of vira) lbl[p] = R.CONTORNO;
   }
   if (opt.cabecaRoupa) for (let p = 0; p < total; p++) if (lbl[p] === R.CABELO) lbl[p] = R.ROUPA;
   return { lbl, B, cels, binPx, nucleo };
@@ -452,6 +603,42 @@ function pecas(px, W, H, A, opt) {
       if (best !== ant[p] && bc >= 5) slot[p] = best;
     }
   }
+  /* SOMBRA DA PECA VIZINHA (so por dica, opt.sombraVizinha): pixel escuro
+     (L < 25) de uma peca que tem parte acesa, sem pixel aceso da propria
+     peca a 3 px, fica com a peca acesa mais perto (andando pela roupa, ate
+     10 px). A sombra funda da regata vermelha tem a cor da calca marrom,
+     mas e da regata: sem isso vira mancha branca numa skin de calca clara */
+  if (opt.sombraVizinha) {
+    const FW = 320, FH = 260, LIT = 25, nk = FW * FH;
+    const l90 = st.map((e) => { const a = e.Ls.slice().sort((x, y) => x - y); return a.length ? a[Math.floor(a.length * 0.9)] : 0; });
+    const dist = new Int16Array(nk), dono = new Uint8Array(nk), fila = new Int32Array(nk), Lc = new Float32Array(nk);
+    const novoS = new Uint8Array(total);
+    for (const c of cels) {
+      const { cx, cy } = c; dist.fill(-1); dono.fill(0); let h = 0, t = 0;
+      for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) {
+        const k = y * FW + x, p = (cy + y) * W + cx + x, sl = slot[p]; if (!sl) continue;
+        const i = p * 4; Lc[k] = lab(px[i], px[i + 1], px[i + 2])[0];
+        if (Lc[k] >= LIT && l90[sl - 1] >= LIT) { dist[k] = 0; dono[k] = sl; fila[t++] = k; }
+      }
+      while (h < t) {
+        const k = fila[h++]; if (dist[k] >= 10) continue; const x = k % FW, y = (k - x) / FW;
+        for (let d = 0; d < 4; d++) {
+          const nx = x + (d === 0 ? 1 : d === 1 ? -1 : 0), ny = y + (d === 2 ? 1 : d === 3 ? -1 : 0);
+          if (nx < 0 || ny < 0 || nx >= FW || ny >= FH) continue;
+          const q = ny * FW + nx; if (dist[q] >= 0 || !slot[(cy + ny) * W + cx + nx]) continue;
+          dist[q] = dist[k] + 1; dono[q] = dono[k]; fila[t++] = q;
+        }
+      }
+      for (let y = 3; y < FH - 3; y++) for (let x = 3; x < FW - 3; x++) {
+        const k = y * FW + x, p = (cy + y) * W + cx + x, sl = slot[p];
+        if (!sl || Lc[k] >= LIT || l90[sl - 1] < LIT || !dono[k] || dono[k] === sl) continue;
+        let proprio = false;
+        for (let dy = -3; dy <= 3 && !proprio; dy++) for (let dx = -3; dx <= 3; dx++) if (slot[p + dy * W + dx] === sl && Lc[k + dy * FW + dx] >= LIT) { proprio = true; break; }
+        if (!proprio) novoS[p] = dono[k];
+      }
+    }
+    for (let p = 0; p < total; p++) if (novoS[p]) slot[p] = novoS[p];
+  }
   const info = gr.map((g, i) => {
     const e = st[i]; e.Ls.sort((a, b) => a - b);
     const q = (f) => (e.Ls.length ? e.Ls[Math.min(e.Ls.length - 1, Math.floor(e.Ls.length * f))] : g.L[0]);
@@ -466,7 +653,8 @@ function pecas(px, W, H, A, opt) {
    encostado (a linha que separa a roupa da pele fica) e com roupa em volta.
    Vira peca*16 + 8: no jogo e pintado como linha escura da cor nova, em vez
    de ficar preto puro (roupa clara cheia de pontinhos pretos). */
-function linhas(px, W, H, m, lbl) {
+function linhas(px, W, H, m, lbl, opt) {
+  opt = opt || {};
   const FW = 320, FH = 260, novo = new Uint8Array(W * H), cnt = new Int32Array(8);
   let n = 0;
   for (let p = 0; p < W * H; p++) {
@@ -485,11 +673,65 @@ function linhas(px, W, H, m, lbl) {
     if (!ok) continue;
     cnt.fill(0); let tot = 0;
     for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const s = m[p + dy * W + dx] >> 4; if (s) { cnt[s]++; tot++; } }
-    if (tot < 8) continue;
+    if (tot < 6) continue;
+    /* entre roupa dos dois lados (num eixo): dobra/costura/pontinho. A borda
+       de uma mancha escura grossa (barba encostada na gola) nao e linha */
+    const temR = (dx, dy) => (m[p + dy * W + dx] >> 4) > 0 || (m[p + 2 * dy * W + 2 * dx] >> 4) > 0;
+    if (!((temR(1, 0) && temR(-1, 0)) || (temR(0, 1) && temR(0, -1)) || (temR(1, 1) && temR(-1, -1)) || (temR(1, -1) && temR(-1, 1)))) continue;
     let best = 1; for (let s = 2; s < 8; s++) if (cnt[s] > cnt[best]) best = s;
     novo[p] = (best << 4) | 8; n++;
   }
   for (let p = 0; p < W * H; p++) if (novo[p]) m[p] = novo[p];
+  /* BORDA ESCURA da peca: contorno escuro que entrou na peca (cor de sombra
+     da roupa). Colado na pele/cabelo fica como esta (contorno do braco); na
+     borda da silhueta vira linha da peca. Senao a skin clara pinta o
+     contorno de claro e o lutador ganha um aro branco em volta. */
+  novo.fill(0);
+  for (let p = 0; p < W * H; p++) {
+    const v = m[p]; if (v < 16 || (v & 8)) continue;
+    const i = p * 4; if (px[i + 3] < 8) continue;
+    const x = p % W, y = (p - x) / W, cx = x % FW, cy = y % FH;
+    if (cx < 1 || cy < 1 || cx >= FW - 1 || cy >= FH - 1) continue;
+    const Lb = lab(px[i], px[i + 1], px[i + 2]); if (Lb[0] > 30) continue;
+    let pele = false, fundo = false;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      if (!dx && !dy) continue; const q = p + dy * W + dx;
+      if (px[q * 4 + 3] < 8) { fundo = true; continue; }
+      const lq = lbl[q]; if (lq === R.PELE || lq === R.ROSTO || lq === R.CABELO || m[q] === 1) pele = true;
+    }
+    /* colado na pele: so contorno de verdade (preto ou pouco saturado) fica
+       como esta; sombra escura da cor da roupa (vermelho escuro na cava da
+       regata) vira linha da peca, senao ficava da cor antiga na skin */
+    const contorno = Lb[0] <= 18 || Math.hypot(Lb[1], Lb[2]) <= 25;
+    if (pele) novo[p] = contorno ? 255 : v | 8; else if (fundo) novo[p] = v | 8;
+  }
+  for (let p = 0; p < W * H; p++) if (novo[p]) { m[p] = novo[p] === 255 ? 0 : novo[p]; n++; }
+  /* PEDACO SOLTO de peca escura (so por dica, opt.contornoPele): pixel
+     escuro de uma peca sem corpo dela em volta (menos de 8 vizinhos da peca
+     no 5x5), no vao entre o braco e o tronco: se encosta numa peca acesa
+     vira linha dela; se encosta na pele, ou e contorno preto, fica como esta */
+  if (opt.contornoPele) {
+    novo.fill(0);
+    for (let p = 0; p < W * H; p++) {
+      const v = m[p]; if (v < 16 || (v & 8)) continue;
+      const i = p * 4; if (px[i + 3] < 8) continue;
+      const x = p % W, y = (p - x) / W, cx = x % FW, cy = y % FH;
+      if (cx < 2 || cy < 2 || cx >= FW - 2 || cy >= FH - 2) continue;
+      const Lp = lab(px[i], px[i + 1], px[i + 2])[0]; if (Lp >= 36) continue;
+      const s = v >> 4; let prop = 0, pele = false; cnt.fill(0);
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+        if (!dx && !dy) continue; const q = p + dy * W + dx, vq = m[q];
+        if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1) { const lq = lbl[q]; if (lq === R.PELE || lq === R.ROSTO) pele = true; }
+        if (vq < 16 || (vq & 8) || px[q * 4 + 3] < 8) continue;
+        if ((vq >> 4) === s) prop++; else { const j = q * 4; if (lab(px[j], px[j + 1], px[j + 2])[0] >= 25) cnt[vq >> 4]++; }
+      }
+      if (prop >= 8) continue;
+      let best = 0; for (let t = 1; t < 8; t++) if (cnt[t] > cnt[best]) best = t;
+      if (best && cnt[best] >= 4) novo[p] = (best << 4) | 8;
+      else if (pele || Lp < 22) novo[p] = 255;
+    }
+    for (let p = 0; p < W * H; p++) if (novo[p]) { m[p] = novo[p] === 255 ? 0 : novo[p]; n++; }
+  }
   return n;
 }
 
