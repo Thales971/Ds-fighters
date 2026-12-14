@@ -216,6 +216,7 @@ class Game {
         f.overclockCut = false;
         f.overclockUntil = 0;
         f.queue = [];
+        f.later = [];
         f.cd = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
         f.castLock = 0; f.spamShared = 0;
         f.afo = 0;
@@ -795,6 +796,8 @@ class Game {
     const inn = t.members[idx];
     if (!inn || !inn.alive) return;
     out.benched = true;
+    /* quem sai do time nao deixa golpe atrasado pendente (eco, rollback, cratera) */
+    out.later = [];
     out.state = forced ? 'ko' : 'idle';
     inn.benched = false;
     inn.x = Math.max(60, Math.min(W - 60, out.x));
