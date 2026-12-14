@@ -42,7 +42,7 @@ ok(Skins.listFor('du').length >= 14, 'todo lutador tem pelo menos 14 visuais');
 let cur = 'original', seen = new Set();
 for (let i = 0; i < 40; i++) { cur = Skins.step(cur, 1, 'du'); seen.add(cur); }
 ok(!seen.has('presidente'), 'as setas nao passam pela skin exclusiva de outro lutador');
-ok(Skins.accFor('pirata').includes('chapeu-pirata') && Skins.accFor('original').length === 0, 'traje veste os acessorios dele');
+ok(Skins.accFor('pirata').length === 0 && Skins.accFor('original').length === 0, 'traje nao cola acessorio PNG (tudo pintado no sprite)');
 ok(SKINS.filter((s) => s.traje).every((s) => Array.isArray(s.ramp) && s.ramp.length >= 2), 'todo traje tem rampa de cores');
 /* traje numa celula 320x260: pele fica, roupa preta muda */
 {
