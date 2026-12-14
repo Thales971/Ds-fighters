@@ -13,10 +13,10 @@ Imagens de exemplo ficam em `docs/skins/`.
 
 Cada lutador do elenco tem pelo menos duas skins em cada raridade (as globais) e mais **duas exclusivas** temáticas (`id` terminado em `-alfa` e `-lenda`), de rara e ultra rara, ou rara e mítica nos chefes. Além disso, cada lutador tem duas skins de praia:
 
-- **Praia** (ultra rara, 1.500–2.500 🪙): camisa havaiana com hibiscos, bermuda lisa de outra cor com o cós claro, óculos escuros, chapéu de palha ou boné virado e um colar de flores no pescoço. O especial ganha respingo, onda, areia e bolhas.
-- **Verão Lendário** (mítica, 3.200–5.000 🪙): camisa em degradê de pôr do sol, bermuda de onda com espuma, coroa de hibisco, óculos neon, colar de flores e prancha de surfe nas costas. O golpe usa o tema de ondas das míticas e cada lutador ganha três falas de entrada e três de vitória.
+- **Praia** (ultra rara, 1.500–2.500 🪙): a própria roupa do lutador vira camisa havaiana (hibisco de cinco pétalas com folha, preso ao corpo e escurecendo nas dobras) e bermuda de outra cor com o cós claro. O especial ganha respingo, onda, areia e bolhas.
+- **Verão Lendário** (mítica, 3.200–5.000 🪙): camisa em degradê de pôr do sol com hibisco branco, bermuda de onda e luz dourada de fim de tarde no contorno. O golpe usa o tema de ondas das míticas e cada lutador ganha três falas de entrada e três de vitória.
 
-Arte em `tools/build_praia_acc.py`. Fotos tiradas no jogo: `docs/skins/praia.jpg`, `docs/skins/verao-lendario.jpg` e `docs/skins/praia-luta.jpg`. A folha recolorida só é gerada quando a skin entra em cena, e o cache continua em 8 folhas, para a loja e a luta não carregarem o elenco inteiro.
+**Nenhuma skin cola PNG por cima do lutador.** Chapéu, óculos, asa e cauda em PNG ficavam com cara de adesivo, então todo o visual é pintado dentro do próprio sprite: a roupa original é repintada pela luminosidade, com material e estampa presos ao corpo de cada quadro, seguindo dobra, sombra e contorno do desenho. A folha recolorida só é gerada quando a skin entra em cena, e o cache continua em 8 folhas.
 
 ## Raridades
 
@@ -24,9 +24,9 @@ Arte em `tools/build_praia_acc.py`. Fotos tiradas no jogo: `docs/skins/praia.jpg
 |---|---|---|
 | Comum | 100–250 🪙 | Só a cor da roupa. |
 | Super-comum | 300–600 🪙 | Cor + habilidades recoloridas na cor da skin. |
-| Rara | 700–1.200 🪙 | Traje com a referência visível (chapéu, elmo, capuz) + brilho nos projéteis e anel no acerto. |
+| Rara | 700–1.200 🪙 | Traje com material próprio pintado na roupa (metal, couro, listras, faixas...) + brilho nos projéteis e anel no acerto. |
 | Ultra rara | 1.500–2.500 🪙 | Tudo da rara, com brilho extra na roupa, habilidades em **duas cores**, rastro, segundo anel e aura no chão. |
-| Mítica | 3.000–5.000 🪙 | **Silhueta própria** (asas, cauda, capuz, orelhas ou máscara), textura, falas extras, aura animada no parado e explosão de nocaute daquela skin. |
+| Mítica | 3.000–5.000 🪙 | **Textura própria** no corpo todo (escamas, chamas, galáxia, holograma...), contorno aceso na cor da lenda, falas extras, aura animada no parado e explosão de nocaute daquela skin. |
 
 Cada skin tem o próprio `price` dentro da faixa. Peça com mais acessório ou textura custa mais. Se o campo faltar, a loja usa o meio da faixa (175, 450, 950, 2.000, 4.000). O card da seleção, o botão de compra e o Guarda-roupa mostram o preço daquela skin. A lista de raridades do Guarda-roupa mostra a faixa.
 
@@ -105,12 +105,12 @@ Treino, demo e online não dão moedas. Uma vitória rápida por nocaute, com da
 
 ## Como funciona por dentro
 
-- `js/data/skins.js`: lista `SKINS`, tabela `RARIDADES` e a recoloração das folhas de sprite. Cores trocam a paleta e preservam a pele. Trajes acham o corpo em cada quadro, deixam a cabeça e repintam a roupa pela luminosidade com a rampa `ramp`. Míticas usam `tex` (`galaxia`, `chamas`, `espectro`, `holo`, `farao`, `escamas`, `mares`, `pelagem`).
+- `js/data/skins.js`: lista `SKINS`, tabela `RARIDADES` e a recoloração das folhas de sprite. Cores trocam a paleta e preservam a pele. Trajes acham o corpo em cada quadro, deixam a cabeça e repintam a roupa pela luminosidade com a rampa `ramp`. Raras e ultra raras usam um material em `tex` (`Skins.MATERIAIS`: `metal`, `listras`, `couro`, `faixas`, `circuito`, `estrelas`, `brasas`, `bordado`, `emblema`, `manchas`, `gelo`, `folhas`). Míticas usam `tex` (`galaxia`, `chamas`, `espectro`, `holo`, `farao`, `escamas`, `mares`, `pelagem`). Barba e cabelo abaixo do queixo ficam como estão; calça marrom "cor de pele" é reconhecida comparando com o rosto.
 - `js/engine/sprites.js`: folha recolorida em cache (`SpriteGen.skinSheet`) e tiras de prévia (`SpriteGen.skinUrl`).
 - `js/engine/skin-fx.js`: efeitos por raridade (folhas de habilidade recoloridas em cache, brilho, anéis, partículas, aura), falas extras das míticas e moedas por luta.
 - `js/core/profile.js`: moedas, compra (`buySkin`), posse (`ownsSkin`) e o código.
 - `js/ui/ui.js`: card da seleção e tela Guarda-roupa.
-- Acessórios dos trajes: `js/data/accessories.js` + arte em `tools/build_acessorios_v2.py`.
+- `js/data/accessories.js` continua servindo os acessórios que o jogador liga por conta própria; as skins não usam mais.
 
 ## Como criar uma skin nova
 
@@ -123,21 +123,21 @@ Treino, demo e online não dão moedas. Uma vitória rápida por nocaute, com da
 // super-comum: cor + cor das habilidades
 { id: 'gelo', name: 'Gelo', rar: 'super-comum', abs: 192, sat: 0.75, light: 1.16, tint: { h: 192, s: 0.3 }, fx: ['#8fe8ff'] },
 
-// rara: traje (rampa do escuro ao claro) + acessorio + uma cor de efeito
-{ id: 'samurai', name: 'Samurai', rar: 'rara', traje: true, ramp: ['#1a0606', '#5e0f12', '#b0262a', '#f0d9a8'], acc: ['kabuto'], fx: ['#ff3b3b'] },
+// rara: traje (rampa do escuro ao claro) + material pintado + uma cor de efeito
+{ id: 'samurai', name: 'Samurai', rar: 'rara', traje: true, tex: 'metal', ramp: ['#1a0606', '#5e0f12', '#b0262a', '#f0d9a8'], fx: ['#ff3b3b'] },
 
 // ultra rara: igual a rara, com duas cores de efeito
-{ id: 'mago', name: 'Mago', rar: 'ultra-rara', traje: true, ramp: [...], acc: ['chapeu-mago'], fx: ['#a07bff', '#ffe066'] },
+{ id: 'mago', name: 'Mago', rar: 'ultra-rara', traje: true, tex: 'estrelas', ramp: [...], fx: ['#a07bff', '#ffe066'] },
 
 // mitica: traje + textura + falas extras
-{ id: 'fenix', name: 'Fênix', rar: 'mitica', traje: true, tex: 'chamas', ramp: [...], acc: ['coroa-chamas'], fx: ['#ff6a00', '#ffe14a'],
+{ id: 'fenix', name: 'Fênix', rar: 'mitica', traje: true, tex: 'chamas', ramp: [...], fx: ['#ff6a00', '#ffe14a'],
   falas: { intro: ['Pode me derrubar. Eu volto das cinzas.'], win: ['Fogo novo, vitória antiga.'] } },
 
 // exclusiva de um lutador
 { id: 'presidente', ..., only: ['urbano'] },
 ```
 
-2. Acessório novo: desenhe em `tools/build_acessorios_v2.py`, rode `python3 tools/build_acessorios_v2.py` e `python3 tools/build_acessorios_desafio.py`, e registre em `ACC_LIST` (`js/data/accessories.js`).
+2. Material novo: adicione o nome em `Skins.MATERIAIS` e um caso em `Skins._material` (cor sempre a partir da luminosidade `l`, sem pintar a borda). Não use PNG por cima do lutador.
 3. Textura mítica nova: adicione um caso em `Skins._tex`.
 4. Rode `node tools/stamp.cjs`, depois `node tools/skins_test.cjs` e `node tools/skins_loja_test.cjs`.
 5. Confira visualmente em `tools/skins_preview.html` ou no Guarda-roupa.

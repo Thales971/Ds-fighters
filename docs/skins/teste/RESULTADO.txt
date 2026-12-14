@@ -1,6 +1,4 @@
-Skins no total: 187 (1 original + 58 globais + 128 exclusivas).
-Lutadores com folha: 68 (64 do elenco, 3 formas e o boneco de treino).
-Cada lutador do elenco: pelo menos 2 skins em cada uma das 5 raridades, mais 2 exclusivas.
-Pares renderizados (idle + especial, com a cor do efeito): 4079.
-Teste de pixels (tools/skins_roster_test.cjs): 4011 pares, 0 furos, 0 skins que não mudaram a roupa.
-Testes skins_test, skins_loja_test e skins_roster_test: ok.
+Folhas: 70
+Pares skin x lutador (idle + especial): 4339
+Furos de sprite no teste: 0
+Skins no total: 321

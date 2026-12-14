@@ -39,10 +39,11 @@ check('peca mais elaborada custa mais', Skins.price('pirata') > Skins.price('mon
 }
 const praia = SKINS.filter((s) => s.praia && !s.lendario);
 const verao = SKINS.filter((s) => s.lendario);
-check('cada lutador tem a Praia ultra rara na faixa', praia.length >= 64 && praia.every((s) => s.rar === 'ultra-rara' && s.price >= 1500 && s.price <= 2500 && s.acc.includes('oculos') && s.falas.intro.length && s.falas.win.length));
+check('cada lutador tem a Praia ultra rara na faixa', praia.length >= 64 && praia.every((s) => s.rar === 'ultra-rara' && s.price >= 1500 && s.price <= 2500 && s.tex === 'praia' && s.falas.intro.length && s.falas.win.length));
 check('falas de praia nao se repetem', new Set(praia.flatMap((s) => s.falas.intro.concat(s.falas.win))).size === praia.length * 2);
-check('cada lutador tem o Verao Lendario mitico', verao.length === praia.length && verao.every((s) => s.rar === 'mitica' && s.price >= 3000 && s.price <= 5000 && s.acc.some((a) => a.startsWith('prancha-surf-')) && s.falas.intro.length >= 3 && s.falas.win.length >= 3));
-check('miticas e raras classicas vestem a silhueta', ['asas-fenix', 'cauda-dragao', 'cauda-sereia', 'orelhas-lobo', 'capuz-nevoa', 'barras-holo', 'mascara-farao'].every((id) => SKINS.some((s) => (s.acc || []).includes(id))) && Skins.accFor('cangaceiro').includes('chapeu-canga') && Skins.accFor('ninja').includes('capuz-ninja') && Skins.accFor('viking').includes('elmo-viking') && Skins.accFor('cauboi').includes('chapeu-cauboi') && Skins.accFor('pirata').includes('chapeu-pirata'));
+check('cada lutador tem o Verao Lendario mitico', verao.length === praia.length && verao.every((s) => s.rar === 'mitica' && s.price >= 3000 && s.price <= 5000 && s.tex === 'verao' && s.falas.intro.length >= 3 && s.falas.win.length >= 3));
+check('nenhuma skin cola PNG por cima: tudo pintado no sprite', SKINS.every((s) => !(s.acc && s.acc.length)) && Skins.accFor('pirata').length === 0);
+check('todo traje com tema tem material ou textura', SKINS.filter((s) => s.traje && s.id !== 'presidente').every((s) => typeof s.tex === 'string' && (Skins.MATERIAIS.includes(s.tex) || ['galaxia', 'chamas', 'espectro', 'holo', 'farao', 'escamas', 'mares', 'pelagem', 'praia', 'verao'].includes(s.tex))));
 check('toda skin (menos a Original) tem raridade', SKINS.every((s) => s.id === 'original' ? !s.rar : !!Skins.rarity(s.id)));
 check('ha skins em todas as raridades', RARIDADES.every((r) => by(r.id).length >= 4), RARIDADES.map((r) => r.id + ':' + by(r.id).length).join(' '));
 check('meta de quantidade por raridade', by('comum').length >= 10 && by('super-comum').length >= 8 && by('rara').length >= 12 && by('ultra-rara').length >= 10 && by('mitica').length >= 8, RARIDADES.map((r) => r.id + ':' + by(r.id).length).join(' '));
@@ -58,7 +59,7 @@ check('meta de quantidade por raridade', by('comum').length >= 10 && by('super-c
 }
 check('comum: so cor (sem traje, sem efeito)', by('comum').every((s) => !s.traje && !Skins.fxOf(s.id)));
 check('super-comum: cor + efeito de habilidade nivel 1', by('super-comum').every((s) => !s.traje && Skins.fxOf(s.id) && Skins.fxOf(s.id).tier === 1));
-check('rara: traje com acessorio + efeito nivel 2', by('rara').every((s) => s.traje && s.acc.length && Skins.fxOf(s.id).tier === 2));
+check('rara: traje com material pintado + efeito nivel 2', by('rara').every((s) => s.traje && s.tex && Skins.fxOf(s.id).tier === 2));
 check('ultra rara: traje + efeito em duas cores (nivel 3)', by('ultra-rara').every((s) => s.traje && Skins.fxOf(s.id).tier === 3 && s.fx.length === 2));
 check('mitica: textura propria, falas extras e efeito nivel 4', by('mitica').every((s) => s.tex && s.falas && s.falas.intro.length && s.falas.win.length && Skins.fxOf(s.id).tier === 4));
 check('Presidente continua exclusiva do Tremor Urbano', Skins.valid('presidente', 'urbano') && !Skins.valid('presidente', 'du'));
