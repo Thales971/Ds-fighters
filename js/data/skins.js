@@ -37,32 +37,34 @@ const RARIDADES = [
 const SKINS = [
   { id: 'original', name: 'Original', rar: null },
 
-  /* ---------- COMUNS: so a cor ---------- */
+  /* ---------- COMUNS: so a cor ----------
+     cores = paleta da skin, peca de roupa maior primeiro (com a mascara da
+     folha, Skins._pintar). hue/sat/abs/tint ficam para quem nao tem mascara. */
   /* cor oposta da roupa; roupa cinza/preta/branca ganha um tom da cor oposta */
-  { id: 'rival', name: 'Rival', rar: 'comum', hue: 180, sat: 1.05, light: 1, tint: { dh: 180, s: 0.38 } },
+  { id: 'rival', name: 'Rival', rar: 'comum', espelho: true, hue: 180, sat: 1.05, light: 1, tint: { dh: 180, s: 0.38 } },
   /* um quarto de volta, mais saturada e um pouco mais clara */
-  { id: 'neon', name: 'Neon', rar: 'comum', hue: 95, sat: 1.35, light: 1.06, tint: { dh: 95, s: 0.5 } },
+  { id: 'neon', name: 'Neon', rar: 'comum', cores: ['#6a2cf0', '#14d8f0', '#ff36b0', '#c8f53a'], hue: 95, sat: 1.35, light: 1.06, tint: { dh: 95, s: 0.5 } },
   /* noite: roupa escura e fria, pouco saturada */
-  { id: 'sombria', name: 'Sombria', rar: 'comum', hue: 0, sat: 0.45, light: 0.72, tint: { h: 232, s: 0.48 } },
+  { id: 'sombria', name: 'Sombria', rar: 'comum', cores: ['#2a2f48', '#4a3868', '#16182a', '#7c86a8'], hue: 0, sat: 0.45, light: 0.72, tint: { h: 232, s: 0.48 } },
   /* abs = matiz fixo: a roupa toda vai para essa cor, com as variacoes de tom */
-  { id: 'oceano', name: 'Oceano', rar: 'comum', abs: 222, sat: 1.25, light: 0.78, tint: { h: 222, s: 0.48 } },
-  { id: 'floresta', name: 'Floresta', rar: 'comum', abs: 148, sat: 0.75, light: 0.7, tint: { h: 148, s: 0.34 } },
-  { id: 'vinho', name: 'Vinho', rar: 'comum', abs: 342, sat: 0.95, light: 0.8, tint: { h: 342, s: 0.3 } },
-  { id: 'areia', name: 'Areia', rar: 'comum', abs: 42, sat: 0.55, light: 1.08, tint: { h: 42, s: 0.22 } },
-  { id: 'ametista', name: 'Ametista', rar: 'comum', abs: 282, sat: 0.85, light: 0.96, tint: { h: 282, s: 0.32 } },
-  { id: 'coral', name: 'Coral', rar: 'comum', abs: 8, sat: 0.9, light: 1.02, tint: { h: 8, s: 0.34 } },
-  { id: 'menta', name: 'Menta', rar: 'comum', abs: 158, sat: 0.7, light: 1.1, tint: { h: 158, s: 0.26 } },
+  { id: 'oceano', name: 'Oceano', rar: 'comum', cores: ['#1f5fb0', '#0f2c58', '#2fc0c8', '#e6d8b8'], abs: 222, sat: 1.25, light: 0.78, tint: { h: 222, s: 0.48 } },
+  { id: 'floresta', name: 'Floresta', rar: 'comum', cores: ['#2f6e3c', '#5c4228', '#8cb55a', '#d8c898'], abs: 148, sat: 0.75, light: 0.7, tint: { h: 148, s: 0.34 } },
+  { id: 'vinho', name: 'Vinho', rar: 'comum', cores: ['#7c1e40', '#2c1824', '#c88898', '#d6b066'], abs: 342, sat: 0.95, light: 0.8, tint: { h: 342, s: 0.3 } },
+  { id: 'areia', name: 'Areia', rar: 'comum', cores: ['#d4bc92', '#86663f', '#f0e6d2', '#3c6a78'], abs: 42, sat: 0.55, light: 1.08, tint: { h: 42, s: 0.22 } },
+  { id: 'ametista', name: 'Ametista', rar: 'comum', cores: ['#7a3cc0', '#36205e', '#c6a4ee', '#ece4f6'], abs: 282, sat: 0.85, light: 0.96, tint: { h: 282, s: 0.32 } },
+  { id: 'coral', name: 'Coral', rar: 'comum', cores: ['#ee6a54', '#2e4e70', '#ffcab0', '#ffdc84'], abs: 8, sat: 0.9, light: 1.02, tint: { h: 8, s: 0.34 } },
+  { id: 'menta', name: 'Menta', rar: 'comum', cores: ['#78d8bc', '#2c6c64', '#eaf8f2', '#f0a2b6'], abs: 158, sat: 0.7, light: 1.1, tint: { h: 158, s: 0.26 } },
 
   /* ---------- SUPER-COMUNS: cor + habilidades na cor da skin ---------- */
   /* ouro: tudo que não é pele puxa para o dourado */
-  { id: 'dourada', name: 'Dourada', rar: 'super-comum', gold: true, fx: ['#ffd23a'] },
-  { id: 'gelo', name: 'Gelo', rar: 'super-comum', abs: 192, sat: 0.75, light: 1.16, tint: { h: 192, s: 0.3 }, fx: ['#8fe8ff'] },
-  { id: 'lava', name: 'Lava', rar: 'super-comum', abs: 14, sat: 1.3, light: 0.95, tint: { h: 14, s: 0.42 }, fx: ['#ff5a1f'] },
-  { id: 'toxico', name: 'Tóxico', rar: 'super-comum', abs: 96, sat: 1.35, light: 1.02, tint: { h: 96, s: 0.45 }, fx: ['#7dff3a'] },
-  { id: 'choque', name: 'Rosa Choque', rar: 'super-comum', abs: 318, sat: 1.3, light: 1.05, tint: { h: 318, s: 0.42 }, fx: ['#ff4fd8'] },
-  { id: 'aurora', name: 'Aurora', rar: 'super-comum', abs: 168, sat: 0.9, light: 1.12, tint: { h: 168, s: 0.34 }, fx: ['#14f0c8'] },
-  { id: 'rubi', name: 'Rubi', rar: 'super-comum', abs: 352, sat: 1.25, light: 0.9, tint: { h: 352, s: 0.4 }, fx: ['#e20b45'] },
-  { id: 'eletrica', name: 'Elétrica', rar: 'super-comum', abs: 232, sat: 1.15, light: 1.04, tint: { h: 232, s: 0.38 }, fx: ['#3d5bff'] },
+  { id: 'dourada', name: 'Dourada', rar: 'super-comum', cores: ['#d4a020', '#8a5a12', '#f8dc80', '#4a2c10'], gold: true, fx: ['#ffd23a'] },
+  { id: 'gelo', name: 'Gelo', rar: 'super-comum', cores: ['#9cd8f2', '#e6f6ff', '#3a7cb6', '#1a3c66'], abs: 192, sat: 0.75, light: 1.16, tint: { h: 192, s: 0.3 }, fx: ['#8fe8ff'] },
+  { id: 'lava', name: 'Lava', rar: 'super-comum', cores: ['#d4401c', '#2a1612', '#ffae2a', '#ff6a2a'], abs: 14, sat: 1.3, light: 0.95, tint: { h: 14, s: 0.42 }, fx: ['#ff5a1f'] },
+  { id: 'toxico', name: 'Tóxico', rar: 'super-comum', cores: ['#78d22a', '#2a3222', '#d6fa4a', '#9a40f0'], abs: 96, sat: 1.35, light: 1.02, tint: { h: 96, s: 0.45 }, fx: ['#7dff3a'] },
+  { id: 'choque', name: 'Rosa Choque', rar: 'super-comum', cores: ['#f63aa8', '#2c1638', '#ffcdec', '#36e6f6'], abs: 318, sat: 1.3, light: 1.05, tint: { h: 318, s: 0.42 }, fx: ['#ff4fd8'] },
+  { id: 'aurora', name: 'Aurora', rar: 'super-comum', cores: ['#20c4a4', '#2a2662', '#9a7cf8', '#d6fcee'], abs: 168, sat: 0.9, light: 1.12, tint: { h: 168, s: 0.34 }, fx: ['#14f0c8'] },
+  { id: 'rubi', name: 'Rubi', rar: 'super-comum', cores: ['#be143e', '#3c0c1a', '#f86a8a', '#f4cc76'], abs: 352, sat: 1.25, light: 0.9, tint: { h: 352, s: 0.4 }, fx: ['#e20b45'] },
+  { id: 'eletrica', name: 'Elétrica', rar: 'super-comum', cores: ['#2e5cfa', '#121c42', '#78d4ff', '#ffe04a'], abs: 232, sat: 1.15, light: 1.04, tint: { h: 232, s: 0.38 }, fx: ['#3d5bff'] },
 
   /* ---------- TRAJES (arquetipos de ficcao, genericos) ----------
      ramp = cores da roupa do escuro ao claro: a roupa inteira (abaixo da
@@ -243,11 +245,14 @@ const Skins = {
 
   /* Recolore os pixels RGBA (Uint8ClampedArray) no lugar. def = lutador,
      W = largura da folha (para medir o tom de pele no 1o quadro). */
-  recolor(px, skinId, def, W) {
+  recolor(px, skinId, def, W, M) {
     const sk = Skins.get(skinId);
     if (!sk || sk.id === 'original') return px;
+    /* com a MASCARA da folha (SpriteGen.mascara): so a roupa muda, peca por peca */
+    if (M && M.m && M.m.length * 4 === px.length && W) return Skins._pintar(px, sk, W, def, M);
     const fh = W ? Skins.faceHue(px, W) : null;
-    if (sk.traje) return Skins._traje(px, sk, W, fh);
+    /* com a folha (W): so a roupa do corpo muda; cabeca, cabelo e pele ficam */
+    if (sk.traje || W >= 320) return Skins._traje(px, sk, W, fh, def);
     const ah = Skins.accentHue(def);
     const cache = new Map(); /* folha indexada: poucas cores, cache por cor */
     for (let i = 0; i < px.length; i += 4) {
@@ -264,6 +269,239 @@ const Skins = {
     return px;
   },
   _hex(h) { const v = parseInt(h.replace('#', ''), 16); return [(v >> 16) & 255, (v >> 8) & 255, v & 255]; },
+  /* sRGB <-> CIE Lab (D65): a troca de cor por peca anda em Lab para manter
+     a sombra (L) do desenho e trocar so a cor (a, b) */
+  _lab(r, g, b) {
+    const f = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+    const R = f(r), G = f(g), B = f(b);
+    const X = (R * 0.4124 + G * 0.3576 + B * 0.1805) / 0.95047, Y = R * 0.2126 + G * 0.7152 + B * 0.0722, Z = (R * 0.0193 + G * 0.1192 + B * 0.9505) / 1.08883;
+    const q = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+    const fx = q(X), fy = q(Y), fz = q(Z);
+    return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+  },
+  _labRgb(L, a, b) {
+    const fy = (L + 16) / 116, fx = fy + a / 500, fz = fy - b / 200;
+    const iq = (t) => (t > 0.206893 ? t * t * t : (t - 16 / 116) / 7.787);
+    const X = iq(fx) * 0.95047, Y = iq(fy), Z = iq(fz) * 1.08883;
+    const g = (c) => { c = c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055; return Math.max(0, Math.min(255, Math.round(c * 255))); };
+    return [g(X * 3.2406 - Y * 1.5372 - Z * 0.4986), g(-X * 0.9689 + Y * 1.8758 + Z * 0.0415), g(X * 0.0557 - Y * 0.2040 + Z * 1.0570)];
+  },
+  /* COR ALVO de cada peca (indice 1..N) numa skin de recolor. sk.cores =
+     paleta da skin (peca maior primeiro). A cor que ficaria parecida com a
+     original da peca e trocada pela proxima da paleta: a skin sempre muda.
+     Rival (espelho): cor complementar de cada peca, na mesma luz. */
+  _alvos(sk, pecas, def) {
+    const out = [null];
+    const cores = (sk.cores || []).map((c) => Skins._lab(...Skins._hex(c)));
+    const usados = new Set();
+    /* a cor principal da paleta vai para a peca que mais aparece: a de cima
+       (blusa, jaqueta) pesa mais que a calca do mesmo tamanho */
+    const PESO = { cima: 1.3, inteiro: 1, baixo: 0.8 };
+    const prio = pecas.map((pc, k) => k).sort((x, y) => pecas[y][0] * (PESO[pecas[y][6]] || 1) - pecas[x][0] * (PESO[pecas[x][6]] || 1));
+    prio.forEach((k, r) => {
+      const pc = pecas[k];
+      const L = pc[1], a = pc[2], b = pc[3], C = Math.hypot(a, b);
+      if (sk.espelho || !cores.length) {
+        if (C >= 12) { out[k + 1] = [L, -a, -b]; return; }
+        /* peca sem cor (preto/branco/cinza): ganha a cor oposta da do lutador,
+           com a luz puxada para o meio (branco vira claro colorido, preto vira escuro colorido) */
+        const h = ((Skins.accentHue(def) + 180) % 360) * Math.PI / 180;
+        const L2 = L > 60 ? L - 24 : L < 30 ? L + 18 : L;
+        out[k + 1] = [L2, Math.cos(h) * 44, Math.sin(h) * 44];
+        return;
+      }
+      let j = r % cores.length;
+      for (let t = 0; t < cores.length; t++) {
+        const c = cores[(r + t) % cores.length];
+        const longe = Math.hypot(c[0] - L, (c[1] - a) * 1.4, (c[2] - b) * 1.4) >= 26;
+        if (longe && (!usados.has((r + t) % cores.length) || t === cores.length - 1)) { j = (r + t) % cores.length; break; }
+      }
+      usados.add(j);
+      out[k + 1] = cores[j];
+    });
+    /* a luz de cada peca fica do mesmo lado da peca principal: a parte branca
+       de uma roupa nao vira a mais escura (ficaria com cara de negativo) */
+    if (!sk.espelho && cores.length && pecas.length > 1) {
+      const m = prio[0], L1 = pecas[m][1], T1 = out[m + 1][0];
+      for (let i = 0; i < pecas.length; i++) {
+        if (i === m) continue;
+        const dL = pecas[i][1] - L1, T = out[i + 1];
+        if (dL >= 30 && T[0] < T1 + 6) out[i + 1] = [Math.min(95, T1 + 6 + dL * 0.3), T[1], T[2]];
+        else if (dL <= -30 && T[0] > T1 - 6) out[i + 1] = [Math.max(5, T1 - 6 + dL * 0.3), T[1], T[2]];
+        /* peca quase preta (sola, barra de camisa preta, detalhe): so escurece
+           com a cor nova; clara, vira uma faixa estranha no meio da roupa */
+        if (pecas[i][1] <= 8 && out[i + 1][0] > 32) out[i + 1] = [32, out[i + 1][1], out[i + 1][2]];
+      }
+    }
+    return out;
+  },
+  /* pixel escuro sem mascara (dobra, costura, pontinho) dentro de uma peca:
+     devolve [peca, vizinhos de roupa] se 5+ dos 8 vizinhos sao roupa */
+  _vizPeca(m, p, W) {
+    if (p - W - 1 < 0 || p + W + 1 >= m.length) return null;
+    let n = 0, a = 0, ca = 0, b = 0, cb = 0;
+    for (const q of [p - W - 1, p - W, p - W + 1, p - 1, p + 1, p + W - 1, p + W, p + W + 1]) {
+      const s = m[q] >> 4; if (!s) continue; n++;
+      if (s === a) ca++; else if (s === b) cb++; else if (!a) { a = s; ca = 1; } else if (!b) { b = s; cb = 1; }
+    }
+    return n >= 5 ? [ca >= cb ? a : b, n] : null;
+  },
+  _pintar(px, sk, W, def, M) {
+    const m = M.m, pecas = M.pecas || [];
+    /* efeito desenhado no sprite (fogo, aura, raio): nas skins com fx vira a
+       cor do fx da skin, com a mesma luz; na comum fica como esta */
+    const fxC = sk.fx && sk.fx.length ? Skins._hex(sk.fx[0]) : null;
+    const fxH = fxC ? Skins._hsl(fxC[0] / 255, fxC[1] / 255, fxC[2] / 255) : null;
+    const cacheFx = new Map();
+    const efeito = (i) => {
+      const k = (px[i] << 16) | (px[i + 1] << 8) | px[i + 2];
+      let o = cacheFx.get(k);
+      if (o === undefined) {
+        const [h, s, l] = Skins._hsl(px[i] / 255, px[i + 1] / 255, px[i + 2] / 255);
+        if (l < 0.06 || l > 0.97 || s < 0.12) o = -1;
+        else { const [r, g, b] = Skins._rgb(fxH[0], Math.max(s, fxH[1] * 0.85), l); o = (Math.round(r * 255) << 16) | (Math.round(g * 255) << 8) | Math.round(b * 255); }
+        cacheFx.set(k, o);
+      }
+      if (o >= 0) { px[i] = (o >> 16) & 255; px[i + 1] = (o >> 8) & 255; px[i + 2] = o & 255; }
+    };
+    if (sk.traje) return Skins._trajePecas(px, sk, W, def, M, fxH ? efeito : null);
+    const alvo = Skins._alvos(sk, pecas, def);
+    /* ganho da sombra por peca: a faixa de luz da peca cabe na cor alvo */
+    const ganho = pecas.map((pc, k) => {
+      const T = alvo[k + 1]; if (!T) return 1;
+      const lo = pc[4] - pc[1], hi = pc[5] - pc[1];
+      let g = 1;
+      if (hi > 1) g = Math.min(g, (97 - T[0]) / hi);
+      if (lo < -1) g = Math.min(g, (T[0] - 6) / -lo);
+      return Math.max(0.35, g);
+    });
+    const cache = new Map();
+    for (let p = 0, i = 0; p < m.length; p++, i += 4) {
+      const v = m[p];
+      if (px[i + 3] < 8) continue;
+      let s, tipo = 0;
+      if (!v) {
+        /* escuro dentro da roupa: pontinho entra na cor da peca, linha vira
+           linha escura da cor nova (preto puro em roupa clara vira sujeira) */
+        if (px[i] > 75 || px[i + 1] > 75 || px[i + 2] > 75) continue;
+        const vz = Skins._vizPeca(m, p, W); if (!vz) continue;
+        s = vz[0]; tipo = vz[1] >= 7 ? 1 : 2;
+      } else {
+        if (v === 2) { if (fxH) efeito(i); continue; }
+        s = v >> 4;
+      }
+      if (!s || !alvo[s]) continue;
+      const key = (s + 8 * tipo) * 16777216 + ((px[i] << 16) | (px[i + 1] << 8) | px[i + 2]);
+      let o = cache.get(key);
+      if (o === undefined) {
+        const pc = pecas[s - 1], T = alvo[s];
+        const [L, a, b] = Skins._lab(px[i], px[i + 1], px[i + 2]);
+        if (tipo && (L > 24 || Math.hypot(a, b) > 16)) { cache.set(key, -1); continue; }
+        let L2 = Math.max(1, Math.min(99, T[0] + (L - pc[1]) * ganho[s - 1]));
+        if (tipo === 2) L2 = Math.min(L2, Math.max(L, T[0] * 0.5));
+        /* perto do preto/branco a cor some (senao estoura) */
+        const f = Math.max(0, Math.min(1, L2 / 22, (100 - L2) / 14));
+        const [r, g, bb] = Skins._labRgb(L2, T[1] * f + (a - pc[2]) * 0.25, T[2] * f + (b - pc[3]) * 0.25);
+        o = (r << 16) | (g << 8) | bb;
+        cache.set(key, o);
+      }
+      if (o < 0) continue;
+      px[i] = (o >> 16) & 255; px[i + 1] = (o >> 8) & 255; px[i + 2] = o & 255;
+    }
+    return px;
+  },
+  /* TRAJE com mascara: cada peca pega uma faixa da rampa (a maior no meio,
+     a segunda mais escura, a terceira mais clara...) e o material por cima.
+     Nada de cintura: em cima/embaixo vem da propria peca. */
+  CENTRO_PECA: [0.52, 0.3, 0.74, 0.42, 0.64, 0.36],
+  _trajePecas(px, sk, W, def, M, efeito) {
+    const FW = 320, FH = 260, m = M.m, pecas = M.pecas || [];
+    const H = Math.floor(px.length / 4 / W);
+    const ramp = (sk.ramp || ['#000000', '#ffffff']).map(Skins._hex);
+    const mk = (rp) => (t) => {
+      const x = Math.max(0, Math.min(1, t)) * (rp.length - 1);
+      const i = Math.min(rp.length - 2, Math.floor(x)), f = x - i;
+      const a = rp[i], b = rp[i + 1];
+      return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+    };
+    const rampAt = mk(ramp);
+    const ramp2At = sk.ramp2 ? mk(sk.ramp2.map(Skins._hex)) : rampAt;
+    const faixa = sk.faixa ? sk.faixa.map(Skins._hex) : null;
+    sk._rampAt = rampAt;
+    sk._W = W;
+    sk._wv = 0.56;
+    const rimC = sk.rar === 'mitica' && sk.tex !== 'verao' && sk.fx ? Skins._hex(sk.fx[1] || sk.fx[0]) : null;
+    const spark = sk.fx && sk.fx[1] ? Skins._hex(sk.fx[1]) : null;
+    const baixoP = pecas.map((pc) => pc[6] === 'baixo');
+    /* faixa da rampa de cada peca: a maior no meio, as mais escuras que ela
+       abaixo e as mais claras acima, na ordem de luz do desenho (o branco da
+       roupa nao vira a parte escura) */
+    const centroP = pecas.map(() => Skins.CENTRO_PECA[0]);
+    if (pecas.length > 1) {
+      const L0 = pecas[0][1];
+      const esc = pecas.map((pc, k) => k).filter((k) => k && pecas[k][1] <= L0).sort((x, y) => pecas[y][1] - pecas[x][1]);
+      const cla = pecas.map((pc, k) => k).filter((k) => k && pecas[k][1] > L0).sort((x, y) => pecas[x][1] - pecas[y][1]);
+      esc.forEach((k, n) => { centroP[k] = [0.32, 0.22, 0.14, 0.1, 0.08][n]; });
+      cla.forEach((k, n) => { centroP[k] = [0.72, 0.82, 0.9, 0.94, 0.96][n]; });
+    }
+    for (let cy = 0; cy + FH <= H; cy += FH) {
+      for (let cx = 0; cx + FW <= W; cx += FW) {
+        /* caixa do corpo: tudo que nao e efeito */
+        let x0 = FW, x1 = -1, y0 = FH, y1 = -1;
+        for (let y = 0; y < FH; y++) {
+          for (let x = 0; x < FW; x++) {
+            const p = (cy + y) * W + cx + x;
+            if (px[p * 4 + 3] > 40 && m[p] !== 2) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+          }
+        }
+        if (x1 < 0) continue;
+        const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+        for (let y = 0; y < FH; y++) {
+          for (let x = 0; x < FW; x++) {
+            const p = (cy + y) * W + cx + x, i = p * 4, v = m[p];
+            if (px[i + 3] < 8) continue;
+            let s, tipo = 0;
+            if (!v) {
+              /* escuro dentro da roupa (dobra, pontinho): entra na peca */
+              if (px[i] > 75 || px[i + 1] > 75 || px[i + 2] > 75) continue;
+              const vz = Skins._vizPeca(m, p, W); if (!vz) continue;
+              s = vz[0]; tipo = vz[1] >= 7 ? 1 : 2;
+            } else {
+              if (v === 2) { if (efeito) efeito(i); continue; }
+              s = v >> 4;
+            }
+            if (!s || !pecas[s - 1]) continue;
+            const r = px[i], g = px[i + 1], b = px[i + 2];
+            const pc = pecas[s - 1];
+            if (sk.keepWhite && (Math.max(r, g, b) + Math.min(r, g, b)) / 510 > 0.8 && (Math.max(r, g, b) - Math.min(r, g, b)) < 40) continue; /* camisa branca */
+            const lab = Skins._lab(r, g, b), L = lab[0];
+            if (tipo && (L > 24 || Math.hypot(lab[1], lab[2]) > 16)) continue;
+            /* luz da peca levada para a faixa dela na rampa */
+            const centro = centroP[s - 1];
+            let l = Math.max(0, Math.min(1, centro + (L - pc[1]) / 100 * 1.1));
+            if (tipo === 2) l = Math.min(l, centro * 0.5);
+            sk._pxBaixo = baixoP[s - 1];
+            sk._pxCos = sk._pxBaixo && y > 2 && (m[p - 2 * W] >> 4) !== s && (m[p - 3 * W] >> 4) !== s;
+            let c = rampAt(Math.pow(l, 0.8) * 1.12);
+            if (sk.rar === 'ultra-rara' && !sk.tex && l > 0.42 && spark) {
+              const spk = (((x + cx) * 13) ^ ((y + cy) * 7)) >>> 0;
+              if (spk % 29 === 0) c = [c[0] * 0.3 + spark[0] * 0.7, c[1] * 0.3 + spark[1] * 0.7, c[2] * 0.3 + spark[2] * 0.7];
+            }
+            if (faixa && y > y0 + bh * 0.2 && y < y0 + bh * 0.62 && bh > bw * 0.9) {
+              const u = (x - x0) / bw, vv = (y - y0) / bh;
+              const ad = Math.abs(vv - (0.2 + (u - 0.3) * 0.85));
+              if (ad < 0.06) { const base = ad > 0.042 ? faixa[1] : faixa[0]; const k = 0.55 + l * 0.9; c = [base[0] * k, base[1] * k, base[2] * k]; }
+            }
+            if (sk.tex) c = Skins._tex(sk, c, l, x, y, cx, cy, x0, y0, bw, bh, ramp2At, px, i);
+            if (rimC && (px[i - W * 4 + 3] < 8 || px[i - 4 + 3] < 8 || px[i + 4 + 3] < 8)) c = [c[0] * 0.45 + rimC[0] * 0.55, c[1] * 0.45 + rimC[1] * 0.55, c[2] * 0.45 + rimC[2] * 0.55];
+            px[i] = Math.min(255, c[0]); px[i + 1] = Math.min(255, c[1]); px[i + 2] = Math.min(255, c[2]);
+          }
+        }
+      }
+    }
+    sk._pxBaixo = null; sk._pxCos = null;
+    return px;
+  },
   /* pixel de pele (mesmas regras dos recolors; o contorno mais escuro da
      pele fica de fora para a roupa preta tambem ganhar a cor do traje) */
   _isSkinPx(r, g, b, fh) {
@@ -327,11 +565,11 @@ const Skins = {
   CINTURA_MIN: 38,
   /* TRAJE: celula por celula (320x260), acha o corpo, deixa a cabeca como
      esta (cabelo e rosto) e repinta a roupa pela luminosidade com a rampa. */
-  _traje(px, sk, W, fh) {
+  _traje(px, sk, W, fh, def) {
     const FW = 320, FH = 260;
     if (!W) W = FW;
     const H = Math.floor(px.length / 4 / W);
-    const ramp = sk.ramp.map(Skins._hex);
+    const ramp = (sk.ramp || ["#000000", "#ffffff"]).map(Skins._hex);
     const faixa = sk.faixa ? sk.faixa.map(Skins._hex) : null;
     const rampAt = (t) => {
       const x = Math.max(0, Math.min(1, t)) * (ramp.length - 1);
@@ -350,6 +588,17 @@ const Skins = {
     const rampOf = rampAt;
     sk._rampAt = rampOf;
     sk._W = W;
+    /* recolor (comum/super-comum) passa pelo mesmo corte de corpo, mas a cor
+       sai do _mapColor de sempre */
+    const recor = !sk.traje;
+    const ahRec = recor ? Skins.accentHue(def) : 0;
+    const mapa = new Map();
+    const mapear = (r, g, b, forca) => {
+      const k = ((r << 16) | (g << 8) | b) * 2 + (forca ? 1 : 0);
+      let o = mapa.get(k);
+      if (o === undefined) { o = Skins._mapColor(r, g, b, sk, ahRec, fh, forca); mapa.set(k, o); }
+      return o;
+    };
     const rimC = sk.rar === 'mitica' && sk.tex !== 'verao' && sk.fx ? Skins._hex(sk.fx[1] || sk.fx[0]) : null;
     const skinCache = new Map();
     const isSkin = (r, g, b) => {
@@ -360,6 +609,7 @@ const Skins = {
     };
     const cint = Skins._cinturas(px, W, H, isSkin);
     const corpo = new Uint16Array(FW * FH), pilha = new Int32Array(FW * FH);
+    const cab = new Uint8Array(FW * FH);
     let celula = 0;
     for (let cy = 0; cy + FH <= H; cy += FH) {
       for (let cx = 0; cx + FW <= W; cx += FW) {
@@ -430,6 +680,68 @@ const Skins = {
         }
         const rg = fn > 20 ? fg / fr : -1, rb = fn > 20 ? fb / fr : -1;
         const legCut = y0 + bh * 0.58;
+        /* CABELO desta celula: modelo de cor pelo cabelo acima do corte (matiz
+           dominante, ou claro/escuro se for cabelo sem cor) e preenchimento a
+           partir da cabeca por pixels parecidos e ligados. O meio do tronco
+           fica de fora para nao vazar para a roupa da mesma cor. */
+        cab.fill(0);
+        if (headCut > 0) {
+          const hist = new Float32Array(24); let nCor = 0, nCinza = 0, lmin = 1, lmax = 0;
+          const sem = [];
+          /* semente: so o topo da cabeca, acima do rosto (careca = sem cabelo;
+             assim a regata/gola na altura do pescoco nao vira "cabelo") */
+          let topo = headCut;
+          for (let y = y0; y < headCut && topo === headCut; y++) {
+            for (let x = Math.max(x0, fx0); x <= Math.min(x1, fx1); x++) {
+              const j = ((cy + y) * W + cx + x) * 4;
+              if (px[j + 3] > 40 && isSkin(px[j], px[j + 1], px[j + 2])) { topo = y; break; }
+            }
+          }
+          const semFim = topo + (headCut - topo) * 0.3;
+          for (let y = y0; y < semFim; y++) {
+            for (let x = x0; x <= x1; x++) {
+              if (!fica[corpo[y * FW + x]]) continue;
+              const j = ((cy + y) * W + cx + x) * 4;
+              const r = px[j], g = px[j + 1], b = px[j + 2];
+              if (px[j + 3] <= 40 || isSkin(r, g, b)) continue;
+              const [hh, ss, ll] = Skins._hsl(r / 255, g / 255, b / 255);
+              if (ll < 0.08) continue;
+              if (ss > 0.16) { hist[Math.floor(hh / 15) % 24]++; nCor++; } else { nCinza++; if (ll < lmin) lmin = ll; if (ll > lmax) lmax = ll; }
+              sem.push(y * FW + x);
+            }
+          }
+          const bins = new Uint8Array(24);
+          if (nCor >= 25) {
+            const ord = Array.from(hist.keys()).sort((a, b) => hist[b] - hist[a]);
+            let acc = 0;
+            for (const k of ord) { if (acc >= nCor * 0.7 || hist[k] < nCor * 0.08) break; bins[k] = 1; acc += hist[k]; }
+          }
+          const cinza = nCinza > nCor && nCinza >= 25;
+          const pareceCabelo = (r, g, b) => {
+            const [hh, ss, ll] = Skins._hsl(r / 255, g / 255, b / 255);
+            if (ll < 0.08) return false;
+            if (ss > 0.16) { const k = Math.floor(hh / 15) % 24; return !!(bins[k] || bins[(k + 1) % 24] || bins[(k + 23) % 24]); }
+            return cinza && ll >= lmin - 0.06 && ll <= lmax + 0.06;
+          };
+          const meioX0 = x0 + bw * 0.35, meioX1 = x1 - bw * 0.35, meioY0 = y0 + bh * 0.25, meioY1 = y0 + bh * 0.62, fundo = y0 + bh * 0.85;
+          let sp = 0;
+          for (const k of sem) { const j = ((cy + Math.floor(k / FW)) * W + cx + (k % FW)) * 4; if (pareceCabelo(px[j], px[j + 1], px[j + 2])) { cab[k] = 1; pilha[sp++] = k; } }
+          while (sp) {
+            const q = pilha[--sp], qx = q % FW, qy = (q - qx) / FW;
+            for (let dy = -1; dy <= 1; dy++) {
+              const ny = qy + dy; if (ny < 0 || ny >= FH || ny > fundo) continue;
+              for (let dx = -1; dx <= 1; dx++) {
+                const nx = qx + dx; if (nx < 0 || nx >= FW) continue;
+                const nk = ny * FW + nx;
+                if (cab[nk] || !fica[corpo[nk]]) continue;
+                if (nx > meioX0 && nx < meioX1 && ny > meioY0 && ny < meioY1) continue;
+                const j = ((cy + ny) * W + cx + nx) * 4;
+                if (px[j + 3] <= 40 || isSkin(px[j], px[j + 1], px[j + 2]) || !pareceCabelo(px[j], px[j + 1], px[j + 2])) continue;
+                cab[nk] = 1; pilha[sp++] = nk;
+              }
+            }
+          }
+        }
         /* decide pela perna inteira: se a maior parte do "tom de pele" das
            pernas nao bate com o rosto, a perna e calca (tudo vira traje) */
         let legCloth = false;
@@ -450,19 +762,33 @@ const Skins = {
         for (let y = 0; y < FH; y++) {
           for (let x = 0; x < FW; x++) {
             const i = ((cy + y) * W + cx + x) * 4;
-            if (px[i + 3] < 40) continue; /* nevoa/sombra quase transparente da folha: nao vira roupa */
-            if (!fica[corpo[y * FW + x]]) continue; /* fora do corpo */
+            if (px[i + 3] < 8) continue;
             const r = px[i], g = px[i + 1], b = px[i + 2];
+            if (px[i + 3] < 40 || !fica[corpo[y * FW + x]]) {
+              /* nevoa quase transparente e pedaco solto (bicho, efeito): o traje
+                 nao mexe; a recolor pinta como sempre pintou */
+              if (recor) { const o = mapear(r, g, b, false); if (o >= 0) { px[i] = (o >> 16) & 255; px[i + 1] = (o >> 8) & 255; px[i + 2] = o & 255; } }
+              continue;
+            }
+            let forca = false;
             if (isSkin(r, g, b)) {
               /* laranja/marrom bem mais "quente" que o rosto e roupa, nao pele
                  (jaqueta laranja, colete de couro) */
               const quente = rg > 0 && y > chinCut && r > 60 && g / r < rg - 0.2;
               if (!(legCloth && y > legCut) && !quente) continue;
+              forca = true;
             }
             if (y < headCut) continue;
             if (y < chinCut && x >= fx0 - 1 && x <= fx1 + 1) {
               const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
               if (mx < 70 || (mx - mn) < 26 * (mx / 255 + 0.2)) continue; /* barba/cabelo escuro ou grisalho */
+            }
+            /* cabelo comprido que desce pelas costas: cor que so aparece na cabeca */
+            if (cab[y * FW + x]) continue;
+            if (recor) {
+              const o = mapear(r, g, b, forca);
+              if (o >= 0) { px[i] = (o >> 16) & 255; px[i + 1] = (o >> 8) & 255; px[i + 2] = o & 255; }
+              continue;
             }
             const l = (Math.max(r, g, b) + Math.min(r, g, b)) / 510;
             if (l < 0.035) continue; /* contorno */
@@ -530,7 +856,7 @@ const Skins = {
     };
     const ouro = (t) => [255 * (0.4 + t * 0.6), 196 * (0.4 + t * 0.6), 72 * (0.4 + t * 0.6)];
     const wv = sk._wv || 0.56;
-    const baixo = v >= wv;
+    const baixo = sk._pxBaixo != null ? sk._pxBaixo : v >= wv;
     const base = baixo ? at(cl(l * 0.78 + 0.02)) : at(cl(l * 0.88 + 0.1));
     if (l < 0.16) return base; /* dobra funda / linha do desenho: fica a rampa */
     const m = sk.tex;
@@ -725,7 +1051,7 @@ const Skins = {
       const mix = (c1, c2, k) => [c1[0] + (c2[0] - c1[0]) * k, c1[1] + (c2[1] - c1[1]) * k, c1[2] + (c2[2] - c1[2]) * k];
       let out;
       const wv = sk._wv || 0.56;
-      if (v >= wv) {
+      if (sk._pxBaixo != null ? sk._pxBaixo : v >= wv) {
         /* bermuda: lisa, com o cos claro; na mitica, faixas de onda suaves */
         if (!sk._bAt) {
           const br = (sk.bermuda || sk.ramp2 || sk.ramp).map(Skins._hex);
@@ -735,7 +1061,7 @@ const Skins = {
             return [0, 1, 2].map((j) => br[k][j] + (br[k + 1][j] - br[k][j]) * f);
           };
         }
-        if (v < wv + 0.015 && !borda) out = [236, 228, 210].map((j) => j * (0.55 + l * 0.5));
+        if ((sk._pxCos != null ? sk._pxCos : v < wv + 0.015) && !borda) out = [236, 228, 210].map((j) => j * (0.55 + l * 0.5));
         else if (lendario) {
           const wave = Math.sin((x - x0) * 0.32 + (y - y0) * 0.14 + Math.sin((y - y0) * 0.21) * 1.4);
           out = sk._bAt(l * 0.8 + 0.1 + (wave > 0.72 ? 0.16 : wave < -0.8 ? -0.08 : 0));
@@ -773,14 +1099,18 @@ const Skins = {
     return c;
   },
   /* -1 = mantém a cor; senão 0xRRGGBB */
-  _mapColor(r8, g8, b8, sk, ah, fh) {
-    if (Skins.isSkinTone(r8, g8, b8)) return -1;
+  /* forca = o corte de corpo ja sabe que e roupa (calca marrom, jaqueta
+     laranja): pula o teste de pele */
+  _mapColor(r8, g8, b8, sk, ah, fh, forca) {
+    if (!forca && Skins.isSkinTone(r8, g8, b8)) return -1;
     const [h, s, l] = Skins._hsl(r8 / 255, g8 / 255, b8 / 255);
-    /* perto do tom de pele medido no rosto do lutador */
-    if (fh != null && Math.abs(h - fh) <= 7 && s > 0.2 && l > 0.18 && l < 0.88) return -1;
-    /* sombra de pele (marrom/rosado escuro e pouco saturado) tambem fica */
-    if ((h <= 50 || h >= 335) && s >= 0.06 && s <= 0.62 && l <= 0.62 && r8 > b8 + 6) return -1;
-    if (h >= 5 && h <= 50 && l <= 0.3 && r8 > b8 + 6) return -1; /* contorno marrom escuro da pele */
+    if (!forca) {
+      /* perto do tom de pele medido no rosto do lutador */
+      if (fh != null && Math.abs(h - fh) <= 7 && s > 0.2 && l > 0.18 && l < 0.88) return -1;
+      /* sombra de pele (marrom/rosado escuro e pouco saturado) tambem fica */
+      if ((h <= 50 || h >= 335) && s >= 0.06 && s <= 0.62 && l <= 0.62 && r8 > b8 + 6) return -1;
+      if (h >= 5 && h <= 50 && l <= 0.3 && r8 > b8 + 6) return -1; /* contorno marrom escuro da pele */
+    }
     if (l < 0.07 || l > 0.95) return -1; /* contorno preto e brilho branco ficam */
     let nh = h, ns = s, nl = l;
     if (sk.gold) {
