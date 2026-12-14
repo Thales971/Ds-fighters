@@ -97,14 +97,23 @@ const HoraModo = {
     const p = this.ler();
     const dif = this.dif == null ? this.difSalva() : this.dif;
     const est = this.estrelas(f.id, p);
+    const url = (id) => (typeof assetUrl === 'function' ? assetUrl : (u) => u)('assets/ui/face-' + id + '.png');
     const linhas = f.lutas.map((L, k) => {
       const quem = L.sombra ? HORA_SOMBRAS[L.sombra].nome : (Array.isArray(L.contra) ? L.contra.map(this.nome).join(' → ') : this.nome(L.contra));
-      return '<li><b>' + (k + 1) + '. ' + quem + '</b><span>Missão: ' + horaMissaoTexto(horaMissaoNoDif(L.missao, dif), L) + '</span>' +
-        (L.bonus ? '<span class="bonus">Bônus ★: ' + horaMissaoTexto(horaMissaoNoDif(L.bonus, dif)) + '</span>' : '') + '</li>';
+      /* rosto de quem o T enfrenta; a sombra é o próprio T no escuro */
+      const rosto = L.sombra ? 't' : (Array.isArray(L.contra) ? L.contra[0] : L.contra);
+      const eu = L.eu && L.eu !== 't' ? '<span class="eu">Você joga com: ' + this.nome(L.eu) + '</span>' : '';
+      return '<li><i class="hora-rosto' + (L.sombra ? ' sombra' : '') + '" style="background-image:url(' + url(rosto) + ')"></i><div><b>' + (k + 1) + '. ' + quem + '</b>' + eu +
+        '<span>Missão: ' + horaMissaoTexto(horaMissaoNoDif(L.missao, dif), L) + '</span>' +
+        (L.bonus ? '<span class="bonus">Bônus ★: ' + horaMissaoTexto(horaMissaoNoDif(L.bonus, dif)) + '</span>' : '') + '</div></li>';
     }).join('');
+    const no = typeof StoryMap !== 'undefined' ? (StoryMap.nodes || []).find((n) => n.id === f.id) : null;
+    const ato = no && StoryMap.atos ? StoryMap.atos.find((a) => a.id === no.act) : null;
+    const romano = ['', 'I', 'II', 'III', 'IV'];
+    const kicker = f.id === 30 ? 'EPÍLOGO' : (ato ? 'ATO ' + (romano[ato.id] || ato.id) + ' · ' + ato.nome : '');
     const extras = p.feitos.indexOf(f.id) >= 0 ? this.missoesDaFase(f.id) : [];
     const opcoes = [
-      { rotulo: p.feitos.indexOf(f.id) >= 0 ? 'JOGAR DE NOVO' : 'COMEÇAR', fn: () => this.comecar(f) },
+      { rotulo: p.feitos.indexOf(f.id) >= 0 ? '▶ JOGAR DE NOVO' : '▶ COMEÇAR', classe: 'forte', fn: () => this.comecar(f) },
       { rotulo: 'DIFICULDADE: ' + HORA_DIFS[dif].nome, desc: 'Fácil alivia o dano e a missão. Pesadelo aperta os dois.', fica: true, fn: (b) => {
         const n = ((this.dif == null ? this.difSalva() : this.dif) + 1) % HORA_DIFS.length;
         this.setDif(n);
@@ -115,7 +124,8 @@ const HoraModo = {
     opcoes.push({ rotulo: 'VOLTAR AO MAPA', fraco: true, fn: () => this.voltarMapa() });
     HoraUI.escolha({
       titulo: 'Fase ' + f.id + ' — ' + f.nome,
-      html: '<p class="hora-est">' + '★★★'.slice(0, est) + '<i>' + '★★★'.slice(est) + '</i>' + (f.memoria ? ' · lembrança' : '') + '</p><ul class="hora-lutas">' + linhas + '</ul>',
+      html: (kicker ? '<p class="hora-kicker">' + kicker + '</p>' : '') + '<p class="hora-est">' + '★★★'.slice(0, est) + '<i>' + '★★★'.slice(est) + '</i>' + (f.memoria ? ' · lembrança' : '') + '</p><ul class="hora-lutas">' + linhas + '</ul>',
+      classe: 'hora-ficha',
       opcoes,
       voltar: () => this.voltarMapa(),
     });
@@ -240,7 +250,7 @@ const HoraModo = {
         this.sub = 0;
         this.carry = null;
         this.lutar();
-      }, () => this.voltarMapa());
+      }, () => this.voltarMapa(), horaMissaoTexto(horaMissaoNoDif(L.missao, this.dif == null ? this.difSalva() : this.dif), L));
       return;
     }
     /* bônus */
@@ -287,12 +297,13 @@ const HoraModo = {
     return Math.min(3, 1 + b);
   },
 
-  falhou(denovo, mapa) {
+  falhou(denovo, mapa, missao) {
     if (typeof AudioSys !== 'undefined' && AudioSys.storyFx) AudioSys.storyFx('missao_falha');
     HoraUI.escolha({
       titulo: 'A missão não fechou',
+      html: missao ? '<p class="hora-missao-falhou">Missão: ' + missao + '</p>' : '',
       texto: 'Sem pressa. Dá pra tentar de novo — ou baixar a dificuldade na ficha da fase.',
-      opcoes: [{ rotulo: 'TENTAR DE NOVO', fn: denovo }, { rotulo: 'VOLTAR AO MAPA', fraco: true, fn: mapa }],
+      opcoes: [{ rotulo: '↻ TENTAR DE NOVO', classe: 'forte', fn: denovo }, { rotulo: 'VOLTAR AO MAPA', fraco: true, fn: mapa }],
       voltar: mapa,
     });
   },

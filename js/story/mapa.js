@@ -191,6 +191,9 @@ const StoryMap = {
     const passo = b > a ? 1 : -1;
     if (a !== b) for (let k = a + passo; passo > 0 ? k <= b : k >= b; k += passo) this.rota.push(fila[k]);
     if (i === epi) this.rota.push(epi);
+    /* caminho longo: some num piscar e reaparece perto, andando só as últimas fases */
+    this.saltar = false;
+    if (this.rota.length > 4) { this.rota = this.rota.slice(-3); this.saltar = true; }
     return this.rota.length > 0;
   },
 
@@ -255,6 +258,7 @@ const StoryMap = {
       this.fade -= 1;
       /* no meio do escurecer troca de ato: o T aparece na primeira fase do outro */
       if (this.fade === 12 && this.rota.length) {
+        this.saltar = false;
         const alvo = this.nodes[this.rota[0]];
         this.x = alvo.x; this.y = alvo.y;
         this.xAct = alvo.act;
@@ -278,11 +282,11 @@ const StoryMap = {
     } else if (gp) { this._padOk = true; this._padB = true; }
     if (this.rota.length) {
       const alvo = this.nodes[this.rota[0]];
-      if (alvo.act !== this.xAct) { this.fade = 24; return; }
+      if (alvo.act !== this.xAct || this.saltar) { this.fade = 24; return; }
       if (this.pag !== alvo.act) { this.pag = alvo.act; this.marcarAba(); }
       const dx = alvo.x - this.x, dy = alvo.y - this.y;
       const dist = Math.hypot(dx, dy);
-      const v = 7;
+      const v = 9;
       if (dist <= v) {
         this.x = alvo.x; this.y = alvo.y;
         this.at = this.rota.shift();
@@ -562,6 +566,8 @@ if (typeof UI !== 'undefined') {
     if (this.screen === 'hora-mapa') {
       if (StoryMap.ocupado()) return undefined;
       StoryMap.stop();
+      /* o mapa abre sem pilha (menu, fim de luta): VOLTAR leva ao menu */
+      if (!(this.stack && this.stack.length)) { if (typeof AudioSys !== 'undefined' && AudioSys.back) AudioSys.back(); return this.toMenu(); }
     }
     return prev();
   };

@@ -1236,6 +1236,23 @@ body.mobile .hora-entrar { min-width: 180px; font-size: 10px; }
 .hora-lutas { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .hora-lutas li { background: #1a1722; border-left: 3px solid #6fe0ff; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
 .hora-lutas li .bonus { color: #ffe58a; }
+/* ficha da fase: rosto do adversário, ato em cima, botão principal em destaque */
+.hora-card { animation: hora-entra .16s ease-out; }
+@keyframes hora-entra { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+.hora-kicker { margin: 2px 0 6px; font-size: 11px; letter-spacing: 1.5px; color: #8fdcff; text-transform: uppercase; }
+.hora-ficha .hora-card { width: min(660px, 100%); }
+.hora-ficha .hora-lutas li { flex-direction: row; align-items: center; gap: 12px; line-height: 1.35; }
+.hora-ficha .hora-lutas li > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.hora-ficha .hora-lutas li span { font-size: 13px; }
+.hora-ficha .hora-lutas li .eu { color: #9fe8b0; }
+.hora-rosto { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 8px; background: #0b0a10 center / cover no-repeat; border: 1px solid #3a3550; image-rendering: pixelated; }
+.hora-rosto.sombra { filter: brightness(0) drop-shadow(0 0 6px #b06bff); background-color: transparent; border-color: #5a3d80; }
+.hora-btn.forte { background: #ffd34d; color: #1a1406; border-color: #ffe9a0; text-align: center; font-size: 18px; min-height: 52px; box-shadow: 0 0 18px rgba(255,211,77,.35); }
+.hora-btn.forte:hover, .hora-btn.forte:focus-visible { background: #fff0b8; color: #1a1406; }
+.hora-missao-falhou { margin: 0 0 8px; padding: 8px 10px; background: #2a1418; border-left: 3px solid #ff6b7a; color: #ffd0d5; font-size: 14px; line-height: 1.35; }
+@media (prefers-reduced-motion: reduce) { .hora-card { animation: none; } }
+body.mobile .hora-rosto { flex-basis: 44px; width: 44px; height: 44px; }
+body.mobile .hora-ficha .hora-lutas li span { font-size: 11px; }
 .hora-final { background: #000; }
 .hora-final .hora-card { border-color: #f4f0e6; background: #000; text-align: center; }
 .hora-coletavel .hora-card { border-color: #f2d56b; }
@@ -1266,3 +1283,17 @@ body.mobile .hora-entrar { min-width: 180px; font-size: 10px; }
 body.hora-hud-oculto #hud .hud-top .side { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .hora-ligar, .hora-atender { animation: none; } }
 @media (max-width: 700px) { .hora-ligar-g { grid-template-columns: repeat(2, 1fr); } .hora-card { padding: 16px; } .hora-mapa-nome { font-size: 8px; } }
+/* celular deitado: ficha cabe sem rolar (botões em duas colunas, sem a explicação da dificuldade) */
+body.mobile .hora-ficha .hora-card { padding: 10px 14px; }
+body.mobile .hora-ficha .hora-card h2 { font-size: 16px; margin-bottom: 4px; }
+body.mobile .hora-ficha .hora-est { font-size: 15px; margin-bottom: 4px; }
+body.mobile .hora-ficha .hora-lutas { gap: 5px; margin-bottom: 8px; }
+body.mobile .hora-ficha .hora-lutas li { padding: 5px 8px; }
+body.mobile .hora-ficha .hora-card { width: min(860px, 100%); display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: auto 1fr; column-gap: 12px; }
+body.mobile .hora-ficha .hora-card h2 { grid-column: 1 / -1; }
+body.mobile .hora-ficha .hora-html { min-width: 0; }
+body.mobile .hora-ficha .hora-lutas { margin-bottom: 0; }
+body.mobile .hora-ficha .hora-opcoes { display: flex; flex-direction: column; gap: 6px; align-self: start; }
+body.mobile .hora-ficha .hora-btn { min-height: 38px; padding: 6px 10px; font-size: 12px; }
+body.mobile .hora-ficha .hora-btn small { display: none; }
+body.mobile .hora-ficha .hora-btn.forte { min-height: 46px; font-size: 15px; }

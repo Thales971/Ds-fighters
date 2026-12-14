@@ -47,7 +47,7 @@ const HoraUI = {
     const botoes = (o.opcoes || []).map((op) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'hora-btn' + (op.fraco ? ' fraco' : '');
+      b.className = 'hora-btn' + (op.fraco ? ' fraco' : '') + (op.classe ? ' ' + op.classe : '');
       b.textContent = op.rotulo;
       if (op.desc) {
         const s = document.createElement('small');

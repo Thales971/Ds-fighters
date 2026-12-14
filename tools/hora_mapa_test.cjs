@@ -29,6 +29,21 @@ check('abas dos atos e setas no mapa', html.includes('id="hora-atos"') && html.i
 check('a arte do mapa não tem o T pintado (o T é o chibi do jogo)', !fs.existsSync('assets/story/mapa.png'));
 check('os quatro atos com nome', ['A Rotina', 'As Rachaduras', 'O Buraco na Memória', '3:33'].every((n) => mapa.atos.some((a) => a.nome === n)));
 
+/* VOLTAR/Esc no mapa: o mapa abre sem pilha, então tem que cair no menu (antes não fazia nada) */
+{
+  const vm = require('vm');
+  const UI = { screen: 'hora-mapa', stack: [], foi: '', back() { this.foi = 'back-velho'; }, toMenu() { this.foi = 'menu'; }, show() {} };
+  const ctx = { UI, document: { querySelector: () => null, getElementById: () => null }, window: { addEventListener() {}, removeEventListener() {} }, cancelAnimationFrame() {}, HoraUI: { aberta: () => false }, console };
+  vm.createContext(ctx);
+  vm.runInContext(src + ';this.StoryMap = StoryMap;', ctx);
+  UI.back();
+  check('VOLTAR no mapa vai para o menu', UI.foi === 'menu', UI.foi);
+  ctx.HoraUI.aberta = () => true; UI.foi = '';
+  UI.back();
+  check('VOLTAR com uma caixa aberta não sai do mapa', UI.foi === '', UI.foi);
+}
+check('caminho longo no mapa vira um salto (não anda 20 fases)', /rota\.length > 4/.test(src) && src.includes('this.saltar'));
+
 (async () => {
   const ch = await loadImage('assets/story/t-chibi.png');
   const fw = Math.floor(ch.width / 4), fh = Math.floor(ch.height / 5);
