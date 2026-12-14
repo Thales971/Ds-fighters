@@ -2089,15 +2089,26 @@ class Fighter {
     if (this.has('daltonic')) input = this.daltonicInput(input);
     if (this.has('shuffled')) input = this.shuffledInput(input);
     this.press(input);
+    /* golpes atrasados (fila do poder, ecos, crateras, textos): as explosoes
+       que eles criam ficam com a cor da skin, igual as do disparo */
+    const runLater = (q) => {
+      if (!this.alive) return;
+      const g = this.game;
+      const sp = g && typeof SkinFx !== 'undefined' ? SkinFx.spec(this) : null;
+      if (!sp) return q.fn();
+      const prev = g._fxOwnerSpec;
+      g._fxOwnerSpec = sp;
+      try { q.fn(); } finally { g._fxOwnerSpec = prev; }
+    };
     this.queue = this.queue.filter((q) => {
       q.at--;
-      if (q.at <= 0) { if (this.alive) q.fn(); return false; }
+      if (q.at <= 0) { runLater(q); return false; }
       return true;
     });
     if (this.later && this.later.length) {
       this.later = this.later.filter((q) => {
         q.at--;
-        if (q.at <= 0) { if (this.alive) q.fn(); return false; }
+        if (q.at <= 0) { runLater(q); return false; }
         return true;
       });
     }
@@ -3157,9 +3168,23 @@ class Fighter {
       ctx.textAlign = 'center';
       ctx.lineWidth = 4;
       ctx.strokeStyle = '#000';
-      ctx.strokeText(this.flash, this.x, this.y - 196);
+      /* nome do poder: nao sai da tela e, se o rival tambem acabou de soltar
+         um poder colado nele, o do lado 2 sobe uma linha (os dois nomes
+         ficavam um em cima do outro) */
+      const w = ctx.measureText(this.flash).width;
+      const AW = typeof W !== 'undefined' ? W : 960;
+      const fx = Math.max(w / 2 + 6, Math.min(AW - w / 2 - 6, this.x));
+      let fy = this.y - 196;
+      const o = this.enemy && this.enemy();
+      if (o && o.flash && this.team === 1) {
+        const ow = ctx.measureText(o.flash).width;
+        const ox = Math.max(ow / 2 + 6, Math.min(AW - ow / 2 - 6, o.x));
+        const oy = o.y - 196;
+        if (Math.abs(fx - ox) < (w + ow) / 2 + 10 && Math.abs(fy - oy) < 24) fy = oy - 26;
+      }
+      ctx.strokeText(this.flash, fx, fy);
       ctx.fillStyle = this.flashColor || this.def.colors.accent;
-      ctx.fillText(this.flash, this.x, this.y - 196);
+      ctx.fillText(this.flash, fx, fy);
       ctx.restore();
     }
   }
