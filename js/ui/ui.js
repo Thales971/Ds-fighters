@@ -447,13 +447,21 @@ const UI = {
     const c = this.$('cutin');
     const faceEl = c.querySelector('.ci-face');
     faceEl.style.backgroundImage = `url(${SpriteGen.faceUrl(f.def.id)})`;
-    faceEl.classList.remove('portrait');
+    faceEl.classList.remove('portrait', 'pixel');
     /* RETRATO GRANDE no corte da ult (corpo inteiro); sem retrato, fica o rosto */
     const pid = f.def.id;
-    const pimg = new Image();
-    pimg.onload = () => { if (c.dataset.fid === pid) { faceEl.style.backgroundImage = `url(${pimg.src})`; faceEl.classList.add('portrait'); } };
-    c.dataset.fid = pid;
-    pimg.src = (typeof assetUrl === 'function' ? assetUrl : (u) => u)(`assets/ui/portrait-${pid}.png?v=` + (((typeof SPRITE_LAYOUT !== 'undefined' && SPRITE_LAYOUT.ver) || {})[pid] || 'v1'));
+    /* com skin, o retrato desenhado mostraria a roupa original: usa o proprio
+       lutador recolorido (SpriteGen.skinPortrait), em pixel art nitida */
+    const comSkin = SpriteGen.skinPortrait ? SpriteGen.skinPortrait(f) : null;
+    c.dataset.fid = comSkin ? pid + '|' + f.skin : pid;
+    if (comSkin) {
+      faceEl.style.backgroundImage = `url(${comSkin})`;
+      faceEl.classList.add('portrait', 'pixel');
+    } else {
+      const pimg = new Image();
+      pimg.onload = () => { if (c.dataset.fid === pid) { faceEl.style.backgroundImage = `url(${pimg.src})`; faceEl.classList.add('portrait'); } };
+      pimg.src = (typeof assetUrl === 'function' ? assetUrl : (u) => u)(`assets/ui/portrait-${pid}.png?v=` + (((typeof SPRITE_LAYOUT !== 'undefined' && SPRITE_LAYOUT.ver) || {})[pid] || 'v1'));
+    }
     c.querySelector('.ci-name').textContent = f.def.name;
     c.querySelector('.ci-move').textContent = p.name || '';
     c.style.setProperty('--accent', f.def.colors.accent || '#ffd27d');
