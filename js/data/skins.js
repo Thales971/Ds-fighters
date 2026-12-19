@@ -154,12 +154,42 @@ const Skins = {
   falas(id) { const sk = Skins.get(id); return (sk && sk.falas) || null; },
   ids() { return SKINS.map((s) => s.id); },
   get(id) { return SKINS.find((s) => s.id === id) || SKINS[0]; },
-  /* skins que o lutador pode usar (as "only" sao exclusivas de alguem) */
-  listFor(fid) { return SKINS.filter((s) => !s.only || (fid && s.only.includes(fid))); },
+  /* Folhas reais de praia, por pasta e lutador. Vazio = a skin nao aparece.
+     Quando a leva chegar: Skins.registrarFolha('praia', 'du'). */
+  FOLHAS: { praia: {}, verao: {} },
+  FORMAS: { icaro: ['icaro-trans'], qwen: ['qwen-astra'], 'dev-senior': ['dev-senior-nano'], tomba: ['tomba-caveira'] },
+  registrarFolha(pasta, fid, src) {
+    if (!pasta || !fid) return null;
+    if (!Skins.FOLHAS[pasta]) Skins.FOLHAS[pasta] = {};
+    const path = src || ('assets/sprites/skins/' + pasta + '/' + fid + '.png');
+    Skins.FOLHAS[pasta][fid] = path;
+    return path;
+  },
+  /* caminho da folha real desta skin neste lutador, ou null */
+  folhaDe(skinId, fid) {
+    const sk = typeof skinId === 'string' && SKINS.find((s) => s.id === skinId);
+    if (!sk || !sk.folha || !fid) return null;
+    const map = Skins.FOLHAS[sk.folha] || {};
+    if (map[fid]) return map[fid];
+    for (const base of Object.keys(Skins.FORMAS)) {
+      if (Skins.FORMAS[base].includes(fid) && map[base]) return map[base];
+    }
+    return null;
+  },
+  /* skins que o lutador pode usar. Praia so entra com folha real registrada. */
+  listFor(fid) {
+    return SKINS.filter((s) => {
+      if (s.only && !(fid && s.only.includes(fid))) return false;
+      if (s.folha && !Skins.folhaDe(s.id, fid)) return false;
+      return true;
+    });
+  },
   valid(id, fid) {
     const sk = typeof id === 'string' && SKINS.find((s) => s.id === id);
     if (!sk) return false;
-    return !sk.only || !fid || sk.only.includes(fid);
+    if (sk.only && fid && !sk.only.includes(fid)) return false;
+    if (sk.folha && !Skins.folhaDe(sk.id, fid)) return false;
+    return true;
   },
   /* Silhueta das miticas (asas, cauda, chifres, coroa, orelhas). Rara e praia
      continuam so com a roupa pintada: chapeu e oculos tampavam o rosto. */
@@ -2279,6 +2309,7 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
       traje: true,
       tex: 'praia',
       praia: true,
+      folha: 'praia',
       only,
       ramp: rampaCamisa(h, sat),
       ramp2: rampaFlor(hf),
@@ -2297,6 +2328,7 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
       tex: 'verao',
       praia: true,
       lendario: true,
+      folha: 'verao',
       only,
       ramp: ['#3a0e4a', '#a0286a', '#ff6a4a', '#ffd25a'],
       ramp2: ['#05284a', '#0a64a0', '#22b8d8', '#9af2ff'],

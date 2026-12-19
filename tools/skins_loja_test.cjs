@@ -39,9 +39,10 @@ check('peca mais elaborada custa mais', Skins.price('pirata') > Skins.price('mon
 }
 const praia = SKINS.filter((s) => s.praia && !s.lendario);
 const verao = SKINS.filter((s) => s.lendario);
-check('cada lutador tem a Praia ultra rara na faixa', praia.length >= 64 && praia.every((s) => s.rar === 'ultra-rara' && s.price >= 1500 && s.price <= 2500 && s.tex === 'praia' && s.falas.intro.length && s.falas.win.length));
+check('praia fica cadastrada, com preco e fala, esperando a folha real', praia.length >= 64 && praia.every((s) => s.rar === 'ultra-rara' && s.folha === 'praia' && s.price >= 1500 && s.price <= 2500 && s.falas.intro.length && s.falas.win.length));
+check('praia sem folha real nao entra na lista do lutador', !Skins.listFor('du').some((s) => s.praia) && !Skins.listFor('jess').some((s) => s.praia));
 check('falas de praia nao se repetem', new Set(praia.flatMap((s) => s.falas.intro.concat(s.falas.win))).size === praia.length * 2);
-check('cada lutador tem o Verao Lendario mitico', verao.length === praia.length && verao.every((s) => s.rar === 'mitica' && s.price >= 3000 && s.price <= 5000 && s.tex === 'verao' && s.falas.intro.length >= 3 && s.falas.win.length >= 3));
+check('verao lendario fica cadastrado e tambem espera a folha real', verao.length === praia.length && verao.every((s) => s.rar === 'mitica' && s.folha === 'verao' && s.price >= 3000 && s.price <= 5000 && s.falas.intro.length >= 3 && s.falas.win.length >= 3));
 check('rara e praia nao colam PNG; ultra e mitica podem ter detalhe', SKINS.every((s) => !(s.acc && s.acc.length) || s.rar === 'mitica' || s.rar === 'ultra-rara') && Skins.accFor('pirata').length === 0 && Skins.accFor('fenix').length > 0 && Skins.accFor('mago').includes('aureola'));
 check('todo traje com tema tem material ou textura', SKINS.filter((s) => s.traje && s.id !== 'presidente').every((s) => typeof s.tex === 'string' && (Skins.MATERIAIS.includes(s.tex) || ['galaxia', 'chamas', 'espectro', 'holo', 'farao', 'escamas', 'mares', 'pelagem', 'praia', 'verao', 'magma', 'pesadelo'].includes(s.tex))));
 check('toda skin (menos a Original) tem raridade', SKINS.every((s) => s.id === 'original' ? !s.rar : !!Skins.rarity(s.id)));

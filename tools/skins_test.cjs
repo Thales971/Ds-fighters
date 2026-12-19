@@ -39,6 +39,9 @@ ok(transp[0] === 200, 'pixel transparente fica como esta');
 ok(Skins.listFor('urbano').some((s) => s.id === 'presidente'), 'Tremor Urbano tem a skin Presidente');
 ok(!Skins.listFor('du').some((s) => s.id === 'presidente') && !Skins.valid('presidente', 'du'), 'Presidente e exclusiva do Tremor Urbano');
 ok(Skins.listFor('du').length >= 14, 'todo lutador tem pelo menos 14 visuais');
+ok(!Skins.listFor('du').some((s) => s.praia) && !Skins.valid('du-praia', 'du') && !Skins.valid('du-verao', 'du'), 'praia sem folha real nao aparece');
+ok(Skins.registrarFolha('praia', 'du') === 'assets/sprites/skins/praia/du.png' && Skins.folhaDe('du-praia', 'du') === 'assets/sprites/skins/praia/du.png' && Skins.listFor('du').some((s) => s.id === 'du-praia'), 'folha real registrada libera a praia daquele lutador');
+delete Skins.FOLHAS.praia.du;
 let cur = 'original', seen = new Set();
 for (let i = 0; i < 40; i++) { cur = Skins.step(cur, 1, 'du'); seen.add(cur); }
 ok(!seen.has('presidente'), 'as setas nao passam pela skin exclusiva de outro lutador');

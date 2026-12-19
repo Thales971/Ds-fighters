@@ -32,6 +32,8 @@ const SkinLive = {
     const g = this._game();
     if (g && (g.reduced || g.qFxOn === false || g._reflecting)) return null;
     const sk = Skins.get(skinId);
+    /* folha real de praia ja vem desenhada: a mascara do sprite original nao serve */
+    if (sk && sk.folha) return null;
     /* ultra rara (menos a praia): so o contorno aceso quando solta poder */
     if (sk && sk.rar === 'ultra-rara' && !sk.praia && sk.fx && sk.fx.length) {
       if (!sk._viva) sk._viva = { tema: null, soPoder: true, c1: sk.fx[0], c2: sk.fx[1] || sk.fx[0] };

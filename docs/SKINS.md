@@ -11,12 +11,16 @@ Imagens de exemplo ficam em `docs/skins/`.
 - Valem no Versus, Torneio, Survival e Tag. **Modo história, online e Hora Morta usam sempre o visual original**, para as cenas e as partidas online ficarem iguais para todo mundo.
 - A compra vale para **todos** os lutadores. A skin escolhida fica salva por lutador.
 
-Cada lutador do elenco tem pelo menos duas skins em cada raridade (as globais) e mais **duas exclusivas** temáticas (`id` terminado em `-alfa` e `-lenda`), de rara e ultra rara, ou rara e mítica nos chefes. Além disso, cada lutador tem duas skins de praia:
+Cada lutador do elenco tem pelo menos duas skins em cada raridade (as globais) e mais **duas exclusivas** temáticas (`id` terminado em `-alfa` e `-lenda`), de rara e ultra rara, ou rara e mítica nos chefes.
 
-- **Praia** (ultra rara, 1.500–2.500 🪙): camisa de verão e bermuda em paleta limpa (coral, turquesa, azul-marinho, amarelo, branco, verde-água), com poucas flores grandes. Quem é baseado em pessoa real fica de camisa e bermuda. Lutador 100% fictício adulto pode usar traje de banho de jogo de luta: bermuda nos masculinos, top esportivo e short nas femininas. Rosto, barba e cabelo ficam visíveis. Sem chapéu, óculos ou colar colado. O especial ganha respingo, onda e areia translúcidos.
-- **Verão Lendário** (mítica, 3.200–5.000 🪙): a mesma regra de traje, em degradê de pôr do sol e luz quente suave no contorno. O golpe usa o tema de ondas das míticas e cada lutador ganha três falas de entrada e três de vitória.
+A praia **não** é mais um recolor. Praia e Verão Lendário só aparecem no Guarda-roupa e na seleção quando aquele lutador tem folha de sprite real registrada:
 
-**Comum e super-comum só trocam a cor da roupa**, em paleta limpa, seguindo a luz do pixel art. **Rara, ultra rara e praia pintam a roupa dentro do sprite**, em 2–3 tons, seguindo dobra e sombra. A ultra rara ganha um detalhe acima da cabeça, sem tapar o rosto. As míticas ganham silhueta (asas, chifres, cauda, coroa, orelhas), alinhada na cabeça medida. Capacete, máscara, capuz e cabeça que não é de gente não recebem peça de cabeça. Pele, rosto, olhos e barba ficam em todas as skins. No Espectro e no Holograma só o cabelo muda de cor, e o traço continua legível. A folha recolorida só é gerada quando a skin entra em cena, e o cache continua em 8 folhas.
+- arquivo `assets/sprites/skins/praia/<lutador>.png` ou `assets/sprites/skins/verao/<lutador>.png`, no mesmo layout de `assets/sprites/layout.js` (célula 320×260, 4 colunas, 15 poses);
+- registro com `Skins.registrarFolha('praia', '<lutador>')` (ou `'verao'`).
+
+O jogo carrega essa folha direto, sem recolorir o sprite original. O golpe de praia continua com respingo, onda e areia translúcidos, e as falas extras continuam. Enquanto a folha não existe, a skin fica fora da lista. Quem já tinha a praia salva volta para a Original.
+
+**Comum e super-comum só trocam a cor da roupa**, em paleta limpa, seguindo a luz do pixel art. **Rara e ultra rara pintam a roupa dentro do sprite**, em 2–3 tons, seguindo dobra e sombra. A ultra rara ganha um detalhe acima da cabeça, sem tapar o rosto. As míticas ganham silhueta (asas, chifres, cauda, coroa, orelhas), alinhada na cabeça medida. Capacete, máscara, capuz e cabeça que não é de gente não recebem peça de cabeça. Pele, rosto, olhos e barba ficam em todas as skins. No Espectro e no Holograma só o cabelo muda de cor, e o traço continua legível. A folha recolorida só é gerada quando a skin entra em cena, e o cache continua em 8 folhas.
 
 ## Raridades
 
@@ -109,7 +113,7 @@ Treino, demo e online não dão moedas. Uma vitória rápida por nocaute, com da
 - `js/data/skins.js`: lista `SKINS`, tabela `RARIDADES` e a recoloração das folhas de sprite. Cores trocam a paleta e preservam a pele. Trajes acham o corpo em cada quadro, deixam a cabeça e repintam a roupa pela luminosidade com a rampa `ramp`. Raras e ultra raras usam um material em `tex` (`Skins.MATERIAIS`: `metal`, `listras`, `couro`, `faixas`, `circuito`, `estrelas`, `brasas`, `bordado`, `emblema`, `manchas`, `gelo`, `folhas`). Míticas usam `tex` (`galaxia`, `chamas`, `espectro`, `holo`, `farao`, `escamas`, `mares`, `pelagem`). Barba e cabelo abaixo do queixo ficam como estão; calça marrom "cor de pele" é reconhecida comparando com o rosto.
 - **Máscara de roupa por lutador** (`assets/skins/mascaras/<id>.png` + `js/data/skin-mascaras.js`): feita offline por `node tools/build_skin_mascaras.cjs` (todas as folhas, uns 50 s) ou `node tools/build_skin_mascaras.cjs <id>` (uma). Cada pixel diz o que ele é: peça de roupa 1 a 6 (`peça*16`), linha escura da peça (`peça*16 + 8`, dobra ou costura dentro da roupa), cabelo (1), efeito desenhado no sprite (2) ou o resto (0: pele, rosto, contorno, fundo). A análise fica em `tools/skin_partes.cjs`: separa pele, rosto e cabelo, junta as cores da roupa em peças (sombra e luz do mesmo tecido viram uma peça só, desde que apareçam juntas no corpo) e marca as linhas escuras de dentro da roupa. Lutador difícil ganha dica em `DICAS` no topo do build (ponto de pele do rosto, luva vermelha que é roupa, antebraço claro que é pele etc.). Dicas para roupa da mesma cor da pele ou do cabelo: `peleIlhada` (mancha cor de pele no meio da roupa vira roupa: couro do Kael, do Tomba e do Urbano, calça do Rafael e do Du), `cabeloSolto` (mancha cor de cabelo no meio da jaqueta vira roupa, só para cabelo curto), `contornoPele` (calça da mesma cor da pele, como a do Du: contorno e sombra do braço ficam pele e a sombra funda da regata fica da regata) e `cabecaRoupa` (chapéu e partes da roupa da cor do chapéu, como no Jester).
 - Com a máscara, a recolor pinta cada peça com uma cor da paleta `cores` da skin (a peça mais visível pega a primeira cor), em Lab, mantendo a luz do desenho e a ordem de claro e escuro entre as peças. Pele, rosto, cabelo, olhos e o contorno da silhueta nunca mudam; a linha escura da peça vira uma sombra escura da cor nova (roupa preta pintada de cor clara não fica cheia de pontinhos pretos). Trajes usam a mesma máscara: cada peça pega uma faixa da rampa. A máscara guarda o hash da folha: folha redesenhada sem máscara nova volta para o jeito antigo (e o `tools/skin_mascaras_test.cjs` falha até alguém rodar o build).
-- `js/engine/sprites.js`: folha recolorida em cache (`SpriteGen.skinSheet`), tiras de prévia (`SpriteGen.skinUrl`) e a máscara (`SpriteGen.mascara`, baixada quando a skin entra em cena, no máximo 6 na memória).
+- `js/engine/sprites.js`: folha recolorida em cache (`SpriteGen.skinSheet`), tiras de prévia (`SpriteGen.skinUrl`) e a máscara (`SpriteGen.mascara`, baixada quando a skin entra em cena, no máximo 6 na memória). Skin com `folha` usa a PNG real (`SpriteGen.folhaSheet`) e não passa pela recoloração.
 - `js/engine/skin-fx.js`: efeitos por raridade (folhas de habilidade recoloridas em cache, brilho, anéis, partículas, aura), falas extras das míticas e moedas por luta.
 - `js/core/profile.js`: moedas, compra (`buySkin`), posse (`ownsSkin`) e o código.
 - `js/ui/ui.js`: card da seleção e tela Guarda-roupa.
@@ -143,10 +147,11 @@ Treino, demo e online não dão moedas. Uma vitória rápida por nocaute, com da
 
 2. Material novo: adicione o nome em `Skins.MATERIAIS` e um caso em `Skins._material` (cor sempre a partir da luminosidade `l`, sem pintar a borda). Não use PNG por cima do lutador.
 3. Textura mítica nova: adicione um caso em `Skins._tex`.
-4. Rode `node tools/stamp.cjs`, depois `node tools/skins_test.cjs`, `node tools/skins_loja_test.cjs` e `node tools/skin_mascaras_test.cjs`.
+4. Praia de um lutador: coloque a folha em `assets/sprites/skins/praia/<id>.png` (1280×3900), chame `Skins.registrarFolha('praia', '<id>')` e rode o carimbo. Sem esse registro a skin não aparece.
+5. Rode `node tools/stamp.cjs`, depois `node tools/skins_test.cjs`, `node tools/skins_loja_test.cjs` e `node tools/skin_mascaras_test.cjs`.
 
 Lutador novo ou folha redesenhada: rode `node tools/build_skin_mascaras.cjs <id>` e confira a grade de skins dele antes do PR (pele, cabelo e rosto não podem mudar de cor; calça, jaqueta e sapato têm que mudar).
-5. Confira visualmente em `tools/skins_preview.html` ou no Guarda-roupa.
+6. Confira visualmente em `tools/skins_preview.html` ou no Guarda-roupa.
 
 ## Limitações conhecidas
 

@@ -76,7 +76,8 @@ const dobraNaRoupa = (base, m, p, i, W) => {
     check(`${id}: mascara acha roupa`, roupa > 20000, roupa);
     const M = { m, w: W, h: H, pecas: info.pecas };
     const dono = FORMA_DE[id] || id;
-    for (const sk of SKINS_TESTE.concat([dono + '-praia'])) {
+    check(`${id}: praia sem folha real fica fora da lista`, !Skins.listFor(dono).some((s) => s.praia));
+    for (const sk of SKINS_TESTE) {
       const def = Skins.get(sk);
       if (!def || def.id !== sk) continue;
       const px = new Uint8ClampedArray(base);
