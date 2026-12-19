@@ -83,7 +83,8 @@ Os IDs não mudaram: quem já comprou continua com a mesma skin. Mudou a cor, o 
 - Vitrine por raridade: `docs/skins/vitrine-comum.jpg`, `vitrine-super.jpg`, `vitrine-rara.jpg`, `vitrine-ultra.jpg`
 - As cinco raridades lado a lado na luta (parado, golpe saindo e impacto): `docs/skins/raridades-lado-a-lado.jpg`
 - Pares que antes ficavam parecidos: `docs/skins/pares-diferenciados.jpg`
-- Trajes raros em luta, com chapéu ou elmo sem tapar o rosto: `docs/skins/trajes-em-luta.jpg`
+- Trajes raros em luta, com chapéu sem tapar o rosto: `docs/skins/trajes-em-luta.jpg`
+- Jess com a calça recolorida e Nina Vector com o cabelo e a cabeça preservados: `docs/skins/jess-nina-mascara.jpg`
 - Praia e Verão Lendário não têm vitrine de recolor. Essas skins só entram quando existir a folha real.
 - Habilidades por raridade: `docs/skins/habilidades.jpg`, `docs/skins/efeitos-raridade.jpg` e numa luta: `docs/skins/efeitos-luta.jpg`
 - Lutadores novos com traje: `docs/skins/elenco-novo.jpg` (T, Hora Morta e Kernor)

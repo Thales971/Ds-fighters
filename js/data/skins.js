@@ -43,13 +43,13 @@ const SKINS = [
   /* cor oposta da roupa; roupa cinza/preta/branca ganha um tom da cor oposta */
   { id: 'rival', name: 'Rival', rar: 'comum', espelho: true, hue: 180, sat: 1.05, light: 1, tint: { dh: 180, s: 0.38 } },
   /* um quarto de volta, mais saturada e um pouco mais clara */
-  { id: 'neon', name: 'Neon', rar: 'comum', cores: ['#6a2cf0', '#14d8f0', '#ff36b0', '#c8f53a'], hue: 95, sat: 1.35, light: 1.06, tint: { dh: 95, s: 0.5 } },
+  { id: 'neon', name: 'Neon', rar: 'comum', cores: ['#3a8a62', '#1e6a58', '#c46a3a', '#d8c46a'], hue: 140, sat: 0.8, light: 1.02, tint: { dh: 140, s: 0.32 } },
   /* noite: roupa escura e fria, pouco saturada */
-  { id: 'sombria', name: 'Sombria', rar: 'comum', cores: ['#2a2f48', '#4a3868', '#16182a', '#7c86a8'], hue: 0, sat: 0.45, light: 0.72, tint: { h: 232, s: 0.48 } },
+  { id: 'sombria', name: 'Sombria', rar: 'comum', cores: ['#1c2238', '#3a3058', '#101420', '#6a7498'], hue: 0, sat: 0.4, light: 0.62, tint: { h: 232, s: 0.4 } },
   /* abs = matiz fixo: a roupa toda vai para essa cor, com as variacoes de tom */
-  { id: 'oceano', name: 'Oceano', rar: 'comum', cores: ['#1f5fb0', '#0f2c58', '#2fc0c8', '#e6d8b8'], abs: 222, sat: 1.25, light: 0.78, tint: { h: 222, s: 0.48 } },
+  { id: 'oceano', name: 'Oceano', rar: 'comum', cores: ['#1a4a78', '#0e2844', '#2a7a88', '#e6d8b8'], abs: 210, sat: 0.78, light: 0.8, tint: { h: 210, s: 0.32 } },
   { id: 'floresta', name: 'Floresta', rar: 'comum', cores: ['#2f6e3c', '#5c4228', '#8cb55a', '#d8c898'], abs: 148, sat: 0.75, light: 0.7, tint: { h: 148, s: 0.34 } },
-  { id: 'vinho', name: 'Vinho', rar: 'comum', cores: ['#7c1e40', '#2c1824', '#c88898', '#d6b066'], abs: 342, sat: 0.95, light: 0.8, tint: { h: 342, s: 0.3 } },
+  { id: 'vinho', name: 'Vinho', rar: 'comum', cores: ['#8a2040', '#3a1420', '#c87080', '#d6b066'], abs: 348, sat: 0.88, light: 0.82, tint: { h: 348, s: 0.32 } },
   { id: 'areia', name: 'Areia', rar: 'comum', cores: ['#e0c48a', '#8a6238', '#f6ecd4', '#2f6270'], abs: 42, sat: 0.62, light: 1.04, tint: { h: 42, s: 0.28 } },
   { id: 'ametista', name: 'Ametista', rar: 'comum', cores: ['#7a3cc0', '#36205e', '#c6a4ee', '#ece4f6'], abs: 282, sat: 0.85, light: 0.96, tint: { h: 282, s: 0.32 } },
   { id: 'coral', name: 'Coral', rar: 'comum', cores: ['#ff8a78', '#3a6a88', '#ffe0d4', '#ffdc84'], abs: 4, sat: 0.72, light: 1.12, tint: { h: 4, s: 0.28 } },
@@ -59,12 +59,12 @@ const SKINS = [
   /* ouro: tudo que não é pele puxa para o dourado */
   { id: 'dourada', name: 'Dourada', rar: 'super-comum', cores: ['#d4a020', '#8a5a12', '#f8dc80', '#4a2c10'], gold: true, fx: ['#ffd23a'] },
   { id: 'gelo', name: 'Gelo', rar: 'super-comum', cores: ['#b8ecff', '#3a88c8', '#f4fcff', '#163a62'], abs: 198, sat: 0.7, light: 1.16, tint: { h: 198, s: 0.3 }, fx: ['#8fe8ff'] },
-  { id: 'lava', name: 'Lava', rar: 'super-comum', cores: ['#c42808', '#2a100c', '#ff8a18', '#ff4a12'], abs: 12, sat: 1.4, light: 0.88, tint: { h: 12, s: 0.48 }, fx: ['#ff5a1f'] },
-  { id: 'toxico', name: 'Tóxico', rar: 'super-comum', cores: ['#78d22a', '#2a3222', '#d6fa4a', '#9a40f0'], abs: 96, sat: 1.35, light: 1.02, tint: { h: 96, s: 0.45 }, fx: ['#7dff3a'] },
-  { id: 'choque', name: 'Rosa Choque', rar: 'super-comum', cores: ['#f63aa8', '#2c1638', '#ffcdec', '#36e6f6'], abs: 318, sat: 1.3, light: 1.05, tint: { h: 318, s: 0.42 }, fx: ['#ff4fd8'] },
-  { id: 'aurora', name: 'Aurora', rar: 'super-comum', cores: ['#7a4cff', '#1a1848', '#f0a0ff', '#d6fcee'], abs: 278, sat: 1.05, light: 1.02, tint: { h: 278, s: 0.38 }, fx: ['#c080ff'] },
-  { id: 'rubi', name: 'Rubi', rar: 'super-comum', cores: ['#be143e', '#3c0c1a', '#f86a8a', '#f4cc76'], abs: 352, sat: 1.25, light: 0.9, tint: { h: 352, s: 0.4 }, fx: ['#e20b45'] },
-  { id: 'eletrica', name: 'Elétrica', rar: 'super-comum', cores: ['#2e5cfa', '#121c42', '#78d4ff', '#ffe04a'], abs: 232, sat: 1.15, light: 1.04, tint: { h: 232, s: 0.38 }, fx: ['#3d5bff'] },
+  { id: 'lava', name: 'Lava', rar: 'super-comum', cores: ['#a33a1c', '#2a1410', '#d47830', '#c45028'], abs: 12, sat: 0.88, light: 0.92, tint: { h: 12, s: 0.34 }, fx: ['#e06028'] },
+  { id: 'toxico', name: 'Tóxico', rar: 'super-comum', cores: ['#5a9a32', '#2a3222', '#a8c85a', '#6a4890'], abs: 96, sat: 0.82, light: 0.98, tint: { h: 96, s: 0.32 }, fx: ['#6aaa38'] },
+  { id: 'choque', name: 'Rosa Choque', rar: 'super-comum', cores: ['#c43a78', '#3a1028', '#f0a0c4', '#3aa8b8'], abs: 330, sat: 0.86, light: 1.0, tint: { h: 330, s: 0.32 }, fx: ['#d060a8'] },
+  { id: 'aurora', name: 'Aurora', rar: 'super-comum', cores: ['#2a8a78', '#1a3040', '#6a58b0', '#d8f0e8'], abs: 168, sat: 0.7, light: 0.98, tint: { h: 168, s: 0.28 }, fx: ['#3aaa98'] },
+  { id: 'rubi', name: 'Rubi', rar: 'super-comum', cores: ['#7a1838', '#2a0814', '#b84860', '#e0c080'], abs: 348, sat: 0.8, light: 0.78, tint: { h: 348, s: 0.3 }, fx: ['#c03050'] },
+  { id: 'eletrica', name: 'Elétrica', rar: 'super-comum', cores: ['#2450b0', '#101838', '#58a0d0', '#e0c860'], abs: 224, sat: 0.82, light: 0.96, tint: { h: 224, s: 0.3 }, fx: ['#3d6ad0'] },
 
   /* ---------- TRAJES (arquetipos de ficcao, genericos) ----------
      ramp = cores da roupa do escuro ao claro: a roupa inteira (abaixo da
@@ -73,18 +73,18 @@ const SKINS = [
      sprite (metal, listras, couro...): nada de PNG colado por cima.
      fx = cor (ou duas) das habilidades. */
   /* RARAS */
-  { id: 'cavaleiro', name: 'Cavaleiro', rar: 'rara', traje: true, acc: ['elmo'], ramp: ['#1c2030', '#5c6570', '#d4b15a', '#f3e2a0'], tex: 'metal', fx: ['#7d93b0'] },
+  { id: 'cavaleiro', name: 'Cavaleiro', rar: 'rara', traje: true, ramp: ['#1c2030', '#5c6570', '#d4b15a', '#f3e2a0'], tex: 'metal', fx: ['#7d93b0'] },
   { id: 'pirata', name: 'Pirata', rar: 'rara', traje: true, acc: ['chapeu-pirata'], ramp: ['#0c1014', '#1c2830', '#8a7040', '#e8d8a0'], tex: 'listras', fx: ['#ff9a2a'] },
   { id: 'ninja', name: 'Ninja', rar: 'rara', traje: true, acc: ['faixa'], ramp: ['#05060c', '#10121c', '#2a2458', '#6a5cff'], tex: 'faixas', fx: ['#5c4dff'] },
   { id: 'cauboi', name: 'Caubói', rar: 'rara', traje: true, acc: ['chapeu-cauboi'], ramp: ['#1a120c', '#2e4468', '#8a4a22', '#e8c48a'], tex: 'couro', fx: ['#f2a04a'] },
-  { id: 'samurai', name: 'Samurai', rar: 'rara', traje: true, acc: ['kabuto'], ramp: ['#1a0808', '#7a1820', '#e0b45a', '#f8e6b0'], tex: 'metal', fx: ['#e0232a'] },
+  { id: 'samurai', name: 'Samurai', rar: 'rara', traje: true, ramp: ['#1a0808', '#7a1820', '#e0b45a', '#f8e6b0'], tex: 'metal', fx: ['#e0232a'] },
   { id: 'viking', name: 'Viking', rar: 'rara', traje: true, acc: ['elmo-viking'], ramp: ['#16181e', '#3a4250', '#8a9098', '#d8c4a8'], tex: 'metal', fx: ['#d4543c'] },
   { id: 'detetive', name: 'Detetive', rar: 'rara', traje: true, acc: ['chapeu-detetive'], ramp: ['#1c2214', '#3d4a28', '#7a8a48', '#e4d7b0'], tex: 'couro', fx: ['#b7c96a'] },
-  { id: 'monge', name: 'Monge', rar: 'rara', traje: true, acc: ['faixa'], ramp: ['#3a1804', '#8a4010', '#e8892a', '#ffe0a8'], tex: 'bordado', fx: ['#c45a12'] },
+  { id: 'monge', name: 'Monge', rar: 'rara', traje: true, ramp: ['#3a1804', '#8a4010', '#e8892a', '#ffe0a8'], tex: 'bordado', fx: ['#c45a12'] },
   { id: 'druida', name: 'Druida', rar: 'rara', traje: true, acc: ['coroa-folhas'], ramp: ['#0c2414', '#1d5a32', '#3d9a58', '#c8f0c0'], tex: 'folhas', fx: ['#2ecc71'] },
-  { id: 'gladiador', name: 'Gladiador', rar: 'rara', traje: true, acc: ['elmo-gladiador'], ramp: ['#2a1a0c', '#6a4420', '#c48848', '#f0d8b0'], tex: 'couro', fx: ['#c9843a'] },
+  { id: 'gladiador', name: 'Gladiador', rar: 'rara', traje: true, ramp: ['#2a1a0c', '#6a4420', '#c48848', '#f0d8b0'], tex: 'couro', fx: ['#c9843a'] },
   { id: 'cangaceiro', name: 'Cangaceiro', rar: 'rara', traje: true, acc: ['chapeu-canga'], ramp: ['#2a1c10', '#6a4a28', '#c4924a', '#f0d8a8'], tex: 'couro', fx: ['#e0a040'] },
-  { id: 'zumbi', name: 'Zumbi', rar: 'rara', traje: true, acc: ['faixa'], ramp: ['#1a2410', '#3a4a22', '#6a8a40', '#c8d8a0'], tex: 'manchas', fx: ['#6a8f20'] },
+  { id: 'zumbi', name: 'Zumbi', rar: 'rara', traje: true, ramp: ['#1a2410', '#3a4a22', '#6a8a40', '#c8d8a0'], tex: 'manchas', fx: ['#6a8f20'] },
 
   /* ULTRA RARAS */
   { id: 'mago', name: 'Mago', rar: 'ultra-rara', traje: true, acc: ['aureola'], ramp: ['#120c2e', '#33207a', '#6a48c8', '#c9b6ff'], tex: 'estrelas', fx: ['#a07bff', '#ffe066'] },
@@ -118,11 +118,11 @@ const SKINS = [
     falas: { intro: ['Projeção carregada. Chance de vitória: cem por cento.', 'Você está lutando contra luz. Boa sorte.'], win: ['Fim da simulação. Resultado salvo.', 'Erro seu. Nenhum erro meu.'] } },
   { id: 'farao', name: 'Faraó', rar: 'mitica', traje: true, tex: 'farao', acc: ['coroa'], ramp: ['#2a1a04', '#8a5a0a', '#e0a81a', '#fff0a0'], ramp2: ['#040a2a', '#0a2070', '#2a5cff', '#9ab8ff'], fx: ['#ffcc33', '#2a5cff'],
     falas: { intro: ['Curve-se diante da areia eterna.', 'Meu reino tem mil anos. Sua luta, três rounds.'], win: ['Mais um nome gravado na pirâmide.', 'A areia guarda quem perde.'] } },
-  { id: 'dragao', name: 'Dragão', rar: 'mitica', traje: true, tex: 'escamas', acc: ['asas-dragao', 'chifres-dragao', 'cauda-dragao'], ramp: ['#14080c', '#4a1420', '#a83828', '#e8b060'], fx: ['#d4522a', '#ffc14a'],
+  { id: 'dragao', name: 'Dragão', rar: 'mitica', traje: true, tex: 'escamas', acc: ['asas-dragao', 'chifres-dragao'], ramp: ['#14080c', '#4a1420', '#a83828', '#e8b060'], fx: ['#d4522a', '#ffc14a'],
     falas: { intro: ['O chão treme quando eu acordo.', 'Escama, fogo e paciência. Você tem pouco dos três.'], win: ['Mais um tesouro: a sua derrota.', 'O dragão não divide o céu.'] } },
-  { id: 'sereia', name: 'Sereia', rar: 'mitica', traje: true, tex: 'mares', acc: ['cauda-sereia'], ramp: ['#042818', '#0c6840', '#18b070', '#d8ffe8'], fx: ['#14c888', '#ff6ec7'],
+  { id: 'sereia', name: 'Sereia', rar: 'mitica', traje: true, tex: 'mares', ramp: ['#042818', '#0c6840', '#18b070', '#d8ffe8'], fx: ['#14c888', '#ff6ec7'],
     falas: { intro: ['A maré entrou no ringue.', 'Cante baixo. A onda canta mais alto.'], win: ['A corrente levou quem hesitou.', 'De volta para o fundo, com calma.'] } },
-  { id: 'lobisomem', name: 'Lobisomem', rar: 'mitica', traje: true, tex: 'pelagem', acc: ['orelhas-lobo'], ramp: ['#1a140c', '#4a3828', '#8a6848', '#d0b090'], fx: ['#a86838', '#4a2018'],
+  { id: 'lobisomem', name: 'Lobisomem', rar: 'mitica', traje: true, tex: 'pelagem', ramp: ['#1a140c', '#4a3828', '#8a6848', '#d0b090'], fx: ['#a86838', '#4a2018'],
     falas: { intro: ['A lua não pediu licença.', 'Hoje o instinto joga no meu lugar.'], win: ['A matilha fica com o round.', 'Uivo curto. Vitória longa.'] } },
 
   /* ---------- SO DE UM LUTADOR ---------- */
@@ -378,7 +378,8 @@ const Skins = {
         if (longe && (!usados.has((r + t) % cores.length) || t === cores.length - 1)) { j = (r + t) % cores.length; break; }
       }
       usados.add(j);
-      out[k + 1] = cores[j];
+      const chroma = Math.hypot(cores[j][1], cores[j][2]);
+      out[k + 1] = chroma > 46 ? [cores[j][0], cores[j][1] * 46 / chroma, cores[j][2] * 46 / chroma] : cores[j];
     });
     /* a luz de cada peca fica do mesmo lado da peca principal: a parte branca
        de uma roupa nao vira a mais escura (ficaria com cara de negativo) */
@@ -1115,7 +1116,7 @@ const Skins = {
       pc: 'cetim', pb: 'liso', pa: 'liso', peito: 'gravata', cinto: 'c' },
     /* preto com colete carmim bordado de ouro */
     vampiro: { c: ['#050406', '#140a10', '#2c1420', '#5e3044'], b: ['#050406', '#120a0e', '#261420', '#52303e'], a: ['#1a0206', '#580a16', '#a8142a', '#ee5a6a'],
-      pc: 'cetim', pb: 'liso', pa: 'brocado', peito: 'colete', borda: 'ouro', cinto: 'c' },
+      pc: 'cetim', pb: 'liso', pa: 'brocado', peito: 'colete', cinto: 'c' },
     /* traje branco com remendos laranja, painel de controle no peito e joelheira */
     astronauta: { c: ['#2a2e34', '#7a828e', '#dae0e8', '#ffffff'], b: ['#262a30', '#727a86', '#d2d8e0', '#ffffff'], a: ['#3a1402', '#a04008', '#ff8a1a', '#ffd8a0'],
       pc: 'tecido', pb: 'tecido', pa: 'liso', peito: 'painel', cinto: 'a' },
@@ -1206,15 +1207,8 @@ const Skins = {
     const lx = P.lx, ly = P.ly, h = P.h;
     switch (pad) {
       case 'placas': {
-        /* placas: costura escura, chanfro claro embaixo da costura, rebite, brilho */
-        const row = Math.floor(ly / 12), py = ly % 12, px = (lx + (row % 2) * 10) % 20;
-        if (py === 0 || px === 0) return at(cl(l * 0.32));
-        if (py === 1 || px === 1) return at(cl(l * 1.05 + 0.2));
-        if (py === 3 && (px === 3 || px === 17)) return D.neon ? R.a(0.9) : [236, 236, 228];
-        if (D.neon && (py === 0 || px === 0)) return R.a(cl(0.5 + l * 0.5));
-        const k = cl(Math.pow(l, 1.15) * 1.12 + 0.03);
-        if (k > 0.82 && h % 5 === 0) return [255, 255, 250];
-        return at(k);
+        /* placa lisa: a luz do desenho faz o volume, sem rebite nem brilho solto */
+        return at(cl(Math.pow(l, 1.05) * 1.02));
       }
       case 'malha': return at(cl(l * 0.92 + 0.04));
       case 'lamelar': {
@@ -1225,8 +1219,8 @@ const Skins = {
         if ((py === 3 || py === 4) && lx % 10 === 5) return R.ouro(cl(0.55 + l * 0.4));
         return at(cl(l * 1.04));
       }
-      case 'listras': return (ly % 14) < 3 ? R.x(cl(l * 0.88 + 0.06)) : at(l);
-      case 'listras-v': return (lx % 16) < 3 ? R.a(cl(l * 0.86 + 0.08)) : at(l);
+      case 'listras': return at(l);
+      case 'listras-v': return at(l);
       case 'xadrez': return at(l);
       case 'jeans': return at(cl(l + ((lx + ly) % 3 === 0 ? 0.06 : 0) + (h % 17 === 0 ? 0.09 : 0)));
       case 'sarja': return at(cl(l + ((lx + ly * 2) % 4 === 0 ? 0.05 : 0)));
@@ -1242,7 +1236,7 @@ const Skins = {
         if (P.bordaPeca && !P.borda && (lx + ly) % 4 < 2) out = R.k(cl(0.5 + l * 0.4)); /* pesponto */
         return out;
       }
-      case 'tecido': return at(cl(l + ((h % 11) === 0 ? 0.04 : 0)));
+      case 'tecido': return at(l);
       case 'malha-fina': return at(cl(l + ((lx % 3 === 0 && ly % 3 === 0) ? 0.05 : 0)));
       case 'cetim': return at(cl(Math.pow(l, 0.9) + (l > 0.5 && (lx + ly) % 6 === 0 ? 0.06 : 0)));
       case 'rasgado': {
@@ -1263,7 +1257,6 @@ const Skins = {
       }
       case 'painel': {
         /* placa lisa: so a emenda horizontal, sem grade miuda */
-        if (ly % 22 === 0) return at(cl(l * 0.62));
         return at(l);
       }
       case 'acolchoado': {
@@ -1331,15 +1324,10 @@ const Skins = {
         return at(l);
       }
       case 'fantasma': {
-        /* vira nevoa da metade da canela pra baixo (em pe; deitado nao) */
+        /* barra da calca clareia sem pontilhado nem listra */
         const vy = (P.y - P.y0) / P.bh;
-        if (!P.deitado && vy > 0.66) {
-          const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-          const f = Math.min(1, (vy - 0.66) / 0.3) * 0.85;
-          /* vira nevoa clara pontilhada (nao buraco): o pe continua preso ao corpo */
-          if (f * 16 > B[(ly & 3) * 4 + (lx & 3)]) return R.x(cl(0.62 + l * 0.3 + f * 0.12));
-        }
-        return (ly % 8) < 4 ? R.x(cl(l * 0.9 + 0.06)) : at(l);
+        if (!P.deitado && vy > 0.72) return R.x(cl(0.55 + l * 0.3));
+        return at(l);
       }
       default: return at(l);
     }
@@ -1507,19 +1495,10 @@ const Skins = {
     if (l < 0.16) return base; /* dobra funda / linha do desenho: fica a rampa */
     const m = sk.tex;
     if (m === 'metal') {
-      /* placas: costura escura a cada 11 px, rebite claro, brilho forte */
-      const k = cl(Math.pow(l, 1.25) * 1.2 + 0.04);
-      let out = at(k);
-      if (borda) return out;
-      if (ly % 11 === 0) return at(k * 0.45);
-      if (ly % 11 === 1) out = at(cl(k + 0.18));
-      if (ly % 11 === 2 && lx % 14 === 4) return [235, 235, 225];
-      if (k > 0.86 && h % 17 === 0) return [255, 255, 245];
-      return out;
+      return at(cl(Math.pow(l, 1.08) * 1.04));
     }
     if (m === 'listras') {
-      if (baixo || borda) return base;
-      return (ly % 8) < 4 ? c2(cl(l * 0.9 + 0.1)) : base;
+      return base;
     }
     if (m === 'couro') {
       /* grao do couro e pesponto claro perto da borda da roupa */
@@ -1528,11 +1507,6 @@ const Skins = {
       return out;
     }
     if (m === 'faixas') {
-      /* ataduras/faixas em diagonal com o vao escuro */
-      if (borda) return base;
-      const d = (lx + ly * 0.6) % 9;
-      if (d < 1) return at(cl(l * 0.45));
-      if (d < 2) return at(cl(l * 0.95 + 0.14));
       return base;
     }
     if (m === 'circuito') {
@@ -1794,18 +1768,14 @@ const Skins = {
       const w = Skins._fbm(lx * 0.1 + 5, ly * 0.022 + lx * 0.004);
       const fio = w > 0.56 ? (w - 0.56) * 1.9 : 0;
       const out = at(Math.max(0, Math.min(1, l * 0.5 + 0.1 + fio)));
-      Skins._dissolve(px, i, x, y, v);
       return out;
     }
     if (sk.tex === 'holo') {
       /* holograma: luz ciano translucida, linhas de varredura, grade fina e a
          segunda peca na outra cor; borda com separacao de cor (RGB) */
-      px[i + 3] = Math.round(px[i + 3] * 0.84);
-      let out = at(Math.min(1, l * 0.68 + 0.3));
-      if ((sk._pxPeca || 1) > 1 && sk._fx2) out = Skins._mixc(out, sk._fx2, 0.5);
-      const yy = y + cy;
-      if (yy % 3 === 0) out = [out[0] * 0.45, out[1] * 0.5, out[2] * 0.6];
-      else if (x % 8 === 0 || y % 8 === 0) out = Skins._mixc(out, [255, 255, 255], 0.22);
+      px[i + 3] = Math.round(px[i + 3] * 0.9);
+      let out = at(Math.min(1, l * 0.72 + 0.22));
+      if ((sk._pxPeca || 1) > 1 && sk._fx2) out = Skins._mixc(out, sk._fx2, 0.28);
       return Skins._bordaRGB(out, px, i);
     }
     if (sk.tex === 'farao') {
@@ -1819,7 +1789,7 @@ const Skins = {
       if (!sk._pxBaixo) {
         const yc = (sk._yn != null ? sk._yn : y0 + bh * 0.18) - 6;
         const r = Math.hypot((x - xc) * 0.85, (y - yc) * 1.05);
-        if (y >= yc + 2 && r < 44) {
+        if (y >= yc + 2 && y < yc + 16 && r < 28) {
           const fx = Math.floor(Math.max(0, r - 8) / 4.5);
           const tipo = [0, 1, 0, 2, 0, 3, 1, 0][Math.min(7, fx)];
           if (tipo === 0) return gold(l * 0.5 + 0.45);
@@ -1827,8 +1797,7 @@ const Skins = {
           if (tipo === 2) return Skins._mixc(lap(l * 0.5 + 0.38), [40, 210, 196], 0.62);
           return (((x + y) & 1) === 0) ? gold(0.92) : lap(l * 0.45 + 0.22);
         }
-        const lin = Skins._linho(l);
-        return ((Math.round(x - xc) % 5 + 5) % 5 === 0) ? Skins._mixc(lin, [120, 100, 70], 0.14) : lin;
+        return Skins._linho(l);
       }
       const s2 = sk._pxPeca;
       const W4 = (sk._W || 320);
@@ -1836,10 +1805,8 @@ const Skins = {
       /* cinto: ate 5 linhas abaixo de onde comeca a roupa de cima */
       let cinto = false;
       if (sk._m) for (let k = 1; k <= 5; k++) { const q = sk._m[(i >> 2) - k * W4]; if (q >= 16 && (q >> 4) !== s2) { cinto = true; break; } }
-      if (cinto) return (Math.abs(x - xc) % 6 < 3) ? gold(l * 0.5 + 0.48) : lap(l * 0.5 + 0.3);
-      if (Math.abs(x - xc) < 6) return (Math.floor((y - y0) / 3) % 2) ? gold(l * 0.5 + 0.45) : lap(l * 0.5 + 0.3);
-      const lin = Skins._linho(l);
-      return ((Math.round(x - xc) % 3 + 3) % 3 === 0) ? Skins._mixc(lin, [120, 100, 70], 0.16) : lin;
+      if (cinto) return gold(l * 0.5 + 0.42);
+      return Skins._linho(l);
     }
     if (sk.tex === 'escamas') {
       /* dragao: escamas sobrepostas (cada fileira cobre o topo da de baixo,
@@ -2064,7 +2031,7 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
     }
     return hex(h, s, l);
   };
-  const rampa = (h) => [0.14, 0.32, 0.52, 0.78].map((l, i) => hex(h + (i === 3 ? 16 : 0), i === 0 ? 0.4 : 0.72, l));
+  const rampa = (h) => [0.16, 0.34, 0.52, 0.74].map((l, i) => hex(h + (i === 3 ? 10 : 0), i === 0 ? 0.28 : 0.46, l));
   /* rampa das miticas exclusivas: cada tema tem a forma de rampa da sua mitica
      global (o fogo sobe para o amarelo, a galaxia fica no escuro, o espectro
      clareia...), so o tom muda. Sem isso a ponta clara da rampa comum virava
@@ -2126,7 +2093,7 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
     ['fullstack', 'Arco de Stacks', 128, 'visor', 'Quem Veste Tudo', 150, 'cartola', ''],
     ['kotlin', 'Lambda de Gelo', 176, 'chapeu-mago', 'Dev da Neve', 184, 'elmo', ''],
     ['hacker', 'Fantasma Root', 268, 'capuz-espectral', 'Rei do Terminal', 290, 'visor', ''],
-    ['java', 'Café Eterno', 198, 'cartola', 'Mestre da JVM', 32, 'monoculo', ''],
+    ['java', 'Café Eterno', 28, '', 'Mestre da JVM', 32, 'monoculo', ''],
     ['merc', 'Contrato Negro', 340, 'elmo', 'Mercenário Cromado', 180, 'visor', ''],
     ['bhm', 'Raio Violeta', 262, 'aureola', 'Noir Elétrico', 250, 'oculos', ''],
     ['gemini', 'Duas Frequências', 168, 'antena-holo', 'Gêmea Eclipse', 300, 'mascara-heroi', ''],
@@ -2182,14 +2149,15 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
     const only = [fid].concat(FORMAS[fid] || []);
     const idR = (fid + '-alfa').slice(0, 24);
     const idL = (fid + '-lenda').slice(0, 24);
-    const ROSTO = { visor: 'faixa', oculos: 'faixa', 'oculos-neon': 'faixa', 'mascara-ninja': 'faixa', 'mascara-heroi': 'faixa', monoculo: 'faixa', presas: 'chifres', 'capacete-astronauta': 'elmo', nemes: 'coroa', 'capuz-espectral': 'faixa', 'capuz-nevoa': 'faixa' };
+    const ROSTO = { visor: '', oculos: '', 'oculos-neon': '', 'mascara-ninja': '', 'mascara-heroi': '', monoculo: '', presas: '', 'capacete-astronauta': '', nemes: '', 'capuz-espectral': '', 'capuz-nevoa': '', elmo: '', 'elmo-gladiador': '', 'elmo-viking': '', kabuto: '', cartola: '', faixa: '' };
+    const peca = (a) => (Object.prototype.hasOwnProperty.call(ROSTO, a) ? ROSTO[a] : a);
     SKINS.push({
-      id: idR, name: n1, rar: 'rara', traje: true, only, acc: [ROSTO[a1] || a1], tex: MAT[a1] || 'bordado', ramp: rampa(h1), fx: [livre(h1, 0.78, 0.52)],
+      id: idR, name: n1, rar: 'rara', traje: true, only, acc: peca(a1) ? [peca(a1)] : [], tex: 'bordado', ramp: rampa(h1), fx: [livre(h1, 0.62, 0.48)],
       price: precoFaixa('rara', h1, false),
     });
     const fx2 = FX_LENDA[fid] || [livre(h2, 0.8, 0.48), livre(h2 + 42, 0.7, 0.62)];
     if (tex) {
-      const accL = tex === 'chamas' ? ['asas-fenix'] : tex === 'escamas' ? ['asas-dragao', 'chifres-dragao', 'cauda-dragao'] : tex === 'mares' ? ['cauda-sereia'] : tex === 'pelagem' ? ['orelhas-lobo'] : tex === 'galaxia' ? ['coroa-estelar'] : tex === 'farao' ? ['coroa'] : tex === 'holo' ? ['antena-holo'] : [];
+      const accL = tex === 'chamas' ? ['asas-fenix'] : tex === 'escamas' ? ['asas-dragao', 'chifres-dragao'] : tex === 'galaxia' ? ['coroa-estelar'] : tex === 'farao' ? ['coroa'] : tex === 'holo' ? ['antena-holo'] : [];
       SKINS.push({
         id: idL, name: n2, rar: 'mitica', traje: true, tex, only, acc: accL, ramp: rampaMitica(tex, h2), fx: fx2,
         ...(tex === 'farao' ? { ramp2: rampaPedra(PEDRA[fid] != null ? PEDRA[fid] : 222) } : {}),
@@ -2201,11 +2169,30 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
       });
     } else {
       SKINS.push({
-        id: idL, name: n2, rar: 'ultra-rara', traje: true, acc: [ROSTO[a2] || a2], tex: MAT[a2] || 'bordado', only, ramp: rampa(h2), fx: fx2,
+        id: idL, name: n2, rar: 'ultra-rara', traje: true, acc: peca(a2) ? [peca(a2)] : [], tex: 'bordado', only, ramp: rampa(h2), fx: fx2,
         price: precoFaixa('ultra-rara', h2, false),
       });
     }
   }
+  const PALETA = {
+    'backend-alfa': ['#08090c', '#1a1e24', '#3a424c', '#8aa0b0'],
+    'backend-lenda': ['#2a3038', '#6a7480', '#b0bac4', '#f2f6fa'],
+    'java-alfa': ['#2a160c', '#6a3a1c', '#b87840', '#f0d8b0'],
+    'java-lenda': ['#14161c', '#343a46', '#6a7380', '#d4b46a'],
+    'dev-senior-lenda': ['#0c1424', '#1c2c48', '#3a5278', '#d4b46a'],
+    'stack-alfa': ['#1a1e24', '#4a5560', '#9aa4ae', '#d8c4a0'],
+    'stack-lenda': ['#1a0c10', '#4a1824', '#7a3040', '#d4b46a'],
+    'scrum-alfa': ['#101828', '#2a3c58', '#8a9bb0', '#e4eaf2'],
+    'scrum-lenda': ['#1c1418', '#4a2834', '#7a4858', '#c4a46a'],
+    'guarda-digital-alfa': ['#12161c', '#2c3844', '#5a6c7c', '#c8d4de'],
+    'guarda-digital-lenda': ['#1a1c12', '#3a4028', '#6a6840', '#c4a060'],
+    'maximilian-lenda': ['#12102a', '#2a2858', '#5a5080', '#c4a46a'],
+    'nina-vector-alfa': ['#101828', '#243858', '#4a6890', '#d0dce8'],
+    'nina-vector-lenda': ['#3a1808', '#8a3c14', '#d47830', '#f6d8a8'],
+    'thl-alfa': ['#14181c', '#343c46', '#6a7480', '#d0d6dc'],
+    'thl-lenda': ['#0e1c1c', '#244040', '#4a7070', '#d0c090'],
+  };
+  SKINS.forEach((sk) => { if (PALETA[sk.id]) sk.ramp = PALETA[sk.id]; });
   /* Praia: uma ultra rara por lutador. Camisa havaiana e bermuda pintadas na
      propria roupa do sprite: nada colado por cima (o Thales nao quer adesivo). */
   const PRAIA_FALA = [

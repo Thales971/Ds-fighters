@@ -125,6 +125,7 @@ SPRITE_LAYOUT.perFighter = Object.fromEntries(['urbano', 'stack', 'qwen', 'thl',
 /* Nina e uma composicao piloto+mecha: normalizacao mais suave. */
 SPRITE_LAYOUT.perFighter['nina-vector'] = Object.assign(SPRITE_LAYOUT.perFighter['nina-vector'] || {}, {
   poseScale: { block: 0.8, crouch: 0.8, walk: 1.0, hit: 0.8 },
+  headScan: true, /* o robo ao lado nao pode virar a cabeca medida */
 });
 
 /* V12m: as DEMAIS folhas refinadas (dev-senior, dev-senior-nano, dandara,

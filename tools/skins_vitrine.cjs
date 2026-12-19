@@ -191,7 +191,7 @@ function luta(fundo, a, b, nomeA, nomeB) {
   const kernorM = await mascaraDe('kernor');
   salvar(grade('Comuns — só a cor', por('comum'), jess, 5, api, pngs, 'jess', jessM), 'vitrine-comum.jpg');
   salvar(grade('Super-comuns — cor e habilidade', por('super-comum'), jess, 4, api, pngs, 'jess', jessM), 'vitrine-super.jpg');
-  salvar(grade('Raras — chapéu, elmo e faixa', por('rara'), jess, 4, api, pngs, 'jess', jessM), 'vitrine-rara.jpg');
+  salvar(grade('Raras — traje limpo e peça que não tapa o rosto', por('rara'), jess, 4, api, pngs, 'jess', jessM), 'vitrine-rara.jpg');
   salvar(grade('Ultra raras — brilho e duas cores', por('ultra-rara').filter((s) => s.id !== 'presidente'), jess, 5, api, pngs, 'jess', jessM), 'vitrine-ultra.jpg');
   salvar(grade('Míticas — silhueta, aura e nocaute', por('mitica'), jess, 4, api, pngs, 'jess', jessM), 'miticas-vitrine.jpg');
 

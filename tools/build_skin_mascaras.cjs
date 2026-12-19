@@ -77,6 +77,10 @@ const DICAS = {
      calca+bota (de baixo, lisa: calca tatica escura nos trajes). A arma nas
      costas sobe acima da cabeca e tem tom de pele: cabeca pela pele do rosto */
   rafael: { peleIlhada: { fundo: 0.06, max: 900 }, regioes: { cintura: 0.42, calcaLisa: true, tudo: true, cabeca: 'pele' }, efeito: [[55, 115, 0.45, 0.33]], metalHSL: [[0, 360, 0, 0.16, 1, 0.08], [180, 270, 0, 0.03, 0.6]] },
+  /* jeans azul-escuro da coxa ficou de fora da mascara e vazava nas skins */
+  jess: { roupa: [[166, 147, 0, 0, 18], [148, 190, 0, 0, 16], [155, 69, 0, 0, 14]] },
+  /* cabelo verde-agua marcado como roupa mudava de cor nas skins comuns */
+  'nina-vector': { cabelo: [[185, 82, 0, 0, 22], [198, 74, 0, 0, 20], [150, 78, 0, 0, 18]] },
   /* antebraco claro (pessego) que o crescimento pegava como roupa */
   icaro: { pele: [[125, 122, 0, 0, 16], [133, 115, 0, 0, 12], [136, 115, 0, 0, 10], [119, 122, 0, 0, 10]], escuroRoupa: true },
   /* camisa/top preto da mesma cor do bone ou do cabelo */

@@ -47,7 +47,7 @@ let cur = 'original', seen = new Set();
 for (let i = 0; i < 40; i++) { cur = Skins.step(cur, 1, 'du'); seen.add(cur); }
 ok(!seen.has('presidente'), 'as setas nao passam pela skin exclusiva de outro lutador');
 ok(Skins.accFor('pirata').includes('chapeu-pirata') && Skins.accFor('pirata', 'devops').length === 0 && Skins.accFor('original').length === 0 && Skins.accFor('du-praia').length === 0, 'rara traz acessorio, sem peca em cabeca coberta, e praia nao cola PNG');
-ok(Skins.accFor('fenix').includes('asas-fenix') && Skins.accFor('dragao', 'kernor').indexOf('chifres-dragao') < 0, 'mitica traz silhueta, sem chifre em cabeca coberta');
+ok(Skins.accFor('fenix').includes('asas-fenix') && Skins.accFor('dragao').indexOf('cauda-dragao') < 0 && Skins.accFor('sereia').length === 0 && Skins.accFor('dragao', 'kernor').indexOf('chifres-dragao') < 0, 'mitica traz silhueta limpa, sem cauda colada e sem chifre em cabeca coberta');
 ok(Skins.accFor('realeza').includes('coroa') && Skins.accFor('realeza', 'hora-morta').length === 0 && Skins.accFor('realeza', 'devops').length === 0, 'ultra traz detalhe, sem coroa em cabeca coberta');
 ok(SKINS.filter((s) => s.traje).every((s) => Array.isArray(s.ramp) && s.ramp.length >= 2), 'todo traje tem rampa de cores');
 /* traje numa celula 320x260: pele fica, roupa preta muda */

@@ -75,7 +75,7 @@ const ACC_LIST = [
 
   /* SKINS POR RARIDADE (dez/2026): vestidos pelos trajes novos, e tambem
      ligaveis aqui. Arte: tools/build_acessorios_v2.py */
-  { id: 'kabuto', icon: '⛩️', name: 'Kabuto', slot: 'cabeca', fit: 'top', wMul: 1.3, seat: 0.48, xOff: 0.02,
+  { id: 'kabuto', icon: '⛩️', name: 'Kabuto', slot: 'cabeca', fit: 'top', wMul: 0.92, seat: -0.12, xOff: 0,
     desc: 'Elmo de samurai laqueado com crista dourada.', src: 'assets/acc/kabuto.png' },
   { id: 'elmo-viking', icon: '🪓', name: 'Elmo Viking', slot: 'cabeca', fit: 'top', wMul: 1.55, seat: 0.46, xOff: 0,
     desc: 'Aço, couro e dois chifres. Frio do norte.', src: 'assets/acc/elmo-viking.png' },
@@ -100,7 +100,7 @@ const ACC_LIST = [
 
   /* SILHUETA DAS SKINS (dez/2026): asas, cauda e capuz ficam maiores que um
      chapéu, para a mítica e a rara mudarem o contorno e não só a cor. */
-  { id: 'asas-fenix', icon: '🔥', name: 'Asas de Fênix', slot: 'costas', fit: 'back', wMul: 3.3, seat: 0.42, hang: 0.28, xOff: 0.02,
+  { id: 'asas-fenix', icon: '🔥', name: 'Asas de Fênix', slot: 'costas', fit: 'back', wMul: 2.4, seat: 0.55, hang: 0.22, xOff: 0,
     desc: 'Duas asas de fogo abertas atrás do corpo.', src: 'assets/acc/asas-fenix.png' },
   { id: 'cauda-dragao', icon: '🐉', name: 'Cauda de Dragão', slot: 'cauda', fit: 'back', wMul: 2.6, seat: 2.05, hang: 0.18, xOff: -0.85,
     desc: 'Cauda de cobre com espinhos, diferente da barbatana.', src: 'assets/acc/cauda-dragao.png' },
@@ -124,7 +124,7 @@ const ACC_LIST = [
     desc: 'Folhas e uma frutinha. Não é a coroa de ouro.', src: 'assets/acc/coroa-folhas.png' },
   { id: 'chapeu-pirata-fantasma', icon: '👻', name: 'Chapéu Fantasma', slot: 'cabeca', fit: 'top', wMul: 1.45, seat: 0.36, xOff: 0,
     desc: 'Tricórnio translúcido com brilho. Não é o chapéu opaco do pirata.', src: 'assets/acc/chapeu-pirata-fantasma.png' },
-  { id: 'asas-dragao', icon: '🐉', name: 'Asas de Dragão', slot: 'costas', fit: 'back', wMul: 3.6, seat: 0.38, hang: 0.24, xOff: 0,
+  { id: 'asas-dragao', icon: '🐉', name: 'Asas de Dragão', slot: 'costas', fit: 'back', wMul: 2.5, seat: 0.52, hang: 0.2, xOff: 0,
     desc: 'Couro e osso, maiores que as asas de fogo.', src: 'assets/acc/asas-dragao.png' },
   { id: 'chifres-dragao', icon: '🐲', name: 'Chifres de Dragão', slot: 'chifres', fit: 'top', wMul: 1.02, seat: -0.42, xOff: 0,
     desc: 'Dois chifres altos de cobre.', src: 'assets/acc/chifres-dragao.png' },
