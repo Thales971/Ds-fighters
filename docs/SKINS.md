@@ -16,17 +16,17 @@ Cada lutador do elenco tem pelo menos duas skins em cada raridade (as globais) e
 - **Praia** (ultra rara, 1.500–2.500 🪙): camisa de verão e bermuda em paleta limpa (coral, turquesa, azul-marinho, amarelo, branco, verde-água), com poucas flores grandes. Quem é baseado em pessoa real fica de camisa e bermuda. Lutador 100% fictício adulto pode usar traje de banho de jogo de luta: bermuda nos masculinos, top esportivo e short nas femininas. Rosto, barba e cabelo ficam visíveis. Sem chapéu, óculos ou colar colado. O especial ganha respingo, onda e areia translúcidos.
 - **Verão Lendário** (mítica, 3.200–5.000 🪙): a mesma regra de traje, em degradê de pôr do sol e luz quente suave no contorno. O golpe usa o tema de ondas das míticas e cada lutador ganha três falas de entrada e três de vitória.
 
-**Rara, ultra rara e praia pintam a roupa dentro do sprite**, em 2–3 tons, seguindo dobra e sombra. As míticas globais ganham de volta a silhueta (asas, chifres, cauda, coroa, orelhas), alinhada na cabeça medida, sem cobrir o rosto. Capacete, máscara, capuz e cabeça que não é de gente não recebem peça de cabeça. Cabelo e barba só mudam no Espectro e no Holograma, e o traço continua legível. A folha recolorida só é gerada quando a skin entra em cena, e o cache continua em 8 folhas.
+**Comum e super-comum só trocam a cor da roupa**, em paleta limpa, seguindo a luz do pixel art. **Rara, ultra rara e praia pintam a roupa dentro do sprite**, em 2–3 tons, seguindo dobra e sombra. A ultra rara ganha um detalhe acima da cabeça, sem tapar o rosto. As míticas ganham silhueta (asas, chifres, cauda, coroa, orelhas), alinhada na cabeça medida. Capacete, máscara, capuz e cabeça que não é de gente não recebem peça de cabeça. Pele, rosto, olhos e barba ficam em todas as skins. No Espectro e no Holograma só o cabelo muda de cor, e o traço continua legível. A folha recolorida só é gerada quando a skin entra em cena, e o cache continua em 8 folhas.
 
 ## Raridades
 
 | Raridade | Faixa | O que muda |
 |---|---|---|
-| Comum | 100–250 🪙 | Só a cor da roupa. |
-| Super-comum | 300–600 🪙 | Cor + habilidades recoloridas na cor da skin. |
-| Rara | 700–1.200 🪙 | Traje com material próprio pintado na roupa (metal, couro, listras, faixas...) + brilho nos projéteis e anel no acerto. |
-| Ultra rara | 1.500–2.500 🪙 | Tudo da rara, com brilho extra na roupa, habilidades em **duas cores**, rastro, segundo anel e aura no chão. |
-| Mítica | 3.000–5.000 🪙 | **Textura própria** no corpo todo (escamas, chamas, galáxia, holograma...), contorno aceso na cor da lenda, falas extras, aura animada no parado e explosão de nocaute daquela skin. |
+| Comum | 100–250 🪙 | Só a cor da roupa, em paleta limpa. Pele, rosto, olhos, cabelo e barba ficam. |
+| Super-comum | 300–600 🪙 | O mesmo recolor limpo, e as habilidades saem na cor da skin. |
+| Rara | 700–1.200 🪙 | Traje com material próprio, brilho no projétil, rastro curto e faísca no acerto. |
+| Ultra rara | 1.500–2.500 🪙 | Traje em 2–3 tons, sem xadrez miúdo, mais um detalhe acima da cabeça (auréola, coroa, chifres ou antena) que não tapa o rosto. Golpe com brilho duplo, partículas e trilha própria. |
+| Mítica | 3.000–5.000 🪙 | Silhueta marcante (asas, chifres, cauda, coroa, orelhas), aura limpa, efeito temático no golpe, no impacto e no nocaute, e falas extras. Rosto e barba ficam. |
 
 Cada skin tem o próprio `price` dentro da faixa. Peça com mais acessório ou textura custa mais. Se o campo faltar, a loja usa o meio da faixa (175, 450, 950, 2.000, 4.000). O card da seleção, o botão de compra e o Guarda-roupa mostram o preço daquela skin. A lista de raridades do Guarda-roupa mostra a faixa.
 
@@ -77,6 +77,7 @@ Os IDs não mudaram: quem já comprou continua com a mesma skin. Mudou a cor, o 
 - Trajes novos: `docs/skins/trajes-3.jpg` (e `trajes-1.jpg`, `trajes-2.jpg`)
 - Míticas: `docs/skins/miticas.jpg` e as oito juntas em `docs/skins/miticas-vitrine.jpg`
 - Vitrine por raridade: `docs/skins/vitrine-comum.jpg`, `vitrine-super.jpg`, `vitrine-rara.jpg`, `vitrine-ultra.jpg`
+- As cinco raridades lado a lado na luta (parado, golpe saindo e impacto): `docs/skins/raridades-lado-a-lado.jpg`
 - Habilidades por raridade: `docs/skins/habilidades.jpg`, `docs/skins/efeitos-raridade.jpg` e numa luta: `docs/skins/efeitos-luta.jpg`
 - Lutadores novos com traje: `docs/skins/elenco-novo.jpg` (T, Hora Morta e Kernor)
 - Luta com a mítica Dragão: `docs/skins/efeitos-luta-nova.jpg`

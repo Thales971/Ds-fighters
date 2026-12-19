@@ -4,8 +4,7 @@
    Aqui ela se mexe na luta, sem nada colado fora do corpo:
      - camada animada SO nos pixels de roupa da mascara do lutador (fogo
        subindo, estrelas piscando, luz da agua, brilho do ouro...). No
-       holograma e no espectro, que mudam o corpo todo, a camada usa a
-       silhueta inteira;
+       holograma e no espectro a camada fica na roupa, e o rosto continua limpo;
      - brilho que segue o contorno do corpo, atras do sprite (pulsa, e
        acende mais quando o lutador solta um poder);
      - extras por tema: separacao RGB e falha de imagem no holograma,
@@ -24,7 +23,7 @@ const SkinLive = {
     galaxia: 'estrelas', chamas: 'fogo', espectro: 'nevoa', holo: 'holo', farao: 'ouro',
     escamas: 'brasa', mares: 'agua', pelagem: 'lua', verao: 'sol', magma: 'magma', pesadelo: 'sombra',
   },
-  CORPO: { holo: true, espectro: true },
+  CORPO: {},
 
   _game() { return typeof DSGame !== 'undefined' ? DSGame : null; },
   /* skin -> { tema, c1, c2, corpo } ou null */

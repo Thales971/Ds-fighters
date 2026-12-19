@@ -50,7 +50,7 @@ const SKINS = [
   { id: 'oceano', name: 'Oceano', rar: 'comum', cores: ['#1f5fb0', '#0f2c58', '#2fc0c8', '#e6d8b8'], abs: 222, sat: 1.25, light: 0.78, tint: { h: 222, s: 0.48 } },
   { id: 'floresta', name: 'Floresta', rar: 'comum', cores: ['#2f6e3c', '#5c4228', '#8cb55a', '#d8c898'], abs: 148, sat: 0.75, light: 0.7, tint: { h: 148, s: 0.34 } },
   { id: 'vinho', name: 'Vinho', rar: 'comum', cores: ['#7c1e40', '#2c1824', '#c88898', '#d6b066'], abs: 342, sat: 0.95, light: 0.8, tint: { h: 342, s: 0.3 } },
-  { id: 'areia', name: 'Areia', rar: 'comum', cores: ['#d4bc92', '#86663f', '#f0e6d2', '#3c6a78'], abs: 42, sat: 0.55, light: 1.08, tint: { h: 42, s: 0.22 } },
+  { id: 'areia', name: 'Areia', rar: 'comum', cores: ['#e0c48a', '#8a6238', '#f6ecd4', '#2f6270'], abs: 42, sat: 0.62, light: 1.04, tint: { h: 42, s: 0.28 } },
   { id: 'ametista', name: 'Ametista', rar: 'comum', cores: ['#7a3cc0', '#36205e', '#c6a4ee', '#ece4f6'], abs: 282, sat: 0.85, light: 0.96, tint: { h: 282, s: 0.32 } },
   { id: 'coral', name: 'Coral', rar: 'comum', cores: ['#ee6a54', '#2e4e70', '#ffcab0', '#ffdc84'], abs: 8, sat: 0.9, light: 1.02, tint: { h: 8, s: 0.34 } },
   { id: 'menta', name: 'Menta', rar: 'comum', cores: ['#78d8bc', '#2c6c64', '#eaf8f2', '#f0a2b6'], abs: 158, sat: 0.7, light: 1.1, tint: { h: 158, s: 0.26 } },
@@ -58,7 +58,7 @@ const SKINS = [
   /* ---------- SUPER-COMUNS: cor + habilidades na cor da skin ---------- */
   /* ouro: tudo que não é pele puxa para o dourado */
   { id: 'dourada', name: 'Dourada', rar: 'super-comum', cores: ['#d4a020', '#8a5a12', '#f8dc80', '#4a2c10'], gold: true, fx: ['#ffd23a'] },
-  { id: 'gelo', name: 'Gelo', rar: 'super-comum', cores: ['#9cd8f2', '#e6f6ff', '#3a7cb6', '#1a3c66'], abs: 192, sat: 0.75, light: 1.16, tint: { h: 192, s: 0.3 }, fx: ['#8fe8ff'] },
+  { id: 'gelo', name: 'Gelo', rar: 'super-comum', cores: ['#7ec8ea', '#2f6ea8', '#d8f4ff', '#163a62'], abs: 192, sat: 0.78, light: 1.08, tint: { h: 192, s: 0.34 }, fx: ['#8fe8ff'] },
   { id: 'lava', name: 'Lava', rar: 'super-comum', cores: ['#d4401c', '#2a1612', '#ffae2a', '#ff6a2a'], abs: 14, sat: 1.3, light: 0.95, tint: { h: 14, s: 0.42 }, fx: ['#ff5a1f'] },
   { id: 'toxico', name: 'Tóxico', rar: 'super-comum', cores: ['#78d22a', '#2a3222', '#d6fa4a', '#9a40f0'], abs: 96, sat: 1.35, light: 1.02, tint: { h: 96, s: 0.45 }, fx: ['#7dff3a'] },
   { id: 'choque', name: 'Rosa Choque', rar: 'super-comum', cores: ['#f63aa8', '#2c1638', '#ffcdec', '#36e6f6'], abs: 318, sat: 1.3, light: 1.05, tint: { h: 318, s: 0.42 }, fx: ['#ff4fd8'] },
@@ -87,22 +87,22 @@ const SKINS = [
   { id: 'zumbi', name: 'Zumbi', rar: 'rara', traje: true, ramp: ['#1a2410', '#3a4a22', '#6a8a40', '#c8d8a0'], tex: 'manchas', fx: ['#6a8f20'] },
 
   /* ULTRA RARAS */
-  { id: 'mago', name: 'Mago', rar: 'ultra-rara', traje: true, ramp: ['#120c2e', '#33207a', '#6a48c8', '#c9b6ff'], tex: 'estrelas', fx: ['#a07bff', '#ffe066'] },
-  { id: 'ciborgue', name: 'Ciborgue', rar: 'ultra-rara', traje: true, ramp: ['#0a1620', '#1c4054', '#3fa0c0', '#c8f6ff'], tex: 'circuito', fx: ['#46e6ff', '#ff3bd0'] },
-  { id: 'anjo', name: 'Anjo', rar: 'ultra-rara', traje: true, ramp: ['#3a3420', '#c6b07a', '#f7f1dc', '#fff8e8'], tex: 'bordado', fx: ['#fff1a8', '#9fd4ff'] },
-  { id: 'demonio', name: 'Demônio', rar: 'ultra-rara', traje: true, ramp: ['#14080a', '#3a1014', '#8a2018', '#ffb060'], tex: 'brasas', fx: ['#c41818', '#ff9a3c'] },
-  { id: 'magico', name: 'Mágico', rar: 'ultra-rara', traje: true, ramp: ['#0c0c14', '#2a1030', '#7a2060', '#f2efe6'], tex: 'listras', fx: ['#e0306a', '#ffe9c0'] },
+  { id: 'mago', name: 'Mago', rar: 'ultra-rara', traje: true, acc: ['aureola'], ramp: ['#120c2e', '#33207a', '#6a48c8', '#c9b6ff'], tex: 'estrelas', fx: ['#a07bff', '#ffe066'] },
+  { id: 'ciborgue', name: 'Ciborgue', rar: 'ultra-rara', traje: true, acc: ['antena-holo'], ramp: ['#0a1620', '#1c4054', '#3fa0c0', '#c8f6ff'], tex: 'circuito', fx: ['#46e6ff', '#ff3bd0'] },
+  { id: 'anjo', name: 'Anjo', rar: 'ultra-rara', traje: true, acc: ['aureola'], ramp: ['#3a3420', '#c6b07a', '#f7f1dc', '#fff8e8'], tex: 'bordado', fx: ['#fff1a8', '#9fd4ff'] },
+  { id: 'demonio', name: 'Demônio', rar: 'ultra-rara', traje: true, acc: ['chifres'], ramp: ['#14080a', '#3a1014', '#8a2018', '#ffb060'], tex: 'brasas', fx: ['#c41818', '#ff9a3c'] },
+  { id: 'magico', name: 'Mágico', rar: 'ultra-rara', traje: true, acc: ['cartola'], ramp: ['#0c0c14', '#2a1030', '#7a2060', '#f2efe6'], tex: 'listras', fx: ['#e0306a', '#ffe9c0'] },
   { id: 'vampiro', name: 'Vampiro', rar: 'ultra-rara', traje: true, ramp: ['#0a0608', '#1a0810', '#4a1020', '#a81830'], tex: 'bordado', fx: ['#8e1238', '#d070ff'] },
   { id: 'astronauta', name: 'Astronauta', rar: 'ultra-rara', traje: true, ramp: ['#1a2430', '#4a5668', '#e8eef4', '#ff7a1a'], tex: 'metal', fx: ['#ff9e2a', '#3aa0ff'] },
   { id: 'heroi', name: 'Super-herói', rar: 'ultra-rara', traje: true, ramp: ['#0a1440', '#16308f', '#2f6bff', '#d6e6ff'], tex: 'emblema', fx: ['#245bff', '#ffcf33'] },
   { id: 'pirata-fantasma', name: 'Pirata Fantasma', rar: 'ultra-rara', traje: true, ramp: ['#041820', '#0a4050', '#3a90a0', '#d0f0f0'], tex: 'listras', fx: ['#2ad0c0', '#e8d8ff'] },
   { id: 'cavaleiro-sombrio', name: 'Cavaleiro Sombrio', rar: 'ultra-rara', traje: true, ramp: ['#0a0608', '#2a1018', '#6a1828', '#c0a0a8'], tex: 'metal', fx: ['#ff2040', '#6a0a18'] },
-  { id: 'robo', name: 'Robô Gigante', rar: 'ultra-rara', traje: true, ramp: ['#101418', '#2a3848', '#6a8098', '#d0e0f0'], tex: 'metal', fx: ['#40e0ff', '#ffb020'] },
-  { id: 'alienigena', name: 'Alienígena', rar: 'ultra-rara', traje: true, ramp: ['#06140c', '#123020', '#3a8a40', '#c0f0a0'], tex: 'manchas', fx: ['#39ff6a', '#b06bff'] },
-  { id: 'cyberpunk', name: 'Cyberpunk', rar: 'ultra-rara', traje: true, ramp: ['#120818', '#3a1040', '#c02080', '#40e8f0'], tex: 'circuito', fx: ['#ff4d9a', '#7af0ff'] },
+  { id: 'robo', name: 'Robô Gigante', rar: 'ultra-rara', traje: true, acc: ['antena-holo'], ramp: ['#101418', '#2a3848', '#6a8098', '#d0e0f0'], tex: 'metal', fx: ['#40e0ff', '#ffb020'] },
+  { id: 'alienigena', name: 'Alienígena', rar: 'ultra-rara', traje: true, acc: ['antena-holo'], ramp: ['#06140c', '#123020', '#3a8a40', '#c0f0a0'], tex: 'manchas', fx: ['#39ff6a', '#b06bff'] },
+  { id: 'cyberpunk', name: 'Cyberpunk', rar: 'ultra-rara', traje: true, acc: ['antena-holo'], ramp: ['#120818', '#3a1040', '#c02080', '#40e8f0'], tex: 'circuito', fx: ['#ff4d9a', '#7af0ff'] },
   { id: 'ninja-gelo', name: 'Ninja de Gelo', rar: 'ultra-rara', traje: true, ramp: ['#061018', '#103040', '#4aa0c8', '#e8f6ff'], tex: 'gelo', fx: ['#3ec8ff', '#a0ffe8'] },
-  { id: 'realeza', name: 'Realeza', rar: 'ultra-rara', traje: true, ramp: ['#2a1808', '#6a4010', '#d4a017', '#fff0c0'], tex: 'bordado', fx: ['#e8b000', '#5b2ad6'] },
-  { id: 'cientista', name: 'Cientista Maluco', rar: 'ultra-rara', traje: true, ramp: ['#101418', '#2a3038', '#8a9098', '#e8ffe0'], tex: 'circuito', fx: ['#b6ff4a', '#4ad0ff'] },
+  { id: 'realeza', name: 'Realeza', rar: 'ultra-rara', traje: true, acc: ['coroa'], ramp: ['#2a1808', '#6a4010', '#d4a017', '#fff0c0'], tex: 'bordado', fx: ['#e8b000', '#5b2ad6'] },
+  { id: 'cientista', name: 'Cientista Maluco', rar: 'ultra-rara', traje: true, acc: ['antena-holo'], ramp: ['#101418', '#2a3038', '#8a9098', '#e8ffe0'], tex: 'circuito', fx: ['#b6ff4a', '#4ad0ff'] },
   { id: 'mumia', name: 'Múmia', rar: 'ultra-rara', traje: true, ramp: ['#3a2a14', '#8a7040', '#d8c090', '#f4efe0'], tex: 'faixas', fx: ['#e8d2a0', '#2a6a4a'] },
   { id: 'palhaco', name: 'Palhaço Sinistro', rar: 'ultra-rara', traje: true, ramp: ['#1a0610', '#6a1020', '#e02040', '#f0e8d0'], tex: 'listras', fx: ['#ff4d6a', '#39d64a'] },
   { id: 'saci', name: 'Saci', rar: 'ultra-rara', traje: true, ramp: ['#2a0606', '#8a1010', '#e03020', '#f0c060'], tex: 'bordado', fx: ['#ff7a18', '#1f8a3a'] },
@@ -114,9 +114,9 @@ const SKINS = [
     falas: { intro: ['Pode me derrubar. Eu volto das cinzas.', 'Cada queda me deixa mais quente.'], win: ['Fogo novo, vitória antiga.', 'Das cinzas, sempre de pé.'] } },
   { id: 'espectro', name: 'Espectro', rar: 'mitica', traje: true, tex: 'espectro', ramp: ['#140c28', '#4a2878', '#a070d0', '#f0e8ff'], fx: ['#c8a0ff', '#6a48c0'],
     falas: { intro: ['Você não acerta o que não está aqui.', 'Já lutei esta luta. Do outro lado.'], win: ['Só restou o eco da sua derrota.', 'Até a próxima assombração.'] } },
-  { id: 'holograma', name: 'Holograma', rar: 'mitica', traje: true, tex: 'holo', ramp: ['#12081c', '#3a1860', '#20c0e0', '#f0e8ff'], fx: ['#88a0ff', '#ff3ea8'],
+  { id: 'holograma', name: 'Holograma', rar: 'mitica', traje: true, tex: 'holo', acc: ['antena-holo'], ramp: ['#12081c', '#3a1860', '#20c0e0', '#f0e8ff'], fx: ['#88a0ff', '#ff3ea8'],
     falas: { intro: ['Projeção carregada. Chance de vitória: cem por cento.', 'Você está lutando contra luz. Boa sorte.'], win: ['Fim da simulação. Resultado salvo.', 'Erro seu. Nenhum erro meu.'] } },
-  { id: 'farao', name: 'Faraó', rar: 'mitica', traje: true, tex: 'farao', ramp: ['#2a1a04', '#8a5a0a', '#e0a81a', '#fff0a0'], ramp2: ['#040a2a', '#0a2070', '#2a5cff', '#9ab8ff'], fx: ['#ffcc33', '#2a5cff'],
+  { id: 'farao', name: 'Faraó', rar: 'mitica', traje: true, tex: 'farao', acc: ['coroa'], ramp: ['#2a1a04', '#8a5a0a', '#e0a81a', '#fff0a0'], ramp2: ['#040a2a', '#0a2070', '#2a5cff', '#9ab8ff'], fx: ['#ffcc33', '#2a5cff'],
     falas: { intro: ['Curve-se diante da areia eterna.', 'Meu reino tem mil anos. Sua luta, três rounds.'], win: ['Mais um nome gravado na pirâmide.', 'A areia guarda quem perde.'] } },
   { id: 'dragao', name: 'Dragão', rar: 'mitica', traje: true, tex: 'escamas', acc: ['asas-dragao', 'chifres-dragao', 'cauda-dragao'], ramp: ['#14080c', '#4a1420', '#a83828', '#e8b060'], fx: ['#d4522a', '#ffc14a'],
     falas: { intro: ['O chão treme quando eu acordo.', 'Escama, fogo e paciência. Você tem pouco dos três.'], win: ['Mais um tesouro: a sua derrota.', 'O dragão não divide o céu.'] } },
@@ -170,7 +170,7 @@ const Skins = {
     if (!Skins.cabecaCoberta(fid)) return acc;
     return acc.filter((a) => !Skins.ACC_CABECA.has(a));
   },
-  ACC_CABECA: new Set(['coroa-estelar', 'chifres-dragao', 'orelhas-lobo', 'coroa-hibisco']),
+  ACC_CABECA: new Set(['coroa-estelar', 'chifres-dragao', 'orelhas-lobo', 'coroa-hibisco', 'coroa', 'chifres', 'aureola', 'antena-holo', 'cartola']),
   /* capacete, mascara, capuz ou cabeca que nao e de gente: peca de cabeca nao entra */
   cabecaCoberta(fid) {
     return Skins.PRAIA_COBERTO.has(fid);
@@ -510,7 +510,7 @@ const Skins = {
     const Pd = D ? {} : null;
     const W4 = W * 4;
     const cintoTop = querCinto ? new Int16Array(FW) : null;
-    /* mitica: cabelo (e no holograma/espectro o corpo todo) tambem muda */
+    /* mitica: so Espectro e Holograma pintam o cabelo. Pele, rosto e barba ficam. */
     const extra = sk.rar === 'mitica' && sk.tex !== 'verao' ? (Skins.MITICA_EXTRA[sk.tex] || null) : null;
     /* faixa da rampa de cada peca: a maior no meio, as mais escuras que ela
        abaixo e as mais claras acima, na ordem de luz do desenho (o branco da
@@ -600,7 +600,7 @@ const Skins = {
             if (!v) {
               /* escuro dentro da roupa (dobra, pontinho): entra na peca */
               const vz = (px[i] > 75 || px[i + 1] > 75 || px[i + 2] > 75) ? null : Skins._vizPeca(m, p, W);
-              if (!vz) { if (extra && extra.corpo) Skins._corpoPx(sk, extra.corpo, px, i, x, y, cx, cy, x0, y0, bw, bh); continue; }
+              if (!vz) continue;
               s = vz[0]; tipo = vz[1] >= 7 ? 1 : 2;
             } else {
               if (v === 2) { if (efeito) efeito(i); continue; }
@@ -612,7 +612,7 @@ const Skins = {
               s = v >> 4;
               if (v & 8) tipo = 3; /* linha escura da peca */
             }
-            if (!s || !pecas[s - 1]) { if (extra && extra.corpo) Skins._corpoPx(sk, extra.corpo, px, i, x, y, cx, cy, x0, y0, bw, bh); continue; }
+            if (!s || !pecas[s - 1]) continue;
             if (pecas[s - 1][11] === 'n') continue; /* objeto (bola, tablet): fica como esta */
             const r = px[i], g = px[i + 1], b = px[i + 2];
             const pc = pecas[s - 1];
@@ -623,7 +623,7 @@ const Skins = {
             }
             if (sk.keepWhite && (Math.max(r, g, b) + Math.min(r, g, b)) / 510 > 0.8 && (Math.max(r, g, b) - Math.min(r, g, b)) < 40) continue; /* camisa branca */
             const lab = Skins._lab(r, g, b), L = lab[0];
-            if ((tipo === 1 || tipo === 2) && (L > 24 || Math.hypot(lab[1], lab[2]) > 16)) { if (extra && extra.corpo) Skins._corpoPx(sk, extra.corpo, px, i, x, y, cx, cy, x0, y0, bw, bh); continue; }
+            if ((tipo === 1 || tipo === 2) && (L > 24 || Math.hypot(lab[1], lab[2]) > 16)) continue;
             sk._pxPeca = s;
             sk._pxTipo = tipo;
             /* luz da peca levada para a faixa dela na rampa */
@@ -1206,22 +1206,19 @@ const Skins = {
       case 'malha-fina': return at(cl(l + ((lx % 3 === 0 && ly % 3 === 0) ? 0.05 : 0)));
       case 'cetim': return at(cl(Math.pow(l, 0.9) + (l > 0.5 && (lx + ly) % 6 === 0 ? 0.06 : 0)));
       case 'rasgado': {
-        /* desbotado, com mancha escura e rasgo (buraco escuro de borda clara) */
-        const n = Skins._fbm(lx * 0.09 + 3, ly * 0.09 + 11);
-        if (n > 0.7) return at(cl(l * 0.25));
-        if (n > 0.66) return at(cl(l + 0.18));
-        const m = Skins._fbm(lx * 0.05 + 40, ly * 0.05 + 7);
-        if (m > 0.6) return Skins._mixc(at(cl(l * 0.7)), R.a(cl(l * 0.8)), 0.45);
-        return at(l);
+        /* pano gasto em dois tons, com um rasgo grande e raro */
+        const n = Skins._fbm(lx * 0.04 + 3, ly * 0.04 + 11);
+        if (n > 0.78) return at(cl(l * 0.35));
+        return at(cl(l * 0.96));
       }
       case 'astros': {
-        /* estrela de 4 pontas e lua crescente douradas, esparsas */
+        /* poucas estrelas grandes no manto, sem pontinho espalhado */
         if (P.borda) return at(l);
-        const S = 17, row = Math.floor(ly / S), col = Math.floor((lx + (row % 2) * 8) / S);
-        const fx = ((lx + (row % 2) * 8) % S) - 8, fy = (ly % S) - 8;
-        const ax = Math.abs(fx), ay = Math.abs(fy), tipo = ((row * 7 + col * 13) >>> 0) % 3;
-        if (tipo === 0 && ((ax === 0 && ay <= 2) || (ay === 0 && ax <= 2))) return ax + ay === 0 ? [255, 250, 220] : R.ouro(cl(0.6 + l * 0.4));
-        if (tipo === 1) { const d1 = fx * fx + fy * fy, d2 = (fx - 2) * (fx - 2) + (fy + 1) * (fy + 1); if (d1 <= 9 && d2 > 6) return R.ouro(cl(0.55 + l * 0.45)); }
+        const S = 28, row = Math.floor(ly / S), col = Math.floor((lx + (row % 2) * 14) / S);
+        if (((row * 7 + col * 13) >>> 0) % 3 !== 0) return at(l);
+        const fx = ((lx + (row % 2) * 14) % S) - 14, fy = (ly % S) - 14;
+        const ax = Math.abs(fx), ay = Math.abs(fy);
+        if ((ax === 0 && ay <= 3) || (ay === 0 && ax <= 3)) return ax + ay === 0 ? [255, 250, 220] : R.ouro(cl(0.62 + l * 0.35));
         return at(l);
       }
       case 'painel': {
@@ -1237,11 +1234,10 @@ const Skins = {
         return at(l);
       }
       case 'bio': {
-        /* manchas que brilham (bioluminescencia) com borda clara */
-        const n = Skins._fbm(lx * 0.08 + 5, ly * 0.08 + 2);
-        if (n > 0.64) return Skins._mixc(R.a(cl(0.6 + l * 0.4)), [255, 255, 255], (n - 0.64) * 1.5);
-        if (n > 0.6) return at(cl(l + 0.3));
-        return at(cl(l * 0.9));
+        /* poucas manchas grandes que brilham, sem chuvisco */
+        const n = Skins._fbm(lx * 0.045 + 5, ly * 0.045 + 2);
+        if (n > 0.72) return Skins._mixc(R.a(cl(0.55 + l * 0.35)), [230, 255, 236], (n - 0.72) * 1.2);
+        return at(l);
       }
       case 'circuito': {
         /* jaqueta lisa com uma costura neon: a grade antiga virava ruido */
@@ -1250,9 +1246,8 @@ const Skins = {
       }
       case 'geada': {
         if (P.borda2 && !P.borda) return at(cl(l * 0.5 + 0.55));
-        if (h % 41 === 0) return [236, 255, 255];
-        const cr = (lx + ly) % 13 === 0 || (lx - ly + 520) % 13 === 0;
-        return cr && !P.borda ? at(cl(l + 0.25)) : at(l);
+        if (h % 67 === 0) return [236, 255, 255];
+        return at(l);
       }
       case 'folhas': {
         if (P.borda) return at(l);
@@ -1263,30 +1258,28 @@ const Skins = {
         return at(l);
       }
       case 'lava': {
-        const dark = at(cl(l * 0.75));
+        /* carvao limpo, com poucas brasas grandes no peito e na barra */
+        const dark = at(cl(l * 0.82));
         if (P.borda) return dark;
-        const n = Math.sin(lx * 0.42 + Math.sin(ly * 0.23) * 2.2) + Math.sin(ly * 0.37 - lx * 0.11);
-        if (Math.abs(n) < 0.09) return R.a(0.95);
-        if (Math.abs(n) < 0.2) return R.a(cl(0.45 + l * 0.4));
+        if (ly % 26 === 5 && lx % 21 === 7 && l > 0.3) return R.a(0.9);
         return dark;
       }
       case 'brocado': return at(l);
       case 'losangos': {
         /* losango grande, dois tons, sem xadrez miudo */
-        const a = Math.floor((lx + ly) / 24), b = Math.floor((lx - ly + 1300) / 24);
-        return (a + b) % 2 ? R.x(cl(l * 0.9 + 0.04)) : at(l);
+        const a = Math.floor((lx + ly) / 36), b = Math.floor((lx - ly + 1300) / 36);
+        return (a + b) % 2 ? R.x(cl(l * 0.92 + 0.03)) : at(l);
       }
       case 'ataduras': {
         const d = (lx + ly * 2 + Math.floor(ly / 9) * 3) % 10;
         if (d === 0) return at(cl(l * 0.4));
         if (d === 1) return at(cl(l * 0.85));
-        if (h % 23 === 0) return R.a(cl(l * 0.8));
-        return at(cl(l + (Math.floor((lx + ly * 2) / 10) % 3 === 0 ? 0.05 : 0)));
+        return at(cl(l + (Math.floor((lx + ly * 2) / 10) % 3 === 0 ? 0.04 : 0)));
       }
       case 'jaleco': {
         /* jaleco branco com respingos de quimica verde */
         const n = Skins._fbm(lx * 0.11 + 17, ly * 0.11 + 3);
-        if (n > 0.71) return (R.x || R.a)(cl(0.55 + l * 0.45));
+        if (n > 0.8) return (R.x || R.a)(cl(0.55 + l * 0.4));
         return at(l);
       }
       case 'redemoinho': {
@@ -1481,7 +1474,7 @@ const Skins = {
       if (ly % 11 === 0) return at(k * 0.45);
       if (ly % 11 === 1) out = at(cl(k + 0.18));
       if (ly % 11 === 2 && lx % 14 === 4) return [235, 235, 225];
-      if (k > 0.82 && h % 5 === 0) return [255, 255, 245];
+      if (k > 0.86 && h % 17 === 0) return [255, 255, 245];
       return out;
     }
     if (m === 'listras') {
@@ -1503,30 +1496,31 @@ const Skins = {
       return base;
     }
     if (m === 'circuito') {
-      /* trilhas de circuito acesas em cima da roupa escura */
-      const dark = at(cl(l * 0.6));
+      /* poucas trilhas largas: a roupa continua lisa, sem grade miuda */
+      const dark = at(cl(l * 0.62 + 0.04));
       if (borda) return dark;
-      const gx = lx % 12 === 0, gy = ly % 12 === 0;
-      const cel = ((Math.floor(lx / 12) * 31 + Math.floor(ly / 12) * 17) >>> 0) % 5;
-      if (gx && gy && cel < 3) return c2(1);
-      if ((gx && cel < 2) || (gy && cel > 2)) return c2(cl(0.55 + l * 0.5));
+      const gx = lx % 18 === 0, gy = ly % 18 === 0;
+      const cel = ((Math.floor(lx / 18) * 31 + Math.floor(ly / 18) * 17) >>> 0) % 5;
+      if (gx && gy && cel === 0) return c2(0.95);
+      if ((gx && cel < 2) || (gy && cel === 4)) return c2(cl(0.5 + l * 0.4));
       return dark;
     }
     if (m === 'estrelas') {
-      if (borda) return base;
-      const S = 15, row = Math.floor(ly / S);
-      const fx = ((lx + (row % 2) * 7) % S) - 7, fy = (ly % S) - 7;
+      /* poucas estrelas grandes, so no pano claro: nada de pontinho espalhado */
+      if (borda || baixo) return base;
+      const S = 26, row = Math.floor(ly / S), col = Math.floor((lx + (row % 2) * 13) / S);
+      if (((col * 17 + row * 31) >>> 0) % 3 !== 0) return base;
+      const fx = ((lx + (row % 2) * 13) % S) - 13, fy = (ly % S) - 13;
       const ax = Math.abs(fx), ay = Math.abs(fy);
-      if ((ax === 0 && ay <= 2) || (ay === 0 && ax <= 2)) return ax + ay === 0 ? [255, 252, 225] : ouro(cl(0.6 + l * 0.4));
+      if ((ax === 0 && ay <= 3) || (ay === 0 && ax <= 3)) return ax + ay === 0 ? [255, 252, 225] : ouro(cl(0.62 + l * 0.35));
       return base;
     }
     if (m === 'brasas') {
-      /* rachaduras com brasa por baixo da roupa escura */
-      const dark = at(cl(l * 0.7));
+      /* carvao limpo com poucas brasas na barra e no peito, sem rachadura miuda */
+      const dark = at(cl(l * 0.78 + 0.02));
       if (borda) return dark;
-      const n = Math.sin(lx * 0.42 + Math.sin(ly * 0.23) * 2.2) + Math.sin(ly * 0.37 - lx * 0.11);
-      if (Math.abs(n) < 0.09) return [255, 200 * (0.6 + l * 0.4), 70];
-      if (Math.abs(n) < 0.2) return c2(cl(0.5 + l * 0.4));
+      if (ly % 23 === 4 && lx % 19 === 6 && l > 0.28) return [255, 156, 58];
+      if (!baixo && v > 0.3 && v < 0.36 && Math.abs(u - 0.5) < 0.08) return c2(cl(0.55 + l * 0.35));
       return dark;
     }
     if (m === 'bordado') {
@@ -1548,16 +1542,16 @@ const Skins = {
       return base;
     }
     if (m === 'manchas') {
+      /* poucas manchas grandes, sem chuvisco */
       if (borda) return base;
-      const n = Math.sin(lx * 0.3) * Math.sin(ly * 0.27) + Math.sin((lx + ly) * 0.13) * 0.6;
-      return n > 0.62 ? c2(cl(0.35 + l * 0.55)) : base;
+      const n = Math.sin(lx * 0.11) * Math.sin(ly * 0.1) + Math.sin((lx + ly) * 0.05) * 0.45;
+      return n > 0.78 ? c2(cl(0.4 + l * 0.45)) : base;
     }
     if (m === 'gelo') {
-      /* geada: borda clara, cristais brilhando */
+      /* geada: borda clara e um brilho raro, sem grade de cristal */
       if (borda2 && !borda) return at(cl(l * 0.5 + 0.55));
-      if (h % 41 === 0) return [235, 255, 255];
-      const cr = (lx + ly) % 13 === 0 || (lx - ly + 260) % 13 === 0;
-      return cr && !borda ? at(cl(l + 0.25)) : base;
+      if (h % 67 === 0) return [235, 255, 255];
+      return base;
     }
     if (m === 'folhas') {
       if (borda) return base;
@@ -1573,13 +1567,13 @@ const Skins = {
      a cor final; pode mexer na transparencia (px[i + 3]). u/v = posicao no
      corpo (0..1). As texturas ficam presas a celula, entao brilham um pouco
      de um quadro para o outro, como tecido magico. */
-  /* MITICAS: o que muda alem da roupa. cab = cabelo pintado no tema;
-     corpo = pele, rosto e contorno tambem (holograma e espectro sao o corpo todo) */
+  /* MITICAS: o que muda alem da roupa. cab = cabelo pintado no tema.
+     Pele, rosto, olhos e barba ficam em todas, inclusive Espectro e Holograma. */
   MITICA_EXTRA: {
-    galaxia: { cab: 'astral' }, chamas: { cab: 'fogo' }, espectro: { cab: 'fantasma', corpo: 'fantasma' },
-    holo: { cab: 'holo', corpo: 'holo' }, farao: { cab: 'nemes' }, escamas: { cab: 'brasa' },
+    galaxia: { cab: 'astral' }, chamas: { cab: 'fogo' }, espectro: { cab: 'fantasma' },
+    holo: { cab: 'holo' }, farao: { cab: 'nemes' }, escamas: { cab: 'brasa' },
     mares: { cab: 'mar' }, pelagem: { cab: 'pelo' },
-    magma: {}, pesadelo: { cab: 'sombra', corpo: 'palida' },
+    magma: {}, pesadelo: { cab: 'sombra' },
   },
   BAYER4: [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5],
   _h2(x, y) {
@@ -1816,7 +1810,7 @@ const Skins = {
         const pl = (y - sk._yn) % 6;
         return pl === 0 ? at(Math.max(0, l * 0.92 - 0.2)) : Skins._mixc(at(Math.min(1, l * 0.92 + 0.12)), sk._fx2 || [255, 196, 90], 0.22);
       }
-      const e = Skins._escama(x - x0, y - y0, 12, 7, 7.6);
+      const e = Skins._escama(x - x0, y - y0, 16, 9, 9.2);
       /* a escama entra como relevo sobre a luz do desenho: placas de armadura,
          dobras e musculos continuam aparecendo por baixo */
       let out = at(Math.max(0, Math.min(1, l * 0.92 + ((1 - e.d) - 0.5) * 0.3 - e.dy * 0.1)));
@@ -1830,7 +1824,7 @@ const Skins = {
          como janela para o mar); embaixo cauda de escamas pequenas furta-cor */
       if (l < 0.1) return at(l * 0.6);
       if (sk._pxBaixo) {
-        const e = Skins._escama(x - x0, y - y0, 8, 5, 5);
+        const e = Skins._escama(x - x0, y - y0, 12, 7, 7);
         const iri = 0.5 + 0.5 * Math.sin((x - x0 + y - y0) * 0.11);
         let out = Skins._mixc(at(Math.min(1, l * 0.58 + (1 - e.d) * 0.22 + 0.04)), sk._fx2 || [255, 110, 200], iri * 0.38);
         if (e.d > 0.84) out = at(Math.max(0, l * 0.34));
@@ -2154,8 +2148,9 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
     });
     const fx2 = FX_LENDA[fid] || [livre(h2, 0.8, 0.48), livre(h2 + 42, 0.7, 0.62)];
     if (tex) {
+      const accL = tex === 'chamas' ? ['asas-fenix'] : tex === 'escamas' ? ['asas-dragao', 'chifres-dragao', 'cauda-dragao'] : tex === 'mares' ? ['cauda-sereia'] : tex === 'pelagem' ? ['orelhas-lobo'] : tex === 'galaxia' ? ['coroa-estelar'] : tex === 'farao' ? ['coroa'] : tex === 'holo' ? ['antena-holo'] : [];
       SKINS.push({
-        id: idL, name: n2, rar: 'mitica', traje: true, tex, only, ramp: rampaMitica(tex, h2), fx: fx2,
+        id: idL, name: n2, rar: 'mitica', traje: true, tex, only, acc: accL, ramp: rampaMitica(tex, h2), fx: fx2,
         ...(tex === 'farao' ? { ramp2: rampaPedra(PEDRA[fid] != null ? PEDRA[fid] : 222) } : {}),
         price: precoFaixa('mitica', h2, true),
         falas: {

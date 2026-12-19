@@ -753,19 +753,20 @@ const SkinFx = {
       /* rara+: brilho na cor da skin em volta do projetil */
       const praiaProj = typeof Skins !== 'undefined' && this.owner && Skins.get(this.owner.skin).praia;
       if (sp.tier >= 2 && this.type === 'proj' && game && !game.reduced && ctx.createRadialGradient) {
-        const r = (praiaProj ? 22 : 34) * (this.scale || 1);
+        const r = (praiaProj ? 22 : (sp.tier >= 3 ? 42 : 40)) * (this.scale || 1);
         ctx.save();
         ctx.globalCompositeOperation = praiaProj ? 'source-over' : 'lighter';
         const g = ctx.createRadialGradient(this.x, this.y, 2, this.x, this.y, r);
-        g.addColorStop(0, SkinFx.rgba(sp.c1, praiaProj ? 0.22 : 0.55));
+        g.addColorStop(0, SkinFx.rgba(sp.c1, praiaProj ? 0.22 : (sp.tier >= 3 ? 0.5 : 0.46)));
         g.addColorStop(1, SkinFx.rgba(sp.c1, 0));
         ctx.fillStyle = g;
         ctx.beginPath(); ctx.arc(this.x, this.y, r, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
         /* rara e ultra: rastro com o tema da skin (faisca, folha, pena, bit...) */
-        if (sp.tier < 4 && !(typeof Skins !== 'undefined' && Skins.get(this.owner.skin).praia) && ((this.age | 0) % (sp.tier >= 3 ? 2 : 4)) === 0) {
+        if (sp.tier < 4 && !(typeof Skins !== 'undefined' && Skins.get(this.owner.skin).praia) && ((this.age | 0) % (sp.tier >= 3 ? 1 : 2)) === 0) {
           const dir = (this.vx || 0) < 0 ? -1 : 1;
           SkinFx.solta(game, SkinFx.estiloFx(this.owner.skin), sp, this.x - dir * 10, this.y + (Math.random() - 0.5) * 14, -dir * 0.6, (Math.random() - 0.5) * 0.6);
+          if (sp.tier >= 3) SkinFx.solta(game, SkinFx.estiloFx(this.owner.skin), sp, this.x - dir * 16, this.y + (Math.random() - 0.5) * 18, -dir * 0.4, (Math.random() - 0.5) * 0.8);
         }
       }
       if (sp.tier >= 4 && this.type === 'proj') {
@@ -817,9 +818,9 @@ const SkinFx = {
       if (sp.tier >= 3) SkinFx.ring(this, x, y, sp.c2, 90, 20, 4);
       /* rara e ultra: estouro com o tema da skin (a praia tem o dela) */
       const praiaSk = owner && typeof Skins !== 'undefined' && Skins.get(owner.skin).praia;
-      if (sp.tier < 4 && !this.reduced && !praiaSk) SkinFx.estouro(this, SkinFx.estiloFx(owner && owner.skin), sp, x, y, sp.tier >= 3 ? 9 : 5);
+      if (sp.tier < 4 && !this.reduced && !praiaSk) SkinFx.estouro(this, SkinFx.estiloFx(owner && owner.skin), sp, x, y, sp.tier >= 3 ? 12 : 8);
       if (sp.tier >= 4) {
-        SkinFx.ring(this, x, y, '#ffffff', 120, 24, 8);
+        SkinFx.ring(this, x, y, sp.c2 || sp.c1, 120, 24, 8);
         SkinFx.ring(this, x, y, sp.c1, 150, 30, 12);
         if (!this.reduced) SkinFx.impacto(this, SkinFx.estilo(owner && owner.skin), sp, x, y);
       }

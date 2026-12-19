@@ -52,7 +52,7 @@ const dobraNaRoupa = (base, m, p, i, W) => {
   }
 
   /* recolor com mascara, lutador por lutador (pele/cabelo/rosto intactos) */
-  const SKINS_TESTE = ['rival', 'neon', 'sombria', 'areia', 'dourada', 'lava', 'cavaleiro', 'ninja', 'mago', 'cosmico'];
+  const SKINS_TESTE = ['rival', 'neon', 'sombria', 'areia', 'dourada', 'lava', 'cavaleiro', 'ninja', 'mago', 'demonio', 'cosmico', 'espectro', 'holograma', 'fenix'];
   const amostra = folhas.filter((id, i) => i % 3 === 0 || ['du', 'qwen', 'mis', 'milena', 'dandara-query', 'felipinho', 'urbano', 'lyra'].includes(id));
   for (const id of amostra) {
     const info = SKIN_MASCARAS[id];
@@ -97,7 +97,7 @@ const dobraNaRoupa = (base, m, p, i, W) => {
         }
         else { tot++; if (Math.abs(px[i] - base[i]) + Math.abs(px[i + 1] - base[i + 1]) + Math.abs(px[i + 2] - base[i + 2]) > 24) mudou++; }
       }
-      check(`${id} ${sk}: ${pintaCab ? 'pele, rosto' : 'pele, rosto, cabelo'} e contorno intactos (so dobra escura dentro da roupa muda)`, mexeuFora === 0, mexeuFora);
+      check(`${id} ${sk}: pele, rosto, barba${pintaCab ? '' : ', cabelo'} e contorno intactos (so dobra escura dentro da roupa muda)`, mexeuFora === 0, mexeuFora);
       if (pintaCab && cabTot > 400) check(`${id} ${sk}: espectro e holograma pintam o cabelo sem apagar o traco`, mexeuCab >= cabTot * 0.5, { mexeuCab, cabTot });
       if (!def.fx) check(`${id} ${sk}: comum nao mexe no efeito`, mexeuEfeito === 0, mexeuEfeito);
       check(`${id} ${sk}: linha escura da peca continua escura`, linhaClara === 0, linhaClara);
