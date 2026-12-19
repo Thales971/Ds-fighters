@@ -13,10 +13,10 @@ Imagens de exemplo ficam em `docs/skins/`.
 
 Cada lutador do elenco tem pelo menos duas skins em cada raridade (as globais) e mais **duas exclusivas** temáticas (`id` terminado em `-alfa` e `-lenda`), de rara e ultra rara, ou rara e mítica nos chefes. Além disso, cada lutador tem duas skins de praia:
 
-- **Praia** (ultra rara, 1.500–2.500 🪙): a própria roupa do lutador vira camisa havaiana (hibisco de cinco pétalas com folha, preso ao corpo e escurecendo nas dobras) e bermuda de outra cor com o cós claro. O especial ganha respingo, onda, areia e bolhas.
-- **Verão Lendário** (mítica, 3.200–5.000 🪙): camisa em degradê de pôr do sol com hibisco branco, bermuda de onda e luz dourada de fim de tarde no contorno. O golpe usa o tema de ondas das míticas e cada lutador ganha três falas de entrada e três de vitória.
+- **Praia** (ultra rara, 1.500–2.500 🪙): camisa de verão e bermuda em paleta limpa (coral, turquesa, azul-marinho, amarelo, branco, verde-água), com poucas flores grandes. Quem é baseado em pessoa real fica de camisa e bermuda. Lutador 100% fictício adulto pode usar traje de banho de jogo de luta: bermuda nos masculinos, top esportivo e short nas femininas. Rosto, barba e cabelo ficam visíveis. Sem chapéu, óculos ou colar colado. O especial ganha respingo, onda e areia translúcidos.
+- **Verão Lendário** (mítica, 3.200–5.000 🪙): a mesma regra de traje, em degradê de pôr do sol e luz quente suave no contorno. O golpe usa o tema de ondas das míticas e cada lutador ganha três falas de entrada e três de vitória.
 
-**Nenhuma skin cola PNG por cima do lutador.** Chapéu, óculos, asa e cauda em PNG ficavam com cara de adesivo, então todo o visual é pintado dentro do próprio sprite: a roupa original é repintada pela luminosidade, com material e estampa presos ao corpo de cada quadro, seguindo dobra, sombra e contorno do desenho. A folha recolorida só é gerada quando a skin entra em cena, e o cache continua em 8 folhas.
+**Rara, ultra rara e praia pintam a roupa dentro do sprite**, em 2–3 tons, seguindo dobra e sombra. As míticas globais ganham de volta a silhueta (asas, chifres, cauda, coroa, orelhas), alinhada na cabeça medida, sem cobrir o rosto. Capacete, máscara, capuz e cabeça que não é de gente não recebem peça de cabeça. Cabelo e barba só mudam no Espectro e no Holograma, e o traço continua legível. A folha recolorida só é gerada quando a skin entra em cena, e o cache continua em 8 folhas.
 
 ## Raridades
 

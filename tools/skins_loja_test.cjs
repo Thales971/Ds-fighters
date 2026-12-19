@@ -42,7 +42,7 @@ const verao = SKINS.filter((s) => s.lendario);
 check('cada lutador tem a Praia ultra rara na faixa', praia.length >= 64 && praia.every((s) => s.rar === 'ultra-rara' && s.price >= 1500 && s.price <= 2500 && s.tex === 'praia' && s.falas.intro.length && s.falas.win.length));
 check('falas de praia nao se repetem', new Set(praia.flatMap((s) => s.falas.intro.concat(s.falas.win))).size === praia.length * 2);
 check('cada lutador tem o Verao Lendario mitico', verao.length === praia.length && verao.every((s) => s.rar === 'mitica' && s.price >= 3000 && s.price <= 5000 && s.tex === 'verao' && s.falas.intro.length >= 3 && s.falas.win.length >= 3));
-check('nenhuma skin cola PNG por cima: tudo pintado no sprite', SKINS.every((s) => !(s.acc && s.acc.length)) && Skins.accFor('pirata').length === 0);
+check('rara, ultra e praia nao colam PNG; mitica pode ter silhueta', SKINS.every((s) => !(s.acc && s.acc.length) || s.rar === 'mitica') && Skins.accFor('pirata').length === 0 && Skins.accFor('fenix').length > 0);
 check('todo traje com tema tem material ou textura', SKINS.filter((s) => s.traje && s.id !== 'presidente').every((s) => typeof s.tex === 'string' && (Skins.MATERIAIS.includes(s.tex) || ['galaxia', 'chamas', 'espectro', 'holo', 'farao', 'escamas', 'mares', 'pelagem', 'praia', 'verao', 'magma', 'pesadelo'].includes(s.tex))));
 check('toda skin (menos a Original) tem raridade', SKINS.every((s) => s.id === 'original' ? !s.rar : !!Skins.rarity(s.id)));
 check('ha skins em todas as raridades', RARIDADES.every((r) => by(r.id).length >= 4), RARIDADES.map((r) => r.id + ':' + by(r.id).length).join(' '));

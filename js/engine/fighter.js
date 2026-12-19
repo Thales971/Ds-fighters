@@ -2859,7 +2859,7 @@ class Fighter {
     if (layer !== 'back' || typeof ACC_LIST === 'undefined' || typeof accPlacement !== 'function') return;
     const own = SPRITE_LAYOUT.perFighter && SPRITE_LAYOUT.perFighter[this.spriteKey()];
     const accHide = own && own.accHide;
-    const skinAcc = (this.skin && this.skin !== 'original' && typeof Skins !== 'undefined' && !this.shadowSelf) ? Skins.accFor(this.skin) : [];
+    const skinAcc = (this.skin && this.skin !== 'original' && typeof Skins !== 'undefined' && !this.shadowSelf) ? Skins.accFor(this.skin, this.def && this.def.id) : [];
     if (!(skinAcc.length || (typeof accAnyOn === 'function' && accAnyOn())) || (accHide && accHide.includes(pose))) return;
     const L = SPRITE_LAYOUT;
     const sc = (own && own.poseScale && own.poseScale[pose]) || L.drawScale || 1;
@@ -3106,7 +3106,7 @@ class Fighter {
        cajado/elefante colado em cima da cabeca) — melhor sem chapeu que flutuando */
     /* traje da skin (js/data/skins.js) veste os acessorios dele por cima dos
        ligados pelo jogador; no mesmo lugar (slot), o do traje vence */
-    const skinAcc = (this.skin && this.skin !== 'original' && typeof Skins !== 'undefined' && !this.shadowSelf) ? Skins.accFor(this.skin) : [];
+    const skinAcc = (this.skin && this.skin !== 'original' && typeof Skins !== 'undefined' && !this.shadowSelf) ? Skins.accFor(this.skin, this.def && this.def.id) : [];
     if (typeof ACC_LIST !== 'undefined' && typeof accAnyOn === 'function' && (skinAcc.length || accAnyOn()) && !(accHide && accHide.includes(pose))) {
       const L = SPRITE_LAYOUT;
       const ownL = L.perFighter && L.perFighter[this.spriteKey()];

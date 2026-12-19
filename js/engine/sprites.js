@@ -352,7 +352,7 @@ const SpriteGen = {
     const Ms = M && M.w === w ? this._mascaraLinhas(M, rows, fh) : null;
     Skins.recolor(d.data, skinId, this._recolorDef(id), w, Ms);
     x.putImageData(d, 0, 0);
-    const accs = (Skins.accFor(skinId) || []).map((a) => typeof ACC_LIST !== 'undefined' && ACC_LIST.find((q) => q.id === a)).filter(Boolean);
+    const accs = (Skins.accFor(skinId, id) || []).map((a) => typeof ACC_LIST !== 'undefined' && ACC_LIST.find((q) => q.id === a)).filter(Boolean);
     if (accs.length && typeof ACC_IMAGES !== 'undefined' && typeof accPlacement === 'function') {
       const order = (typeof ACC_DRAW_ORDER !== 'undefined') ? ACC_DRAW_ORDER : ['top'];
       accs.sort((p, q) => order.indexOf(p.fit) - order.indexOf(q.fit));

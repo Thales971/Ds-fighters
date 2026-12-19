@@ -81,14 +81,15 @@ const dobraNaRoupa = (base, m, p, i, W) => {
       if (!def || def.id !== sk) continue;
       const px = new Uint8ClampedArray(base);
       Skins.recolor(px, sk, null, W, M);
-      /* mitica pinta o cabelo no tema (e o holograma/espectro, o corpo todo) */
+      /* so Espectro e Holograma pintam o cabelo; as outras miticas deixam cabelo e barba */
       const extra = def.rar === 'mitica' && def.tex !== 'verao' ? (Skins.MITICA_EXTRA[def.tex] || {}) : {};
+      const pintaCab = !!(extra.cab && (def.tex === 'espectro' || def.tex === 'holo'));
       let mexeuFora = 0, mexeuEfeito = 0, mudou = 0, tot = 0, linhaClara = 0, mexeuCab = 0, cabTot = 0;
       for (let p = 0, i = 0; p < W * H; p++, i += 4) {
         if (base[i + 3] < 8) continue;
         const dif = px[i] !== base[i] || px[i + 1] !== base[i + 1] || px[i + 2] !== base[i + 2];
         const v = m[p];
-        if (v === 1) { cabTot++; if (dif) { if (extra.cab) mexeuCab++; else mexeuFora++; } }
+        if (v === 1) { cabTot++; if (dif) { if (pintaCab) mexeuCab++; else mexeuFora++; } }
         else if (v === 0) { if (dif && !extra.corpo && !dobraNaRoupa(base, m, p, i, W)) mexeuFora++; }
         else if (v === 2) { if (dif) mexeuEfeito++; }
         else if (v & 8) { /* linha da peca: muda de cor, mas continua linha escura */
@@ -96,8 +97,8 @@ const dobraNaRoupa = (base, m, p, i, W) => {
         }
         else { tot++; if (Math.abs(px[i] - base[i]) + Math.abs(px[i + 1] - base[i + 1]) + Math.abs(px[i + 2] - base[i + 2]) > 24) mudou++; }
       }
-      check(`${id} ${sk}: ${extra.cab ? 'pele, rosto' : 'pele, rosto, cabelo'} e contorno intactos (so dobra escura dentro da roupa muda)`, mexeuFora === 0, mexeuFora);
-      if (extra.cab && cabTot > 400) check(`${id} ${sk}: mitica pinta o cabelo no tema`, mexeuCab >= cabTot * 0.5, { mexeuCab, cabTot });
+      check(`${id} ${sk}: ${pintaCab ? 'pele, rosto' : 'pele, rosto, cabelo'} e contorno intactos (so dobra escura dentro da roupa muda)`, mexeuFora === 0, mexeuFora);
+      if (pintaCab && cabTot > 400) check(`${id} ${sk}: espectro e holograma pintam o cabelo sem apagar o traco`, mexeuCab >= cabTot * 0.5, { mexeuCab, cabTot });
       if (!def.fx) check(`${id} ${sk}: comum nao mexe no efeito`, mexeuEfeito === 0, mexeuEfeito);
       check(`${id} ${sk}: linha escura da peca continua escura`, linhaClara === 0, linhaClara);
       check(`${id} ${sk}: a roupa muda (>= 55%)`, tot > 0 && mudou >= tot * 0.55, { mudou, tot });

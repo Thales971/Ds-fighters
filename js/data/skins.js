@@ -108,9 +108,9 @@ const SKINS = [
   { id: 'saci', name: 'Saci', rar: 'ultra-rara', traje: true, ramp: ['#2a0606', '#8a1010', '#e03020', '#f0c060'], tex: 'bordado', fx: ['#ff7a18', '#1f8a3a'] },
 
   /* MITICAS: troca de visual (tex = textura propria na roupa), falas extras */
-  { id: 'cosmico', name: 'Guardião Cósmico', rar: 'mitica', traje: true, tex: 'galaxia', ramp: ['#05031a', '#1a0e52', '#4a2aa8', '#c6a8ff'], fx: ['#7a5cff', '#ff7ae0'],
+  { id: 'cosmico', name: 'Guardião Cósmico', rar: 'mitica', traje: true, tex: 'galaxia', acc: ['coroa-estelar'], ramp: ['#05031a', '#1a0e52', '#4a2aa8', '#c6a8ff'], fx: ['#7a5cff', '#ff7ae0'],
     falas: { intro: ['As estrelas escolheram um lado. O meu.', 'Sinta o peso de uma galáxia inteira.'], win: ['Volte quando tiver uma constelação de força.', 'Mais uma estrela apagada.'] } },
-  { id: 'fenix', name: 'Fênix', rar: 'mitica', traje: true, tex: 'chamas', ramp: ['#4a0800', '#c43a00', '#ffb000', '#fff4c0'], fx: ['#ff6a00', '#ffe14a'],
+  { id: 'fenix', name: 'Fênix', rar: 'mitica', traje: true, tex: 'chamas', acc: ['asas-fenix'], ramp: ['#4a0800', '#c43a00', '#ffb000', '#fff4c0'], fx: ['#ff6a00', '#ffe14a'],
     falas: { intro: ['Pode me derrubar. Eu volto das cinzas.', 'Cada queda me deixa mais quente.'], win: ['Fogo novo, vitória antiga.', 'Das cinzas, sempre de pé.'] } },
   { id: 'espectro', name: 'Espectro', rar: 'mitica', traje: true, tex: 'espectro', ramp: ['#140c28', '#4a2878', '#a070d0', '#f0e8ff'], fx: ['#c8a0ff', '#6a48c0'],
     falas: { intro: ['Você não acerta o que não está aqui.', 'Já lutei esta luta. Do outro lado.'], win: ['Só restou o eco da sua derrota.', 'Até a próxima assombração.'] } },
@@ -118,11 +118,11 @@ const SKINS = [
     falas: { intro: ['Projeção carregada. Chance de vitória: cem por cento.', 'Você está lutando contra luz. Boa sorte.'], win: ['Fim da simulação. Resultado salvo.', 'Erro seu. Nenhum erro meu.'] } },
   { id: 'farao', name: 'Faraó', rar: 'mitica', traje: true, tex: 'farao', ramp: ['#2a1a04', '#8a5a0a', '#e0a81a', '#fff0a0'], ramp2: ['#040a2a', '#0a2070', '#2a5cff', '#9ab8ff'], fx: ['#ffcc33', '#2a5cff'],
     falas: { intro: ['Curve-se diante da areia eterna.', 'Meu reino tem mil anos. Sua luta, três rounds.'], win: ['Mais um nome gravado na pirâmide.', 'A areia guarda quem perde.'] } },
-  { id: 'dragao', name: 'Dragão', rar: 'mitica', traje: true, tex: 'escamas', ramp: ['#14080c', '#4a1420', '#a83828', '#e8b060'], fx: ['#d4522a', '#ffc14a'],
+  { id: 'dragao', name: 'Dragão', rar: 'mitica', traje: true, tex: 'escamas', acc: ['asas-dragao', 'chifres-dragao', 'cauda-dragao'], ramp: ['#14080c', '#4a1420', '#a83828', '#e8b060'], fx: ['#d4522a', '#ffc14a'],
     falas: { intro: ['O chão treme quando eu acordo.', 'Escama, fogo e paciência. Você tem pouco dos três.'], win: ['Mais um tesouro: a sua derrota.', 'O dragão não divide o céu.'] } },
-  { id: 'sereia', name: 'Sereia', rar: 'mitica', traje: true, tex: 'mares', ramp: ['#042818', '#0c6840', '#18b070', '#d8ffe8'], fx: ['#14c888', '#ff6ec7'],
+  { id: 'sereia', name: 'Sereia', rar: 'mitica', traje: true, tex: 'mares', acc: ['cauda-sereia'], ramp: ['#042818', '#0c6840', '#18b070', '#d8ffe8'], fx: ['#14c888', '#ff6ec7'],
     falas: { intro: ['A maré entrou no ringue.', 'Cante baixo. A onda canta mais alto.'], win: ['A corrente levou quem hesitou.', 'De volta para o fundo, com calma.'] } },
-  { id: 'lobisomem', name: 'Lobisomem', rar: 'mitica', traje: true, tex: 'pelagem', ramp: ['#1a140c', '#4a3828', '#8a6848', '#d0b090'], fx: ['#a86838', '#4a2018'],
+  { id: 'lobisomem', name: 'Lobisomem', rar: 'mitica', traje: true, tex: 'pelagem', acc: ['orelhas-lobo'], ramp: ['#1a140c', '#4a3828', '#8a6848', '#d0b090'], fx: ['#a86838', '#4a2018'],
     falas: { intro: ['A lua não pediu licença.', 'Hoje o instinto joga no meu lugar.'], win: ['A matilha fica com o round.', 'Uivo curto. Vitória longa.'] } },
 
   /* ---------- SO DE UM LUTADOR ---------- */
@@ -161,8 +161,37 @@ const Skins = {
     if (!sk) return false;
     return !sk.only || !fid || sk.only.includes(fid);
   },
-  /* acessorios que o traje veste (fighter.js desenha junto com os ligados) */
-  accFor(id) { const sk = Skins.get(id); return (sk && sk.acc) || []; }, /* nenhuma skin usa mais: tudo e pintado no sprite */
+  /* Silhueta das miticas (asas, cauda, chifres, coroa, orelhas). Rara e praia
+     continuam so com a roupa pintada: chapeu e oculos tampavam o rosto. */
+  accFor(id, fid) {
+    const sk = Skins.get(id);
+    const acc = (sk && sk.acc) || [];
+    if (!acc.length || !fid) return acc;
+    if (!Skins.cabecaCoberta(fid)) return acc;
+    return acc.filter((a) => !Skins.ACC_CABECA.has(a));
+  },
+  ACC_CABECA: new Set(['coroa-estelar', 'chifres-dragao', 'orelhas-lobo', 'coroa-hibisco']),
+  /* capacete, mascara, capuz ou cabeca que nao e de gente: peca de cabeca nao entra */
+  cabecaCoberta(fid) {
+    return Skins.PRAIA_COBERTO.has(fid);
+  },
+  PRAIA_COBERTO: new Set(['kernor', 'hora-morta', 'domador', 'boneco-treino', 'gitmaster', 'hacker', 'captcha-guard', 'cyber-psicopata', 't', 'jester', 'xeon', 'guarda-digital', 'lobao', 'dolynho']),
+  /* amigos e pessoas reais: camisa de verao e bermuda. Na duvida, tambem camisa. */
+  PRAIA_PESSOA: new Set(['du', 'iales', 'felipinho', 'maximilian', 't', 'tomba', 'tomba-caveira', 'rafael', 'kaue', 'dante', 'jess', 'lyra', 'milena', 'lzinn', 'urbano', 'thl', 'stack', 'lobao', 'dolynho', 'dev-senior', 'dev-senior-nano', 'dev-veterano', 'dev-virado', 'java', 'john-vibe']),
+  /* 100% ficticios adultos. Fora desta lista a praia fica de camisa. */
+  PRAIA_FIC: new Set(['hana', 'grika', 'engenheira-prompt', 'lia', 'meta', 'mis', 'qwen', 'qwen-astra', 'kotlin', 'frontend', 'bughunter', 'qa', 'kira', 'stella', 'odette', 'miko', 'nina-vector', 'dandara-query', 'winx-exe', 'kuno', 'nexo', 'gemini', 'merc', 'bhm', 'backend', 'devops', 'scrum', 'fullstack', 'icaro', 'icaro-trans', 'nimbo', 'ponteiro', 'larper']),
+  PRAIA_FEM: new Set(['hana', 'grika', 'engenheira-prompt', 'lia', 'meta', 'mis', 'qwen', 'qwen-astra', 'kotlin', 'frontend', 'bughunter', 'qa', 'kira', 'stella', 'odette', 'miko', 'nina-vector', 'dandara-query', 'winx-exe', 'kuno']),
+  banhoDe(fid) {
+    if (!fid || Skins.PRAIA_PESSOA.has(fid) || Skins.PRAIA_COBERTO.has(fid) || !Skins.PRAIA_FIC.has(fid)) return null;
+    return Skins.PRAIA_FEM.has(fid) ? 'f' : 'm';
+  },
+  _prepPraia(sk, def) {
+    if (!sk || !sk.praia) { if (sk) sk._banho = null; return; }
+    const fid = def && def.id;
+    sk._banho = Skins.banhoDe(fid);
+    const hex = def && def.colors && def.colors.skin;
+    sk._pele = hex && /^#?[0-9a-f]{6}$/i.test(String(hex).replace('#', '')) ? Skins._hex(hex.charAt(0) === '#' ? hex : '#' + hex) : [214, 164, 118];
+  },
   /* skin seguinte/anterior na lista do lutador (setas da seleção) */
   step(id, dir, fid) {
     const L = Skins.listFor(fid);
@@ -248,6 +277,7 @@ const Skins = {
   recolor(px, skinId, def, W, M) {
     const sk = Skins.get(skinId);
     if (!sk || sk.id === 'original') return px;
+    Skins._prepPraia(sk, def);
     /* com a MASCARA da folha (SpriteGen.mascara): so a roupa muda, peca por peca */
     if (M && M.m && M.m.length * 4 === px.length && W) return Skins._pintar(px, sk, W, def, M);
     const fh = W ? Skins.faceHue(px, W) : null;
@@ -574,7 +604,11 @@ const Skins = {
               s = vz[0]; tipo = vz[1] >= 7 ? 1 : 2;
             } else {
               if (v === 2) { if (efeito) efeito(i); continue; }
-              if (v === 1) { if (extra && extra.cab) Skins._cabeloPx(sk, extra.cab, px, i, x, y, cx, cy, x0, y0, bw, bh); continue; }
+              if (v === 1) {
+                /* cabelo e barba ficam. So Espectro e Holograma pintam o cabelo, e ainda da para ler o traco. */
+                if (extra && extra.cab && (sk.tex === 'espectro' || sk.tex === 'holo')) Skins._cabeloPx(sk, extra.cab, px, i, x, y, cx, cy, x0, y0, bw, bh);
+                continue;
+              }
               s = v >> 4;
               if (v & 8) tipo = 3; /* linha escura da peca */
             }
@@ -582,6 +616,11 @@ const Skins = {
             if (pecas[s - 1][11] === 'n') continue; /* objeto (bola, tablet): fica como esta */
             const r = px[i], g = px[i + 1], b = px[i + 2];
             const pc = pecas[s - 1];
+            /* barba ou cabelo escuro que a mascara marcou como roupa: fica */
+            if ((y - y0) / bh < 0.34 && (y - y0) / bh > 0.1) {
+              const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+              if (mx < 96 && mx - mn < 40) continue;
+            }
             if (sk.keepWhite && (Math.max(r, g, b) + Math.min(r, g, b)) / 510 > 0.8 && (Math.max(r, g, b) - Math.min(r, g, b)) < 40) continue; /* camisa branca */
             const lab = Skins._lab(r, g, b), L = lab[0];
             if ((tipo === 1 || tipo === 2) && (L > 24 || Math.hypot(lab[1], lab[2]) > 16)) { if (extra && extra.corpo) Skins._corpoPx(sk, extra.corpo, px, i, x, y, cx, cy, x0, y0, bw, bh); continue; }
@@ -628,10 +667,7 @@ const Skins = {
                nao o fundo; senao a borda inclinada da perna virava cos claro */
             sk._pxCos = sk._pxBaixo && y > 2 && (m[p - 2 * W] >> 4) !== s && (m[p - 3 * W] >> 4) !== s && px[i - 2 * W * 4 + 3] >= 8 && px[i - 3 * W * 4 + 3] >= 8;
             let c = rampAt(Math.pow(l, 0.8) * 1.12);
-            if (sk.rar === 'ultra-rara' && !sk.tex && l > 0.42 && spark) {
-              const spk = (((x + cx) * 13) ^ ((y + cy) * 7)) >>> 0;
-              if (spk % 29 === 0) c = [c[0] * 0.3 + spark[0] * 0.7, c[1] * 0.3 + spark[1] * 0.7, c[2] * 0.3 + spark[2] * 0.7];
-            }
+            /* ultra sem textura: a rampa de 2-3 tons ja diferencia; pontinho solto sujava a roupa */
             if (faixa && y > y0 + bh * 0.2 && y < y0 + bh * 0.62 && bh > bw * 0.9) {
               const u = (x - x0) / bw, vv = (y - y0) / bh;
               const ad = Math.abs(vv - (0.2 + (u - 0.3) * 0.85));
@@ -944,14 +980,7 @@ const Skins = {
             }
             if (sk.keepWhite && l > 0.8 && (Math.max(r, g, b) - Math.min(r, g, b)) < 40) continue; /* camisa branca */
             let c = rampAt(Math.pow(l, 0.8) * 1.12);
-            /* ultra: pontinhos da segunda cor, para a roupa nao parecer so a rampa da rara */
-            if (sk.rar === 'ultra-rara' && !sk.tex && l > 0.42) {
-              const spk = (((x + cx) * 13) ^ ((y + cy) * 7)) >>> 0;
-              if (spk % 29 === 0 && sk.fx && sk.fx[1]) {
-                const spark = Skins._hex(sk.fx[1]);
-                c = [c[0] * 0.3 + spark[0] * 0.7, c[1] * 0.3 + spark[1] * 0.7, c[2] * 0.3 + spark[2] * 0.7];
-              }
-            }
+            /* ultra sem textura fica na rampa limpa: pontinho solto virava ruido */
             if (faixa && y > y0 + bh * 0.2 && y < y0 + bh * 0.62 && bh > bw * 0.9) {
               /* faixa presidencial: do ombro ao quadril, na diagonal */
               const u = (x - x0) / bw, v = (y - y0) / bh;
@@ -1147,12 +1176,7 @@ const Skins = {
         if (k > 0.82 && h % 5 === 0) return [255, 255, 250];
         return at(k);
       }
-      case 'malha': {
-        /* cota de malha: aneis pequenos em fileiras desencontradas */
-        const r = ly % 3, c = (lx + (Math.floor(ly / 3) % 2) * 2) % 4;
-        if ((r === 0 && c !== 3) || (r === 1 && (c === 0 || c === 2))) return at(cl(l * 0.9 + 0.16));
-        return at(cl(l * 0.5));
-      }
+      case 'malha': return at(cl(l * 0.92 + 0.04));
       case 'lamelar': {
         /* laminas horizontais laqueadas com amarracao dourada */
         const py = ly % 7;
@@ -1161,16 +1185,9 @@ const Skins = {
         if ((py === 3 || py === 4) && lx % 10 === 5) return R.ouro(cl(0.55 + l * 0.4));
         return at(cl(l * 1.04));
       }
-      case 'listras': return (ly % 8) < 4 ? R.x(cl(l * 0.9 + 0.06)) : at(l);
-      case 'listras-v': return (lx % 10) < 4 ? R.a(cl(l * 0.85 + 0.1)) : at(l);
-      case 'xadrez': {
-        /* xadrez de flanela: faixas escuras cruzadas e fio claro */
-        const a = lx % 14 < 4, b = ly % 14 < 4;
-        if (lx % 14 === 9 || ly % 14 === 9) return R.x(cl(0.45 + l * 0.45));
-        if (a && b) return at(cl(l * 0.42));
-        if (a || b) return at(cl(l * 0.68));
-        return at(l);
-      }
+      case 'listras': return (ly % 14) < 3 ? R.x(cl(l * 0.88 + 0.06)) : at(l);
+      case 'listras-v': return (lx % 16) < 3 ? R.a(cl(l * 0.86 + 0.08)) : at(l);
+      case 'xadrez': return at(l);
       case 'jeans': return at(cl(l + ((lx + ly) % 3 === 0 ? 0.06 : 0) + (h % 17 === 0 ? 0.09 : 0)));
       case 'sarja': return at(cl(l + ((lx + ly * 2) % 4 === 0 ? 0.05 : 0)));
       case 'pregas': { const q = lx % 9; if (q === 0) return at(cl(l * 0.45)); if (q === 1) return at(cl(l + 0.08)); return at(l); }
@@ -1208,12 +1225,9 @@ const Skins = {
         return at(l);
       }
       case 'painel': {
-        /* paineis de maquina: emenda escura, chanfro claro, parafuso */
-        const row = Math.floor(ly / 16), py = ly % 16, px = (lx + (row % 2) * 9) % 18;
-        if (py === 0 || px === 0) return D.neon ? R.a(cl(0.55 + l * 0.45)) : at(cl(l * 0.3));
-        if (py === 1 || px === 1) return at(cl(l + 0.16));
-        if (py === 3 && px === 3) return at(cl(l * 0.4));
-        return at(cl(l * 1.02));
+        /* placa lisa: so a emenda horizontal, sem grade miuda */
+        if (ly % 22 === 0) return at(cl(l * 0.62));
+        return at(l);
       }
       case 'acolchoado': {
         /* traje espacial: gomos acolchoados horizontais */
@@ -1230,14 +1244,9 @@ const Skins = {
         return at(cl(l * 0.9));
       }
       case 'circuito': {
-        const dark = at(cl(l * 0.7));
-        if (P.borda) return dark;
-        const gx = lx % 12 === 0, gy = ly % 12 === 0;
-        const cel = ((Math.floor(lx / 12) * 31 + Math.floor(ly / 12) * 17) >>> 0) % 5;
-        if (gx && gy && cel < 3) return [255, 255, 255];
-        if (gx && cel < 2) return R.a(cl(0.6 + l * 0.4));
-        if (gy && cel > 2) return R.x(cl(0.6 + l * 0.4));
-        return dark;
+        /* jaqueta lisa com uma costura neon: a grade antiga virava ruido */
+        if (!P.borda && lx % 18 === 0) return R.a(cl(0.42 + l * 0.4));
+        return at(l);
       }
       case 'geada': {
         if (P.borda2 && !P.borda) return at(cl(l * 0.5 + 0.55));
@@ -1261,17 +1270,11 @@ const Skins = {
         if (Math.abs(n) < 0.2) return R.a(cl(0.45 + l * 0.4));
         return dark;
       }
-      case 'brocado': {
-        /* treliça de losangos dourados finos com ponto no cruzamento */
-        const a = (lx + ly) % 10, b = (lx - ly + 1000) % 10;
-        if (a === 0 && b === 0) return R.ouro(cl(0.75 + l * 0.25));
-        if (a === 0 || b === 0) return R.ouro(cl(0.3 + l * 0.5));
-        return at(l);
-      }
+      case 'brocado': return at(l);
       case 'losangos': {
-        /* arlequim: losangos alternando a cor de cima e a clara */
-        const a = Math.floor((lx + ly) / 13), b = Math.floor((lx - ly + 1300) / 13);
-        return (a + b) % 2 ? R.x(cl(l * 0.9 + 0.05)) : at(l);
+        /* losango grande, dois tons, sem xadrez miudo */
+        const a = Math.floor((lx + ly) / 24), b = Math.floor((lx - ly + 1300) / 24);
+        return (a + b) % 2 ? R.x(cl(l * 0.9 + 0.04)) : at(l);
       }
       case 'ataduras': {
         const d = (lx + ly * 2 + Math.floor(ly / 9) * 3) % 10;
@@ -1895,61 +1898,61 @@ const Skins = {
     }
     if (Skins.MATERIAIS.includes(sk.tex)) return Skins._material(sk, l, x, y, x0, y0, bw, bh, ramp2At, px, i);
     if (sk.tex === 'verao' || sk.tex === 'praia') {
-      /* PRAIA: a roupa do proprio sprite repintada, sem nada colado por cima.
-         A estampa fica presa ao corpo (x0/y0 do quadro), segue a sombra do
-         tecido (a cor da flor sai da luminosidade do pixel) e some nas
-         dobras escuras e no contorno, para as linhas do desenho continuarem. */
+      /* PRAIA: a roupa do proprio sprite, em 2-3 tons de verao. Flor grande e
+         rara, so na camisa. Sem bolinha, sem brilho chapado na bota. */
       const W4 = (sk._W || 320) * 4;
       const borda = px[i - 4 + 3] < 8 || px[i + 4 + 3] < 8 || px[i - W4 + 3] < 8 || px[i + W4 + 3] < 8;
       const lendario = sk.tex === 'verao';
-      /* luz de por do sol no contorno de cima/esquerda (so na mitica) */
       const rim = lendario && (px[i - W4 + 3] < 8 || px[i - 8 + 3] < 8);
       const mix = (c1, c2, k) => [c1[0] + (c2[0] - c1[0]) * k, c1[1] + (c2[1] - c1[1]) * k, c1[2] + (c2[2] - c1[2]) * k];
+      const baixo = sk._pxBaixo != null ? sk._pxBaixo : v >= (sk._wv || 0.56);
+      /* bota/sapato: o pe do corpo fica escuro e liso, sem cor de bermuda */
+      if (v > 0.9) {
+        const k = 0.35 + l * 0.45;
+        return [28 * k + 18, 36 * k + 16, 48 * k + 18];
+      }
+      if (!sk._bAt) {
+        const br = (sk.bermuda || sk.ramp2 || sk.ramp).map(Skins._hex);
+        sk._bAt = (t) => {
+          const q = Math.max(0, Math.min(1, t)) * (br.length - 1);
+          const k = Math.min(br.length - 2, Math.floor(q)), f = q - k;
+          return [0, 1, 2].map((j) => br[k][j] + (br[k + 1][j] - br[k][j]) * f);
+        };
+      }
       let out;
-      const wv = sk._wv || 0.56;
-      if (sk._pxBaixo != null ? sk._pxBaixo : v >= wv) {
-        /* bermuda: lisa, com o cos claro; na mitica, faixas de onda suaves */
-        if (!sk._bAt) {
-          const br = (sk.bermuda || sk.ramp2 || sk.ramp).map(Skins._hex);
-          sk._bAt = (t) => {
-            const q = Math.max(0, Math.min(1, t)) * (br.length - 1);
-            const k = Math.min(br.length - 2, Math.floor(q)), f = q - k;
-            return [0, 1, 2].map((j) => br[k][j] + (br[k + 1][j] - br[k][j]) * f);
-          };
-        }
-        if ((sk._pxCos != null ? sk._pxCos : v < wv + 0.015) && !borda) out = [236, 228, 210].map((j) => j * (0.55 + l * 0.5));
-        else if (lendario) {
-          const wave = Math.sin((x - x0) * 0.32 + (y - y0) * 0.14 + Math.sin((y - y0) * 0.21) * 1.4);
-          out = sk._bAt(l * 0.8 + 0.1 + (wave > 0.72 ? 0.16 : wave < -0.8 ? -0.08 : 0));
-        } else out = sk._bAt(l * 0.9 + 0.06);
+      if (baixo) {
+        if ((sk._pxCos != null ? sk._pxCos : v < (sk._wv || 0.56) + 0.02) && !borda) out = [232, 224, 206].map((j) => j * (0.62 + l * 0.38));
+        else out = sk._bAt(l * 0.88 + 0.08);
+      } else if (sk._banho === 'm') {
+        /* ficticio adulto: o tronco segue a pele do lutador, com a sombra do desenho */
+        const pele = sk._pele || [214, 164, 118];
+        const k = 0.52 + l * 0.62;
+        out = [Math.min(255, pele[0] * k), Math.min(255, pele[1] * k), Math.min(255, pele[2] * k)];
+      } else if (sk._banho === 'f') {
+        /* ficticia adulta: top esportivo liso, cor de tecido, nunca tom de pele */
+        out = at(Math.min(1, l * 0.7 + 0.28));
       } else {
-        const base = lendario
-          ? at(Math.max(0, Math.min(1, (1 - Math.max(0, Math.min(1, (v - 0.17) / (Math.min(wv, 0.9) - 0.17)))) * 0.62 + l * 0.42)))
-          : at(l * 0.85 + 0.12);
-        out = base;
-        if (!borda && l > 0.2) {
-          /* hibisco de 5 petalas numa grade em quincunce presa ao corpo */
-          const S = lendario ? 22 : 19;
+        out = at(l * 0.84 + 0.12);
+        /* poucas flores grandes, so na camisa de quem usa camisa */
+        if (!borda && l > 0.28) {
+          const S = 34;
           const lx = x - x0, ly = y - y0;
-          const row = Math.floor(ly / S);
-          const fx = ((lx + (row % 2) * (S >> 1)) % S) - (S >> 1), fy = (ly % S) - (S >> 1);
-          const r = Math.sqrt(fx * fx + fy * fy);
-          const ang = Math.atan2(fy, fx) + row * 0.7;
-          const petala = 3.1 + 1.5 * Math.cos(5 * ang);
-          const sh = 0.55 + l * 0.6; /* a flor escurece junto com o tecido */
-          if (r < 1.25) out = [255 * sh, 205 * sh, 70 * sh];
-          else if (r < petala) {
-            const fl = lendario ? [255, 246, 232] : ramp2At(0.35 + l * 0.6);
-            out = lendario ? fl.map((j) => j * sh) : fl;
-            if (r > petala - 0.9) out = mix(out, base, 0.35); /* borda da petala, sem serrilhado */
-          } else {
-            /* folha: um traco verde saindo da flor, em diagonal */
-            const ex = fx - 4.5, ey = fy - 3.5;
-            if (ex * ex * 0.6 + ey * ey * 2.2 - ex * ey * 1.4 < 4.2) out = mix(base, [46 * sh * 1.3, 150 * sh * 1.2, 84 * sh * 1.2], 0.8);
+          const row = Math.floor(ly / S), col = Math.floor((lx + (row % 2) * 16) / S);
+          if (((row * 3 + col * 5) & 3) === 0) {
+            const fx = ((lx + (row % 2) * 16) % S) - 16, fy = (ly % S) - 16;
+            const rr = Math.sqrt(fx * fx + fy * fy);
+            const ang = Math.atan2(fy, fx);
+            const petala = 4.2 + 1.6 * Math.cos(5 * ang);
+            const sh = 0.62 + l * 0.42;
+            if (rr < 1.4) out = [255 * sh, 210 * sh, 80 * sh];
+            else if (rr < petala) {
+              const fl = lendario ? [255, 246, 232] : ramp2At(0.45 + l * 0.45);
+              out = fl.map((j) => j * sh);
+            }
           }
         }
       }
-      if (rim) out = mix(out, [255, 200, 110], 0.55);
+      if (rim) out = mix(out, [255, 214, 140], 0.28);
       return out;
     }
     return c;
@@ -2239,11 +2242,14 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
   ];
   /* paletas de verao: camisa, flor e bermuda. Nada de neon no corpo todo. */
   const VERAO = [
-    [8, 48, '#1b3a5c'], [176, 335, '#f0e2c0'], [202, 45, '#2a2a3a'], [34, 330, '#1f6f8b'],
-    [150, 10, '#3b2f5c'], [332, 52, '#f2f0ea'], [24, 190, '#1e4f6e'], [214, 30, '#d8c49a'],
-    [40, 340, '#2a4a6a', 0.1], [272, 160, '#e6e0d0'], [354, 200, '#24324a'], [186, 18, '#5a3a2a'],
+    [6, 48, '#16324f'], [174, 6, '#1b3a5c'], [200, 42, '#1a3f5c'], [46, 174, '#24556e'],
+    [160, 8, '#1e4f6e'], [210, 46, '#16324f', 0.18], [4, 200, '#1b3a5c'], [186, 42, '#24556e'],
+    [32, 174, '#1a3f5c'], [168, 6, '#16324f'], [12, 160, '#1e4f6e'], [196, 48, '#1b3a5c'],
   ];
-  const rampaCamisa = (h, sat) => [0.3, 0.48, 0.66, 0.84].map((l, i) => hex(h + (i === 3 ? 8 : 0), sat != null ? sat : (i === 0 ? 0.45 : 0.68), l + (sat != null ? 0.08 : 0)));
+  const rampaCamisa = (h, sat) => {
+    const s = sat != null ? sat : 0.62;
+    return [0.34, 0.5, 0.66, 0.82].map((l) => hex(h, s, l));
+  };
   const rampaFlor = (h) => [0.42, 0.6, 0.76, 0.9].map((l) => hex(h, 0.82, l));
   const rampaBermuda = (c) => {
     const [r, g, b] = Skins._hex(c).map((v) => v / 255);
