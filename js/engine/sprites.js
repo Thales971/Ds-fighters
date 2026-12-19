@@ -122,6 +122,55 @@ const SpriteGen = {
   _recolorDef(id) {
     return (typeof FIGHTERS !== 'undefined' && (FIGHTERS.find((f) => f.id === id) || FIGHTERS.find((f) => id.indexOf(f.id + '-') === 0))) || null;
   },
+  /* MASCARA DA SKIN (assets/skins/mascaras/<id>.png, tools/build_skin_mascaras.cjs):
+     por pixel, qual peca de roupa ele e (ou cabelo/efeito). Devolve
+     {m, pecas} pronta, null = sem mascara (a skin usa o jeito antigo) ou
+     undefined = ainda baixando (quem pinta espera, como faz com a folha). */
+  _mascaras: {},
+  MASCARA_MAX: 6,
+  mascara(id) {
+    if (typeof SKIN_MASCARAS === 'undefined' || typeof document === 'undefined') return null;
+    const info = SKIN_MASCARAS[id];
+    if (!info) return null;
+    const folha = (SPRITE_LAYOUT.files || {})[id] || 'assets/sprites/' + id + '.png';
+    /* folha redesenhada depois da mascara: a mascara nao serve mais */
+    if (typeof ASSET_HASH !== 'undefined' && ASSET_HASH[folha] && info.folha && ASSET_HASH[folha] !== info.folha) return null;
+    const have = this._mascaras[id];
+    if (have) { have.uso = ++this._skinTick || (this._skinTick = 1); return have; }
+    if (have === null) return null;
+    if (this._mascaraPedida && this._mascaraPedida[id]) return undefined;
+    (this._mascaraPedida = this._mascaraPedida || {})[id] = true;
+    const src = 'assets/skins/mascaras/' + id + '.png';
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const x = c.getContext('2d', { willReadFrequently: true });
+        x.drawImage(img, 0, 0);
+        const d = x.getImageData(0, 0, w, h).data;
+        const m = new Uint8Array(w * h);
+        for (let p = 0, i = 0; p < m.length; p++, i += 4) m[p] = d[i];
+        this._mascaras[id] = { m, w, h, pecas: info.pecas || [], uso: ++this._skinTick || (this._skinTick = 1) };
+        const ks = Object.keys(this._mascaras).filter((k) => this._mascaras[k]);
+        if (ks.length > this.MASCARA_MAX) {
+          ks.sort((a, b) => this._mascaras[a].uso - this._mascaras[b].uso);
+          ks.slice(0, ks.length - this.MASCARA_MAX).forEach((k) => { if (k !== id) { delete this._mascaras[k]; delete this._mascaraPedida[k]; } });
+        }
+      } catch (e) { this._mascaras[id] = null; }
+    };
+    img.onerror = () => { this._mascaras[id] = null; };
+    img.src = typeof assetUrl === 'function' && typeof ASSET_HASH !== 'undefined' && ASSET_HASH[src] ? assetUrl(src) : src;
+    return undefined;
+  },
+  /* pedaco da mascara (linhas da folha) para a tira da previa */
+  _mascaraLinhas(M, linhas, fh) {
+    if (!M) return null;
+    const w = M.w, m = new Uint8Array(w * fh * linhas.length);
+    linhas.forEach((r, k) => m.set(M.m.subarray(r * fh * w, (r + 1) * fh * w), k * fh * w));
+    return { m, w, h: fh * linhas.length, pecas: M.pecas };
+  },
   skinSheet(id, skinId) {
     if (!skinId || skinId === 'original' || typeof Skins === 'undefined' || !Skins.valid(skinId)) return null;
     const key = id + '|' + skinId;
@@ -132,6 +181,8 @@ const SpriteGen = {
       if (!img) this.load([id]);
       return null;
     }
+    const M = this.mascara(id);
+    if (M === undefined) return null; /* mascara chegando: desenha a original por enquanto */
     let out = null;
     try {
       const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
@@ -140,7 +191,7 @@ const SpriteGen = {
       const x = c.getContext('2d', { willReadFrequently: true });
       x.drawImage(img, 0, 0);
       const d = x.getImageData(0, 0, w, h);
-      Skins.recolor(d.data, skinId, this._recolorDef(id), w);
+      Skins.recolor(d.data, skinId, this._recolorDef(id), w, M && M.w === w && M.h === h ? M : null);
       x.putImageData(d, 0, 0);
       out = c;
     } catch (e) { out = null; /* canvas "sujo" (file://) ou sem memoria: fica a original */ }
@@ -152,6 +203,45 @@ const SpriteGen = {
       keys.slice(0, keys.length - this.SKIN_SHEET_MAX).forEach((k) => { if (k !== key) { delete this._skinSheets[k]; delete this._skinUse[k]; } });
     }
     return out;
+  },
+  /* RETRATO DA SKIN no corte da ult: o PNG de retrato (assets/ui/portrait-*)
+     e da roupa original. Com skin, o corte mostra o proprio lutador
+     recolorido na pose de vitoria (ou parado), recortado no corpo.
+     Devolve dataURL, ou null enquanto a folha nao esta pronta. */
+  _retratos: {},
+  skinPortrait(f) {
+    if (!f || !f.skin || f.skin === 'original' || f.shadowSelf || typeof document === 'undefined') return null;
+    const id = f.spriteKey ? f.spriteKey() : f.def && f.def.id;
+    if (!id) return null;
+    const key = id + '|' + f.skin;
+    if (this._retratos[key]) return this._retratos[key];
+    const sheet = this.skinSheet(id, f.skin);
+    if (!sheet) return null;
+    const L = SPRITE_LAYOUT, fw = L.frameW, fh = L.frameH;
+    try {
+      for (const pose of ['win', 'idle']) {
+        const row = this.rowOf(pose, id);
+        if (row < 0) continue;
+        const fm = this.frameMapOf(pose, id);
+        const col = fm ? fm[0] : 0;
+        const c = document.createElement('canvas');
+        c.width = fw; c.height = fh;
+        const x = c.getContext('2d', { willReadFrequently: true });
+        x.drawImage(sheet, col * fw, row * fh, fw, fh, 0, 0, fw, fh);
+        const d = x.getImageData(0, 0, fw, fh).data;
+        let x0 = fw, y0 = fh, x1 = -1, y1 = -1;
+        for (let y = 0; y < fh; y++) for (let k = 0; k < fw; k++) {
+          if (d[(y * fw + k) * 4 + 3] > 40) { if (k < x0) x0 = k; if (k > x1) x1 = k; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        }
+        if (x1 - x0 < 20 || y1 - y0 < 60) continue; /* quadro vazio ou quebrado: tenta a proxima pose */
+        const w = x1 - x0 + 5, h = y1 - y0 + 5;
+        const o = document.createElement('canvas');
+        o.width = w; o.height = h;
+        o.getContext('2d').drawImage(c, x0 - 2, y0 - 2, w, h, 0, 0, w, h);
+        return (this._retratos[key] = o.toDataURL());
+      }
+    } catch (e) { /* canvas sujo (file://): fica o retrato original */ }
+    return null;
   },
   /* ATLAS DE POSE fora da folha (TOMBA: moto e especiais, celula quadrada)
      recolorido pela skin. Skin de traje recorta por celula 320x260 e nao
@@ -229,8 +319,10 @@ const SpriteGen = {
         if (this.failed[id] || tries > 150) return finish(this.url(id), false);
         return setTimeout(() => run(tries + 1), 60);
       }
+      const M = this.mascara(id);
+      if (M === undefined && tries <= 150) return setTimeout(() => run(tries + 1), 60);
       let c;
-      try { c = this._skinStrip(id, skinId, img); } catch (e) { c = null; }
+      try { c = this._skinStrip(id, skinId, img, M || null); } catch (e) { c = null; }
       if (!c) return finish(this.url(id), false);
       try {
         c.toBlob((b) => (b ? finish(URL.createObjectURL(b), true) : finish(this.url(id), false)), 'image/png');
@@ -248,7 +340,7 @@ const SpriteGen = {
     });
   },
   /* linhas idle (0) e win da folha, recoloridas + acessorios do traje */
-  _skinStrip(id, skinId, img) {
+  _skinStrip(id, skinId, img, M) {
     const L = SPRITE_LAYOUT, fw = L.frameW, fh = L.frameH;
     const w = img.naturalWidth || img.width;
     const rows = [this.rowOf('idle', id), this.rowOf('win', id)];
@@ -257,7 +349,8 @@ const SpriteGen = {
     const x = c.getContext('2d', { willReadFrequently: true });
     rows.forEach((r, k) => x.drawImage(img, 0, r * fh, w, fh, 0, k * fh, w, fh));
     const d = x.getImageData(0, 0, w, fh * 2);
-    Skins.recolor(d.data, skinId, this._recolorDef(id), w);
+    const Ms = M && M.w === w ? this._mascaraLinhas(M, rows, fh) : null;
+    Skins.recolor(d.data, skinId, this._recolorDef(id), w, Ms);
     x.putImageData(d, 0, 0);
     const accs = (Skins.accFor(skinId) || []).map((a) => typeof ACC_LIST !== 'undefined' && ACC_LIST.find((q) => q.id === a)).filter(Boolean);
     if (accs.length && typeof ACC_IMAGES !== 'undefined' && typeof accPlacement === 'function') {
@@ -534,7 +627,11 @@ const SpriteGen = {
         fx.globalCompositeOperation = 'source-over';
         ctx.drawImage(c, Math.round(-dw / 2), 0, dw, dh);
       } else {
+        /* mitica: brilho no contorno atras e roupa viva por cima (js/engine/skin-live.js) */
+        const viva = skinSrc && typeof SkinLive !== 'undefined' ? SkinLive.of(skinHue.slice(5)) : null;
+        if (viva) { try { SkinLive.antes(ctx, id, viva, row, col, fw, fh, dw, dh, img, centerX, dir); } catch (e) { /* efeito nunca quebra o quadro */ } }
         ctx.drawImage(img, col * fw, row * fh, fw, fh, Math.round(-dw / 2), 0, dw, dh);
+        if (viva) { try { SkinLive.depois(ctx, id, viva, row, col, fw, fh, dw, dh, img, centerX, dir); } catch (e) { /* idem */ } }
       }
     } else {
       this.drawFallback(ctx, id, pose, frame, dw, dh);

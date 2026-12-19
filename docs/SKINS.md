@@ -106,7 +106,9 @@ Treino, demo e online não dão moedas. Uma vitória rápida por nocaute, com da
 ## Como funciona por dentro
 
 - `js/data/skins.js`: lista `SKINS`, tabela `RARIDADES` e a recoloração das folhas de sprite. Cores trocam a paleta e preservam a pele. Trajes acham o corpo em cada quadro, deixam a cabeça e repintam a roupa pela luminosidade com a rampa `ramp`. Raras e ultra raras usam um material em `tex` (`Skins.MATERIAIS`: `metal`, `listras`, `couro`, `faixas`, `circuito`, `estrelas`, `brasas`, `bordado`, `emblema`, `manchas`, `gelo`, `folhas`). Míticas usam `tex` (`galaxia`, `chamas`, `espectro`, `holo`, `farao`, `escamas`, `mares`, `pelagem`). Barba e cabelo abaixo do queixo ficam como estão; calça marrom "cor de pele" é reconhecida comparando com o rosto.
-- `js/engine/sprites.js`: folha recolorida em cache (`SpriteGen.skinSheet`) e tiras de prévia (`SpriteGen.skinUrl`).
+- **Máscara de roupa por lutador** (`assets/skins/mascaras/<id>.png` + `js/data/skin-mascaras.js`): feita offline por `node tools/build_skin_mascaras.cjs` (todas as folhas, uns 50 s) ou `node tools/build_skin_mascaras.cjs <id>` (uma). Cada pixel diz o que ele é: peça de roupa 1 a 6 (`peça*16`), linha escura da peça (`peça*16 + 8`, dobra ou costura dentro da roupa), cabelo (1), efeito desenhado no sprite (2) ou o resto (0: pele, rosto, contorno, fundo). A análise fica em `tools/skin_partes.cjs`: separa pele, rosto e cabelo, junta as cores da roupa em peças (sombra e luz do mesmo tecido viram uma peça só, desde que apareçam juntas no corpo) e marca as linhas escuras de dentro da roupa. Lutador difícil ganha dica em `DICAS` no topo do build (ponto de pele do rosto, luva vermelha que é roupa, antebraço claro que é pele etc.). Dicas para roupa da mesma cor da pele ou do cabelo: `peleIlhada` (mancha cor de pele no meio da roupa vira roupa: couro do Kael, do Tomba e do Urbano, calça do Rafael e do Du), `cabeloSolto` (mancha cor de cabelo no meio da jaqueta vira roupa, só para cabelo curto), `contornoPele` (calça da mesma cor da pele, como a do Du: contorno e sombra do braço ficam pele e a sombra funda da regata fica da regata) e `cabecaRoupa` (chapéu e partes da roupa da cor do chapéu, como no Jester).
+- Com a máscara, a recolor pinta cada peça com uma cor da paleta `cores` da skin (a peça mais visível pega a primeira cor), em Lab, mantendo a luz do desenho e a ordem de claro e escuro entre as peças. Pele, rosto, cabelo, olhos e o contorno da silhueta nunca mudam; a linha escura da peça vira uma sombra escura da cor nova (roupa preta pintada de cor clara não fica cheia de pontinhos pretos). Trajes usam a mesma máscara: cada peça pega uma faixa da rampa. A máscara guarda o hash da folha: folha redesenhada sem máscara nova volta para o jeito antigo (e o `tools/skin_mascaras_test.cjs` falha até alguém rodar o build).
+- `js/engine/sprites.js`: folha recolorida em cache (`SpriteGen.skinSheet`), tiras de prévia (`SpriteGen.skinUrl`) e a máscara (`SpriteGen.mascara`, baixada quando a skin entra em cena, no máximo 6 na memória).
 - `js/engine/skin-fx.js`: efeitos por raridade (folhas de habilidade recoloridas em cache, brilho, anéis, partículas, aura), falas extras das míticas e moedas por luta.
 - `js/core/profile.js`: moedas, compra (`buySkin`), posse (`ownsSkin`) e o código.
 - `js/ui/ui.js`: card da seleção e tela Guarda-roupa.
@@ -117,11 +119,12 @@ Treino, demo e online não dão moedas. Uma vitória rápida por nocaute, com da
 1. Em `js/data/skins.js`, adicione um objeto em `SKINS`:
 
 ```js
-// comum: so cor (abs = matiz fixo da roupa)
-{ id: 'areia', name: 'Areia', rar: 'comum', abs: 40, sat: 0.7, light: 1.05, tint: { h: 40, s: 0.25 } },
+// comum: so cor. cores = paleta por peca de roupa (a 1a vai na peca mais
+// visivel); abs/sat/light/tint ficam para folha sem mascara
+{ id: 'areia', name: 'Areia', rar: 'comum', cores: ['#d4bc92', '#86663f', '#f0e6d2', '#3c6a78'], abs: 42, sat: 0.55, light: 1.08, tint: { h: 42, s: 0.22 } },
 
 // super-comum: cor + cor das habilidades
-{ id: 'gelo', name: 'Gelo', rar: 'super-comum', abs: 192, sat: 0.75, light: 1.16, tint: { h: 192, s: 0.3 }, fx: ['#8fe8ff'] },
+{ id: 'gelo', name: 'Gelo', rar: 'super-comum', cores: ['#9cd8f2', '#e6f6ff', '#3a7cb6', '#1a3c66'], abs: 192, sat: 0.75, light: 1.16, tint: { h: 192, s: 0.3 }, fx: ['#8fe8ff'] },
 
 // rara: traje (rampa do escuro ao claro) + material pintado + uma cor de efeito
 { id: 'samurai', name: 'Samurai', rar: 'rara', traje: true, tex: 'metal', ramp: ['#1a0606', '#5e0f12', '#b0262a', '#f0d9a8'], fx: ['#ff3b3b'] },
@@ -139,7 +142,9 @@ Treino, demo e online não dão moedas. Uma vitória rápida por nocaute, com da
 
 2. Material novo: adicione o nome em `Skins.MATERIAIS` e um caso em `Skins._material` (cor sempre a partir da luminosidade `l`, sem pintar a borda). Não use PNG por cima do lutador.
 3. Textura mítica nova: adicione um caso em `Skins._tex`.
-4. Rode `node tools/stamp.cjs`, depois `node tools/skins_test.cjs` e `node tools/skins_loja_test.cjs`.
+4. Rode `node tools/stamp.cjs`, depois `node tools/skins_test.cjs`, `node tools/skins_loja_test.cjs` e `node tools/skin_mascaras_test.cjs`.
+
+Lutador novo ou folha redesenhada: rode `node tools/build_skin_mascaras.cjs <id>` e confira a grade de skins dele antes do PR (pele, cabelo e rosto não podem mudar de cor; calça, jaqueta e sapato têm que mudar).
 5. Confira visualmente em `tools/skins_preview.html` ou no Guarda-roupa.
 
 ## Limitações conhecidas
@@ -147,3 +152,7 @@ Treino, demo e online não dão moedas. Uma vitória rápida por nocaute, com da
 - Os retratos do HUD continuam com o visual original.
 - Em alguns lutadores com cabelo muito alto (ex.: Kira), chapéus e elmos ficam um pouco acima da cabeça, porque a medição da cabeça pega o topo do cabelo.
 - Moedas e skins compradas ficam só neste navegador.
+- Quem tem a roupa toda de um tecido só (Urbano, Nimbo, Grika, Dev Sênior Nano) fica de uma cor só nas recolors. O top preto da Grika é da cor do cabelo dela e fica preto.
+- Roupa quase preta com sombras de várias cores (casaco do Domador, sobretudo da Engenheira de Prompt) fica com manchas de sombra nas skins bem claras.
+- Na manga do braço esticado do Tomba (soco), o couro preto tem a cor do cabelo e fica preto em alguns quadros.
+- Efeito desenhado colado na roupa (fogo do punho do Kael, raio e fumaça do BHM) muda de cor junto com a skin. A pelagem do Ícaro transformado também é recolorida.
