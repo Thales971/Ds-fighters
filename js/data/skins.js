@@ -647,10 +647,19 @@ const Skins = {
             if (pecas[s - 1][11] === 'n') continue; /* objeto (bola, tablet): fica como esta */
             const r = px[i], g = px[i + 1], b = px[i + 2];
             const pc = pecas[s - 1];
-            /* barba ou cabelo escuro que a mascara marcou como roupa: fica */
-            if ((y - y0) / bh < 0.34 && (y - y0) / bh > 0.1) {
+            /* barba ou cabelo escuro que a mascara marcou como roupa: fica.
+               Roupa escura no peito nao entra nessa guarda. */
+            if ((y - y0) / bh < 0.28) {
               const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
-              if (mx < 96 && mx - mn < 40) continue;
+              if (mx < 96 && mx - mn < 40) {
+                let perto = false;
+                for (let dy = -1; dy <= 1 && !perto; dy++) for (let dx = -1; dx <= 1; dx++) {
+                  const q = (cy + y + dy) * W + cx + x + dx;
+                  if (q < 0 || q >= m.length) continue;
+                  if (m[q] === 1) { perto = true; break; }
+                }
+                if (perto) continue;
+              }
             }
             if (sk.keepWhite && (Math.max(r, g, b) + Math.min(r, g, b)) / 510 > 0.8 && (Math.max(r, g, b) - Math.min(r, g, b)) < 40) continue; /* camisa branca */
             const lab = Skins._lab(r, g, b), L = lab[0];
