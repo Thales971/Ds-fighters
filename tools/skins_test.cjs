@@ -39,10 +39,16 @@ ok(transp[0] === 200, 'pixel transparente fica como esta');
 ok(Skins.listFor('urbano').some((s) => s.id === 'presidente'), 'Tremor Urbano tem a skin Presidente');
 ok(!Skins.listFor('du').some((s) => s.id === 'presidente') && !Skins.valid('presidente', 'du'), 'Presidente e exclusiva do Tremor Urbano');
 ok(Skins.listFor('du').length >= 14, 'todo lutador tem pelo menos 14 visuais');
+ok(!Skins.listFor('du').some((s) => s.praia) && !Skins.valid('du-praia', 'du') && !Skins.valid('du-verao', 'du'), 'praia sem folha real nao aparece');
+ok(Skins.valid('du-praia') && Skins.valid('du-verao'), 'sem lutador, a praia existe para compra e catalogo');
+ok(Skins.registrarFolha('praia', 'du') === 'assets/sprites/skins/praia/du.png' && Skins.folhaDe('du-praia', 'du') === 'assets/sprites/skins/praia/du.png' && Skins.listFor('du').some((s) => s.id === 'du-praia') && Skins.valid('du-praia', 'du') && !Skins.valid('du-praia', 'jess'), 'folha real registrada libera a praia daquele lutador');
+delete Skins.FOLHAS.praia.du;
 let cur = 'original', seen = new Set();
 for (let i = 0; i < 40; i++) { cur = Skins.step(cur, 1, 'du'); seen.add(cur); }
 ok(!seen.has('presidente'), 'as setas nao passam pela skin exclusiva de outro lutador');
-ok(Skins.accFor('pirata').length === 0 && Skins.accFor('original').length === 0, 'traje nao cola acessorio PNG (tudo pintado no sprite)');
+ok(Skins.accFor('pirata').includes('chapeu-pirata') && Skins.accFor('pirata', 'devops').length === 0 && Skins.accFor('original').length === 0 && Skins.accFor('du-praia').length === 0, 'rara traz acessorio, sem peca em cabeca coberta, e praia nao cola PNG');
+ok(Skins.accFor('fenix').includes('asas-fenix') && Skins.accFor('dragao').indexOf('cauda-dragao') < 0 && Skins.accFor('sereia').length === 0 && Skins.accFor('dragao', 'kernor').indexOf('chifres-dragao') < 0, 'mitica traz silhueta limpa, sem cauda colada e sem chifre em cabeca coberta');
+ok(Skins.accFor('realeza').includes('coroa') && Skins.accFor('realeza', 'hora-morta').length === 0 && Skins.accFor('realeza', 'devops').length === 0, 'ultra traz detalhe, sem coroa em cabeca coberta');
 ok(SKINS.filter((s) => s.traje).every((s) => Array.isArray(s.ramp) && s.ramp.length >= 2), 'todo traje tem rampa de cores');
 /* traje numa celula 320x260: pele fica, roupa preta muda */
 {

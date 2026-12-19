@@ -39,10 +39,11 @@ check('peca mais elaborada custa mais', Skins.price('pirata') > Skins.price('mon
 }
 const praia = SKINS.filter((s) => s.praia && !s.lendario);
 const verao = SKINS.filter((s) => s.lendario);
-check('cada lutador tem a Praia ultra rara na faixa', praia.length >= 64 && praia.every((s) => s.rar === 'ultra-rara' && s.price >= 1500 && s.price <= 2500 && s.tex === 'praia' && s.falas.intro.length && s.falas.win.length));
+check('praia fica cadastrada, com preco e fala, esperando a folha real', praia.length >= 64 && praia.every((s) => s.rar === 'ultra-rara' && s.folha === 'praia' && s.price >= 1500 && s.price <= 2500 && s.falas.intro.length && s.falas.win.length));
+check('praia sem folha real nao entra na lista do lutador', !Skins.listFor('du').some((s) => s.praia) && !Skins.listFor('jess').some((s) => s.praia));
 check('falas de praia nao se repetem', new Set(praia.flatMap((s) => s.falas.intro.concat(s.falas.win))).size === praia.length * 2);
-check('cada lutador tem o Verao Lendario mitico', verao.length === praia.length && verao.every((s) => s.rar === 'mitica' && s.price >= 3000 && s.price <= 5000 && s.tex === 'verao' && s.falas.intro.length >= 3 && s.falas.win.length >= 3));
-check('nenhuma skin cola PNG por cima: tudo pintado no sprite', SKINS.every((s) => !(s.acc && s.acc.length)) && Skins.accFor('pirata').length === 0);
+check('verao lendario fica cadastrado e tambem espera a folha real', verao.length === praia.length && verao.every((s) => s.rar === 'mitica' && s.folha === 'verao' && s.price >= 3000 && s.price <= 5000 && s.falas.intro.length >= 3 && s.falas.win.length >= 3));
+check('praia nao cola PNG; elmo fechado nao entra nas skins', SKINS.filter((s) => s.praia).every((s) => !(s.acc && s.acc.length)) && SKINS.every((s) => !(s.acc || []).some((a) => a === 'elmo' || a === 'elmo-gladiador' || a === 'cauda-sereia' || a === 'orelhas-lobo')) && Skins.accFor('pirata').includes('chapeu-pirata') && Skins.accFor('fenix').includes('asas-fenix') && Skins.accFor('mago').includes('aureola'));
 check('todo traje com tema tem material ou textura', SKINS.filter((s) => s.traje && s.id !== 'presidente').every((s) => typeof s.tex === 'string' && (Skins.MATERIAIS.includes(s.tex) || ['galaxia', 'chamas', 'espectro', 'holo', 'farao', 'escamas', 'mares', 'pelagem', 'praia', 'verao', 'magma', 'pesadelo'].includes(s.tex))));
 check('toda skin (menos a Original) tem raridade', SKINS.every((s) => s.id === 'original' ? !s.rar : !!Skins.rarity(s.id)));
 check('ha skins em todas as raridades', RARIDADES.every((r) => by(r.id).length >= 4), RARIDADES.map((r) => r.id + ':' + by(r.id).length).join(' '));
@@ -81,6 +82,16 @@ check('mitica comprada com moedas ganhas', r.ok && Profile.ownsSkin('fenix'));
 Profile.load();
 check('compras e saldo ficam salvos', Profile.ownsSkin('fenix') && Profile.ownsSkin('rival') && Profile.coins() === Profile.COINS_WELCOME - Skins.price('rival') + 5000 - Skins.price('fenix'));
 check('skin desconhecida nao e vendida', !Profile.buySkin('nao-existe').ok);
+Profile.addCoins(4000);
+Skins.registrarFolha('praia', 'du');
+r = Profile.buySkin('du-praia');
+check('compra da praia com folha registrada', r.ok && Profile.ownsSkin('du-praia'), r.msg);
+check('equipa a praia no lutador da folha', Profile.setSkin('du', 'du-praia') && Profile.skinFor('du') === 'du-praia');
+Profile.load();
+check('praia equipada continua salva', Profile.skinFor('du') === 'du-praia' && Profile.ownsSkin('du-praia'));
+check('outro lutador sem folha nao equipa essa praia', Profile.setSkin('jess', 'du-praia') === false && Profile.skinFor('jess') !== 'du-praia');
+delete Skins.FOLHAS.praia.du;
+check('sem folha, a praia salva volta para a Original', Profile.skinFor('du') === 'original');
 const saldo = Profile.coins();
 check('addCoins ignora valor negativo', Profile.addCoins(-999) === saldo && Profile.coins() === saldo);
 

@@ -4,8 +4,7 @@
    Aqui ela se mexe na luta, sem nada colado fora do corpo:
      - camada animada SO nos pixels de roupa da mascara do lutador (fogo
        subindo, estrelas piscando, luz da agua, brilho do ouro...). No
-       holograma e no espectro, que mudam o corpo todo, a camada usa a
-       silhueta inteira;
+       holograma e no espectro a camada fica na roupa, e o rosto continua limpo;
      - brilho que segue o contorno do corpo, atras do sprite (pulsa, e
        acende mais quando o lutador solta um poder);
      - extras por tema: separacao RGB e falha de imagem no holograma,
@@ -24,7 +23,7 @@ const SkinLive = {
     galaxia: 'estrelas', chamas: 'fogo', espectro: 'nevoa', holo: 'holo', farao: 'ouro',
     escamas: 'brasa', mares: 'agua', pelagem: 'lua', verao: 'sol', magma: 'magma', pesadelo: 'sombra',
   },
-  CORPO: { holo: true, espectro: true },
+  CORPO: {},
 
   _game() { return typeof DSGame !== 'undefined' ? DSGame : null; },
   /* skin -> { tema, c1, c2, corpo } ou null */
@@ -33,6 +32,8 @@ const SkinLive = {
     const g = this._game();
     if (g && (g.reduced || g.qFxOn === false || g._reflecting)) return null;
     const sk = Skins.get(skinId);
+    /* folha real de praia ja vem desenhada: a mascara do sprite original nao serve */
+    if (sk && sk.folha) return null;
     /* ultra rara (menos a praia): so o contorno aceso quando solta poder */
     if (sk && sk.rar === 'ultra-rara' && !sk.praia && sk.fx && sk.fx.length) {
       if (!sk._viva) sk._viva = { tema: null, soPoder: true, c1: sk.fx[0], c2: sk.fx[1] || sk.fx[0] };

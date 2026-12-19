@@ -171,8 +171,28 @@ const SpriteGen = {
     linhas.forEach((r, k) => m.set(M.m.subarray(r * fh * w, (r + 1) * fh * w), k * fh * w));
     return { m, w, h: fh * linhas.length, pecas: M.pecas };
   },
+  /* folha real de skin (praia): mesmo layout 320x260 / 15 poses, sem recolor */
+  _folhas: {},
+  folhaSheet(src) {
+    if (!src || typeof document === 'undefined') return null;
+    const have = this._folhas[src];
+    if (have && have !== 'wait') return have === 'fail' ? null : have;
+    if (have === 'wait') return null;
+    this._folhas[src] = 'wait';
+    const img = new Image();
+    img.onload = () => {
+      const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      this._folhas[src] = (w === 1280 && h >= 3900) ? img : 'fail';
+    };
+    img.onerror = () => { this._folhas[src] = 'fail'; };
+    img.src = typeof assetUrl === 'function' && typeof ASSET_HASH !== 'undefined' && ASSET_HASH[src] ? assetUrl(src) : src;
+    return null;
+  },
   skinSheet(id, skinId) {
-    if (!skinId || skinId === 'original' || typeof Skins === 'undefined' || !Skins.valid(skinId)) return null;
+    if (!skinId || skinId === 'original' || typeof Skins === 'undefined' || !Skins.valid(skinId, id)) return null;
+    const folha = typeof Skins.folhaDe === 'function' ? Skins.folhaDe(skinId, id) : null;
+    if (folha) return this.folhaSheet(folha);
+    if (Skins.get(skinId).folha) return null; /* praia sem folha real: nao recolore */
     const key = id + '|' + skinId;
     const have = this._skinSheets[key];
     if (have !== undefined) { this._skinUse[key] = ++this._skinTick || (this._skinTick = 1); return have; }
@@ -278,6 +298,8 @@ const SpriteGen = {
     (list || []).forEach(([id, skin]) => {
       if (!skin || skin === 'original') return;
       [id].concat(this.SKIN_FORMS[id] || []).forEach((k) => want.push([k, skin]));
+      const src = typeof Skins !== 'undefined' && Skins.folhaDe ? Skins.folhaDe(skin, id) : null;
+      if (src) this.folhaSheet(src);
     });
     if (!want.length) return;
     this.load(want.map((w) => w[0]));
@@ -285,6 +307,12 @@ const SpriteGen = {
     const step = () => {
       let pending = 0;
       for (const [k, skin] of want) {
+        const src = typeof Skins !== 'undefined' && Skins.folhaDe ? Skins.folhaDe(skin, k) : null;
+        if (src) {
+          const st = this._folhas[src];
+          if (!st || st === 'wait') { this.folhaSheet(src); pending++; }
+          continue;
+        }
         if (this._skinSheets[k + '|' + skin] !== undefined || this.failed[k]) continue;
         /* uma folha por vez: espalha o custo entre quadros */
         if (this.skinSheet(k, skin) === null && this._skinSheets[k + '|' + skin] === undefined) pending++;
@@ -313,6 +341,21 @@ const SpriteGen = {
       if (keep) this._trimSkinUrls(key);
     };
     const run = (tries) => {
+      const srcFolha = typeof Skins.folhaDe === 'function' ? Skins.folhaDe(skinId, id) : null;
+      if (srcFolha) {
+        const folha = this.folhaSheet(srcFolha);
+        if (!folha) {
+          if (this._folhas[srcFolha] !== 'fail' && tries <= 150) return setTimeout(() => run(tries + 1), 60);
+          return finish(this.url(id), false);
+        }
+        let c;
+        try { c = this._folhaStrip(id, folha); } catch (e) { c = null; }
+        if (!c) return finish(this.url(id), false);
+        try { c.toBlob((b) => (b ? finish(URL.createObjectURL(b), true) : finish(this.url(id), false)), 'image/png'); }
+        catch (e) { finish(this.url(id), false); }
+        return;
+      }
+      if (Skins.get(skinId).folha) return finish(this.url(id), false);
       const img = this.images[id];
       if (!img || !(img.naturalWidth || img.width)) {
         if (!img) this.load([id]);
@@ -339,6 +382,18 @@ const SpriteGen = {
       delete this._skinUrls[k];
     });
   },
+  /* tira idle+win da folha real, sem recolorir */
+  _folhaStrip(id, img) {
+    const L = SPRITE_LAYOUT, fh = L.frameH;
+    const w = img.naturalWidth || img.width;
+    const rows = [this.rowOf('idle', id), this.rowOf('win', id)];
+    const c = document.createElement('canvas');
+    c.width = w; c.height = fh * 2;
+    const x = c.getContext('2d');
+    x.imageSmoothingEnabled = false;
+    rows.forEach((r, k) => x.drawImage(img, 0, r * fh, w, fh, 0, k * fh, w, fh));
+    return c;
+  },
   /* linhas idle (0) e win da folha, recoloridas + acessorios do traje */
   _skinStrip(id, skinId, img, M) {
     const L = SPRITE_LAYOUT, fw = L.frameW, fh = L.frameH;
@@ -352,7 +407,7 @@ const SpriteGen = {
     const Ms = M && M.w === w ? this._mascaraLinhas(M, rows, fh) : null;
     Skins.recolor(d.data, skinId, this._recolorDef(id), w, Ms);
     x.putImageData(d, 0, 0);
-    const accs = (Skins.accFor(skinId) || []).map((a) => typeof ACC_LIST !== 'undefined' && ACC_LIST.find((q) => q.id === a)).filter(Boolean);
+    const accs = (Skins.accFor(skinId, id) || []).map((a) => typeof ACC_LIST !== 'undefined' && ACC_LIST.find((q) => q.id === a)).filter(Boolean);
     if (accs.length && typeof ACC_IMAGES !== 'undefined' && typeof accPlacement === 'function') {
       const order = (typeof ACC_DRAW_ORDER !== 'undefined') ? ACC_DRAW_ORDER : ['top'];
       accs.sort((p, q) => order.indexOf(p.fit) - order.indexOf(q.fit));

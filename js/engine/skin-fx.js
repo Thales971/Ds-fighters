@@ -715,28 +715,27 @@ const SkinFx = {
   drawPraia(ctx, x, y, vx, age, sp) {
     if (!ctx || !sp) return;
     ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
+    /* translucido, sem soma de luz: o golpe nao pode virar borrao branco */
+    ctx.globalCompositeOperation = 'source-over';
     ctx.imageSmoothingEnabled = false;
     const dir = vx < 0 ? -1 : 1;
-    ctx.globalAlpha = 0.55;
-    ctx.strokeStyle = '#9ad8ff';
+    ctx.globalAlpha = 0.38;
+    ctx.strokeStyle = '#7ec8e8';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.ellipse(x - dir * 10, y + 6, 22, 8, 0, 0, Math.PI, true);
+    ctx.ellipse(x - dir * 10, y + 6, 18, 6, 0, 0, Math.PI, true);
     ctx.stroke();
-    for (let k = 0; k < 4; k++) {
-      ctx.globalAlpha = 0.7;
-      ctx.strokeStyle = k % 2 ? sp.c2 : '#dff4ff';
-      ctx.lineWidth = 1.5;
+    for (let k = 0; k < 3; k++) {
+      ctx.globalAlpha = 0.42;
+      ctx.strokeStyle = k % 2 ? sp.c2 : '#b9e4f4';
+      ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.arc(x - dir * (8 + k * 10), y - 6 - k * 5, 3 + (k % 2), 0, Math.PI * 2);
+      ctx.arc(x - dir * (8 + k * 9), y - 4 - k * 4, 2 + (k % 2), 0, Math.PI * 2);
       ctx.stroke();
     }
-    ctx.globalAlpha = 0.85;
-    ctx.fillStyle = '#e2c48a';
-    for (let k = 0; k < 3; k++) ctx.fillRect(x - dir * (6 + k * 9), y + 8 + (k % 2) * 4, 2, 2);
-    ctx.fillStyle = sp.c1;
-    for (let k = 0; k < 3; k++) ctx.fillRect(x + dir * 6, y - 10 - k * 4, 2, 3);
+    ctx.globalAlpha = 0.45;
+    ctx.fillStyle = '#d7c49a';
+    for (let k = 0; k < 2; k++) ctx.fillRect(x - dir * (6 + k * 8), y + 8 + (k % 2) * 3, 2, 2);
     ctx.restore();
   },
 };
@@ -752,20 +751,22 @@ const SkinFx = {
       const sp = SkinFx.spec(this.owner);
       if (!sp) return o.apply(this, arguments);
       /* rara+: brilho na cor da skin em volta do projetil */
+      const praiaProj = typeof Skins !== 'undefined' && this.owner && Skins.get(this.owner.skin).praia;
       if (sp.tier >= 2 && this.type === 'proj' && game && !game.reduced && ctx.createRadialGradient) {
-        const r = 34 * (this.scale || 1);
+        const r = (praiaProj ? 22 : (sp.tier >= 3 ? 42 : 40)) * (this.scale || 1);
         ctx.save();
-        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalCompositeOperation = praiaProj ? 'source-over' : 'lighter';
         const g = ctx.createRadialGradient(this.x, this.y, 2, this.x, this.y, r);
-        g.addColorStop(0, SkinFx.rgba(sp.c1, 0.55));
+        g.addColorStop(0, SkinFx.rgba(sp.c1, praiaProj ? 0.22 : (sp.tier >= 3 ? 0.5 : 0.46)));
         g.addColorStop(1, SkinFx.rgba(sp.c1, 0));
         ctx.fillStyle = g;
         ctx.beginPath(); ctx.arc(this.x, this.y, r, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
         /* rara e ultra: rastro com o tema da skin (faisca, folha, pena, bit...) */
-        if (sp.tier < 4 && !(typeof Skins !== 'undefined' && Skins.get(this.owner.skin).praia) && ((this.age | 0) % (sp.tier >= 3 ? 2 : 4)) === 0) {
+        if (sp.tier < 4 && !(typeof Skins !== 'undefined' && Skins.get(this.owner.skin).praia) && ((this.age | 0) % (sp.tier >= 3 ? 1 : 2)) === 0) {
           const dir = (this.vx || 0) < 0 ? -1 : 1;
           SkinFx.solta(game, SkinFx.estiloFx(this.owner.skin), sp, this.x - dir * 10, this.y + (Math.random() - 0.5) * 14, -dir * 0.6, (Math.random() - 0.5) * 0.6);
+          if (sp.tier >= 3) SkinFx.solta(game, SkinFx.estiloFx(this.owner.skin), sp, this.x - dir * 16, this.y + (Math.random() - 0.5) * 18, -dir * 0.4, (Math.random() - 0.5) * 0.8);
         }
       }
       if (sp.tier >= 4 && this.type === 'proj') {
@@ -817,9 +818,9 @@ const SkinFx = {
       if (sp.tier >= 3) SkinFx.ring(this, x, y, sp.c2, 90, 20, 4);
       /* rara e ultra: estouro com o tema da skin (a praia tem o dela) */
       const praiaSk = owner && typeof Skins !== 'undefined' && Skins.get(owner.skin).praia;
-      if (sp.tier < 4 && !this.reduced && !praiaSk) SkinFx.estouro(this, SkinFx.estiloFx(owner && owner.skin), sp, x, y, sp.tier >= 3 ? 9 : 5);
+      if (sp.tier < 4 && !this.reduced && !praiaSk) SkinFx.estouro(this, SkinFx.estiloFx(owner && owner.skin), sp, x, y, sp.tier >= 3 ? 12 : 8);
       if (sp.tier >= 4) {
-        SkinFx.ring(this, x, y, '#ffffff', 120, 24, 8);
+        SkinFx.ring(this, x, y, sp.c2 || sp.c1, 120, 24, 8);
         SkinFx.ring(this, x, y, sp.c1, 150, 30, 12);
         if (!this.reduced) SkinFx.impacto(this, SkinFx.estilo(owner && owner.skin), sp, x, y);
       }
@@ -916,10 +917,10 @@ const SkinFx = {
       }
       if (sp && typeof Skins !== 'undefined' && Skins.get(this.skin).praia && this.alive !== false && !(game && game.reduced) && ctx.createRadialGradient) {
         const t = (game && game.time) || 0;
-        const a = 0.1 + 0.04 * Math.sin(t * 0.05);
+        const a = 0.06 + 0.02 * Math.sin(t * 0.05);
         ctx.save();
-        ctx.globalCompositeOperation = 'lighter';
-        const g = ctx.createRadialGradient(this.x, this.y - 150, 2, this.x, this.y - 130, 64);
+        ctx.globalCompositeOperation = 'source-over';
+        const g = ctx.createRadialGradient(this.x, this.y - 150, 2, this.x, this.y - 130, 48);
         g.addColorStop(0, 'rgba(255,214,110,' + a.toFixed(3) + ')');
         g.addColorStop(1, 'rgba(255,214,110,0)');
         ctx.fillStyle = g;

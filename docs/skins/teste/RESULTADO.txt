@@ -1,4 +1,4 @@
 Folhas: 70
-Pares skin x lutador (idle + especial): 4339
+Pares skin x lutador (idle + especial): 4199
 Furos de sprite no teste: 0
 Skins no total: 321

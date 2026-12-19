@@ -5,18 +5,37 @@ const path = require('path');
 const vm = require('vm');
 const { createCanvas, loadImage } = require('canvas');
 const { SKINS, Skins } = require(path.join(__dirname, '..', 'js', 'data', 'skins.js'));
+const { SKIN_MASCARAS } = require(path.join(__dirname, '..', 'js', 'data', 'skin-mascaras.js'));
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'docs', 'skins');
 const ART = '/opt/cursor/artifacts';
 
-function celula(img, skinId) {
+const mascaras = {};
+async function mascaraDe(fid) {
+  if (mascaras[fid]) return mascaras[fid];
+  const info = SKIN_MASCARAS[fid];
+  const img = await loadImage(path.join(ROOT, 'assets', 'skins', 'mascaras', fid + '.png'));
+  const c = createCanvas(img.width, img.height);
+  c.getContext('2d').drawImage(img, 0, 0);
+  const d = c.getContext('2d').getImageData(0, 0, img.width, img.height).data;
+  const m = new Uint8Array(img.width * img.height);
+  for (let p = 0, i = 0; p < m.length; p++, i += 4) m[p] = d[i];
+  mascaras[fid] = { m, w: img.width, h: img.height, pecas: (info && info.pecas) || [] };
+  return mascaras[fid];
+}
+
+function celula(img, skinId, fid, M) {
   const W = 320, H = 260;
   const c = createCanvas(img.width, img.height);
   const g = c.getContext('2d');
   g.drawImage(img, 0, 0);
   const data = g.getImageData(0, 0, W, H);
-  Skins.recolor(data.data, skinId, { colors: { accent: '#66ccff' } }, W);
+  if (skinId !== 'original' && M) {
+    const mm = new Uint8Array(W * H);
+    for (let y = 0; y < H; y++) mm.set(M.m.subarray(y * M.w, y * M.w + W), y * W);
+    Skins.recolor(data.data, skinId, { id: fid, colors: { accent: '#66ccff' } }, W, { m: mm, w: W, h: H, pecas: M.pecas });
+  }
   const out = createCanvas(W, H);
   out.getContext('2d').putImageData(data, 0, 0);
   return out;
@@ -53,10 +72,9 @@ function caixaCabeca(canvas) {
   return { x: cx, y: top, w, h: w * 1.15 };
 }
 
-function compor(img, skinId, api, pngs) {
-  const cell = celula(img, skinId);
-  const sk = Skins.get(skinId);
-  const accs = (sk.acc || []).map((id) => api.ACC_LIST.find((a) => a.id === id)).filter(Boolean);
+function compor(img, skinId, api, pngs, fid, M) {
+  const cell = celula(img, skinId, fid, M);
+  const accs = Skins.accFor(skinId, fid).map((id) => api.ACC_LIST.find((a) => a.id === id)).filter(Boolean);
   if (!accs.length) return cell;
   const order = api.ACC_DRAW_ORDER || [];
   accs.sort((p, q) => order.indexOf(p.fit) - order.indexOf(q.fit));
@@ -78,7 +96,7 @@ function compor(img, skinId, api, pngs) {
   return out;
 }
 
-function grade(titulo, skins, img, cols, api, pngs) {
+function grade(titulo, skins, img, cols, api, pngs, fid, M) {
   const cw = 150, ch = 168, pad = 16;
   const rows = Math.ceil(skins.length / cols);
   const c = createCanvas(pad * 2 + cols * cw, 48 + pad + rows * ch);
@@ -93,7 +111,7 @@ function grade(titulo, skins, img, cols, api, pngs) {
     const x = pad + col * cw, y = 48 + row * ch;
     g.fillStyle = '#1c2030';
     g.fillRect(x, y, cw - 8, ch - 8);
-    const cell = compor(img, sk.id, api, pngs);
+    const cell = compor(img, sk.id, api, pngs, fid, M);
     g.imageSmoothingEnabled = false;
     g.drawImage(cell, 24, 0, 272, 230, x + 4, y + 2, cw - 16, 112);
     const rar = Skins.rarity(sk.id);
@@ -167,11 +185,15 @@ function luta(fundo, a, b, nomeA, nomeB) {
     fs.writeFileSync(path.join(OUT, nome), buf);
     fs.writeFileSync(path.join(ART, nome.replace('.jpg', '.png')), c.toBuffer('image/png'));
   };
-  salvar(grade('Comuns — só a cor', por('comum'), jess, 5, api, pngs), 'vitrine-comum.jpg');
-  salvar(grade('Super-comuns — cor e habilidade', por('super-comum'), jess, 4, api, pngs), 'vitrine-super.jpg');
-  salvar(grade('Raras — chapéu, elmo e capuz', por('rara'), jess, 4, api, pngs), 'vitrine-rara.jpg');
-  salvar(grade('Ultra raras — brilho e duas cores', por('ultra-rara').filter((s) => s.id !== 'presidente'), jess, 5, api, pngs), 'vitrine-ultra.jpg');
-  salvar(grade('Míticas — silhueta, aura e nocaute', por('mitica'), jess, 4, api, pngs), 'miticas-vitrine.jpg');
+  const jessM = await mascaraDe('jess');
+  const tM = await mascaraDe('t');
+  const horaM = await mascaraDe('hora-morta');
+  const kernorM = await mascaraDe('kernor');
+  salvar(grade('Comuns — só a cor', por('comum'), jess, 5, api, pngs, 'jess', jessM), 'vitrine-comum.jpg');
+  salvar(grade('Super-comuns — cor e habilidade', por('super-comum'), jess, 4, api, pngs, 'jess', jessM), 'vitrine-super.jpg');
+  salvar(grade('Raras — traje limpo e peça que não tapa o rosto', por('rara'), jess, 4, api, pngs, 'jess', jessM), 'vitrine-rara.jpg');
+  salvar(grade('Ultra raras — brilho e duas cores', por('ultra-rara').filter((s) => s.id !== 'presidente'), jess, 5, api, pngs, 'jess', jessM), 'vitrine-ultra.jpg');
+  salvar(grade('Míticas — silhueta, aura e nocaute', por('mitica'), jess, 4, api, pngs, 'jess', jessM), 'miticas-vitrine.jpg');
 
   const elenco = createCanvas(960, 420);
   const eg = elenco.getContext('2d');
@@ -186,7 +208,8 @@ function luta(fundo, a, b, nomeA, nomeB) {
     [kernor, 'Kernor'],
   ];
   trio.forEach(([img, nome], i) => {
-    const cell = compor(img, 'dragao', api, pngs);
+    const fid = nome === 'T' ? 't' : nome === 'Hora Morta' ? 'hora-morta' : 'kernor';
+    const cell = compor(img, 'dragao', api, pngs, fid, fid === 't' ? tM : fid === 'hora-morta' ? horaM : kernorM);
     eg.imageSmoothingEnabled = false;
     eg.drawImage(cell, 40, 10, 240, 195, 40 + i * 310, 60, 240, 195);
     eg.fillStyle = '#ffb020';
@@ -207,7 +230,7 @@ function luta(fundo, a, b, nomeA, nomeB) {
   ];
   demos.forEach(([id, tier, x]) => {
     const sk = Skins.get(id);
-    const cell = compor(jess, id, api, pngs);
+    const cell = compor(jess, id, api, pngs, 'jess', jessM);
     fg.drawImage(cell, 0, 0, 320, 260, x - 70, 458 - 200, 160, 130);
     fg.save();
     fg.globalCompositeOperation = 'lighter';
@@ -243,7 +266,7 @@ function luta(fundo, a, b, nomeA, nomeB) {
   fg.textAlign = 'left';
   salvar(efeitos, 'efeitos-raridade.jpg');
 
-  const lutaCv = luta(palco, compor(t, 'dragao', api, pngs), compor(hora, 'original', api, pngs), 'T · Dragão', 'Hora Morta · original');
+  const lutaCv = luta(palco, compor(t, 'dragao', api, pngs, 't', tM), compor(hora, 'original', api, pngs, 'hora-morta', horaM), 'T · Dragão', 'Hora Morta · original');
   const lg = lutaCv.getContext('2d');
   lg.save();
   lg.globalCompositeOperation = 'lighter';
