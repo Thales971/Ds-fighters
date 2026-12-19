@@ -154,7 +154,16 @@ function analisar(px, W, H, opt) {
   }
   /* dicas do lutador: cores de cabelo/roupa por ponto (celula r,c), efeitos por faixa HSL */
   const perto = (pt, tol) => { const [sx, sy, r = 0, c = 0] = pt; const j = ((r * FH + sy) * W + c * FW + sx) * 4; const L0 = lab(px[j], px[j + 1], px[j + 2]); return (o) => Math.hypot(o.L[0] - L0[0], o.L[1] - L0[1], o.L[2] - L0[2]) <= tol; };
-  for (const pt of opt.cabelo || []) { const t = perto(pt, pt[4] || 10); for (const o of B.values()) if (t(o) && !nucleo.includes(o) && o.cls !== R.ESCURO) { o.cls = R.CABELO; o.pele = false; } }
+  for (const pt of opt.cabelo || []) {
+    const t = perto(pt, pt[4] || 10);
+    for (const o of B.values()) {
+      if (!t(o) || nucleo.includes(o) || o.cls === R.ESCURO) continue;
+      /* a dica vale para o cabelo na cabeca. Cor que mora no corpo (calca,
+         jaqueta da mesma familia do cabelo) continua roupa. */
+      if (o.head < 0.28 && o.cls === R.ROUPA) continue;
+      o.cls = R.CABELO; o.pele = false;
+    }
+  }
   const naFaixa = (e, o) => { const [h, s2, l2] = Skins._hsl(o.r / 255, o.g / 255, o.bl / 255); const hOk = e[0] <= e[1] ? h >= e[0] && h <= e[1] : h >= e[0] || h <= e[1]; return hOk && s2 >= e[2] && l2 >= e[3] && l2 <= (e[4] == null ? 1 : e[4]); };
   /* roupa por dica (ponto ou faixa HSL): vale mesmo colada no rosto (luva de boxe na guarda) */
   for (const pt of opt.roupa || []) { const t = perto(pt, pt[4] || 8); for (const o of B.values()) if (t(o) && o.cls !== R.ESCURO) { o.cls = R.ROUPA; o.pele = false; o.dica = true; } }

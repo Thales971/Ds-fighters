@@ -698,7 +698,7 @@ const Skins = {
               }
               P.bordaPeca = bp;
               const vv = (y - y0) / bh;
-              P.cinto = sk._cintoCel ? sk._pxCinto : !P.deitado && P.role === 'c' && vv > 0.525 && vv < 0.565;
+              P.cinto = false;
               const cor = Skins._desenho(D, P);
               if (!cor) { px[i + 3] = 0; continue; }
               px[i] = Math.min(255, cor[0]); px[i + 1] = Math.min(255, cor[1]); px[i + 2] = Math.min(255, cor[2]);
@@ -1182,12 +1182,6 @@ const Skins = {
     const role = P.role, l = P.l;
     const at = R[role] || R.c;
     if (P.tipo === 3) return at(cl(l * 0.7)); /* linha do desenho: fica escura na cor nova */
-    /* cinto (no cos da calca, ou na altura da cintura em pe) */
-    if (P.cinto && D.cinto && !P.borda) {
-      const rc = R[D.cinto] || R.couro;
-      if (D.fivela && Math.abs(P.x - P.xc) <= 3) return (R[D.fivela] || R.ouro)(cl(0.45 + l * 0.55));
-      return rc(cl(0.2 + l * 0.7));
-    }
     if (role !== 'b' && !P.deitado) {
       if (D.peito) { const pe = Skins._peito(D, P, R, at); if (pe) return pe; }
       if (D.diag) { const dg = Skins._diagonal(D, P, R); if (dg) return dg; }
@@ -1485,7 +1479,6 @@ const Skins = {
        deitado (nocaute) a altura fixa virava um risco do peito ao pe */
     const cinto = sk._cintoCel ? !!sk._pxCinto : bh > bw * 0.9 ? null : false;
     if (sk._pxLiso) {
-      if (cinto && !borda && (sk.tex === 'emblema' || sk.tex === 'bordado')) return ouro(cl(0.4 + l * 0.6));
       /* calca tatica (peca lisa da mascara): pano escuro da cor do traje,
          meio acinzentado, sem placa/estampa; o desenho (bolso, dobra) fica */
       const t = at(cl(l * 0.66 + 0.02)), g = t[0] * 0.3 + t[1] * 0.59 + t[2] * 0.11;
@@ -1538,16 +1531,13 @@ const Skins = {
       return dark;
     }
     if (m === 'bordado') {
-      /* barra de ouro bordada na borda da roupa e no cinto, losango no peito */
-      if (!borda && borda2) return ouro(cl(0.35 + l * 0.65));
-      if (cinto != null ? cinto : v > wv - 0.01 && v < wv + 0.025) return ouro(cl(0.3 + l * 0.7));
+      /* losango pequeno no peito; sem faixa horizontal de cinto */
       const dx = Math.abs(u - 0.5) * bw, dy = Math.abs(v - 0.36) * bh;
       if (!baixo && dx + dy < 5) return dx + dy < 2.5 ? c2(cl(0.6 + l * 0.4)) : ouro(cl(0.4 + l * 0.6));
       return base;
     }
     if (m === 'emblema') {
-      /* heroi: emblema no peito e cinto amarelo */
-      if ((cinto != null ? cinto : v > wv - 0.03 && v < wv + 0.015) && !borda) return ouro(cl(0.4 + l * 0.6));
+      /* heroi: emblema no peito, sem cinto horizontal */
       const dx = Math.abs(u - 0.5) * bw, dy = (v - 0.34) * bh;
       if (!baixo && Math.abs(dy) < 8 && dx < 9 - Math.abs(dy) * 0.6) {
         if (dx > 7 - Math.abs(dy) * 0.6 || Math.abs(dy) > 6) return at(cl(l * 0.35));
@@ -1805,7 +1795,6 @@ const Skins = {
       /* cinto: ate 5 linhas abaixo de onde comeca a roupa de cima */
       let cinto = false;
       if (sk._m) for (let k = 1; k <= 5; k++) { const q = sk._m[(i >> 2) - k * W4]; if (q >= 16 && (q >> 4) !== s2) { cinto = true; break; } }
-      if (cinto) return gold(l * 0.5 + 0.42);
       return Skins._linho(l);
     }
     if (sk.tex === 'escamas') {
@@ -2188,7 +2177,7 @@ for (const s of SKINS) if (PRECO_SKIN[s.id] != null) s.price = PRECO_SKIN[s.id];
     'guarda-digital-lenda': ['#1a1c12', '#3a4028', '#6a6840', '#c4a060'],
     'maximilian-lenda': ['#12102a', '#2a2858', '#5a5080', '#c4a46a'],
     'nina-vector-alfa': ['#101828', '#243858', '#4a6890', '#d0dce8'],
-    'nina-vector-lenda': ['#3a1808', '#8a3c14', '#d47830', '#f6d8a8'],
+    'nina-vector-lenda': ['#10241c', '#1e4a38', '#3a7a58', '#d8c090'],
     'thl-alfa': ['#14181c', '#343c46', '#6a7480', '#d0d6dc'],
     'thl-lenda': ['#0e1c1c', '#244040', '#4a7070', '#d0c090'],
   };

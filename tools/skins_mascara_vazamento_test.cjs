@@ -52,6 +52,16 @@ async function folha(fid, skinId) {
     if (nina.antes[i] === nina.depois[i] && nina.antes[i + 1] === nina.depois[i + 1] && nina.antes[i + 2] === nina.depois[i + 2]) igual++;
   }
   check('cabelo da Nina Vector fica na Neon', cabelo > 200 && igual === cabelo, igual + '/' + cabelo);
+
+  let pernaE = 0, mudouE = 0, pernaD = 0, mudouD = 0;
+  for (let y = 160; y < 230; y++) for (let x = 90; x < 210; x++) {
+    const p = y * 320 + x, i = p * 4;
+    if (nina.antes[i + 3] < 40 || nina.mm[p] < 16) continue;
+    const mudou = nina.antes[i] !== nina.depois[i] || nina.antes[i + 1] !== nina.depois[i + 1] || nina.antes[i + 2] !== nina.depois[i + 2];
+    if (x < 150) { pernaE++; if (mudou) mudouE++; }
+    else { pernaD++; if (mudou) mudouD++; }
+  }
+  check('as duas pernas da Nina Vector mudam de cor', pernaE > 200 && pernaD > 200 && mudouE === pernaE && mudouD === pernaD, mudouE + '/' + pernaE + ' e ' + mudouD + '/' + pernaD);
   console.log(falhas ? 'VAZAMENTO: ' + falhas + ' FALHA(S)' : 'VAZAMENTO: TUDO OK');
   process.exit(falhas ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
