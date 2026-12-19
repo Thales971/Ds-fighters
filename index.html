@@ -21,7 +21,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DS Fighters" />
   <link rel="icon" type="image/png" href="assets/share/favicon.png?v=1ec932d5" />
-  <link rel="stylesheet" href="css/style.css?v=5125af59" />
+  <link rel="stylesheet" href="css/style.css?v=751df387" />
   <link rel="stylesheet" href="css/account.css?v=51d3dc8d" />
   <link rel="stylesheet" href="css/mobile.css?v=fbeaf112" />
 </head>
@@ -399,14 +399,24 @@
       <div class="hora-mapa-top">
         <button class="nav btn hora-mapa-voltar" data-back type="button">◂ VOLTAR</button>
         <p id="hora-cap" class="hora-cap">Capítulo 1 — A Hora Morta</p>
-        <button class="nav btn hora-mini" id="hora-aviso" type="button" aria-label="Sobre este capítulo">ⓘ</button>
+        <div class="hora-mapa-extras">
+          <button class="nav btn hora-mini" id="hora-colecao" type="button">COLECIONÁVEIS</button>
+          <button class="nav btn hora-mini" id="hora-revancha" type="button">REVANCHAS</button>
+          <button class="nav btn hora-mini" id="hora-creditos" type="button">TRILHA</button>
+          <button class="nav btn hora-mini" id="hora-aviso" type="button" aria-label="Sobre este capítulo">ⓘ</button>
+        </div>
       </div>
-      <canvas id="hora-mapa-cv" width="960" height="540" tabindex="0" aria-label="Mapa do capítulo. Setas ou controle andam de fase em fase. Enter, botão A ou toque entram."></canvas>
+      <div class="hora-mapa-area" id="hora-mapa-area">
+        <div class="hora-mapa-box" id="hora-mapa-box">
+          <canvas id="hora-mapa-cv" width="1280" height="720" tabindex="0" aria-label="Mapa do capítulo. Setas ou controle andam de fase em fase. Enter, botão A, ENTRAR ou um toque no T entram na fase."></canvas>
+          <div class="hora-atos" id="hora-atos" role="group" aria-label="Atos do capítulo"></div>
+        </div>
+      </div>
       <p id="hora-mapa-nome" class="hora-mapa-nome" aria-live="polite">Capítulo 1 — A Hora Morta</p>
-      <div class="hora-mapa-bot">
-        <button class="nav btn" id="hora-colecao" type="button">COLECIONÁVEIS</button>
-        <button class="nav btn" id="hora-revancha" type="button">REVANCHAS</button>
-        <button class="nav btn" id="hora-creditos" type="button">CRÉDITOS DA TRILHA</button>
+      <div class="hora-mapa-nav">
+        <button class="nav btn hora-seta" id="hora-ant" type="button" aria-label="Fase anterior">◀</button>
+        <button class="nav btn hora-entrar" id="hora-entrar" type="button">▶ ENTRAR</button>
+        <button class="nav btn hora-seta" id="hora-prox" type="button" aria-label="Próxima fase">▶</button>
       </div>
     </section>
 
@@ -612,7 +622,7 @@
     <div class="turn-phone"><b>GIRE O CELULAR</b><p>A luta é na horizontal. A arena fica no meio e os botões nos cantos.</p></div>
   </div>
 
-  <script src="js/asset-hashes.js?v=915c4675"></script>
+  <script src="js/asset-hashes.js?v=793680f7"></script>
   <script src="assets/sprites/layout.js?v=d3c76a53"></script>
   <script>
     /* Blindagem contra layout.js velho em cache: os arquivos de dados
@@ -714,14 +724,14 @@
   <script src="js/story/vazio.js?v=088f4a73"></script>
   <script src="js/data/iniciantes.js?v=a109612c"></script>
   <script src="js/ui/ui.js?v=496b589b"></script>
-  <script src="js/story/mapa.js?v=e5c2c6b3"></script>
+  <script src="js/story/mapa.js?v=26cf8b7d"></script>
   <script src="js/story/fases.js?v=0f5011ba"></script>
   <script src="js/story/roteiro.js?v=31f25123"></script>
   <script src="js/story/palcos.js?v=93ada21f"></script>
   <script src="js/story/luta.js?v=4fc96fd4"></script>
-  <script src="js/story/caixa.js?v=115617d0"></script>
+  <script src="js/story/caixa.js?v=7a36a435"></script>
   <script src="js/story/cena.js?v=14323351"></script>
-  <script src="js/story/modo.js?v=51a6fb4e"></script>
+  <script src="js/story/modo.js?v=4d9d2450"></script>
   <script src="js/story/trilha.js?v=1ddd0fb1"></script>
   <script src="js/ui/controles.js?v=d07e8e9e"></script>
   <script src="js/ui/desafios.js?v=42b0dd57"></script>

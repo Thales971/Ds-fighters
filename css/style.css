@@ -1176,15 +1176,52 @@ body.reduced .menu-parade, body.reduced .menu-motes, body.perf-xlow .menu-parade
 @media (max-width: 700px) { .cena-box { grid-template-columns: 72px 1fr; gap: 10px; padding: 10px; } .cena-rosto { width: 72px; height: 72px; } .cena-fala p { font-size: 15px; } }
 @media (max-width: 700px) { .hist-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .hist-cap { padding: 8px 4px; } .hist-rosto { width: 34px; height: 34px; } .hist-vs { min-height: 36px; font-size: 16px; } }
 /* ---------- Modo história (Capítulo 1) ---------- */
-#scr-hora-mapa { background: #12161c; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 8px; box-sizing: border-box; }
+#scr-hora-mapa { background: radial-gradient(ellipse at 50% 30%, #1d2533 0%, #0c0f15 75%); flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; padding: 8px; box-sizing: border-box; overflow: hidden; }
 #scr-hora-mapa.on { display: flex; }
-.hora-mapa-top, .hora-mapa-bot { display: flex; align-items: center; justify-content: center; gap: 10px; width: min(100%, 1100px); flex-wrap: wrap; }
-.hora-mapa-top { justify-content: space-between; }
+.hora-mapa-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; max-width: 1400px; flex: 0 0 auto; }
+.hora-mapa-extras { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .hora-cap { flex: 1; text-align: center; color: #eeeae0; font-size: 11px; line-height: 1.5; margin: 0; }
-#hora-mapa-cv { flex: 1 1 auto; min-height: 0; max-height: calc(100% - 128px); max-width: 100%; aspect-ratio: 16 / 9; width: auto; height: auto; image-rendering: pixelated; display: block; border: 2px solid #2b3240; border-radius: 6px; touch-action: manipulation; }
-.hora-mapa-nome { text-align: center; color: #eeeae0; font-size: 10px; line-height: 1.6; margin: 0; min-height: 18px; }
-.hora-mapa-bot .btn, .hora-mapa-top .btn { margin: 0; min-height: 44px; }
-.hora-mini { min-width: 44px; padding: 0 12px; }
+.hora-mapa-top .btn { margin: 0; min-height: 40px; }
+.hora-mini { min-width: 40px; padding: 0 10px; font-size: 10px; }
+.hora-mapa-area { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.hora-mapa-box { position: relative; width: 640px; height: 360px; max-width: 100%; max-height: 100%; }
+#hora-mapa-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border: 2px solid #3a4558; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.6); touch-action: manipulation; cursor: pointer; box-sizing: border-box; }
+.hora-atos { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 2; }
+.hora-aba { font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 64px; min-height: 40px; padding: 5px 10px; white-space: nowrap; border: 2px solid #3a4558; border-radius: 6px; background: rgba(10,12,20,.82); color: #c9d4e6; cursor: pointer; }
+.hora-aba b { font-size: 10px; letter-spacing: 1px; }
+.hora-aba small { font-size: 9px; opacity: .85; }
+.hora-aba.on { border-color: #9ff3ff; color: #fff; background: rgba(24,52,70,.92); box-shadow: 0 0 12px rgba(120,230,255,.45); }
+.hora-aba.trancada { opacity: .6; }
+.hora-aba:focus-visible { outline: 3px solid #ffe58a; outline-offset: 2px; }
+.hora-mapa-nav { display: flex; gap: 8px; align-items: center; justify-content: center; flex: 0 0 auto; }
+.hora-mapa-nav .btn { margin: 0; min-height: 46px; }
+.hora-seta { min-width: 52px; padding: 0 10px; font-size: 14px; background: rgba(10,12,20,.85); }
+.hora-entrar { min-width: 230px; padding: 0 18px; font-size: 13px; background: #f2c94c; color: #1a1408; border-color: #fff3c4; box-shadow: 0 0 18px rgba(242,201,76,.55); animation: hora-entrar-pulso 1.6s ease-in-out infinite; }
+.hora-entrar:disabled { background: #3a3d48; color: #a8acb8; border-color: #555a66; box-shadow: none; animation: none; }
+@keyframes hora-entrar-pulso { 50% { box-shadow: 0 0 30px rgba(242,201,76,.85); } }
+.hora-mapa-nome { text-align: center; color: #eeeae0; font-size: 10px; line-height: 1.6; margin: 0; min-height: 16px; flex: 0 0 auto; }
+@media (max-height: 520px) {
+  #scr-hora-mapa { padding: 4px 6px; gap: 4px; }
+  .hora-mapa-top .btn { min-height: 34px; }
+  .hora-mini { font-size: 8px; padding: 0 7px; }
+  .hora-mapa-voltar { padding: 0 10px; }
+  .hora-mapa-nome { display: none; }
+  .hora-aba { min-width: 52px; min-height: 34px; padding: 3px 6px; }
+  .hora-mapa-nav .btn { min-height: 40px; }
+  .hora-entrar { min-width: 170px; font-size: 11px; }
+}
+body.mobile #scr-hora-mapa { padding: 4px 6px; gap: 4px; }
+body.mobile .hora-mapa-top .btn { min-height: 34px; height: 34px; padding: 0 8px; font-size: 8px; }
+body.mobile .hora-mapa-top { gap: 4px; }
+body.mobile .hora-cap { font-size: 8px; }
+body.mobile .hora-mapa-nome { display: none; }
+body.mobile .hora-atos { top: 4px; gap: 4px; }
+body.mobile .hora-aba { flex-direction: row; gap: 5px; min-width: 0; min-height: 30px; padding: 2px 8px; }
+body.mobile .hora-aba b { font-size: 8px; }
+body.mobile .hora-aba small { font-size: 8px; }
+body.mobile .hora-mapa-nav .btn { min-height: 40px; height: 40px; }
+body.mobile .hora-entrar { min-width: 180px; font-size: 10px; }
+@media (max-width: 760px) { .hora-cap { display: none; } .hora-mini { font-size: 8px; padding: 0 7px; } .hora-entrar { min-width: 150px; font-size: 10px; padding: 0 10px; } .hora-aba { min-width: 46px; } }
 .hora-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(4, 3, 8, 0.78); padding: 16px; box-sizing: border-box; }
 .hora-card { width: min(620px, 100%); max-height: 100%; overflow: auto; background: #121018; color: #f4f0e6; border: 2px solid #6fe0ff; border-radius: 8px; padding: 20px 22px; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
 .hora-card h2 { margin: 0 0 10px; font-size: 22px; letter-spacing: .5px; }
@@ -1200,6 +1237,23 @@ body.reduced .menu-parade, body.reduced .menu-motes, body.perf-xlow .menu-parade
 .hora-lutas { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .hora-lutas li { background: #1a1722; border-left: 3px solid #6fe0ff; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
 .hora-lutas li .bonus { color: #ffe58a; }
+/* ficha da fase: rosto do adversário, ato em cima, botão principal em destaque */
+.hora-card { animation: hora-entra .16s ease-out; }
+@keyframes hora-entra { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+.hora-kicker { margin: 2px 0 6px; font-size: 11px; letter-spacing: 1.5px; color: #8fdcff; text-transform: uppercase; }
+.hora-ficha .hora-card { width: min(660px, 100%); }
+.hora-ficha .hora-lutas li { flex-direction: row; align-items: center; gap: 12px; line-height: 1.35; }
+.hora-ficha .hora-lutas li > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.hora-ficha .hora-lutas li span { font-size: 13px; }
+.hora-ficha .hora-lutas li .eu { color: #9fe8b0; }
+.hora-rosto { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 8px; background: #0b0a10 center / cover no-repeat; border: 1px solid #3a3550; image-rendering: pixelated; }
+.hora-rosto.sombra { filter: brightness(0) drop-shadow(0 0 6px #b06bff); background-color: transparent; border-color: #5a3d80; }
+.hora-btn.forte { background: #ffd34d; color: #1a1406; border-color: #ffe9a0; text-align: center; font-size: 18px; min-height: 52px; box-shadow: 0 0 18px rgba(255,211,77,.35); }
+.hora-btn.forte:hover, .hora-btn.forte:focus-visible { background: #fff0b8; color: #1a1406; }
+.hora-missao-falhou { margin: 0 0 8px; padding: 8px 10px; background: #2a1418; border-left: 3px solid #ff6b7a; color: #ffd0d5; font-size: 14px; line-height: 1.35; }
+@media (prefers-reduced-motion: reduce) { .hora-card { animation: none; } }
+body.mobile .hora-rosto { flex-basis: 44px; width: 44px; height: 44px; }
+body.mobile .hora-ficha .hora-lutas li span { font-size: 11px; }
 .hora-final { background: #000; }
 .hora-final .hora-card { border-color: #f4f0e6; background: #000; text-align: center; }
 .hora-coletavel .hora-card { border-color: #f2d56b; }
@@ -1229,4 +1283,18 @@ body.reduced .menu-parade, body.reduced .menu-motes, body.perf-xlow .menu-parade
 @keyframes hora-toca { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
 body.hora-hud-oculto #hud .hud-top .side { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .hora-ligar, .hora-atender { animation: none; } }
-@media (max-width: 700px) { .hora-ligar-g { grid-template-columns: repeat(2, 1fr); } .hora-card { padding: 16px; } .hora-cap { font-size: 8px; } .hora-mapa-nome { font-size: 8px; } }
+@media (max-width: 700px) { .hora-ligar-g { grid-template-columns: repeat(2, 1fr); } .hora-card { padding: 16px; } .hora-mapa-nome { font-size: 8px; } }
+/* celular deitado: ficha cabe sem rolar (botões em duas colunas, sem a explicação da dificuldade) */
+body.mobile .hora-ficha .hora-card { padding: 10px 14px; }
+body.mobile .hora-ficha .hora-card h2 { font-size: 16px; margin-bottom: 4px; }
+body.mobile .hora-ficha .hora-est { font-size: 15px; margin-bottom: 4px; }
+body.mobile .hora-ficha .hora-lutas { gap: 5px; margin-bottom: 8px; }
+body.mobile .hora-ficha .hora-lutas li { padding: 5px 8px; }
+body.mobile .hora-ficha .hora-card { width: min(860px, 100%); display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: auto 1fr; column-gap: 12px; }
+body.mobile .hora-ficha .hora-card h2 { grid-column: 1 / -1; }
+body.mobile .hora-ficha .hora-html { min-width: 0; }
+body.mobile .hora-ficha .hora-lutas { margin-bottom: 0; }
+body.mobile .hora-ficha .hora-opcoes { display: flex; flex-direction: column; gap: 6px; align-self: start; }
+body.mobile .hora-ficha .hora-btn { min-height: 38px; padding: 6px 10px; font-size: 12px; }
+body.mobile .hora-ficha .hora-btn small { display: none; }
+body.mobile .hora-ficha .hora-btn.forte { min-height: 46px; font-size: 15px; }
