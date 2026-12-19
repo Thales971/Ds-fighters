@@ -16,6 +16,7 @@ const path = require('path');
 const zlib = require('zlib');
 const crypto = require('crypto');
 const { fork } = require('child_process');
+const { Skins } = require(path.join(__dirname, '..', 'js', 'data', 'skins.js'));
 
 const ROOT = path.resolve(__dirname, '..');
 const SPR = path.join(ROOT, 'assets', 'sprites');
@@ -115,6 +116,115 @@ const DICAS = {
 
 const hashOf = (buf) => crypto.createHash('sha1').update(buf).digest('hex').slice(0, 8);
 
+/* contorno interno (gola, costura) cercado de roupa entra na peca.
+   O contorno de fora, que encosta no vazio, continua preto. */
+function preencherGola(px, W, H, m) {
+  for (let pass = 0; pass < 2; pass++) {
+    const add = [];
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      const p = y * W + x;
+      if (m[p] || px[p * 4 + 3] < 40) continue;
+      let borda = false; const votos = {};
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const q = (y + dy) * W + x + dx;
+        if (px[q * 4 + 3] < 40) borda = true;
+        const s = m[q] >> 4;
+        if (s) votos[s] = (votos[s] || 0) + 1;
+      }
+      if (borda) continue;
+      let best = 0, n = 0;
+      for (const s of Object.keys(votos)) if (votos[s] > n) { n = votos[s]; best = +s; }
+      if (n >= 4) add.push([p, best << 4]);
+    }
+    for (const [p, v] of add) m[p] = v;
+  }
+}
+
+/* gola e ombro escuros que a mascara deixou de fora: crescem a partir da
+   roupa vizinha. Pele, cabelo e o contorno de fora ficam. */
+function crescerRoupa(px, W, H, m) {
+  for (let pass = 0; pass < 8; pass++) {
+    const add = [];
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      const p = y * W + x, i = p * 4;
+      if (m[p] || px[i + 3] < 40) continue;
+      if (Skins.isSkinTone(px[i], px[i + 1], px[i + 2])) continue;
+      let borda = false, best = 0, n = 0; const votos = {};
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const q = (y + dy) * W + x + dx;
+        if (px[q * 4 + 3] < 40) borda = true;
+        const s = m[q] >> 4;
+        if (s) votos[s] = (votos[s] || 0) + 1;
+      }
+      if (borda) continue;
+      for (const s of Object.keys(votos)) if (votos[s] > n) { n = votos[s]; best = +s; }
+      if (n >= 2) add.push([p, best << 4]);
+    }
+    if (!add.length) break;
+    for (const [p, v] of add) m[p] = v;
+  }
+}
+
+/* bastao da Guarda Digital: risco cinza fino. Fica com a cor do desenho. */
+function protegerBastao(px, W, H, m) {
+  const FW = 320, FH = 260;
+  const cinza = (i) => {
+    if (px[i + 3] < 40) return false;
+    const mx = Math.max(px[i], px[i + 1], px[i + 2]), mn = Math.min(px[i], px[i + 1], px[i + 2]);
+    return mx - mn < 32 && mx >= 32;
+  };
+  for (let cy = 0; cy + FH <= H; cy += FH) for (let cx = 0; cx + FW <= W; cx += FW) {
+    const marca = new Uint8Array(FW * FH);
+    for (let y = 8; y < FH - 8; y++) for (let x = 8; x < FW - 8; x++) {
+      const i = ((cy + y) * W + cx + x) * 4;
+      if (!cinza(i) || y < 70 || y > 175) continue;
+      let sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0, c = 0;
+      for (let dy = -7; dy <= 7; dy++) for (let dx = -7; dx <= 7; dx++) {
+        if (!cinza(((cy + y + dy) * W + cx + x + dx) * 4)) continue;
+        sx += dx; sy += dy; sxx += dx * dx; syy += dy * dy; sxy += dx * dy; c++;
+      }
+      if (c < 8 || c > 55) continue;
+      const ax = sx / c, ay = sy / c;
+      const cxx = sxx / c - ax * ax, cyy = syy / c - ay * ay, cxy = sxy / c - ax * ay;
+      const tr = cxx + cyy, det = cxx * cyy - cxy * cxy;
+      const disc = Math.sqrt(Math.max(0, tr * tr / 4 - det));
+      const l1 = tr / 2 + disc, l2 = Math.max(0.4, tr / 2 - disc);
+      if (l1 / l2 > 4.5) marca[y * FW + x] = 1;
+    }
+    const visto = new Uint8Array(FW * FH);
+    for (let k = 0; k < FW * FH; k++) {
+      if (visto[k] || !marca[k]) continue;
+      const fila = [k]; visto[k] = 1; const pts = [];
+      let minx = FW, maxx = 0, miny = FH, maxy = 0;
+      while (fila.length) {
+        const q = fila.pop(); pts.push(q);
+        const qx = q % FW, qy = (q - qx) / FW;
+        minx = Math.min(minx, qx); maxx = Math.max(maxx, qx); miny = Math.min(miny, qy); maxy = Math.max(maxy, qy);
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+          const nx = qx + dx, ny = qy + dy;
+          if (nx < 0 || ny < 0 || nx >= FW || ny >= FH) continue;
+          const nk = ny * FW + nx;
+          if (visto[nk] || !marca[nk]) continue;
+          visto[nk] = 1; fila.push(nk);
+        }
+      }
+      const span = Math.max(maxx - minx + 1, maxy - miny + 1);
+      if (pts.length < 12 || span < 14) continue;
+      for (const q of pts) {
+        const qx = q % FW, qy = (q - qx) / FW;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const nx = qx + dx, ny = qy + dy;
+          if (nx < 0 || ny < 0 || nx >= FW || ny >= FH) continue;
+          const p = (cy + ny) * W + cx + nx;
+          if (m[p] >= 16 && cinza(p * 4)) m[p] = 0;
+        }
+      }
+    }
+  }
+}
+
 /* PNG cinza 8 bits, filtro "Up" (mascara tem faixas iguais: comprime bem) */
 function pngCinza(W, H, data) {
   const raw = Buffer.alloc((W + 1) * H);
@@ -157,6 +267,9 @@ async function umaFolha(id) {
   }
   /* dobra/contorno escuro dentro da peca: peca*16 + 8 (linha da cor nova) */
   P.linhas(px, W, H, m, A.lbl, DICAS[id]);
+  preencherGola(px, W, H, m);
+  crescerRoupa(px, W, H, m);
+  if (id === 'guarda-digital') protegerBastao(px, W, H, m);
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, id + '.png'), pngCinza(W, H, m));
   const pecas = S.info.map((s) => [s.n, s.L[0], s.L[1], s.L[2], s.l10, s.l90, s.parte, s.liso ? 1 : s.calca ? 2 : 0, s.v,

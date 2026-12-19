@@ -49,7 +49,7 @@ const SKINS = [
   /* abs = matiz fixo: a roupa toda vai para essa cor, com as variacoes de tom */
   { id: 'oceano', name: 'Oceano', rar: 'comum', cores: ['#1a4a78', '#0e2844', '#2a7a88', '#e6d8b8'], abs: 210, sat: 0.78, light: 0.8, tint: { h: 210, s: 0.32 } },
   { id: 'floresta', name: 'Floresta', rar: 'comum', cores: ['#2f6e3c', '#5c4228', '#8cb55a', '#d8c898'], abs: 148, sat: 0.75, light: 0.7, tint: { h: 148, s: 0.34 } },
-  { id: 'vinho', name: 'Vinho', rar: 'comum', cores: ['#8a2040', '#3a1420', '#c87080', '#d6b066'], abs: 348, sat: 0.88, light: 0.82, tint: { h: 348, s: 0.32 } },
+  { id: 'vinho', name: 'Vinho', rar: 'comum', cores: ['#5a1838', '#2a101c', '#8a4060', '#d6b066'], abs: 330, sat: 0.8, light: 0.7, tint: { h: 330, s: 0.3 } },
   { id: 'areia', name: 'Areia', rar: 'comum', cores: ['#e0c48a', '#8a6238', '#f6ecd4', '#2f6270'], abs: 42, sat: 0.62, light: 1.04, tint: { h: 42, s: 0.28 } },
   { id: 'ametista', name: 'Ametista', rar: 'comum', cores: ['#7a3cc0', '#36205e', '#c6a4ee', '#ece4f6'], abs: 282, sat: 0.85, light: 0.96, tint: { h: 282, s: 0.32 } },
   { id: 'coral', name: 'Coral', rar: 'comum', cores: ['#ff8a78', '#3a6a88', '#ffe0d4', '#ffdc84'], abs: 4, sat: 0.72, light: 1.12, tint: { h: 4, s: 0.28 } },
@@ -391,8 +391,9 @@ const Skins = {
         if (dL >= 30 && T[0] < T1 + 6) out[i + 1] = [Math.min(95, T1 + 6 + dL * 0.3), T[1], T[2]];
         else if (dL <= -30 && T[0] > T1 - 6) out[i + 1] = [Math.max(5, T1 - 6 + dL * 0.3), T[1], T[2]];
         /* peca quase preta (sola, barra de camisa preta, detalhe): so escurece
-           com a cor nova; clara, vira uma faixa estranha no meio da roupa */
-        if (pecas[i][1] <= 8 && out[i + 1][0] > 32) out[i + 1] = [32, out[i + 1][1], out[i + 1][2]];
+           com a cor nova; clara, vira uma faixa estranha no meio da roupa.
+           Uniforme muito escuro ainda precisa mostrar a cor da skin. */
+        if (pecas[i][1] <= 8 && out[i + 1][0] > 46) out[i + 1] = [46, out[i + 1][1], out[i + 1][2]];
       }
     }
     return out;
@@ -463,9 +464,13 @@ const Skins = {
         const [L, a, b] = Skins._lab(px[i], px[i + 1], px[i + 2]);
         if ((tipo === 1 || tipo === 2) && (L > 24 || Math.hypot(a, b) > 16)) { cache.set(key, -1); continue; }
         let L2 = Math.max(1, Math.min(99, T[0] + (L - pc[1]) * ganho[s - 1]));
+        /* uniforme muito escuro: sobe o meio-tom para a cor da skin aparecer,
+           e mantem a sombra e o brilho relativos do desenho */
+        if (pc[1] < 18) L2 = Math.max(1, Math.min(99, Math.max(T[0], 38) + (L - pc[1]) * 1.2));
         if (tipo >= 2) L2 = Math.min(L2, Math.max(L, T[0] * 0.5));
         /* perto do preto/branco a cor some (senao estoura) */
-        const f = Math.max(0, Math.min(1, L2 / 22, (100 - L2) / 14));
+        const f0 = Math.max(0, Math.min(1, L2 / 22, (100 - L2) / 14));
+        const f = pc[1] < 18 ? Math.max(0.72, f0) : f0;
         const [r, g, bb] = Skins._labRgb(L2, T[1] * f + (a - pc[2]) * 0.25, T[2] * f + (b - pc[3]) * 0.25);
         o = (r << 16) | (g << 8) | bb;
         cache.set(key, o);
@@ -1531,9 +1536,7 @@ const Skins = {
       return dark;
     }
     if (m === 'bordado') {
-      /* losango pequeno no peito; sem faixa horizontal de cinto */
-      const dx = Math.abs(u - 0.5) * bw, dy = Math.abs(v - 0.36) * bh;
-      if (!baixo && dx + dy < 5) return dx + dy < 2.5 ? c2(cl(0.6 + l * 0.4)) : ouro(cl(0.4 + l * 0.6));
+      /* acabamento liso: o losango virava mancha no uniforme */
       return base;
     }
     if (m === 'emblema') {
