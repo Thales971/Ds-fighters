@@ -430,13 +430,13 @@ const Profile = {
   skinFor(fid) {
     if (!this.SKINS_ENABLED) return 'original';
     const sk = this.data && this.data.skins && this.data.skins[fid];
-    return typeof sk === 'string' && (typeof Skins === 'undefined' || Skins.valid(sk)) ? sk : 'original';
+    return typeof sk === 'string' && (typeof Skins === 'undefined' || Skins.valid(sk, fid)) ? sk : 'original';
   },
   setSkin(fid, skinId) {
     if (!this.SKINS_ENABLED) return false;
     this.data = this._normalize(this.data || this.load());
     const id = String(fid || '').trim();
-    if (!id || typeof skinId !== 'string' || (typeof Skins !== 'undefined' && !Skins.valid(skinId))) return false;
+    if (!id || typeof skinId !== 'string' || (typeof Skins !== 'undefined' && !Skins.valid(skinId, id))) return false;
     if (this.data.skins[id] === skinId) return true;
     this.data.skins[id] = skinId;
     return this.save() !== false;

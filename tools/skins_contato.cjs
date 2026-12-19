@@ -4,17 +4,21 @@ const fs = require('fs');
 const path = require('path');
 const { createCanvas, loadImage } = require('canvas');
 const { Skins } = require(path.join(__dirname, '..', 'js', 'data', 'skins.js'));
+const { SKIN_MASCARAS } = require(path.join(__dirname, '..', 'js', 'data', 'skin-mascaras.js'));
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'docs', 'skins', 'teste');
 
-function pintar(img, skinId, row) {
+function pintar(img, skinId, row, fid, M) {
   const W = 320, H = 260, y0 = row * H;
   const c = createCanvas(W, H);
   const g = c.getContext('2d');
   g.drawImage(img, 0, y0, W, H, 0, 0, W, H);
+  if (skinId === 'original' || !M) return c;
   const data = g.getImageData(0, 0, W, H);
-  Skins.recolor(data.data, skinId, { colors: { accent: '#66ccff' } }, W);
+  const mm = new Uint8Array(W * H);
+  for (let y = 0; y < H; y++) mm.set(M.m.subarray((y0 + y) * M.w, (y0 + y) * M.w + W), y * W);
+  Skins.recolor(data.data, skinId, { id: fid, colors: { accent: '#66ccff' } }, W, { m: mm, w: W, h: H, pecas: M.pecas });
   g.putImageData(data, 0, 0);
   return c;
 }
@@ -27,6 +31,18 @@ function pintar(img, skinId, row) {
     const img = await loadImage(path.join(ROOT, 'assets', 'sprites', file));
     if (img.width !== 1280 || img.height < 2600) continue;
     const id = file.replace(/\.png$/, '');
+    const info = SKIN_MASCARAS[id];
+    const maskPath = path.join(ROOT, 'assets', 'skins', 'mascaras', id + '.png');
+    let M = null;
+    if (info && fs.existsSync(maskPath)) {
+      const mi = await loadImage(maskPath);
+      const mc = createCanvas(mi.width, mi.height);
+      mc.getContext('2d').drawImage(mi, 0, 0);
+      const md = mc.getContext('2d').getImageData(0, 0, mi.width, mi.height).data;
+      const m = new Uint8Array(mi.width * mi.height);
+      for (let p = 0, i = 0; p < m.length; p++, i += 4) m[p] = md[i];
+      M = { m, w: mi.width, h: mi.height, pecas: info.pecas || [] };
+    }
     const lista = Skins.listFor(id);
     const cols = 8;
     const tw = 96, th = 118;
@@ -43,8 +59,8 @@ function pintar(img, skinId, row) {
       const col = i % cols, row = Math.floor(i / cols);
       const x = 12 + col * tw, y = 36 + row * th;
       g.imageSmoothingEnabled = false;
-      g.drawImage(pintar(img, sk.id, 0), x, y, 72, 58);
-      g.drawImage(pintar(img, sk.id, 10), x, y + 58, 72, 40);
+      g.drawImage(pintar(img, sk.id, 0, id, M), x, y, 72, 58);
+      g.drawImage(pintar(img, sk.id, 10, id, M), x, y + 58, 72, 40);
       const fx = sk.fx || [];
       if (fx[0]) {
         g.strokeStyle = fx[0];
